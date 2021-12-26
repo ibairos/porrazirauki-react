@@ -1,0 +1,15 @@
+{
+  "dev": {
+    "awscloudformation": {
+      "AuthRoleName": "amplify-porraziraukireact-dev-185605-authRole",
+      "UnauthRoleArn": "arn:aws:iam::279053533960:role/amplify-porraziraukireact-dev-185605-unauthRole",
+      "AuthRoleArn": "arn:aws:iam::279053533960:role/amplify-porraziraukireact-dev-185605-authRole",
+      "Region": "eu-west-1",
+      "DeploymentBucketName": "amplify-porraziraukireact-dev-185605-deployment",
+      "UnauthRoleName": "amplify-porraziraukireact-dev-185605-unauthRole",
+      "StackName": "amplify-porraziraukireact-dev-185605",
+      "StackId": "arn:aws:cloudformation:eu-west-1:279053533960:stack/amplify-porraziraukireact-dev-185605/1ae86f50-6675-11ec-b372-0229b5e33e1b",
+      "AmplifyAppId": "dw9vn7o7ml7kq"
+    }
+  }
+}
