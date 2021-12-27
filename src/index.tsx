@@ -2,20 +2,13 @@ import React from "react";
 import ReactDOM from "react-dom";
 import "src/index.css";
 import App from "src/App";
-import Amplify from "aws-amplify";
-import awsExports from "src/aws-exports";
-import { AmplifyProvider } from "@aws-amplify/ui-react";
-import "@aws-amplify/ui-react/styles.css"; // default theme
 import reportWebVitals from "src/reportWebVitals";
-
-Amplify.configure(awsExports);
+import "@awsui/global-styles/index.css"
 
 
 ReactDOM.render(
   <React.StrictMode>
-    <AmplifyProvider>
-      <App />
-    </AmplifyProvider>
+    <App />
   </React.StrictMode>,
   document.getElementById("root")
 );

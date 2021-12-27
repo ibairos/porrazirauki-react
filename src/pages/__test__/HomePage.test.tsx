@@ -4,6 +4,6 @@ import HomePage from "src/pages/HomePage";
 
 test("renders home page", () => {
     render(<HomePage/>);
-    const element = screen.getByText(/Before/i);
+    const element = screen.getByText(/Bienvenido a la porra de Zirauki!/i);
     expect(element).toBeInTheDocument();
 });

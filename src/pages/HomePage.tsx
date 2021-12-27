@@ -1,13 +1,27 @@
+import Container from "@awsui/components-react/container";
+import Header from "@awsui/components-react/header";
+import SpaceBetween from "@awsui/components-react/space-between";
 import React from "react";
-import { Divider, Flex, Text } from "@aws-amplify/ui-react";
+import NavigationBar from "src/components/NavigationBar";
 
-const HomePage: React.FC = () => (
-    <Flex direction="column">
-        <Text>Before</Text>
-        <Divider
-            orientation="horizontal" />
-        <Text>After</Text>
-    </Flex>
+
+interface HomePageProps {
+    colorMode?: string;
+}
+  
+
+const HomePage: React.FC<HomePageProps> = () => (
+    <SpaceBetween size="l">
+        <NavigationBar />
+        <Container
+            variant="default"
+            header={
+                <Header variant="h2">Bienvenido!</Header>
+            }
+        >
+            Bienvenido a la porra de Zirauki!
+        </Container>
+    </SpaceBetween>
 );
 
 export default HomePage;

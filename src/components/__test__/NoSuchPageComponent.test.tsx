@@ -4,6 +4,6 @@ import NoSuchPageComponent from "src/components/NoSuchPageComponent";
 
 test("renders no such page component", () => {
     render(<NoSuchPageComponent/>);
-    const returnLink = screen.getByText(/Return home/i);
+    const returnLink = screen.getByText(/Volver a inicio/i);
     expect(returnLink).toBeInTheDocument();
 });
