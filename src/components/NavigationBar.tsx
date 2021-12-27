@@ -29,7 +29,7 @@ const signedInUtilities = (user: User): TopNavigationProps.Utility[] => [
 const notSignedInUtilities: TopNavigationProps.Utility[] = [{
   type: "button",
   variant: "primary-button",
-  href: "/auth/signin",
+  href: "/auth",
   text: "Iniciar sesión",
   iconName: "user-profile"
 }];
