@@ -6,6 +6,7 @@ import reportWebVitals from "src/reportWebVitals";
 import "@awsui/global-styles/index.css"
 
 
+// Render Application
 ReactDOM.render(
   <React.StrictMode>
     <App />
