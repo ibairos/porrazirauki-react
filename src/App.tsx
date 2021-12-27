@@ -2,15 +2,16 @@ import React from "react";
 import "src/App.css";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import HomePage from "src/pages/HomePage";
-import NoSuchPageComponent from "src/components/NoSuchPageComponent";
+import NotFoundPage from "src/pages/NotFoundPage";
+import AboutPage from "src/pages/AboutPage";
 
 
 const App: React.FC = () => (
     <Router>
         <Routes>
             <Route path={"/"} element={<HomePage />} />
-            <Route path={"/home"} element={<HomePage />} />
-            <Route path={"*"} element={<NoSuchPageComponent />} />
+            <Route path={"/about"} element={<AboutPage />} />
+            <Route path={"*"} element={<NotFoundPage />} />
         </Routes>
     </Router>
 );
