@@ -1,13 +1,45 @@
-import TopNavigation from "@awsui/components-react/top-navigation";
+import TopNavigation, { TopNavigationProps } from "@awsui/components-react/top-navigation";
 import React from "react";
 import User from "src/model/User";
 
 
 interface NavigationBarProps {
   user?: User;
-  selectedTab?: string;
 }
 
+const signedInUtilities = (user: User): TopNavigationProps.Utility[] => [
+  {
+    type: "button",
+    text: "Alineaciones",
+    href: "/lineups",
+    externalIconAriaLabel: "Lineups"
+  },
+  {
+    type: "menu-dropdown",
+    text: user.name,
+    description: user.email,
+    iconName: "user-profile",
+    items: [
+      { id: "profile", text: "Perfil" },
+      { id: "preferences", text: "Preferencias" },
+      { id: "security", text: "Seguridad" },
+      { id: "signout", text: "Cerrar sesión" }
+    ]
+  }];
+const notSignedInUtilities: TopNavigationProps.Utility[] = [{
+  type: "button",
+  variant: "primary-button",
+  href: "/auth/signin",
+  text: "Iniciar sesión",
+  iconName: "user-profile"
+}];
+
+const commonUtilities: TopNavigationProps.Utility[] = [{
+  type: "button",
+  variant: "link",
+  href: "/about",
+  text: "Sobre la porra"
+}];
 
 const NavigationBar: React.FC<NavigationBarProps> = (props) => (
   <TopNavigation
@@ -20,29 +52,7 @@ const NavigationBar: React.FC<NavigationBarProps> = (props) => (
         alt: "Porra Zirauki"
       }
     }}
-    utilities={props.user
-      ? [{
-          type: "menu-dropdown",
-          text: props.user.name,
-          description: props.user.email,
-          iconName: "user-profile",
-          items: [
-            { id: "profile", text: "Perfil" },
-            { id: "preferences", text: "Preferencias" },
-            { id: "security", text: "Seguridad" },
-            { id: "signout", text: "Cerrar sesión" }
-          ]
-        }]
-      : [
-        {
-          type: "button",
-          variant: "primary-button",
-          href: "/auth/signin",
-          text: "Iniciar sesión",
-          iconName: "user-profile"
-        }
-      ]
-    }
+    utilities={(props.user ? signedInUtilities(props.user) : notSignedInUtilities).concat(commonUtilities)}
     i18nStrings={{
       searchIconAriaLabel: "Buscar",
       searchDismissIconAriaLabel: "Cerrar búsqueda",

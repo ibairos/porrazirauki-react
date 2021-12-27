@@ -1,9 +1,9 @@
 import React from "react";
 import {render, screen} from "@testing-library/react";
-import NoSuchPageComponent from "src/components/NoSuchPageComponent";
+import NotFoundPage from "src/pages/NotFoundPage";
 
 test("renders no such page component", () => {
-    render(<NoSuchPageComponent/>);
+    render(<NotFoundPage/>);
     const returnLink = screen.getByText(/Volver a inicio/i);
     expect(returnLink).toBeInTheDocument();
 });

@@ -5,7 +5,7 @@ import NavigationBar from "src/components/NavigationBar";
 import Container from "@awsui/components-react/container";
 import Header from "@awsui/components-react/header";
 
-const NoSuchPageComponent: React.FC = () => (
+const NotFoundPage: React.FC = () => (
     <SpaceBetween size="l">
         <NavigationBar />
         <Container
@@ -24,4 +24,4 @@ const NoSuchPageComponent: React.FC = () => (
     </SpaceBetween>
 );
 
-export default NoSuchPageComponent;
+export default NotFoundPage;
