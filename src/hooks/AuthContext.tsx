@@ -1,0 +1,67 @@
+import { Context, createContext, Dispatch, useContext } from "react";
+import User from "src/model/User";
+import useLocalStorageReducer from "src/hooks/useLocalStorageReducer";
+
+
+interface AuthState {
+    user?: User;
+    isSignedIn: boolean;
+}
+
+const defaultValue: AuthState = {
+    isSignedIn: false
+}
+
+// Create a context
+const AuthStateContext: Context<AuthState> = createContext<AuthState>(defaultValue);
+const AuthDispatchContext: Context<Dispatch<AuthState>> = createContext<Dispatch<AuthState>>(undefined as unknown as Dispatch<AuthState>);
+
+const AuthProvider: React.FC = ({ children }) => {
+    const [state, dispatch] = useLocalStorageReducer(
+        "auth",
+        defaultValue,
+        authStateReducer
+    );
+
+    return (
+        <AuthStateContext.Provider value={state}>
+            <AuthDispatchContext.Provider value={dispatch}>
+                {children}
+            </AuthDispatchContext.Provider>
+        </AuthStateContext.Provider>
+    );
+};
+
+const authStateReducer = (_state: AuthState, action: AuthState) => {
+    return { ...action };
+}
+
+const useAuth = (): [AuthState, Dispatch<AuthState>] => {
+    return [useAuthState(), useAuthDispatch()];
+}
+
+const useAuthState = (): AuthState => {
+    const context = useContext(AuthStateContext);
+
+    if (context === undefined) {
+        throw new Error(
+            "useAuthState must be used within an AuthProvider"
+        );
+    }
+
+    return context;
+}
+
+const useAuthDispatch = (): Dispatch<AuthState> => {
+    const context = useContext(AuthDispatchContext);
+
+    if (context === undefined) {
+        throw new Error(
+            "useAuthDispatch must be used within an AuthProvider"
+        );
+    }
+
+    return context;
+}
+
+export { AuthProvider, useAuth };

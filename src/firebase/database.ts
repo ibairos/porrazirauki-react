@@ -1,4 +1,5 @@
 import { getDatabase, ref, set } from "firebase/database";
+import firebase from 'firebase/compat/app';
 
 
 interface DBUser { 
@@ -8,7 +9,7 @@ interface DBUser {
     photoURL: string;
 }
 
-export const setUser = (user: DBUser, token: string, isNewUser: boolean, providerId: string): void => {
+export const setFirebaseUser = (user: firebase.User, token: string, isNewUser: boolean, providerId: string): void => {
     const db = getDatabase();
     set(ref(db, "/users/" + user.uid), {
         name: user.displayName,
