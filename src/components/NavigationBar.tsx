@@ -15,6 +15,7 @@ const signedInUtilities = (user: User): TopNavigationProps.Utility[] => [
     type: "menu-dropdown",
     text: user.name || "",
     description: user.email || "",
+    iconUrl: user.photo_url,
     iconName: "user-profile",
     items: [
       { id: "profile", text: "Perfil" },
