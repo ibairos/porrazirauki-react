@@ -1,0 +1,105 @@
+import * as React from "react";
+import Select from "@awsui/components-react/select";
+import { Dispatch, SetStateAction, useState } from "react";
+import Competition from "src/model/Competition";
+import { useQuery } from "react-query";
+import getCompetitions from "src/api/getCompetitions";
+import Flashbar from "@awsui/components-react/flashbar";
+import Spinner from "@awsui/components-react/spinner";
+import { OptionDefinition } from "@awsui/components-react/internal/components/option/interfaces";
+import { OptionGroup } from "@awsui/components-react/internal/components/option/interfaces";
+
+
+interface CompetitionsSelectProps {
+    selectedCompetition: Competition | undefined;
+    setSelectedCompetition: Dispatch<SetStateAction<Competition | undefined>>;
+}
+
+const arrangeCompetitions = (competitions: Competition[] | undefined): Map<number, Competition[]> => {
+    const arranged: Map<number, Competition[]> = new Map<number, Competition[]>();
+
+    competitions?.map(competition => {
+        const result = arranged.get(competition.year);
+        if (result) {
+            result.push(competition);
+        } else {
+            arranged.set(competition.year, [competition]);
+        }
+    });
+
+    return arranged;
+}
+
+const arrangeCompetitionItemsByYear = (arrangedCompetitions: Map<number, Competition[]>): OptionGroup[] => {
+    const items: OptionGroup[] = [];
+    arrangedCompetitions.forEach((comps: Competition[], year: number) => {
+        items.push({
+            label: `${year}`,
+            options: comps.map(comp => ({
+                label: comp.name, 
+                value: comp.code 
+            })),
+            disabled: false
+        });
+    });
+
+    return items;
+}
+
+const CompetitionsSelect: React.FC<CompetitionsSelectProps> = (props) => {
+
+    const [selectedOption, setSelectedOption] = useState({});
+
+    const {
+        isLoading: competitionsIsLoading,
+        data: competitions,
+        error: getCompetitionsError
+    } = useQuery("getCompetitions", () => getCompetitions(), {
+        onSuccess: (comps) => {
+            changeCompetition({
+                label: comps[0].name,
+                value: comps[0].code
+            }, comps);
+        }
+    });
+
+    const changeCompetition = (selected: OptionDefinition, comps: Competition[]) => {
+        setSelectedOption(selected);
+        const selectedComp: Competition = comps?.filter(competition => (
+            competition.code === selected.value
+        ))[0];
+        props.setSelectedCompetition(selectedComp);
+    }
+
+    if (getCompetitionsError) {
+        return (
+            <Flashbar
+                items={[{
+                    header: "Error al cargar las competiciones",
+                    type: "error",
+                    content: "Prueba a recargar la página.",
+                    dismissible: false,
+                }]}
+            />
+        );
+    }
+
+    if (competitionsIsLoading || selectedOption === undefined) {
+        return (
+            <Spinner size="big" />
+        );
+    }
+
+    return (
+        <Select
+            selectedOption={selectedOption}
+            onChange={({ detail }) => (
+                changeCompetition(detail.selectedOption, competitions || [])
+            )}
+            options={arrangeCompetitionItemsByYear(arrangeCompetitions(competitions))}
+            selectedAriaLabel="Selected"
+        />
+    );
+}
+
+export default CompetitionsSelect;

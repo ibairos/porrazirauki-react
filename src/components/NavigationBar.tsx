@@ -7,6 +7,12 @@ import User from "src/model/User";
 const signedInUtilities = (user: User): TopNavigationProps.Utility[] => [
   {
     type: "button",
+    text: "Clasificación",
+    href: "/standings",
+    externalIconAriaLabel: "Standings"
+  },
+    {
+    type: "button",
     text: "Alineaciones",
     href: "/lineups",
     externalIconAriaLabel: "Lineups"
@@ -42,8 +48,6 @@ const commonUtilities: TopNavigationProps.Utility[] = [{
 const NavigationBar: React.FC = () => {
 
   const [{ user, isSignedIn }] = useAuth();
-
-  console.log(user)
 
   return (
     <TopNavigation
