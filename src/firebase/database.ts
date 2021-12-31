@@ -1,13 +1,6 @@
 import { getDatabase, ref, set } from "firebase/database";
-import firebase from 'firebase/compat/app';
+import firebase from "firebase/compat/app";
 
-
-interface DBUser { 
-    uid: string;
-    displayName: string;
-    email: string;
-    photoURL: string;
-}
 
 export const setFirebaseUser = (user: firebase.User, token: string, isNewUser: boolean, providerId: string): void => {
     const db = getDatabase();

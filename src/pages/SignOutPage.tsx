@@ -1,9 +1,9 @@
-import React, { useEffect } from 'react';
+import React, { useEffect } from "react";
 import { firebaseConfig } from "src/firebase/firebaseUtils";
-import 'firebase/compat/auth';
-import firebase from 'firebase/compat/app';
-import { Navigate } from 'react-router-dom';
-import { useAuth } from 'src/hooks/AuthContext';
+import "firebase/compat/auth";
+import firebase from "firebase/compat/app";
+import { Navigate } from "react-router-dom";
+import { useAuth } from "src/hooks/AuthContext";
 
 
 // Fetch the firebase object

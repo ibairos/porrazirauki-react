@@ -5,8 +5,8 @@ import SpaceBetween from "@awsui/components-react/space-between";
 import React from "react";
 import NavigationBar from "src/components/NavigationBar";
 import { firebaseConfig } from "src/firebase/firebaseUtils";
-import 'firebase/compat/auth';
-import firebase from 'firebase/compat/app';
+import "firebase/compat/auth";
+import firebase from "firebase/compat/app";
 
 
 firebase.initializeApp(firebaseConfig);

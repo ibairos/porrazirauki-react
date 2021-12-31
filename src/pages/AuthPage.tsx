@@ -1,13 +1,13 @@
-import * as React from 'react';
+import * as React from "react";
 import SpaceBetween from "@awsui/components-react/space-between";
 import NavigationBar from "src/components/NavigationBar";
-import StyledFirebaseAuth from 'react-firebaseui/StyledFirebaseAuth';
+import StyledFirebaseAuth from "react-firebaseui/StyledFirebaseAuth";
 import { firebaseConfig } from "src/firebase/firebaseUtils";
-import 'firebase/compat/auth';
-import firebase from 'firebase/compat/app';
-import { setFirebaseUser } from 'src/firebase/database';
-import { Navigate } from 'react-router-dom';
-import { useAuth } from 'src/hooks/AuthContext';
+import "firebase/compat/auth";
+import firebase from "firebase/compat/app";
+import { setFirebaseUser } from "src/firebase/database";
+import { Navigate } from "react-router-dom";
+import { useAuth } from "src/hooks/AuthContext";
 
 
 // Fetch the firebase object
@@ -52,11 +52,11 @@ const uiConfig = () => {
                 return false;
             }
         },
-        queryParameterForSignInSuccessUrl: 'signInSuccessUrl',
+        queryParameterForSignInSuccessUrl: "signInSuccessUrl",
         // Popup signin flow rather than redirect flow.
-        signInFlow: 'popup',
+        signInFlow: "popup",
         // Redirect to / after sign in is successful. Alternatively you can provide a callbacks.signInSuccess function.
-        signInSuccessUrl: '/',
+        signInSuccessUrl: "/",
         // We will display Google and Facebook as auth providers.
         signInOptions: [
             firebase.auth.GoogleAuthProvider.PROVIDER_ID,
@@ -68,9 +68,9 @@ const uiConfig = () => {
         ],
         // tosUrl and privacyPolicyUrl accept either url string or a callback function.
         // Terms of service url/callback.
-        tosUrl: 'about',
+        tosUrl: "about",
         privacyPolicyUrl: function () {
-            window.location.assign('/about');
+            window.location.assign("/about");
         }
     })
 };
