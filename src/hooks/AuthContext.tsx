@@ -1,6 +1,6 @@
 import { Context, createContext, Dispatch, useContext } from "react";
-import User from "src/model/User";
-import useLocalStorageReducer from "src/hooks/useLocalStorageReducer";
+import User from "model/User";
+import useLocalStorageReducer from "hooks/useLocalStorageReducer";
 
 
 interface AuthState {

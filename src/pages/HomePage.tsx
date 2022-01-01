@@ -3,8 +3,8 @@ import Header from "@awsui/components-react/header";
 import Link from "@awsui/components-react/link";
 import SpaceBetween from "@awsui/components-react/space-between";
 import React from "react";
-import NavigationBar from "src/components/NavigationBar";
-import { firebaseConfig } from "src/firebase/firebaseUtils";
+import NavigationBar from "components/NavigationBar";
+import { firebaseConfig } from "repository/firebaseUtils";
 import "firebase/compat/auth";
 import firebase from "firebase/compat/app";
 

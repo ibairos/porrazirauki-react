@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useCollection } from "@awsui/collection-hooks";
 import Button from "@awsui/components-react/button";
-import EmptyState from "src/components/EmptyState";
+import EmptyState from "components/EmptyState";
 import { CollectionPreferencesProps } from "@awsui/components-react/collection-preferences/interfaces";
 
 

@@ -1,16 +1,16 @@
 import React from "react";
-import "src/App.css";
+import "App.css";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
-import HomePage from "src/pages/HomePage";
-import NotFoundPage from "src/pages/NotFoundPage";
-import AboutPage from "src/pages/AboutPage";
-import AuthPage from "src/pages/AuthPage";
-import { AuthProvider } from "src/hooks/AuthContext";
-import SignOutPage from "src/pages/SignOutPage";
-import StandingsPage from "src/pages/StandingsPage";
+import HomePage from "pages/HomePage";
+import NotFoundPage from "pages/NotFoundPage";
+import AboutPage from "pages/AboutPage";
+import AuthPage from "pages/AuthPage";
+import { AuthProvider } from "hooks/AuthContext";
+import SignOutPage from "pages/SignOutPage";
+import StandingsPage from "pages/StandingsPage";
 import { QueryClient, QueryClientProvider } from "react-query";
-import { isRetryable } from "src/api/errors/retries";
-import StatsPage from "src/pages/StatsPage";
+import { isRetryable } from "api/errors/retries";
+import StatsPage from "pages/StatsPage";
 
 
 const App: React.FC = () => {

@@ -1,4 +1,4 @@
-import { CompetitionState } from "src/model/CompetitionState";
+import { CompetitionState } from "model/CompetitionState";
 
 class Competition {
     name: string;

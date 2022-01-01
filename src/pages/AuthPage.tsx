@@ -1,13 +1,13 @@
 import * as React from "react";
 import SpaceBetween from "@awsui/components-react/space-between";
-import NavigationBar from "src/components/NavigationBar";
+import NavigationBar from "components/NavigationBar";
 import StyledFirebaseAuth from "react-firebaseui/StyledFirebaseAuth";
-import { firebaseConfig } from "src/firebase/firebaseUtils";
+import { firebaseConfig } from "repository/firebaseUtils";
 import "firebase/compat/auth";
 import firebase from "firebase/compat/app";
-import { setFirebaseUser } from "src/firebase/database";
+import { setFirebaseUser } from "repository/database";
 import { Navigate } from "react-router-dom";
-import { useAuth } from "src/hooks/AuthContext";
+import { useAuth } from "hooks/AuthContext";
 
 
 // Fetch the firebase object

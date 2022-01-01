@@ -1,5 +1,5 @@
-import Competition from "src/model/Competition";
-import StatsItem from "src/model/StatsItem";
+import Competition from "model/Competition";
+import StatsItem from "model/StatsItem";
 
 
 const getStats = async (competition: Competition): Promise<StatsItem[]> => {

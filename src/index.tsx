@@ -1,8 +1,8 @@
 import React from "react";
 import ReactDOM from "react-dom";
-import "src/index.css";
-import App from "src/App";
-import reportWebVitals from "src/reportWebVitals";
+import "index.css";
+import App from "App";
+import reportWebVitals from "reportWebVitals";
 import "@awsui/global-styles/index.css"
 
 

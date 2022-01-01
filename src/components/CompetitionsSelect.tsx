@@ -1,9 +1,9 @@
 import * as React from "react";
 import Select from "@awsui/components-react/select";
 import { Dispatch, SetStateAction, useState } from "react";
-import Competition from "src/model/Competition";
+import Competition from "model/Competition";
 import { useQuery } from "react-query";
-import getCompetitions from "src/api/getCompetitions";
+import getCompetitions from "api/getCompetitions";
 import Flashbar from "@awsui/components-react/flashbar";
 import Spinner from "@awsui/components-react/spinner";
 import { OptionDefinition } from "@awsui/components-react/internal/components/option/interfaces";
