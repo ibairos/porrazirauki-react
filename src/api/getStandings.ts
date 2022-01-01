@@ -16,7 +16,10 @@ const getStandings = async (competition: Competition): Promise<StandingsItem[]> 
         throw error;
     });
     */
-    return [new StandingsItem(1, `Ibai Ros - ${competition.code}`, 1111, 150.1)];
+    return [
+        new StandingsItem(1, `Ibai Ros - ${competition.code}`, 1111, 150.1),
+        new StandingsItem(2, `Ibai Ros - 2 - ${competition.code}`, 1110, 150.0)
+    ];
 }
 
 export default getStandings;
