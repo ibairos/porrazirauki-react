@@ -1,18 +1,46 @@
 import * as React from "react";
-import Table from "@awsui/components-react/table";
-import Box from "@awsui/components-react/box";
+import Table, { TableProps } from "@awsui/components-react/table";
 import Header from "@awsui/components-react/header";
 import Competition from "src/model/Competition";
 import StandingsItem from "src/model/StandingsItem";
 import getStandings from "src/api/getStandings";
 import { useQuery } from "react-query";
-import Flashbar from "@awsui/components-react/flashbar";
-import Spinner from "@awsui/components-react/spinner";
+import useTable from "src/hooks/useTable";
+import Pagination from "@awsui/components-react/pagination";
+import TextFilter from "@awsui/components-react/text-filter";
+import CollectionPreferences from "@awsui/components-react/collection-preferences";
 
 
 interface StandingsTableProps {
     competition: Competition;
 }
+
+const columnDefinitions: TableProps.ColumnDefinition<StandingsItem>[] = [
+    {
+        id: "position",
+        header: "Puesto",
+        cell: (item: StandingsItem) => item.position || "-",
+        sortingField: "position"
+    },
+    {
+        id: "username",
+        header: "Usuario",
+        cell: (item: StandingsItem) => item.user || "-",
+        sortingField: "user"
+    },
+    {
+        id: "points",
+        header: "Puntos",
+        cell: (item: StandingsItem) => item.points || "-",
+        sortingField: "points"
+    },
+    {
+        id: "value",
+        header: "Valor de la alineación",
+        cell: (item: StandingsItem) => `${item.value} mls.` || "-",
+        sortingField: "value"
+    }
+];
 
 const StandingsTable: React.FC<StandingsTableProps> = (props) => {
 
@@ -26,72 +54,53 @@ const StandingsTable: React.FC<StandingsTableProps> = (props) => {
         getStandings(competition)
     );
 
-    if (getStandingsError) {
-        return (
-            <Flashbar
-                items={[{
-                    header: "Error al cargar las clasificaciones",
-                    type: "error",
-                    content: "Prueba a recargar la página.",
-                    dismissible: false,
-                }]}
-            />
-        );
-    }
-
-    if (standingsIsLoading || !standings) {
-        return (
-            <Spinner size="big" />
-        );
-    }
+    const {
+        preferences,
+        setPreferences,
+        items,
+        collectionProps,
+        filterProps,
+        paginationProps,
+        collectionPreferencesProps
+    } = useTable(standings || [], {
+        emptyStateSubtitle: getStandingsError as Error,
+        emptyStateTitle: "No hay estadísticas."
+    });
 
     return (
         <Table
-            columnDefinitions={[
-                {
-                    id: "position",
-                    header: "Puesto",
-                    cell: (item: StandingsItem) => item.position || "-",
-                    sortingField: "position"
-                },
-                {
-                    id: "username",
-                    header: "Usuario",
-                    cell: (item: StandingsItem) => item.user || "-",
-                    sortingField: "position"
-                },
-                {
-                    id: "points",
-                    header: "Puntos",
-                    cell: (item: StandingsItem) => item.points || "-",
-                    sortingField: "position"
-                },
-                {
-                    id: "value",
-                    header: "Valor de la alineación",
-                    cell: (item: StandingsItem) => `${item.value} mls.` || "-",
-                    sortingField: "position"
-                }
-            ]}
-            items={standings}
-            loadingText="Cargando la clasigicación"
+            {...collectionProps}
+            loadingText="Cargando las estadísticas"
+            columnDefinitions={columnDefinitions}
+            items={items}
             loading={standingsIsLoading}
-            sortingDisabled
-            variant="full-page"
-            empty={
-                <Box textAlign="center" color="inherit">
-                    <Box
-                        padding={{ bottom: "s" }}
-                        variant="p"
-                        color="inherit"
-                    >
-                        No hay ninguna porra aún.
-                    </Box>
-                </Box>
-            }
+            wrapLines={false}
             header={<Header>{`${competition.name} ${competition.year}`}</Header>}
+            pagination={
+                <Pagination
+                    {...paginationProps}
+                    ariaLabels={{
+                        nextPageLabel: "Siguiente página",
+                        previousPageLabel: "Página anterior",
+                        pageLabel: pageNumber => `Página ${pageNumber}`
+                    }}
+                />
+            }
+            filter={
+                <TextFilter
+                    {...filterProps}
+                    filteringPlaceholder="Buscar por texto"
+                />
+            }
+            preferences={
+                <CollectionPreferences
+                    {...collectionPreferencesProps}
+                    preferences={preferences}
+                    onConfirm={({ detail }) => setPreferences(detail)}
+                />
+            }
         />
-    )
+    );
 };
 
 export default StandingsTable;

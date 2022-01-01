@@ -11,11 +11,17 @@ const signedInUtilities = (user: User): TopNavigationProps.Utility[] => [
     href: "/standings",
     externalIconAriaLabel: "Standings"
   },
-    {
+  {
     type: "button",
     text: "Alineaciones",
     href: "/lineups",
     externalIconAriaLabel: "Lineups"
+  },
+  {
+    type: "button",
+    text: "Estadísticas",
+    href: "/stats",
+    externalIconAriaLabel: "Stats"
   },
   {
     type: "menu-dropdown",
