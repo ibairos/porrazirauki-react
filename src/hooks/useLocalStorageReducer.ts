@@ -1,5 +1,5 @@
 import { Dispatch, Reducer, ReducerAction, ReducerState, useReducer } from "react";
-import { useLocalStorageState } from "src/hooks/useLocalStorageState";
+import { useLocalStorageState } from "hooks/useLocalStorageState";
 
 
 /* eslint-disable  @typescript-eslint/no-explicit-any */

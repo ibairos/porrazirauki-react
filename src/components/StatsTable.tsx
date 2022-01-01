@@ -1,13 +1,13 @@
 import * as React from "react";
 import Table, { TableProps } from "@awsui/components-react/table";
 import Header from "@awsui/components-react/header";
-import Competition from "src/model/Competition";
-import StatsItem from "src/model/StatsItem";
-import getStats from "src/api/getStats";
+import Competition from "model/Competition";
+import StatsItem from "model/StatsItem";
+import getStats from "api/getStats";
 import { useQuery } from "react-query";
 import TextFilter from "@awsui/components-react/text-filter";
 import CollectionPreferences from "@awsui/components-react/collection-preferences";
-import useTable from "src/hooks/useTable";
+import useTable from "hooks/useTable";
 import Pagination from "@awsui/components-react/pagination";
 
 

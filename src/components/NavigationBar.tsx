@@ -1,7 +1,7 @@
 import TopNavigation, { TopNavigationProps } from "@awsui/components-react/top-navigation";
 import React from "react";
-import { useAuth } from "src/hooks/AuthContext";
-import User from "src/model/User";
+import { useAuth } from "hooks/AuthContext";
+import User from "model/User";
 
 
 const signedInUtilities = (user: User): TopNavigationProps.Utility[] => [

@@ -1,11 +1,11 @@
 import React, { useState } from "react";
 import SpaceBetween from "@awsui/components-react/space-between";
-import NavigationBar from "src/components/NavigationBar";
+import NavigationBar from "components/NavigationBar";
 import Container from "@awsui/components-react/container";
 import Header from "@awsui/components-react/header";
-import StatsTable from "src/components/StatsTable";
-import Competition from "src/model/Competition";
-import CompetitionsSelect from "src/components/CompetitionsSelect";
+import StatsTable from "components/StatsTable";
+import Competition from "model/Competition";
+import CompetitionsSelect from "components/CompetitionsSelect";
 
 
 const StatsPage: React.FC = () => {

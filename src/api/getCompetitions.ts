@@ -1,4 +1,4 @@
-import Competition from "src/model/Competition";
+import Competition from "model/Competition";
 
 
 const getCompetitions = async (): Promise<Competition[]> => {

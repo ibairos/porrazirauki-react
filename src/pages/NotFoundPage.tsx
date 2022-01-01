@@ -1,7 +1,7 @@
 import React from "react";
 import SpaceBetween from "@awsui/components-react/space-between";
 import Button from "@awsui/components-react/button";
-import NavigationBar from "src/components/NavigationBar";
+import NavigationBar from "components/NavigationBar";
 import Container from "@awsui/components-react/container";
 import Header from "@awsui/components-react/header";
 

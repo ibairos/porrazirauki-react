@@ -1,10 +1,10 @@
 import React from "react";
 import SpaceBetween from "@awsui/components-react/space-between";
-import NavigationBar from "src/components/NavigationBar";
+import NavigationBar from "components/NavigationBar";
 import Container from "@awsui/components-react/container";
 import Header from "@awsui/components-react/header";
 import Tabs from "@awsui/components-react/tabs";
-import PointsTable from "src/components/PointsTable";
+import PointsTable from "components/PointsTable";
 
 
 const stagePositionPoints: number[] = [125, 80, 70, 60, 50, 40, 30, 25, 20, 17, 15, 13, 11, 9, 7, 5, 4, 3, 2, 1];
