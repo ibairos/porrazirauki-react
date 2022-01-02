@@ -75,7 +75,7 @@ const StandingsTable: React.FC<StandingsTableProps> = (props) => {
             items={items}
             loading={standingsIsLoading}
             wrapLines={false}
-            header={<Header>{`${competition.name} ${competition.year}`}</Header>}
+            header={<Header>Clasificación</Header>}
             pagination={
                 <Pagination
                     {...paginationProps}

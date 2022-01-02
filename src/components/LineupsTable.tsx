@@ -48,9 +48,9 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
     const [buttonIconName, setButtonIconName] = useState<IconProps.Name | undefined>();
 
     const {
-        isLoading: lineupsIsLoading,
-        data: lineups,
-        error: getLineupsError
+        isLoading: ridersIsLoading,
+        data: riders,
+        error: getRidersError
     } = useQuery(`getRiders-${competition.code}`, () =>
         getRiders(competition)
     );
@@ -65,8 +65,8 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
         paginationProps,
         selectedItems,
         collectionPreferencesProps
-    } = useTable(lineups || [], {
-        emptyStateSubtitle: getLineupsError as Error,
+    } = useTable(riders || [], {
+        emptyStateSubtitle: getRidersError as Error,
         emptyStateTitle: "No hay corredores."
     });
 
@@ -76,7 +76,7 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
             loadingText="Cargando los corredores"
             columnDefinitions={columnDefinitions}
             items={items}
-            loading={lineupsIsLoading}
+            loading={ridersIsLoading}
             wrapLines={false}
             header={
                 <Header
