@@ -3,6 +3,7 @@ import Table from "@awsui/components-react/table";
 import Box from "@awsui/components-react/box";
 import Header from "@awsui/components-react/header";
 import Rider from "model/Rider";
+import StarIcon from "./StarIcon";
 
 
 interface AllLineupsTableProps {
@@ -17,7 +18,9 @@ const AllLineupsTable: React.FC<AllLineupsTableProps> = (props) => (
             {
                 id: "position",
                 header: "Nombre",
-                cell: (rider: Rider) => rider.name || "-",
+                cell: (rider: Rider) => <Box>
+                    {rider.ideal && <StarIcon />} {rider.name}
+                </Box>,
                 sortingField: "position"
             },
             {

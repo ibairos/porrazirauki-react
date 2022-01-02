@@ -21,7 +21,7 @@ const getLineups = async (competition: Competition, stage: number): Promise<AllL
     return [
         {
             username: "Ibai 1", points: 3445, riders: [
-                { id: 1, name: "Rider 1", team: `Team 1 - ${competition.code} - ${stage}`, value: 30.2, selected: false, points: 524 },
+                { id: 1, name: "Rider 1", team: `Team 1 - ${competition.code} - ${stage}`, value: 30.2, selected: false, points: 524, ideal: true },
                 { id: 2, name: "Rider 2", team: `Team 2 - ${competition.code}`, value: 120.0, selected: false, points: 54 }
             ]
         },
