@@ -5,7 +5,7 @@ import HomePage from "pages/HomePage";
 import NotFoundPage from "pages/NotFoundPage";
 import AboutPage from "pages/AboutPage";
 import AuthPage from "pages/AuthPage";
-import { AuthProvider } from "hooks/AuthContext";
+import { AuthProvider } from "hooks/useAuth";
 import SignOutPage from "pages/SignOutPage";
 import StandingsPage from "pages/StandingsPage";
 import { QueryClient, QueryClientProvider } from "react-query";
