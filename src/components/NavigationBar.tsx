@@ -1,6 +1,6 @@
 import TopNavigation, { TopNavigationProps } from "@awsui/components-react/top-navigation";
 import React from "react";
-import { useAuth } from "hooks/AuthContext";
+import { useAuth } from "hooks/useAuth";
 import User from "model/User";
 
 

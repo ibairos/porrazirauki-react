@@ -1,6 +1,6 @@
 import axios, { AxiosInstance, AxiosRequestConfig, Method } from "axios";
 import { API_URL } from "common/const";
-import { useAuth } from "hooks/AuthContext";
+import { useAuth } from "hooks/useAuth";
 
 export const fetchApiClient = (): AxiosInstance => {
 

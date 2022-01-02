@@ -7,7 +7,7 @@ import "firebase/compat/auth";
 import firebase from "firebase/compat/app";
 import { setFirebaseUser } from "repository/database";
 import { Navigate } from "react-router-dom";
-import { useAuth } from "hooks/AuthContext";
+import { useAuth } from "hooks/useAuth";
 
 
 // Fetch the firebase object
