@@ -8,11 +8,13 @@ import Flashbar from "@awsui/components-react/flashbar";
 import Spinner from "@awsui/components-react/spinner";
 import { OptionDefinition } from "@awsui/components-react/internal/components/option/interfaces";
 import { OptionGroup } from "@awsui/components-react/internal/components/option/interfaces";
+import { CompetitionState } from "model/CompetitionState";
 
 
 interface CompetitionsSelectProps {
     selectedCompetition: Competition | undefined;
     setSelectedCompetition: Dispatch<SetStateAction<Competition | undefined>>;
+    disabledStates: CompetitionState[]; 
 }
 
 const arrangeCompetitions = (competitions: Competition[] | undefined): Map<number, Competition[]> => {
@@ -30,14 +32,15 @@ const arrangeCompetitions = (competitions: Competition[] | undefined): Map<numbe
     return arranged;
 }
 
-const arrangeCompetitionItemsByYear = (arrangedCompetitions: Map<number, Competition[]>): OptionGroup[] => {
+const arrangeCompetitionItemsByYear = (arrangedCompetitions: Map<number, Competition[]>, disabledStates: CompetitionState[]): OptionGroup[] => {
     const items: OptionGroup[] = [];
     arrangedCompetitions.forEach((comps: Competition[], year: number) => {
         items.push({
             label: `${year}`,
             options: comps.map(comp => ({
                 label: comp.name, 
-                value: comp.code 
+                value: comp.code,
+                disabled: disabledStates.includes(comp.state)
             })),
             disabled: false
         });
@@ -56,9 +59,12 @@ const CompetitionsSelect: React.FC<CompetitionsSelectProps> = (props) => {
         error: getCompetitionsError
     } = useQuery("getCompetitions", () => getCompetitions(), {
         onSuccess: (comps) => {
-            changeCompetition({
-                label: comps[0].name,
-                value: comps[0].code
+            const initialSelectedComp = comps?.filter(competition => (
+                !props.disabledStates.includes(competition.state)
+            )).find(element => element);
+            initialSelectedComp && changeCompetition({
+                label: initialSelectedComp.name,
+                value: initialSelectedComp.code
             }, comps);
         }
     });
@@ -96,7 +102,7 @@ const CompetitionsSelect: React.FC<CompetitionsSelectProps> = (props) => {
             onChange={({ detail }) => (
                 changeCompetition(detail.selectedOption, competitions || [])
             )}
-            options={arrangeCompetitionItemsByYear(arrangeCompetitions(competitions))}
+            options={arrangeCompetitionItemsByYear(arrangeCompetitions(competitions), props.disabledStates)}
             selectedAriaLabel="Selected"
         />
     );

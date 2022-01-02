@@ -65,6 +65,7 @@ const useTable = (allItems: Array<any>, options: UseTableOptions): any => {
             pageSize: preferences.pageSize
         },
         sorting: {},
+        selection: {},
     });
     const { selectedItems } = collectionProps;
 

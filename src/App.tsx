@@ -11,6 +11,7 @@ import StandingsPage from "pages/StandingsPage";
 import { QueryClient, QueryClientProvider } from "react-query";
 import { isRetryable } from "api/errors/retries";
 import StatsPage from "pages/StatsPage";
+import LineupsPage from "pages/LineupsPage";
 
 
 const App: React.FC = () => {
@@ -25,6 +26,7 @@ const App: React.FC = () => {
                         <Route path={"/signout"} element={<SignOutPage />} />
                         <Route path={"/standings"} element={<StandingsPage />} />
                         <Route path={"/stats"} element={<StatsPage />} />
+                        <Route path={"/lineups"} element={<LineupsPage />} />
                         <Route path={"*"} element={<NotFoundPage />} />
                     </Routes>
                 </Router>

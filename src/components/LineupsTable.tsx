@@ -1,0 +1,139 @@
+import * as React from "react";
+import Table, { TableProps } from "@awsui/components-react/table";
+import Header from "@awsui/components-react/header";
+import Competition from "model/Competition";
+import { useQuery } from "react-query";
+import useTable from "hooks/useTable";
+import Pagination from "@awsui/components-react/pagination";
+import TextFilter from "@awsui/components-react/text-filter";
+import CollectionPreferences from "@awsui/components-react/collection-preferences";
+import Rider from "model/Rider";
+import getRiders from "api/getRiders";
+import LineupsValue from "components/LineupsValue";
+import SubmitLineupsButton from "components/SubmitLineupsButton";
+import { useState } from "react";
+import { IconProps } from "@awsui/components-react/icon/interfaces";
+
+
+interface LineupsTableProps {
+    competition: Competition;
+}
+
+const columnDefinitions: TableProps.ColumnDefinition<Rider>[] = [
+    {
+        id: "name",
+        header: "Nombre",
+        cell: (item: Rider) => item.name || "-",
+        sortingField: "position"
+    },
+    {
+        id: "team",
+        header: "Equipo",
+        cell: (item: Rider) => item.team || "-",
+        sortingField: "user"
+    },
+    {
+        id: "value",
+        header: "Valor",
+        cell: (item: Rider) => item.value || "-",
+        sortingField: "points"
+    }
+];
+
+const LineupsTable: React.FC<LineupsTableProps> = (props) => {
+
+    const competition = props.competition;
+
+    const [buttonEnabled, setButtonEnabled] = useState(true);
+    const [buttonIconName, setButtonIconName] = useState<IconProps.Name | undefined>();
+
+    const {
+        isLoading: lineupsIsLoading,
+        data: lineups,
+        error: getLineupsError
+    } = useQuery(`getRiders-${competition.code}`, () =>
+        getRiders(competition)
+    );
+
+    const {
+        preferences,
+        setPreferences,
+        items,
+        actions,
+        collectionProps,
+        filterProps,
+        paginationProps,
+        selectedItems,
+        collectionPreferencesProps
+    } = useTable(lineups || [], {
+        emptyStateSubtitle: getLineupsError as Error,
+        emptyStateTitle: "No hay corredores."
+    });
+
+    return (
+        <Table
+            {...collectionProps}
+            loadingText="Cargando los corredores"
+            columnDefinitions={columnDefinitions}
+            items={items}
+            loading={lineupsIsLoading}
+            wrapLines={false}
+            header={
+                <Header
+                    counter={
+                        selectedItems.length
+                            ? `(${selectedItems.length}/12)`
+                            : "(0/12)"
+                    }
+                    info={
+                        <LineupsValue selectedRiders={selectedItems} />
+                    }
+                    actions={
+                        <SubmitLineupsButton
+                            selectedRiders={selectedItems}
+                            competition={competition}
+                            buttonEnabled={buttonEnabled}
+                            setButtonEnabled={setButtonEnabled}
+                            buttonIconName={buttonIconName}
+                            setButtonIconName={setButtonIconName}
+                        />
+                    }
+                >
+                    {`${competition.name} ${competition.year}`}
+                </Header>
+            }
+            selectionType="multi"
+            onSelectionChange={({ detail }) => {
+                actions.setSelectedItems(detail.selectedItems as Rider[]);
+                setButtonEnabled(true)
+                setButtonIconName(undefined)
+            }}
+            selectedItems={selectedItems}
+            pagination={
+                <Pagination
+                    {...paginationProps}
+                    ariaLabels={{
+                        nextPageLabel: "Siguiente página",
+                        previousPageLabel: "Página anterior",
+                        pageLabel: pageNumber => `Página ${pageNumber}`
+                    }}
+                />
+            }
+            filter={
+                <TextFilter
+                    {...filterProps}
+                    filteringPlaceholder="Buscar por texto"
+                />
+            }
+            preferences={
+                <CollectionPreferences
+                    {...collectionPreferencesProps}
+                    preferences={preferences}
+                    onConfirm={({ detail }) => setPreferences(detail)}
+                />
+            }
+        />
+    );
+};
+
+export default LineupsTable;
