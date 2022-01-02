@@ -12,6 +12,7 @@ import { QueryClient, QueryClientProvider } from "react-query";
 import { isRetryable } from "api/errors/retries";
 import StatsPage from "pages/StatsPage";
 import LineupsPage from "pages/LineupsPage";
+import ProtectedRoute from "components/ProtectedRoute";
 
 
 const App: React.FC = () => {
@@ -23,10 +24,10 @@ const App: React.FC = () => {
                         <Route path={"/"} element={<HomePage />} />
                         <Route path={"/about"} element={<AboutPage />} />
                         <Route path={"/auth"} element={<AuthPage />} />
-                        <Route path={"/signout"} element={<SignOutPage />} />
-                        <Route path={"/standings"} element={<StandingsPage />} />
-                        <Route path={"/stats"} element={<StatsPage />} />
-                        <Route path={"/lineups"} element={<LineupsPage />} />
+                        <Route path={"/signout"} element={<ProtectedRoute><SignOutPage /></ProtectedRoute>} />
+                        <Route path={"/standings"} element={<ProtectedRoute><StandingsPage /></ProtectedRoute>} />
+                        <Route path={"/stats"} element={<ProtectedRoute><StatsPage /></ProtectedRoute>} />
+                        <Route path={"/lineups"} element={<ProtectedRoute><LineupsPage /></ProtectedRoute>} />
                         <Route path={"*"} element={<NotFoundPage />} />
                     </Routes>
                 </Router>
