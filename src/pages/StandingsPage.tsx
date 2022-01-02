@@ -6,6 +6,7 @@ import Header from "@awsui/components-react/header";
 import StandingsTable from "components/StandingsTable";
 import Competition from "model/Competition";
 import CompetitionsSelect from "components/CompetitionsSelect";
+import AllResultsComponent from "components/AllResultsComponent";
 
 
 const StandingsPage: React.FC = () => {
@@ -19,7 +20,10 @@ const StandingsPage: React.FC = () => {
                 variant={"default"}
                 header={
                     <Header variant={"h2"}>
-                        Clasificación
+                        {selectedCompetition ?
+                            `${selectedCompetition.name} ${selectedCompetition.year}`
+                            : "Selecciona una competitición"
+                        }
                     </Header>
                 }
             >
@@ -34,8 +38,12 @@ const StandingsPage: React.FC = () => {
                             competition={selectedCompetition}
                         />
                     )}
+                    {selectedCompetition && (
+                        <AllResultsComponent competition={selectedCompetition} />
+                    )}
                 </SpaceBetween>
             </Container>
+
         </SpaceBetween>
     )
 };
