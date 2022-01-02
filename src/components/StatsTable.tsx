@@ -9,6 +9,8 @@ import TextFilter from "@awsui/components-react/text-filter";
 import CollectionPreferences from "@awsui/components-react/collection-preferences";
 import useTable from "hooks/useTable";
 import Pagination from "@awsui/components-react/pagination";
+import StarIcon from "./StarIcon";
+import { Box } from "@awsui/components-react";
 
 
 interface StatsTableProps {
@@ -19,14 +21,17 @@ const columnDefinitions: TableProps.ColumnDefinition<StatsItem>[] = [
     {
         id: "name",
         header: "Nombre",
-        cell: (item: StatsItem) => item.name || "-",
-        sortingField: "points"
+        cell: (item: StatsItem) =>
+            <Box>
+                {item.ideal && <StarIcon />} {item.name}
+            </Box>,
+        sortingField: "name"
     },
     {
         id: "team",
         header: "Equipo",
         cell: (item: StatsItem) => item.points || "-",
-        sortingField: "points"
+        sortingField: "team"
     },
     {
         id: "points",
@@ -38,19 +43,25 @@ const columnDefinitions: TableProps.ColumnDefinition<StatsItem>[] = [
         id: "value",
         header: "Valor",
         cell: (item: StatsItem) => item.value || "-",
-        sortingField: "points"
+        sortingField: "value"
     },
     {
         id: "efficiency",
         header: "Eficiencia",
         cell: (item: StatsItem) => Math.round(item.efficiency * 100) / 100 || "-",
-        sortingField: "points"
+        sortingField: "efficiency"
+    },
+    {
+        id: "ideal",
+        header: "Equipo ideal",
+        cell: (item: StatsItem) => item.ideal ? "Sí" : "No",
+        sortingField: "ideal"
     },
     {
         id: "pickedPercentage",
         header: "Porcentaje de elección",
         cell: (item: StatsItem) => `${Math.round(item.pickedPercentage * 100) / 100} %` || "-",
-        sortingField: "points"
+        sortingField: "pickedPercentage"
     },
 ];
 
