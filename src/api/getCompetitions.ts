@@ -16,7 +16,7 @@ const getCompetitions = async (): Promise<Competition[]> => {
     });
     */
     return [
-        new Competition("Vuelta a España", 2021, "FINISHED", "vuelta_2021"),
+        new Competition("Vuelta a España", 2021, "NOT_STARTED", "vuelta_2021"),
         new Competition("Tour de France", 2021, "FINISHED", "tour_2021"),
     ];
 }

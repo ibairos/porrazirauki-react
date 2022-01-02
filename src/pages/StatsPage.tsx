@@ -27,6 +27,7 @@ const StatsPage: React.FC = () => {
                     <CompetitionsSelect
                         selectedCompetition={selectedCompetition}
                         setSelectedCompetition={setSelectedCompetition}
+                        disabledStates={[]}
                     />
                     {selectedCompetition && (
                         <StatsTable
