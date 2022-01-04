@@ -13,6 +13,7 @@ import { isRetryable } from "api/errors/retries";
 import StatsPage from "pages/StatsPage";
 import LineupsPage from "pages/LineupsPage";
 import ProtectedRoute from "components/ProtectedRoute";
+import QuestionsPage from "pages/QuestionsPage";
 
 
 const App: React.FC = () => {
@@ -28,6 +29,7 @@ const App: React.FC = () => {
                         <Route path={"/standings"} element={<ProtectedRoute><StandingsPage /></ProtectedRoute>} />
                         <Route path={"/stats"} element={<ProtectedRoute><StatsPage /></ProtectedRoute>} />
                         <Route path={"/lineups"} element={<ProtectedRoute><LineupsPage /></ProtectedRoute>} />
+                        <Route path={"/questions"} element={<ProtectedRoute><QuestionsPage /></ProtectedRoute>} />
                         <Route path={"*"} element={<NotFoundPage />} />
                     </Routes>
                 </Router>

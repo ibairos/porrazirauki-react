@@ -32,7 +32,7 @@ const uiConfig = () => {
                     const internalUser = {
                         name: user.displayName || "",
                         email: user.email || "",
-                        photo_url: user.photoURL || "",
+                        photoUrl: user.photoURL || "",
                         uid: user.uid || "",
                         method: providerId,
                         token: accessToken,
