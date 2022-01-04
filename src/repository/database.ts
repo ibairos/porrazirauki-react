@@ -7,7 +7,7 @@ export const setFirebaseUser = (user: firebase.User, token: string, isNewUser: b
     set(ref(db, "/users/" + user.uid), {
         name: user.displayName,
         email: user.email,
-        photo_url: user.photoURL,
+        photoUrl: user.photoURL,
         uid: user.uid,
         token: token,
         isNewUser: isNewUser,

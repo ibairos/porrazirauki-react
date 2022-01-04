@@ -19,6 +19,12 @@ const signedInUtilities = (user: User): TopNavigationProps.Utility[] => [
   },
   {
     type: "button",
+    text: "Preguntas",
+    href: "/questions",
+    externalIconAriaLabel: "Questions"
+  },
+  {
+    type: "button",
     text: "Estadísticas",
     href: "/stats",
     externalIconAriaLabel: "Stats"
@@ -27,7 +33,7 @@ const signedInUtilities = (user: User): TopNavigationProps.Utility[] => [
     type: "menu-dropdown",
     text: user.name || "",
     description: user.email || "",
-    iconUrl: user.photo_url,
+    iconUrl: user.photoUrl,
     iconName: "user-profile",
     items: [
       { id: "profile", text: "Perfil" },

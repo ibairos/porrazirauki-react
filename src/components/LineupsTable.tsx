@@ -105,8 +105,8 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
             selectionType="multi"
             onSelectionChange={({ detail }) => {
                 actions.setSelectedItems(detail.selectedItems as Rider[]);
-                setButtonEnabled(true)
-                setButtonIconName(undefined)
+                setButtonEnabled(true);
+                setButtonIconName(undefined);
             }}
             selectedItems={selectedItems}
             pagination={
