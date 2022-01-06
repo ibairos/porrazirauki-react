@@ -3,10 +3,10 @@ import SpaceBetween from "@awsui/components-react/space-between";
 import NavigationBar from "components/NavigationBar";
 import Container from "@awsui/components-react/container";
 import Header from "@awsui/components-react/header";
-import StandingsTable from "components/StandingsTable";
+import StandingsTable from "pages/standings/components/StandingsTable";
 import Competition from "model/Competition";
 import CompetitionsSelect from "components/CompetitionsSelect";
-import AllResultsComponent from "components/AllResultsComponent";
+import AllResultsComponent from "pages/standings/components/AllResultsComponent";
 
 
 const StandingsPage: React.FC = () => {

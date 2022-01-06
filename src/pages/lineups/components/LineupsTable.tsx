@@ -9,8 +9,8 @@ import TextFilter from "@awsui/components-react/text-filter";
 import CollectionPreferences from "@awsui/components-react/collection-preferences";
 import Rider from "model/Rider";
 import getRiders from "api/getRiders";
-import LineupsValue from "components/LineupsValue";
-import SubmitLineupsButton from "components/SubmitLineupsButton";
+import LineupsValue from "pages/lineups/components/LineupsValue";
+import SubmitLineupsButton from "pages/lineups/components/SubmitLineupsButton";
 import { useState } from "react";
 import { IconProps } from "@awsui/components-react/icon/interfaces";
 

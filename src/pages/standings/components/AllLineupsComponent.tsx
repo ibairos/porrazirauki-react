@@ -5,7 +5,7 @@ import Competition from "model/Competition";
 import { useQuery } from "react-query";
 import getLineups from "api/getLineups";
 import { Flashbar, Spinner } from "@awsui/components-react";
-import StageSelect from "./StageSelect";
+import StageSelect from "../../../components/StageSelect";
 
 
 interface AllLineupsComponentProps {

@@ -3,7 +3,7 @@ import Table from "@awsui/components-react/table";
 import Box from "@awsui/components-react/box";
 import Header from "@awsui/components-react/header";
 import Rider from "model/Rider";
-import StarIcon from "./StarIcon";
+import StarIcon from "../../../components/StarIcon";
 
 
 interface AllLineupsTableProps {
