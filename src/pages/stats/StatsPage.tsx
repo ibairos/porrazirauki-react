@@ -3,13 +3,12 @@ import SpaceBetween from "@awsui/components-react/space-between";
 import NavigationBar from "components/NavigationBar";
 import Container from "@awsui/components-react/container";
 import Header from "@awsui/components-react/header";
-import LineupsTable from "components/LineupsTable";
+import StatsTable from "pages/standings/components/StatsTable";
 import Competition from "model/Competition";
 import CompetitionsSelect from "components/CompetitionsSelect";
-import { CompetitionState } from "model/CompetitionState";
 
 
-const LineupsPage: React.FC = () => {
+const StatsPage: React.FC = () => {
 
     const [selectedCompetition, setSelectedCompetition] = useState<Competition>();
 
@@ -20,7 +19,7 @@ const LineupsPage: React.FC = () => {
                 variant={"default"}
                 header={
                     <Header variant={"h2"}>
-                        Alineación
+                        Estadísticas
                     </Header>
                 }
             >
@@ -28,10 +27,10 @@ const LineupsPage: React.FC = () => {
                     <CompetitionsSelect
                         selectedCompetition={selectedCompetition}
                         setSelectedCompetition={setSelectedCompetition}
-                        disabledStates={[CompetitionState.STARTED, CompetitionState.FINISHED]}
+                        disabledStates={[]}
                     />
                     {selectedCompetition && (
-                        <LineupsTable
+                        <StatsTable
                             competition={selectedCompetition}
                         />
                     )}
@@ -41,4 +40,4 @@ const LineupsPage: React.FC = () => {
     )
 };
 
-export default LineupsPage;
+export default StatsPage;

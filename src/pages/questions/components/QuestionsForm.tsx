@@ -11,7 +11,7 @@ import { ReactNode, useState } from "react";
 import Question from "model/Question";
 import Spinner from "@awsui/components-react/spinner";
 import { Flashbar, FlashbarProps, Header } from "@awsui/components-react";
-import SubmitAnswersButton from "components/SubmitAnswersButton";
+import SubmitAnswersButton from "pages/questions/components/SubmitAnswersButton";
 
 
 interface QuestionsFormProps {

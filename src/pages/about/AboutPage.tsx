@@ -4,7 +4,7 @@ import NavigationBar from "components/NavigationBar";
 import Container from "@awsui/components-react/container";
 import Header from "@awsui/components-react/header";
 import Tabs from "@awsui/components-react/tabs";
-import PointsTable from "components/PointsTable";
+import PointsTable from "pages/about/components/PointsTable";
 
 
 const stagePositionPoints: number[] = [125, 80, 70, 60, 50, 40, 30, 25, 20, 17, 15, 13, 11, 9, 7, 5, 4, 3, 2, 1];

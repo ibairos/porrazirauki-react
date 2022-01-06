@@ -9,7 +9,7 @@ import TextFilter from "@awsui/components-react/text-filter";
 import CollectionPreferences from "@awsui/components-react/collection-preferences";
 import useTable from "hooks/useTable";
 import Pagination from "@awsui/components-react/pagination";
-import StarIcon from "./StarIcon";
+import StarIcon from "../../../components/StarIcon";
 import { Box } from "@awsui/components-react";
 
 
