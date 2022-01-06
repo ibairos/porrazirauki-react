@@ -7,6 +7,7 @@ import Competition from "model/Competition";
 import CompetitionsSelect from "components/CompetitionsSelect";
 import { CompetitionState } from "model/CompetitionState";
 import QuestionsForm from "pages/questions/components/QuestionsForm";
+import CompetitionsHeader from "components/CompetitionsHeader";
 
 
 const QuestionsPage: React.FC = () => {
@@ -30,9 +31,13 @@ const QuestionsPage: React.FC = () => {
                         setSelectedCompetition={setSelectedCompetition}
                         disabledStates={[CompetitionState.STARTED, CompetitionState.FINISHED]}
                     />
-                    {selectedCompetition && (
-                        <QuestionsForm competition={selectedCompetition} />
-                    )}
+                    <Container
+                        header={<CompetitionsHeader competition={selectedCompetition} />}
+                    >
+                        {selectedCompetition && (
+                            <QuestionsForm competition={selectedCompetition} />
+                        )}
+                    </Container>
                 </SpaceBetween>
             </Container>
         </SpaceBetween>

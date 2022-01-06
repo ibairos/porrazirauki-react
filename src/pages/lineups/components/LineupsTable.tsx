@@ -13,6 +13,7 @@ import LineupsValue from "pages/lineups/components/LineupsValue";
 import SubmitLineupsButton from "pages/lineups/components/SubmitLineupsButton";
 import { useState } from "react";
 import { IconProps } from "@awsui/components-react/icon/interfaces";
+import CompetitionsHeader from "components/CompetitionsHeader";
 
 
 interface LineupsTableProps {
@@ -90,8 +91,8 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
                 <Header
                     counter={
                         selectedItems.length
-                            ? `(${selectedItems.length}/12)`
-                            : "(0/12)"
+                            ? `(${selectedItems.length}/12) `
+                            : "(0/12) "
                     }
                     info={
                         <LineupsValue selectedRiders={selectedItems} />
@@ -107,7 +108,7 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
                         />
                     }
                 >
-                    {`${competition.name} ${competition.year}`}
+                    <CompetitionsHeader competition={competition} />
                 </Header>
             }
             selectionType="multi"
