@@ -5,6 +5,7 @@ import Header from "@awsui/components-react/header";
 import Competition from "model/Competition";
 import Tabs from "@awsui/components-react/tabs";
 import AllLineupsComponent from "pages/standings/components/AllLineupsComponent";
+import AllAnswersComponent from "./AllAnswersComponent";
 
 
 interface AllResultsProps {
@@ -35,9 +36,7 @@ const AllResults: React.FC<AllResultsProps> = (props) => {
                             label: "Preguntas",
                             id: "allQuestionsTab",
                             content:
-                                <>
-                                    Questions
-                                </>
+                                <AllAnswersComponent competition={props.competition} />
                         }
                     ]}
                 />
