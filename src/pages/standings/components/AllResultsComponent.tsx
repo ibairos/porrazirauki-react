@@ -4,7 +4,7 @@ import Container from "@awsui/components-react/container";
 import Header from "@awsui/components-react/header";
 import Competition from "model/Competition";
 import Tabs from "@awsui/components-react/tabs";
-import AllLineupsComponent from "./AllLineupsComponent";
+import AllLineupsComponent from "pages/standings/components/AllLineupsComponent";
 
 
 interface AllResultsProps {
