@@ -4,6 +4,13 @@ import { useAuth } from "hooks/useAuth";
 import User from "model/User";
 
 
+const commonUtilities: TopNavigationProps.Utility[] = [{
+  type: "button",
+  variant: "link",
+  href: "/about",
+  text: "Sobre la porra"
+}];
+
 const signedInUtilities = (user: User): TopNavigationProps.Utility[] => [
   {
     type: "button",
@@ -29,6 +36,7 @@ const signedInUtilities = (user: User): TopNavigationProps.Utility[] => [
     href: "/stats",
     externalIconAriaLabel: "Stats"
   },
+  ...commonUtilities,
   {
     type: "menu-dropdown",
     text: user.name || "",
@@ -42,20 +50,15 @@ const signedInUtilities = (user: User): TopNavigationProps.Utility[] => [
       { id: "signout", text: "Cerrar sesión", href: "/signout" }
     ]
   }];
-const notSignedInUtilities: TopNavigationProps.Utility[] = [{
-  type: "button",
-  variant: "primary-button",
-  href: "/auth",
-  text: "Iniciar sesión",
-  iconName: "user-profile"
-}];
-
-const commonUtilities: TopNavigationProps.Utility[] = [{
-  type: "button",
-  variant: "link",
-  href: "/about",
-  text: "Sobre la porra"
-}];
+const notSignedInUtilities: TopNavigationProps.Utility[] = [
+  ...commonUtilities,
+  {
+    type: "button",
+    variant: "primary-button",
+    href: "/auth",
+    text: "Iniciar sesión",
+    iconName: "user-profile"
+  }];
 
 const NavigationBar: React.FC = () => {
 
@@ -72,7 +75,7 @@ const NavigationBar: React.FC = () => {
           alt: "Porra Zirauki"
         }
       }}
-      utilities={((isSignedIn && !!user) ? signedInUtilities(user) : notSignedInUtilities).concat(commonUtilities)}
+      utilities={(isSignedIn && !!user) ? signedInUtilities(user) : notSignedInUtilities}
       i18nStrings={{
         searchIconAriaLabel: "Buscar",
         searchDismissIconAriaLabel: "Cerrar búsqueda",
