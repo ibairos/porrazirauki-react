@@ -1,6 +1,5 @@
 import * as React from "react";
 import Table, { TableProps } from "@awsui/components-react/table";
-import Header from "@awsui/components-react/header";
 import Competition from "model/Competition";
 import StatsItem from "model/StatsItem";
 import getStats from "api/getStats";
@@ -11,6 +10,7 @@ import useTable from "hooks/useTable";
 import Pagination from "@awsui/components-react/pagination";
 import StarIcon from "components/StarIcon";
 import { Box } from "@awsui/components-react";
+import CompetitionsHeader from "components/CompetitionsHeader";
 
 
 interface StatsTableProps {
@@ -99,7 +99,7 @@ const StatsTable: React.FC<StatsTableProps> = (props) => {
             items={items}
             loading={statsIsLoading}
             wrapLines={false}
-            header={<Header>{`${competition.name} ${competition.year}`}</Header>}
+            header={<CompetitionsHeader competition={competition} />}
             pagination={
                 <Pagination
                     {...paginationProps}
