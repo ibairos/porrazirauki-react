@@ -51,9 +51,11 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
         isLoading: ridersIsLoading,
         data: riders,
         error: getRidersError
-    } = useQuery(`getRiders-${competition.code}`, () =>
-        getRiders(competition)
-    );
+    } = useQuery(`getRiders-${competition.code}`, () => getRiders(competition), {
+        onSuccess: (returnedRiders: Rider[]) => {
+            selectRiders(returnedRiders.filter(rider => rider.selected));
+        }
+    });
 
     const {
         preferences,
@@ -69,6 +71,12 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
         emptyStateSubtitle: getRidersError as Error,
         emptyStateTitle: "No hay corredores."
     });
+
+    const selectRiders = (riders: Rider[]) => {
+        actions.setSelectedItems(riders);
+        setButtonEnabled(true);
+        setButtonIconName(undefined);
+    }
 
     return (
         <Table
@@ -103,11 +111,7 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
                 </Header>
             }
             selectionType="multi"
-            onSelectionChange={({ detail }) => {
-                actions.setSelectedItems(detail.selectedItems as Rider[]);
-                setButtonEnabled(true);
-                setButtonIconName(undefined);
-            }}
+            onSelectionChange={({ detail }) => selectRiders(detail.selectedItems as Rider[])}
             selectedItems={selectedItems}
             pagination={
                 <Pagination

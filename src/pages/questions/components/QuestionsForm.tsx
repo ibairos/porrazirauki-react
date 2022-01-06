@@ -30,9 +30,18 @@ const QuestionsForm: React.FC<QuestionsFormProps> = (props) => {
         isLoading: questionsIsLoading,
         data: questions,
         error: getQuestionsError
-    } = useQuery(`getQuestions-${competition.code}`, () =>
-        getQuestions(competition)
-    );
+    } = useQuery(`getQuestions-${competition.code}`, () => getQuestions(competition), {
+        onSuccess: (returnedQuestions: Question[]) => {
+            returnedQuestions.filter(question => {
+                return (question.answers.filter(answer => answer.selected).length === 1);
+            }).forEach(question => {
+                changeAnswers(
+                    question.id,
+                    question.answers.filter(answer => answer.selected).map(answer => answer.id)[0]
+                );
+            });
+        }
+    });
 
     const changeAnswers = (questionId: number, answerId: number): void => {
         setAnswers(new Map(answers.set(questionId, answerId)));

@@ -17,7 +17,7 @@ const getRiders = async (competition: Competition): Promise<Rider[]> => {
     });
     */
     return [
-        { id: 1, name: "Rider 1", team: `Team 1 - ${competition.code}`, value: 30.2, selected: false },
+        { id: 1, name: "Rider 1", team: `Team 1 - ${competition.code}`, value: 30.2, selected: true },
         { id: 2, name: "Rider 2", team: `Team 2 - ${competition.code}`, value: 120.0, selected: false }
     ];
 }
