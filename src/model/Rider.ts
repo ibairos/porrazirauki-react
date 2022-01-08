@@ -1,5 +1,5 @@
 class Rider {
-    id: number;
+    id?: number;
     name: string;
     team: string;
     value: number;

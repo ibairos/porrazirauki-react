@@ -4,12 +4,7 @@ import Link from "@awsui/components-react/link";
 import SpaceBetween from "@awsui/components-react/space-between";
 import React from "react";
 import NavigationBar from "components/NavigationBar";
-import { firebaseConfig } from "repository/firebaseUtils";
-import "firebase/compat/auth";
-import firebase from "firebase/compat/app";
 
-
-firebase.initializeApp(firebaseConfig);
 
 const HomePage: React.FC = () => (
     <SpaceBetween size="l">

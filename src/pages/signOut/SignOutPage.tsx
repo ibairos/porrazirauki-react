@@ -16,7 +16,8 @@ const SignOutPage: React.FC = () => {
         firebase.auth().signOut();
         dispatch({
             user: undefined,
-            isSignedIn: false
+            isSignedIn: false,
+            isAdmin: false
         });
     }, [])
 
