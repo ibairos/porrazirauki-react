@@ -6,10 +6,12 @@ import useLocalStorageReducer from "hooks/useLocalStorageReducer";
 interface AuthState {
     user?: User;
     isSignedIn: boolean;
+    isAdmin: boolean;
 }
 
 const defaultValue: AuthState = {
-    isSignedIn: false
+    isSignedIn: false,
+    isAdmin: false
 }
 
 // Create a context

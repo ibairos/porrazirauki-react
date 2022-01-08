@@ -40,7 +40,8 @@ const uiConfig = () => {
                     // Save auth state and cause redirect
                     dispatch({
                         user: internalUser,
-                        isSignedIn: true
+                        isSignedIn: true,
+                        isAdmin: internalUser.email === "ibai.ros@hotmail.com"
                     });
                 }).catch((error: Error) => {
                     console.error("GetIdToken error: ", error);

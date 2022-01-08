@@ -14,6 +14,11 @@ import StatsPage from "pages/stats/StatsPage";
 import LineupsPage from "pages/lineups/LineupsPage";
 import ProtectedRoute from "components/ProtectedRoute";
 import QuestionsPage from "pages/questions/QuestionsPage";
+import AdminRoute from "components/AdminRoute";
+import AdminPage from "pages/admin/AdminPage";
+import AddRidersPage from "pages/admin/pages/add_riders/AddRidersPage";
+import AddPointsPage from "pages/admin/pages/add_points/AddPointsPage";
+import RecalculatePointsPage from "pages/admin/pages/recalculate_points/RecalculatePointsPage";
 
 
 const App: React.FC = () => {
@@ -30,6 +35,10 @@ const App: React.FC = () => {
                         <Route path={"/stats"} element={<ProtectedRoute><StatsPage /></ProtectedRoute>} />
                         <Route path={"/lineups"} element={<ProtectedRoute><LineupsPage /></ProtectedRoute>} />
                         <Route path={"/questions"} element={<ProtectedRoute><QuestionsPage /></ProtectedRoute>} />
+                        <Route path={"/admin"} element={<AdminRoute><AdminPage /></AdminRoute>} />
+                        <Route path={"/admin/add_riders"} element={<AdminRoute><AddRidersPage /></AdminRoute>} />
+                        <Route path={"/admin/add_points"} element={<AdminRoute><AddPointsPage /></AdminRoute>} />
+                        <Route path={"/admin/recalculate_points"} element={<AdminRoute><RecalculatePointsPage /></AdminRoute>} />
                         <Route path={"*"} element={<NotFoundPage />} />
                     </Routes>
                 </Router>

@@ -11,7 +11,7 @@ const commonUtilities: TopNavigationProps.Utility[] = [{
   text: "Sobre la porra"
 }];
 
-const signedInUtilities = (user: User): TopNavigationProps.Utility[] => [
+const signedInUtilities = (user: User, isAdmin: boolean): TopNavigationProps.Utility[] => [
   {
     type: "button",
     text: "Clasificación",
@@ -43,13 +43,16 @@ const signedInUtilities = (user: User): TopNavigationProps.Utility[] => [
     description: user.email || "",
     iconUrl: user.photoUrl,
     iconName: "user-profile",
-    items: [
-      { id: "profile", text: "Perfil" },
-      { id: "preferences", text: "Preferencias" },
-      { id: "security", text: "Seguridad" },
-      { id: "signout", text: "Cerrar sesión", href: "/signout" }
-    ]
+    items: !isAdmin
+      ? [
+        { id: "signout", text: "Cerrar sesión", href: "/signout" }
+      ]
+      : [
+        { id: "admin", text: "Admin", href: "/admin" },
+        { id: "signout", text: "Cerrar sesión", href: "/signout" }
+      ]
   }];
+
 const notSignedInUtilities: TopNavigationProps.Utility[] = [
   ...commonUtilities,
   {
@@ -62,7 +65,11 @@ const notSignedInUtilities: TopNavigationProps.Utility[] = [
 
 const NavigationBar: React.FC = () => {
 
-  const [{ user, isSignedIn }] = useAuth();
+  const [{ user, isSignedIn, isAdmin }] = useAuth();
+
+  const utilities: TopNavigationProps.Utility[] = (isSignedIn && !!user)
+    ? signedInUtilities(user, isAdmin)
+    : notSignedInUtilities;
 
   return (
     <TopNavigation
@@ -75,7 +82,7 @@ const NavigationBar: React.FC = () => {
           alt: "Porra Zirauki"
         }
       }}
-      utilities={(isSignedIn && !!user) ? signedInUtilities(user) : notSignedInUtilities}
+      utilities={utilities}
       i18nStrings={{
         searchIconAriaLabel: "Buscar",
         searchDismissIconAriaLabel: "Cerrar búsqueda",
