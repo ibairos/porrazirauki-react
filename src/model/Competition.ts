@@ -1,10 +1,10 @@
 import { CompetitionState } from "model/CompetitionState";
 
 class Competition {
-    name: string;
-    year: number;
-    state: CompetitionState;
-    code: string;
+    name?: string;
+    year?: number;
+    state?: CompetitionState;
+    code?: string;
     logoUrl?: string; 
 
     constructor(name: string, year: number, state: string, code: string, logoUrl?: string) {

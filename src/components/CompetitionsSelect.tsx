@@ -21,11 +21,11 @@ const arrangeCompetitions = (competitions: Competition[] | undefined): Map<numbe
     const arranged: Map<number, Competition[]> = new Map<number, Competition[]>();
 
     competitions?.map(competition => {
-        const result = arranged.get(competition.year);
+        const result = arranged.get(competition.year || 0);
         if (result) {
             result.push(competition);
         } else {
-            arranged.set(competition.year, [competition]);
+            arranged.set(competition.year || 0, [competition]);
         }
     });
 
@@ -40,7 +40,7 @@ const arrangeCompetitionItemsByYear = (arrangedCompetitions: Map<number, Competi
             options: comps.map(comp => ({
                 label: comp.name, 
                 value: comp.code,
-                disabled: disabledStates.includes(comp.state)
+                disabled: disabledStates.includes(comp.state || CompetitionState.FINISHED)
             })),
             disabled: false
         });
@@ -60,7 +60,7 @@ const CompetitionsSelect: React.FC<CompetitionsSelectProps> = (props) => {
     } = useQuery("getCompetitions", () => getCompetitions(), {
         onSuccess: (comps) => {
             const initialSelectedComp = comps?.filter(competition => (
-                !props.disabledStates.includes(competition.state)
+                !props.disabledStates.includes(competition.state || CompetitionState.FINISHED)
             )).find(element => element);
             initialSelectedComp && changeCompetition({
                 label: initialSelectedComp.name,
