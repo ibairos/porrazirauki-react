@@ -1,5 +1,5 @@
 import Rider from "model/Rider";
-import removeSpecialChars from "./removeSpecialChars";
+import removeSpecialChars from "pages/admin/util/removeSpecialChars";
 
 
 const parseRiders = (ridersText: string): Rider[] => {

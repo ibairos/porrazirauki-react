@@ -22,6 +22,7 @@ import RecalculatePointsPage from "pages/admin/pages/recalculate_points/Recalcul
 import AddCompetitionPage from "pages/admin/pages/add_competition/AddCompetitionPage";
 import EditCompetitionPage from "pages/admin/pages/edit_competition/EditCompetitionPage";
 import AddQuestionPage from "pages/admin/pages/add_question/AddQuestionPage";
+import SelectAnswersPage from "pages/admin/pages/select_answers/SelectAnswersPage";
 
 
 const App: React.FC = () => {
@@ -45,6 +46,7 @@ const App: React.FC = () => {
                         <Route path={"/admin/add_competition"} element={<AdminRoute><AddCompetitionPage /></AdminRoute>} />
                         <Route path={"/admin/edit_competition"} element={<AdminRoute><EditCompetitionPage /></AdminRoute>} />
                         <Route path={"/admin/add_question"} element={<AdminRoute><AddQuestionPage /></AdminRoute>} />
+                        <Route path={"/admin/select_answers"} element={<AdminRoute><SelectAnswersPage /></AdminRoute>} />
                         <Route path={"*"} element={<NotFoundPage />} />
                     </Routes>
                 </Router>

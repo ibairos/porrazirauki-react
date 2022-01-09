@@ -1,0 +1,138 @@
+import React, { ReactNode, useState } from "react";
+import Competition from "model/Competition";
+import { useQuery } from "react-query";
+import getQuestions from "api/getQuestions";
+import Form from "@awsui/components-react/form";
+import SpaceBetween from "@awsui/components-react/space-between";
+import Button from "@awsui/components-react/button";
+import FormField from "@awsui/components-react/form-field";
+import Question from "model/Question";
+import Spinner from "@awsui/components-react/spinner";
+import SelectAnswersButton from "pages/admin/pages/select_answers/components/SelectAnswersButton";
+import { FlashbarProps } from "@awsui/components-react/flashbar/interfaces";
+import Header from "@awsui/components-react/header";
+import Select from "@awsui/components-react/select";
+import Flashbar from "@awsui/components-react/flashbar";
+import { QuestionState } from "model/QuestionState";
+
+
+interface SelectAnswersFormProps {
+    competition: Competition;
+}
+
+const SelectAnswersForm: React.FC<SelectAnswersFormProps> = (props) => {
+
+    const competition = props.competition;
+
+    const [answers, setAnswers] = useState<Map<number, number>>(new Map());
+    const [buttonEnabled, setButtonEnabled] = useState(true);
+    const [submitMessage, setSubmitMessage] = useState<FlashbarProps.MessageDefinition>();
+
+    const {
+        isLoading: questionsIsLoading,
+        data: questions,
+        error: getQuestionsError
+    } = useQuery(`getQuestions-${competition.code}`, () => getQuestions(competition), {
+        onSuccess: (returnedQuestions: Question[]) => {
+            returnedQuestions.filter(question => {
+                return question.state === QuestionState.ANSWERED && question.answerId !== undefined;
+            }).forEach(question => {
+                changeAnswers(
+                    question.id,
+                    question.answerId ? question.answerId : 0
+                );
+            });
+        }
+    });
+
+    const changeAnswers = (questionId: number, answerId: number): void => {
+        setAnswers(new Map(answers.set(questionId, answerId)));
+        setButtonEnabled(true);
+    }
+
+    const getQuestionsAsFormFields = (questions: Question[]): ReactNode[] => {
+        return questions.map(question => {
+            const labelText: string = question.answers.filter(answer => {
+                return answer.id === answers.get(question.id);
+            }).find(text => text)?.text || "-";
+            return (
+                <FormField key={question.id} label={<Header variant="h2">{question.text}</Header>}>
+                    <Select
+                        selectedOption={{
+                            label: `${labelText}`,
+                            value: `${answers.get(question.id)}`
+                        }}
+                        onChange={({ detail }) => (
+                            changeAnswers(question.id, parseInt(detail.selectedOption.value || ""))
+                        )}
+                        options={question.answers.map(answer => ({
+                            label: answer.text,
+                            value: `${answer.id}`
+                        }))}
+                        selectedAriaLabel="Selected"
+                    />
+                </FormField>
+            )
+        })
+    }
+
+    const getSubmitFlashbar = (): ReactNode => (
+        <Flashbar
+            items={[{
+                ...submitMessage,
+                dismissible: true,
+                dismissLabel: "Cerrar mensaje",
+                onDismiss: () => setSubmitMessage(undefined)
+            }]}
+        />
+    );
+
+    if (getQuestionsError) {
+        return (
+            <Flashbar
+                items={[{
+                    header: "Error al cargar las preguntas",
+                    type: "error",
+                    content: "Prueba a recargar la página.",
+                    dismissible: false,
+                }]}
+            />
+        );
+    }
+
+    if (questionsIsLoading || !questions) {
+        return (
+            <Spinner />
+        );
+    }
+
+    return (
+        <form onSubmit={e => e.preventDefault()}>
+            <Form
+                actions={
+                    <SpaceBetween direction="horizontal" size="xs">
+                        <Button formAction="none" variant="link" href="/">
+                            Cancelar
+                        </Button>
+                        <SelectAnswersButton
+                            selectedAnswers={answers}
+                            numberOfQuestions={questions.length}
+                            competition={competition}
+                            buttonEnabled={buttonEnabled}
+                            setButtonEnabled={setButtonEnabled}
+                            setSubmitMessage={setSubmitMessage}
+                        />
+                    </SpaceBetween>
+                }
+            >
+                <SpaceBetween direction="vertical" size="l">
+                    {submitMessage && getSubmitFlashbar()}
+                    {questions && getQuestionsAsFormFields(questions)}
+                </SpaceBetween>
+            </Form>
+        </form>
+    );
+
+};
+
+export default SelectAnswersForm;

@@ -19,7 +19,7 @@ const getQuestions = async (competition: Competition): Promise<Question[]> => {
     */
     return [
         {
-            id: 1, state: QuestionState.NOT_ANSWERED, text: `¿Quién ganará el ${competition.name} 2022?`, answers: [
+            id: 1, state: QuestionState.ANSWERED, text: `¿Quién ganará el ${competition.name} 2022?`, answerId: 2, answers: [
                 { id: 1, text: "Un esloveno", selected: true },
                 { id: 2, text: "Un INEOS" },
                 { id: 3, text: "Otro" }

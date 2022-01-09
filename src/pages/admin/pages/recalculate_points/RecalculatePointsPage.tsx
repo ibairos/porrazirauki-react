@@ -9,7 +9,7 @@ import CompetitionsHeader from "components/CompetitionsHeader";
 import { CompetitionState } from "model/CompetitionState";
 import { FlashbarProps } from "@awsui/components-react/flashbar/interfaces";
 import Flashbar from "@awsui/components-react/flashbar";
-import RecalculatePointsButton from "./components/RecalculatePointsButton";
+import RecalculatePointsButton from "pages/admin/pages/recalculate_points/components/RecalculatePointsButton";
 
 
 const RecalculatePointsPage: React.FC = () => {
