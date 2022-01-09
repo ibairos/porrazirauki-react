@@ -4,7 +4,7 @@ import { Dispatch, SetStateAction, useState } from "react";
 import { OptionDefinition } from "@awsui/components-react/internal/components/option/interfaces";
 
 
-interface CompetitionsSelectProps {
+interface StageSelectProps {
     setStage: Dispatch<SetStateAction<number>>;
 }
 
@@ -17,7 +17,7 @@ const stageOptions: SelectProps.Option[] = [generalStageOption].concat([...Array
     label: `${value + 1}`
 })));
 
-const CompetitionsSelect: React.FC<CompetitionsSelectProps> = (props) => {
+const StageSelect: React.FC<StageSelectProps> = (props) => {
 
     const [selectedOption, setSelectedOption] = useState(generalStageOption);
 
@@ -39,4 +39,4 @@ const CompetitionsSelect: React.FC<CompetitionsSelectProps> = (props) => {
     );
 }
 
-export default CompetitionsSelect;
+export default StageSelect;

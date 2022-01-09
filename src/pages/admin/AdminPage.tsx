@@ -51,7 +51,7 @@ const AdminPage: React.FC = () => (
             >
                 <SpaceBetween size="m">
                     <Box>
-                        <Link variant="primary" href="/admin/add_questions">Add questions</Link>
+                        <Link variant="primary" href="/admin/add_question">Add questions</Link>
                     </Box>
                     <Box>
                         <Link variant="primary" href="/admin/select_answers">Select answers</Link>
