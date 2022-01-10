@@ -1,4 +1,4 @@
-import * as React from "react";
+import React, { useState } from "react";
 import Table, { TableProps } from "@awsui/components-react/table";
 import Header from "@awsui/components-react/header";
 import Competition from "model/Competition";
@@ -11,9 +11,10 @@ import Rider from "model/Rider";
 import getRiders from "api/getRiders";
 import LineupsValue from "pages/lineups/components/LineupsValue";
 import SubmitLineupsButton from "pages/lineups/components/SubmitLineupsButton";
-import { useState } from "react";
 import { IconProps } from "@awsui/components-react/icon/interfaces";
 import CompetitionsHeader from "components/CompetitionsHeader";
+import { useAuth } from "hooks/useAuth";
+import { Navigate } from "react-router-dom";
 
 
 interface LineupsTableProps {
@@ -45,6 +46,12 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
 
     const competition = props.competition;
 
+    const [{ league }] = useAuth();
+
+    if (!league) {
+        return (<Navigate to={"/"} />);
+    }
+
     const [buttonEnabled, setButtonEnabled] = useState(true);
     const [buttonIconName, setButtonIconName] = useState<IconProps.Name | undefined>();
 
@@ -52,7 +59,7 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
         isLoading: ridersIsLoading,
         data: riders,
         error: getRidersError
-    } = useQuery(`getRiders-${competition.code}`, () => getRiders(competition), {
+    } = useQuery(`getRiders-${competition.code}`, () => getRiders(competition, league), {
         onSuccess: (returnedRiders: Rider[]) => {
             selectRiders(returnedRiders.filter(rider => rider.selected));
         }
@@ -101,6 +108,7 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
                         <SubmitLineupsButton
                             selectedRiders={selectedItems}
                             competition={competition}
+                            league={league}
                             buttonEnabled={buttonEnabled}
                             setButtonEnabled={setButtonEnabled}
                             buttonIconName={buttonIconName}

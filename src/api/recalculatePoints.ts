@@ -6,7 +6,7 @@ const recalculatePoints = async (competition: Competition): Promise<void> => {
     /*
     const apiClient = fetchApiClient();
 
-    apiClient.post(`${API_URL}/points/${competition.code}`)
+    apiClient.post(`${API_URL}/update_points/${competition.code}`)
     .catch((error: Error) => {
         console.log(`Error recalculating points for Competition(${competition.code})`, error);
         throw error;

@@ -1,4 +1,4 @@
-import * as React from "react";
+import React from "react";
 import Table from "@awsui/components-react/table";
 import Box from "@awsui/components-react/box";
 import Header from "@awsui/components-react/header";

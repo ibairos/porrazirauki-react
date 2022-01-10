@@ -17,7 +17,8 @@ const SignOutPage: React.FC = () => {
         dispatch({
             user: undefined,
             isSignedIn: false,
-            isAdmin: false
+            isAdmin: false,
+            league: undefined
         });
     }, [])
 

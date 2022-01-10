@@ -1,5 +1,4 @@
-import * as React from "react";
-import { ReactNode} from "react";
+import React, { ReactNode} from "react";
 import Competition from "model/Competition";
 import Icon from "@awsui/components-react/icon";
 import SpaceBetween from "@awsui/components-react/space-between";

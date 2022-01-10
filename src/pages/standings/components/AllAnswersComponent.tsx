@@ -5,6 +5,8 @@ import Competition from "model/Competition";
 import { useQuery } from "react-query";
 import { Flashbar, Spinner } from "@awsui/components-react";
 import getAnswers from "api/getAnswers";
+import { useAuth } from "hooks/useAuth";
+import { Navigate } from "react-router-dom";
 
 
 interface AllAnswersComponentProps {
@@ -15,12 +17,18 @@ const AllAnswersComponent: React.FC<AllAnswersComponentProps> = (props) => {
 
     const competition = props.competition;
 
+    const [{ league }] = useAuth();
+
+    if (!league) {
+        return (<Navigate to={"/"} />);
+    }
+
     const {
         isLoading: answersIsLoading,
         data: answers,
         error: getAnswersError
     } = useQuery(`getAnswers-${competition.code}`, () =>
-        getAnswers(competition)
+        getAnswers(competition, league)
     );
 
     if (answersIsLoading) {

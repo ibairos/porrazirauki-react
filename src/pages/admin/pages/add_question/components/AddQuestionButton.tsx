@@ -44,8 +44,7 @@ const AddQuestionButton: React.FC<AddQuestionButtonProps> = (props) => {
             props.setButtonEnabled(false);
             props.setQuestion({});
         }
-    }
-    );
+    });
 
     const submitQuestion = () => {
         question && competition && addQuestionMutation(question);

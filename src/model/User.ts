@@ -1,3 +1,5 @@
+import League from "model/League";
+
 class User {
     name?: string;
     email?: string;
@@ -5,6 +7,7 @@ class User {
     uid?: string;
     token?: string;
     method?: string;
+    leagues?: League[];
 
     constructor(name: string, email: string, photoUrl: string, uid: string, token: string, method: string) {
         this.name = name;

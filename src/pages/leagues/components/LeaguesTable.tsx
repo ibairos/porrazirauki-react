@@ -1,0 +1,111 @@
+import React, { Dispatch, ReactNode, SetStateAction, useState } from "react";
+import Table, { TableProps } from "@awsui/components-react/table";
+import Header from "@awsui/components-react/header";
+import getLeagues from "api/getLeagues";
+import { useQuery } from "react-query";
+import useTable from "hooks/useTable";
+import Pagination from "@awsui/components-react/pagination";
+import TextFilter from "@awsui/components-react/text-filter";
+import CollectionPreferences from "@awsui/components-react/collection-preferences";
+import League from "model/League";
+import JoinLeagueButton from "pages/leagues/components/JoinLeagueButton";
+import Flashbar, { FlashbarProps } from "@awsui/components-react/flashbar";
+
+
+const columnDefinitions = (setSubmitMessage: Dispatch<SetStateAction<FlashbarProps.MessageDefinition | undefined>>): TableProps.ColumnDefinition<League>[] => [
+    {
+        id: "name",
+        header: "Nombre",
+        cell: (league: League) => league.name,
+        sortingField: "name"
+    },
+    {
+        id: "members",
+        header: "Miembros",
+        cell: (league: League) => league.members,
+        sortingField: "members"
+    },
+    {
+        id: "join",
+        header: "Unirse",
+        cell: (league: League) =>
+            <JoinLeagueButton
+                league={league}
+                setSubmitMessage={setSubmitMessage}
+            />,
+        sortingField: "join"
+    }
+];
+
+const LeaguesTable: React.FC = () => {
+
+    const [submitMessage, setSubmitMessage] = useState<FlashbarProps.MessageDefinition>();
+
+    const {
+        isLoading: leaguesIsLoading,
+        data: leagues,
+        error: getLeaguesError
+    } = useQuery(`getLeagues`, () => getLeagues());
+
+    const {
+        preferences,
+        setPreferences,
+        items,
+        collectionProps,
+        filterProps,
+        paginationProps,
+        collectionPreferencesProps
+    } = useTable(leagues || [], {
+        emptyStateSubtitle: getLeaguesError as Error,
+        emptyStateTitle: "No hay ligas."
+    });
+
+    const getSubmitFlashbar = (): ReactNode => (
+        <Flashbar
+            items={[{
+                ...submitMessage,
+                dismissible: true,
+                dismissLabel: "Cerrar mensaje",
+                onDismiss: () => setSubmitMessage(undefined)
+            }]}
+        />
+    );
+
+    return (
+        <Table
+            {...collectionProps}
+            loadingText="Cargando las ligas"
+            columnDefinitions={columnDefinitions(setSubmitMessage)}
+            items={items}
+            loading={leaguesIsLoading}
+            wrapLines={false}
+            header={<Header>Todas las ligas</Header>}
+            pagination={
+                <Pagination
+                    {...paginationProps}
+                    ariaLabels={{
+                        nextPageLabel: "Siguiente página",
+                        previousPageLabel: "Página anterior",
+                        pageLabel: pageNumber => `Página ${pageNumber}`
+                    }}
+                />
+            }
+            filter={
+                <TextFilter
+                    {...filterProps}
+                    filteringPlaceholder="Buscar por nombre"
+                />
+            }
+            preferences={
+                <CollectionPreferences
+                    {...collectionPreferencesProps}
+                    preferences={preferences}
+                    onConfirm={({ detail }) => setPreferences(detail)}
+                />
+            }
+            footer={submitMessage && getSubmitFlashbar()}
+        />
+    );
+};
+
+export default LeaguesTable;

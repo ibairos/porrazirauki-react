@@ -1,6 +1,5 @@
-import * as React from "react";
+import React, { Dispatch, SetStateAction, useState } from "react";
 import Select, { SelectProps } from "@awsui/components-react/select";
-import { Dispatch, SetStateAction, useState } from "react";
 import { OptionDefinition } from "@awsui/components-react/internal/components/option/interfaces";
 
 

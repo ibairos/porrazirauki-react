@@ -6,10 +6,12 @@ import { Navigate } from "react-router-dom";
 /* eslint-disable  @typescript-eslint/no-explicit-any */
 const ProtectedRoute: React.FC<any> = ({ children }) => {
 
-    const [{ isSignedIn }] = useAuth();
+    const [{ isSignedIn, league }] = useAuth();
 
     return (isSignedIn
-        ? children
+        ? league 
+            ? children
+            : <Navigate to={"/leagues"} />
         : <Navigate to={"/"} />
     );
 }
