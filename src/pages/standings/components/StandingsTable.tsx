@@ -1,4 +1,4 @@
-import * as React from "react";
+import React from "react";
 import Table, { TableProps } from "@awsui/components-react/table";
 import Header from "@awsui/components-react/header";
 import Competition from "model/Competition";
@@ -9,6 +9,8 @@ import useTable from "hooks/useTable";
 import Pagination from "@awsui/components-react/pagination";
 import TextFilter from "@awsui/components-react/text-filter";
 import CollectionPreferences from "@awsui/components-react/collection-preferences";
+import { Navigate } from "react-router-dom";
+import { useAuth } from "hooks/useAuth";
 
 
 interface StandingsTableProps {
@@ -46,12 +48,18 @@ const StandingsTable: React.FC<StandingsTableProps> = (props) => {
 
     const competition = props.competition;
 
+    const [{ league }] = useAuth();
+
+    if (!league) {
+        return (<Navigate to={"/"} />);
+    }
+
     const {
         isLoading: standingsIsLoading,
         data: standings,
         error: getStandingsError
     } = useQuery(`getStandings-${competition.code}`, () =>
-        getStandings(competition)
+        getStandings(competition, league)
     );
 
     const {

@@ -1,12 +1,14 @@
 import { Context, createContext, Dispatch, useContext } from "react";
 import User from "model/User";
 import useLocalStorageReducer from "hooks/useLocalStorageReducer";
+import League from "model/League";
 
 
 interface AuthState {
     user?: User;
     isSignedIn: boolean;
     isAdmin: boolean;
+    league?: League;
 }
 
 const defaultValue: AuthState = {
@@ -34,8 +36,15 @@ const AuthProvider: React.FC = ({ children }) => {
     );
 };
 
-const authStateReducer = (_state: AuthState, action: AuthState) => {
-    return { ...action };
+const authStateReducer = (state: AuthState, action: AuthState) => {
+    return {
+        user: action.user || state.user,
+        isSignedIn: action.isSignedIn,
+        isAdmin: action.isAdmin,
+        league: action.league
+            ? action.league
+            : action.user?.leagues?.find(league => league),
+    };
 }
 
 const useAuth = (): [AuthState, Dispatch<AuthState>] => {

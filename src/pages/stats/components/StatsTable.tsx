@@ -1,4 +1,4 @@
-import * as React from "react";
+import React from "react";
 import Table, { TableProps } from "@awsui/components-react/table";
 import Competition from "model/Competition";
 import StatsItem from "model/StatsItem";

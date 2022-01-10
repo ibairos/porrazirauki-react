@@ -14,6 +14,8 @@ import Header from "@awsui/components-react/header";
 import Select from "@awsui/components-react/select";
 import Flashbar from "@awsui/components-react/flashbar";
 import { QuestionState } from "model/QuestionState";
+import { useAuth } from "hooks/useAuth";
+import { Navigate } from "react-router-dom";
 
 
 interface SelectAnswersFormProps {
@@ -24,6 +26,12 @@ const SelectAnswersForm: React.FC<SelectAnswersFormProps> = (props) => {
 
     const competition = props.competition;
 
+    const [{ league }] = useAuth();
+
+    if (!league) {
+        return (<Navigate to={"/leagues"} />);
+    }
+
     const [answers, setAnswers] = useState<Map<number, number>>(new Map());
     const [buttonEnabled, setButtonEnabled] = useState(true);
     const [submitMessage, setSubmitMessage] = useState<FlashbarProps.MessageDefinition>();
@@ -32,7 +40,7 @@ const SelectAnswersForm: React.FC<SelectAnswersFormProps> = (props) => {
         isLoading: questionsIsLoading,
         data: questions,
         error: getQuestionsError
-    } = useQuery(`getQuestions-${competition.code}`, () => getQuestions(competition), {
+    } = useQuery(`getQuestions-${competition.code}`, () => getQuestions(competition, league), {
         onSuccess: (returnedQuestions: Question[]) => {
             returnedQuestions.filter(question => {
                 return question.state === QuestionState.ANSWERED && question.answerId !== undefined;

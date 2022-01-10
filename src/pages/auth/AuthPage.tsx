@@ -1,4 +1,4 @@
-import * as React from "react";
+import React, { useState } from "react";
 import SpaceBetween from "@awsui/components-react/space-between";
 import NavigationBar from "components/NavigationBar";
 import StyledFirebaseAuth from "react-firebaseui/StyledFirebaseAuth";
@@ -8,6 +8,11 @@ import firebase from "firebase/compat/app";
 import { setFirebaseUser } from "repository/database";
 import { Navigate } from "react-router-dom";
 import { useAuth } from "hooks/useAuth";
+import getMemberships from "api/getMemberships";
+import { useMutation } from "react-query";
+import League from "model/League";
+import Flashbar, { FlashbarProps } from "@awsui/components-react/flashbar";
+import Spinner from "@awsui/components-react/spinner";
 
 
 // Fetch the firebase object
@@ -27,25 +32,25 @@ const uiConfig = () => {
                 const providerId: string = authResult.additionalUserInfo.providerId;
 
                 user.getIdToken()
-                .then((accessToken: string) => {
-                    setFirebaseUser(user, accessToken, isNewUser, providerId);
-                    const internalUser = {
-                        name: user.displayName || "",
-                        email: user.email || "",
-                        photoUrl: user.photoURL || "",
-                        uid: user.uid || "",
-                        method: providerId,
-                        token: accessToken,
-                    };
-                    // Save auth state and cause redirect
-                    dispatch({
-                        user: internalUser,
-                        isSignedIn: true,
-                        isAdmin: internalUser.email === "ibai.ros@hotmail.com"
+                    .then((accessToken: string) => {
+                        setFirebaseUser(user, accessToken, isNewUser, providerId);
+                        const internalUser = {
+                            name: user.displayName || "",
+                            email: user.email || "",
+                            photoUrl: user.photoURL || "",
+                            uid: user.uid || "",
+                            method: providerId,
+                            token: accessToken,
+                        };
+                        // Save auth state and cause redirect
+                        dispatch({
+                            user: internalUser,
+                            isSignedIn: true,
+                            isAdmin: internalUser.email === "ibai.ros@hotmail.com"
+                        });
+                    }).catch((error: Error) => {
+                        console.error("GetIdToken error: ", error);
                     });
-                }).catch((error: Error) => {
-                    console.error("GetIdToken error: ", error);
-                });
 
                 // Do something with the returned AuthResult.
                 // Return type determines whether we continue the redirect automatically
@@ -77,11 +82,48 @@ const uiConfig = () => {
 };
 
 const AuthPage: React.FC = () => {
-    const [{ isSignedIn }] = useAuth();
 
-    firebase.auth().onAuthStateChanged
+    const [{ isSignedIn, user, league }, dispatch] = useAuth();
+    const [submitMessage, setSubmitMessage] = useState<FlashbarProps.MessageDefinition>();
 
-    return isSignedIn ? (
+    const {
+        mutate: getMembershipsMutation,
+        error: getMembershipsError
+    } = useMutation(() => getMemberships(), {
+        onSuccess: (leagues: League[]) => {
+            dispatch({
+                user: {
+                    ...user,
+                    leagues: leagues
+                },
+                isSignedIn: true,
+                isAdmin: user?.email === "ibai.ros@hotmail.com"
+            });
+        }
+    });
+
+    if (isSignedIn && !league) {
+        getMembershipsMutation();
+        return (
+            <Spinner />
+        );
+    }
+
+    if (getMembershipsError) {
+        console.log("Error when fetching memberships", getMembershipsError);
+        return (
+            <Flashbar
+                items={[{
+                    ...submitMessage,
+                    dismissible: true,
+                    dismissLabel: "Cerrar mensaje",
+                    onDismiss: () => setSubmitMessage(undefined)
+                }]}
+            />
+        );
+    }
+
+    return (isSignedIn && league) ? (
         <Navigate to="/" />
     ) : (
         <SpaceBetween size="l">

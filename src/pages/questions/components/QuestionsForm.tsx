@@ -1,4 +1,4 @@
-import * as React from "react";
+import React, { ReactNode, useState } from "react";
 import Competition from "model/Competition";
 import { useQuery } from "react-query";
 import getQuestions from "api/getQuestions";
@@ -7,11 +7,12 @@ import SpaceBetween from "@awsui/components-react/space-between";
 import Button from "@awsui/components-react/button";
 import FormField from "@awsui/components-react/form-field";
 import RadioGroup from "@awsui/components-react/radio-group";
-import { ReactNode, useState } from "react";
 import Question from "model/Question";
 import Spinner from "@awsui/components-react/spinner";
 import { Flashbar, FlashbarProps, Header } from "@awsui/components-react";
 import SubmitAnswersButton from "pages/questions/components/SubmitAnswersButton";
+import { useAuth } from "hooks/useAuth";
+import { Navigate } from "react-router-dom";
 
 
 interface QuestionsFormProps {
@@ -22,6 +23,12 @@ const QuestionsForm: React.FC<QuestionsFormProps> = (props) => {
 
     const competition = props.competition;
 
+    const [{ league }] = useAuth();
+
+    if (!league) {
+        return (<Navigate to={"/"} />);
+    }
+
     const [answers, setAnswers] = useState<Map<number, number>>(new Map());
     const [buttonEnabled, setButtonEnabled] = useState(true);
     const [submitMessage, setSubmitMessage] = useState<FlashbarProps.MessageDefinition>();
@@ -30,7 +37,7 @@ const QuestionsForm: React.FC<QuestionsFormProps> = (props) => {
         isLoading: questionsIsLoading,
         data: questions,
         error: getQuestionsError
-    } = useQuery(`getQuestions-${competition.code}`, () => getQuestions(competition), {
+    } = useQuery(`getQuestions-${competition.code}`, () => getQuestions(competition, league), {
         onSuccess: (returnedQuestions: Question[]) => {
             returnedQuestions.filter(question => {
                 return (question.answers.filter(answer => answer.selected).length === 1);

@@ -1,6 +1,5 @@
-import * as React from "react";
+import React, { Dispatch, SetStateAction, useState } from "react";
 import Select from "@awsui/components-react/select";
-import { Dispatch, SetStateAction, useState } from "react";
 import Competition from "model/Competition";
 import { useQuery } from "react-query";
 import getCompetitions from "api/getCompetitions";

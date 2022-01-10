@@ -4,6 +4,8 @@ import { useQuery } from "react-query";
 import saveAnswers from "api/saveAnswers";
 import Competition from "model/Competition";
 import { FlashbarProps } from "@awsui/components-react/flashbar/interfaces";
+import { useAuth } from "hooks/useAuth";
+import { Navigate } from "react-router-dom";
 
 
 interface SubmitAnswersButtonProps {
@@ -20,10 +22,16 @@ const SubmitAnswersButton: React.FC<SubmitAnswersButtonProps> = (props) => {
     const selectedAnswers = props.selectedAnswers;
     const competition = props.competition;
 
+    const [{ league }] = useAuth();
+
+    if (!league) {
+        return (<Navigate to={"/"} />);
+    }
+
     const {
         isLoading: saveAnswersIsLoading,
         refetch: callSaveAnswers
-    } = useQuery(`saveAnswers-${selectedAnswers}`, () => saveAnswers(competition, selectedAnswers), {
+    } = useQuery(`saveAnswers-${selectedAnswers}`, () => saveAnswers(competition, league, selectedAnswers), {
         enabled: false,
         onSuccess: () => {
             props.setSubmitMessage({

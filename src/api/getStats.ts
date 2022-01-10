@@ -12,7 +12,7 @@ const getStats = async (competition: Competition): Promise<StatsItem[]> => {
         return response.data;
     })
     .catch((error: Error) => {
-        console.log("Error fetching stats for", competition, error);
+        console.log(`Error fetching stats for Competition(${competition.code})`, error);
         throw error;
     });
     */

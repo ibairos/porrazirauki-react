@@ -1,21 +1,22 @@
 import AllAnswers from "model/AllAnswers";
 import Competition from "model/Competition";
+import League from "model/League";
 import { QuestionState } from "model/QuestionState";
 
 
-const getAnswers = async (competition: Competition): Promise<AllAnswers> => {
+const getAnswers = async (competition: Competition, league: League): Promise<AllAnswers> => {
     // TODO uncomment when API working
     /*
     const apiClient = fetchApiClient();
 
-    const url = "${API_URL}/answers/${competition.code}"; 
+    const url = "${API_URL}/answers/${competition.code}/${league.id}"; 
 
     apiClient.get(url)
     .then(response => {
         return response.data;
     })
     .catch((error: Error) => {
-        console.log("Error fetching answers for", competition, stage, error);
+        console.log(`Error fetching answers for Competition(${competition.code}) in League(${league.name})`, error);
         throw error;
     });
     */
@@ -38,7 +39,7 @@ const getAnswers = async (competition: Competition): Promise<AllAnswers> => {
         ],
         answers: [
         {
-            username: "Ibai 1", points: 3445, userAnswers: [
+            username: `Ibai 1 - ${league.name}`, points: 3445, userAnswers: [
                 {
                     questionId: 1,
                     answerId: 1
