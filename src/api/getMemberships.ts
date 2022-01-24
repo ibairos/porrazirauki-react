@@ -1,25 +1,18 @@
 import League from "model/League";
+import {fetchApiClient} from "common/fetchApiClient";
+import {API_URL} from "common/const";
 
 
 const getMemberships = async (): Promise<League[]> => {
-    // TODO uncomment when API working
-    /*
     const apiClient = fetchApiClient();
 
-    apiClient.get(`${API_URL}/memberships`)
-        .catch((error: Error) => {
+    return apiClient.get(`${API_URL}/memberships`)
+        .then(response => {
+            return response.data;
+        }).catch((error: Error) => {
             console.log("Error when fetching memberships", error);
             throw error;
         });
-    */
-
-    return [
-        {
-            id: 1,
-            name: "Zirauki",
-            members: 43
-        }
-    ];
 }
 
 export default getMemberships;

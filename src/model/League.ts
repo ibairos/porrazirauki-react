@@ -1,12 +1,14 @@
 class League {
-    id: number;
+    leagueId: number;
     name: string;
     members: number;
+    isPrivate: boolean;
 
-    constructor(id: number, name: string, members: number) {
-        this.id = id;
+    constructor(leagueId: number, name: string, members: number, isPrivate: boolean) {
+        this.leagueId = leagueId;
         this.name = name;
         this.members = members;
+        this.isPrivate = isPrivate;
     }
 }
 

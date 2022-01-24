@@ -1,9 +1,11 @@
-import React, { SetStateAction, Dispatch } from "react";
+import React, {SetStateAction, Dispatch} from "react";
 import Button from "@awsui/components-react/button";
-import { useQuery } from "react-query";
+import {useMutation} from "react-query";
 import selectAnswers from "api/selectAnswers";
 import Competition from "model/Competition";
-import { FlashbarProps } from "@awsui/components-react/flashbar/interfaces";
+import {FlashbarProps} from "@awsui/components-react/flashbar/interfaces";
+import UserAnswer from "model/UserAnswer";
+import parseUserAnswers from "pages/admin/util/parseUserAnswers";
 
 
 interface SelectAnswersButtonProps {
@@ -21,10 +23,9 @@ const SelectAnswersButton: React.FC<SelectAnswersButtonProps> = (props) => {
     const competition = props.competition;
 
     const {
-        isLoading: selectAnswersIsLoading,
-        refetch: callSaveAnswers
-    } = useQuery(`salectAnswers-${selectedAnswers}`, () => selectAnswers(competition, selectedAnswers), {
-        enabled: false,
+        mutate: callSaveAnswers,
+        isLoading: selectAnswersIsLoading
+    } = useMutation((answers: UserAnswer[]) => selectAnswers(competition, answers), {
         onSuccess: () => {
             props.setSubmitMessage({
                 header: "Answers selected correctly",
@@ -45,7 +46,7 @@ const SelectAnswersButton: React.FC<SelectAnswersButtonProps> = (props) => {
     });
 
     const submitAnswers = () => {
-        callSaveAnswers();
+        callSaveAnswers(parseUserAnswers(selectedAnswers));
     }
 
     return (

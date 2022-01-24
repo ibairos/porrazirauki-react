@@ -62,7 +62,7 @@ const JoinLeagueButton: React.FC<JoinLeagueButtonProps> = (props) => {
         callAddMembership();
     }
 
-    const belongsToLeague = user?.leagues?.some(userLeague => userLeague.id === league.id) || false;
+    const belongsToLeague = user?.leagues?.some(userLeague => userLeague.leagueId === league.leagueId) || false;
 
     return belongsToLeague
         ? (

@@ -1,21 +1,18 @@
 import Competition from "model/Competition";
 import Rider from "model/Rider";
+import {fetchApiClient} from "common/fetchApiClient";
+import {API_URL} from "common/const";
 
 
 const addRiders = async (competition: Competition, riders: Rider[]): Promise<void> => {
-    // TODO uncomment when API working
-    /*
     const apiClient = fetchApiClient();
 
-    apiClient.post(`${API_URL}/riders/${competition.code}`, {
+    await apiClient.put(`${API_URL}/riders/${competition.code}`, {
         riders: riders
-    })
-    .catch((error: Error) => {
-        console.log(`Error adding riders for Competition(${competition.code})`, ridersText, error);
+    }).catch((error: Error) => {
+        console.log(`Error adding riders for Competition(${competition.code})`, riders, error);
         throw error;
     });
-    */
-    console.log(`Added riders for Competition(${competition.code})`, riders);
 }
 
 export default addRiders;

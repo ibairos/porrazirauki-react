@@ -1,21 +1,19 @@
 import Competition from "model/Competition";
 import League from "model/League";
+import {fetchApiClient} from "common/fetchApiClient";
+import {API_URL} from "common/const";
+import UserAnswer from "../model/UserAnswer";
 
 
-const saveAnswers = async (competition: Competition, league: League, selectedAnswers: Map<number, number>): Promise<void> => {
-    // TODO uncomment when API working
-    /*
+const saveAnswers = async (competition: Competition, league: League, selectedAnswers: UserAnswer[]): Promise<void> => {
     const apiClient = fetchApiClient();
 
-    apiClient.post(`${API_URL}/answers/${competition.code}/${league.id}`, {
+    await apiClient.put(`${API_URL}/answers/${competition.code}/${league.leagueId}`, {
         answers: selectedAnswers
-    })
-    .catch((error: Error) => {
+    }).catch((error: Error) => {
         console.log(`Error saving answers for Competition(${competition.code}) and League(${league.name})`, selectedAnswers, error);
         throw error;
     });
-    */
-    console.log(`Saved answers for Competition(${competition.code}) and League(${league.name})`, selectedAnswers);
 }
 
 export default saveAnswers;

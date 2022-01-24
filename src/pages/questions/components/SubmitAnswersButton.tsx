@@ -1,11 +1,13 @@
-import React, { SetStateAction, Dispatch } from "react";
+import React, {SetStateAction, Dispatch} from "react";
 import Button from "@awsui/components-react/button";
-import { useQuery } from "react-query";
+import {useMutation} from "react-query";
 import saveAnswers from "api/saveAnswers";
 import Competition from "model/Competition";
-import { FlashbarProps } from "@awsui/components-react/flashbar/interfaces";
-import { useAuth } from "hooks/useAuth";
-import { Navigate } from "react-router-dom";
+import {FlashbarProps} from "@awsui/components-react/flashbar/interfaces";
+import {useAuth} from "hooks/useAuth";
+import {Navigate} from "react-router-dom";
+import UserAnswer from "model/UserAnswer";
+import parseUserAnswers from "../../admin/util/parseUserAnswers";
 
 
 interface SubmitAnswersButtonProps {
@@ -22,17 +24,16 @@ const SubmitAnswersButton: React.FC<SubmitAnswersButtonProps> = (props) => {
     const selectedAnswers = props.selectedAnswers;
     const competition = props.competition;
 
-    const [{ league }] = useAuth();
+    const [{league}] = useAuth();
 
     if (!league) {
-        return (<Navigate to={"/"} />);
+        return (<Navigate to={"/"}/>);
     }
 
     const {
-        isLoading: saveAnswersIsLoading,
-        refetch: callSaveAnswers
-    } = useQuery(`saveAnswers-${selectedAnswers}`, () => saveAnswers(competition, league, selectedAnswers), {
-        enabled: false,
+        mutate: callSaveAnswers,
+        isLoading: saveAnswersIsLoading
+    } = useMutation((answers: UserAnswer[]) => saveAnswers(competition, league, answers), {
         onSuccess: () => {
             props.setSubmitMessage({
                 header: "Preguntas guardadas correctamente",
@@ -53,7 +54,7 @@ const SubmitAnswersButton: React.FC<SubmitAnswersButtonProps> = (props) => {
     });
 
     const submitAnswers = () => {
-        callSaveAnswers();
+        callSaveAnswers(parseUserAnswers(selectedAnswers));
     }
 
     return (
