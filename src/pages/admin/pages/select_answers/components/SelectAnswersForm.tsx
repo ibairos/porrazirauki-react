@@ -46,7 +46,7 @@ const SelectAnswersForm: React.FC<SelectAnswersFormProps> = (props) => {
                 return question.state === QuestionState.ANSWERED && question.answerId !== undefined;
             }).forEach(question => {
                 changeAnswers(
-                    question.id,
+                    question.questionId,
                     question.answerId ? question.answerId : 0
                 );
             });
@@ -61,21 +61,21 @@ const SelectAnswersForm: React.FC<SelectAnswersFormProps> = (props) => {
     const getQuestionsAsFormFields = (questions: Question[]): ReactNode[] => {
         return questions.map(question => {
             const labelText: string = question.answers.filter(answer => {
-                return answer.id === answers.get(question.id);
+                return answer.answerId === answers.get(question.questionId);
             }).find(text => text)?.text || "-";
             return (
-                <FormField key={question.id} label={<Header variant="h2">{question.text}</Header>}>
+                <FormField key={question.questionId} label={<Header variant="h2">{question.text}</Header>}>
                     <Select
                         selectedOption={{
                             label: `${labelText}`,
-                            value: `${answers.get(question.id)}`
+                            value: `${answers.get(question.questionId)}`
                         }}
                         onChange={({ detail }) => (
-                            changeAnswers(question.id, parseInt(detail.selectedOption.value || ""))
+                            changeAnswers(question.questionId, parseInt(detail.selectedOption.value || ""))
                         )}
                         options={question.answers.map(answer => ({
                             label: answer.text,
-                            value: `${answer.id}`
+                            value: `${answer.answerId}`
                         }))}
                         selectedAriaLabel="Selected"
                     />

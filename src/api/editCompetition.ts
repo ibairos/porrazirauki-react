@@ -1,20 +1,17 @@
 import Competition from "model/Competition";
+import {API_URL} from "common/const";
+import {fetchApiClient} from "common/fetchApiClient";
 
 
 const editCompetition = async (competition: Competition): Promise<void> => {
-    // TODO uncomment when API working
-    /*
     const apiClient = fetchApiClient();
 
-    apiClient.post(`${API_URL}/competition/${competition.code}`, {
+    await apiClient.post(`${API_URL}/competition`, {
         competition: competition
-    })
-    .catch((error: Error) => {
+    }).catch((error: Error) => {
         console.log(`Error editing Competition(${competition})`, error);
         throw error;
     });
-    */
-    console.log("Edited competition", competition);
 }
 
 export default editCompetition;

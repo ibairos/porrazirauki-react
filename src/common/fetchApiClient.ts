@@ -15,12 +15,12 @@ export const fetchApiClient = (): AxiosInstance => {
     };
 
     // Create instance
-    let instance = axios.create(defaultOptions);
+    const instance = axios.create(defaultOptions);
 
     // Set the AUTH token for any request
     instance.interceptors.request.use((config: AxiosRequestConfig) => {
         if (!!config.headers) {
-            config.headers.Authorization = !!user?.token ? `Bearer ${user.token}` : "";
+            config.headers['x-auth-token'] = !!user?.token ? user.token : "";
         }
         return config;
     });

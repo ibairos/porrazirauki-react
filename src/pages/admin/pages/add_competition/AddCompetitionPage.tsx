@@ -78,7 +78,7 @@ const AddCompetitionPage: React.FC = () => {
                                             ...competition,
                                             year: parseInt(detail.value)
                                         })}
-                                        value={competition?.year ? `${competition?.year}` : ""}
+                                        value={`${competition?.year}`}
                                     />
                                 </FormField>
                                 <FormField key={"code"} label={<Header variant="h2">Code</Header>}>
@@ -99,6 +99,26 @@ const AddCompetitionPage: React.FC = () => {
                                             logoUrl: detail.value
                                         })}
                                         value={competition?.logoUrl || ""}
+                                    />
+                                </FormField>
+                                <FormField key={"numberOfStages"} label={<Header variant="h2">Number of stages</Header>}>
+                                    <Input
+                                        inputMode="numeric"
+                                        onChange={({ detail }) => changeCompetition({
+                                            ...competition,
+                                            numberOfStages: parseInt(detail.value)
+                                        })}
+                                        value={`${competition?.numberOfStages}`}
+                                    />
+                                </FormField>
+                                <FormField key={"shortName"} label={<Header variant="h2">Short name</Header>}>
+                                    <Input
+                                        inputMode="text"
+                                        onChange={({ detail }) => changeCompetition({
+                                            ...competition,
+                                            shortName: detail.value
+                                        })}
+                                        value={competition?.shortName || ""}
                                     />
                                 </FormField>
                             </SpaceBetween>

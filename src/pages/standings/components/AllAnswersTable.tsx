@@ -19,10 +19,10 @@ interface AllAnswersTableProps {
 const AllAnswersTable: React.FC<AllAnswersTableProps> = (props) => {
 
     const fetchQuestion = (questionId: number): Question | undefined => {
-        return props.questions.filter(question => question.id === questionId).find(question => question !== undefined);
+        return props.questions.filter(question => question.questionId === questionId).find(question => question !== undefined);
     }
     const fetchAnswer = (questionId: number, answerId: number): Answer | undefined => {
-        return fetchQuestion(questionId)?.answers.filter(answer => answer.id === answerId).find(answer => answer);
+        return fetchQuestion(questionId)?.answers.filter(answer => answer.answerId === answerId).find(answer => answer);
     }
     const fetchAnswerIcon = (questionId: number, answerId: number): ReactNode => {
         const question = fetchQuestion(questionId);

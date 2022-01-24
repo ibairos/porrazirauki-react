@@ -8,9 +8,9 @@ const LeagueSelector: React.FC = () => {
 
     return (
         <SegmentedControl
-            selectedId={`${league?.id}`}
+            selectedId={`${league?.leagueId}`}
             onChange={({ detail }) => {
-                const newLeague = user?.leagues?.find(league => league.id === parseInt(detail.selectedId));
+                const newLeague = user?.leagues?.find(league => league.leagueId === parseInt(detail.selectedId));
                 dispatch({
                     user: user,
                     isSignedIn: true,
@@ -20,7 +20,7 @@ const LeagueSelector: React.FC = () => {
             }}
             label="Mis ligas"
             options={user?.leagues?.map(league => ({
-                id: `${league.id}`,
+                id: `${league.leagueId}`,
                 text: league.name
             })) || []}
         />

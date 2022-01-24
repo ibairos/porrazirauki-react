@@ -1,9 +1,9 @@
 import SpaceBetween from "@awsui/components-react/space-between";
-import React, { ReactNode, useState } from "react";
+import React, {ReactNode, useState} from "react";
 import NavigationBar from "components/NavigationBar";
 import Container from "@awsui/components-react/container";
 import Header from "@awsui/components-react/header";
-import { FlashbarProps } from "@awsui/components-react/flashbar/interfaces";
+import {FlashbarProps} from "@awsui/components-react/flashbar/interfaces";
 import Flashbar from "@awsui/components-react/flashbar";
 import FormField from "@awsui/components-react/form-field";
 import Competition from "model/Competition";
@@ -12,15 +12,17 @@ import Input from "@awsui/components-react/input";
 import Button from "@awsui/components-react/button";
 import AddQuestionButton from "pages/admin/pages/add_question/components/AddQuestionButton";
 import CompetitionsSelect from "components/CompetitionsSelect";
-import { CompetitionState } from "model/CompetitionState";
+import {CompetitionState} from "model/CompetitionState";
 import NewQuestion from "model/admin/NewQuestion";
+import {QuestionState} from "../../../../model/QuestionState";
 
 
 const AddQuestionPage: React.FC = () => {
 
     const [competition, setCompetition] = useState<Competition>();
     const [question, setQuestion] = useState<NewQuestion>({
-        text: ""
+        text: "",
+        state: QuestionState.NOT_ANSWERED
     });
     const [buttonEnabled, setButtonEnabled] = useState(true);
     const [submitMessage, setSubmitMessage] = useState<FlashbarProps.MessageDefinition>();

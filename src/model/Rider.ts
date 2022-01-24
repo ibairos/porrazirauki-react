@@ -1,5 +1,5 @@
 class Rider {
-    id?: number;
+    riderId?: number;
     name: string;
     team: string;
     value: number;
@@ -7,8 +7,8 @@ class Rider {
     selected?: boolean;
     ideal?: boolean;
 
-    constructor(id: number,name: string, team: string, value: number, points: number, selected: boolean, ideal: boolean) {
-        this.id = id;
+    constructor(riderId: number, name: string, team: string, value: number, points: number, selected: boolean, ideal: boolean) {
+        this.riderId = riderId;
         this.name = name;
         this.team = team;
         this.value = value;

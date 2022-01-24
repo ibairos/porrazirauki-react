@@ -6,7 +6,7 @@ import NavigationBar from "components/NavigationBar";
 import { useAuth } from "hooks/useAuth";
 import Box from "@awsui/components-react/box";
 import LeagueSelector from "components/LeagueSelector";
-import LeaguesTable from "./components/LeaguesTable";
+import LeaguesTable from "pages/leagues/components/LeaguesTable";
 
 
 const LeaguesPage: React.FC = () => {
