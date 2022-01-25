@@ -3,8 +3,8 @@ import {API_URL} from "common/const";
 import {fetchApiClient} from "common/fetchApiClient";
 
 
-const addPoints = async (competition: Competition, stage: number): Promise<void> => {
-    const apiClient = fetchApiClient();
+const addPoints = async (competition: Competition, stage: number, token: string | undefined): Promise<void> => {
+    const apiClient = fetchApiClient(token);
 
     apiClient.put(`${API_URL}/points/${competition.code}/${stage}`)
         .catch((error: Error) => {

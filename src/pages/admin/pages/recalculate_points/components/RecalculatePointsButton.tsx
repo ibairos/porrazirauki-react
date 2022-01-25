@@ -5,6 +5,7 @@ import Competition from "model/Competition";
 import { FlashbarProps } from "@awsui/components-react/flashbar/interfaces";
 import recalculatePoints from "api/recalculatePoints";
 import Box from "@awsui/components-react/box";
+import {useAuth} from "../../../../../hooks/useAuth";
 
 
 interface RecalculatePointsButtonProps {
@@ -18,10 +19,12 @@ const RecalculatePointsButton: React.FC<RecalculatePointsButtonProps> = (props) 
 
     const competition = props.competition;
 
+    const [{user}] = useAuth();
+
     const {
         mutate: recalculatePointsMutation,
         isLoading: recalculatePointsIsLoading
-    } = useMutation(() => recalculatePoints(competition), {
+    } = useMutation(() => recalculatePoints(competition, user?.token), {
         onSuccess: () => {
             props.setSubmitMessage({
                 header: "Points recalculated correctly",

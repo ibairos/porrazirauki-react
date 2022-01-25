@@ -3,8 +3,8 @@ import {API_URL} from "common/const";
 import {fetchApiClient} from "common/fetchApiClient";
 
 
-const getLeagues = async (): Promise<League[]> => {
-    const apiClient = fetchApiClient();
+const getLeagues = async (token: string | undefined): Promise<League[]> => {
+    const apiClient = fetchApiClient(token);
 
     return apiClient.get(`${API_URL}/leagues`)
         .then(response => {

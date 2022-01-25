@@ -5,6 +5,7 @@ import Competition from "model/Competition";
 import { FlashbarProps } from "@awsui/components-react/flashbar/interfaces";
 import addPoints from "api/addPoints";
 import Box from "@awsui/components-react/box";
+import {useAuth} from "../../../../../hooks/useAuth";
 
 
 interface AddPointsButtonProps {
@@ -20,10 +21,12 @@ const AddPointsButton: React.FC<AddPointsButtonProps> = (props) => {
     const competition = props.competition;
     const stage = props.stage;
 
+    const [{user}] = useAuth();
+
     const {
         mutate: addPointsMutation,
         isLoading: addPointsIsLoading
-    } = useMutation(() => addPoints(competition, stage), {
+    } = useMutation(() => addPoints(competition, stage, user?.token), {
         onSuccess: () => {
             props.setSubmitMessage({
                 header: "Points added correctly",

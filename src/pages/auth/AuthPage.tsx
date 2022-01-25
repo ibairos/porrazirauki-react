@@ -1,17 +1,17 @@
-import React, { useState } from "react";
+import React, {useState} from "react";
 import SpaceBetween from "@awsui/components-react/space-between";
 import NavigationBar from "components/NavigationBar";
 import StyledFirebaseAuth from "react-firebaseui/StyledFirebaseAuth";
-import { firebaseConfig } from "repository/firebaseUtils";
+import {firebaseConfig} from "repository/firebaseUtils";
 import "firebase/compat/auth";
 import firebase from "firebase/compat/app";
-import { setFirebaseUser } from "repository/database";
-import { Navigate } from "react-router-dom";
-import { useAuth } from "hooks/useAuth";
+import {setFirebaseUser} from "repository/database";
+import {Navigate} from "react-router-dom";
+import {useAuth} from "hooks/useAuth";
 import getMemberships from "api/getMemberships";
-import { useMutation } from "react-query";
+import {useMutation} from "react-query";
 import League from "model/League";
-import Flashbar, { FlashbarProps } from "@awsui/components-react/flashbar";
+import Flashbar, {FlashbarProps} from "@awsui/components-react/flashbar";
 import Spinner from "@awsui/components-react/spinner";
 
 
@@ -49,8 +49,8 @@ const uiConfig = () => {
                             isAdmin: internalUser.email === "ibai.ros@hotmail.com"
                         });
                     }).catch((error: Error) => {
-                        console.error("GetIdToken error: ", error);
-                    });
+                    console.error("GetIdToken error: ", error);
+                });
 
                 // Do something with the returned AuthResult.
                 // Return type determines whether we continue the redirect automatically
@@ -83,13 +83,13 @@ const uiConfig = () => {
 
 const AuthPage: React.FC = () => {
 
-    const [{ isSignedIn, user, league }, dispatch] = useAuth();
+    const [{isSignedIn, user, league}, dispatch] = useAuth();
     const [submitMessage, setSubmitMessage] = useState<FlashbarProps.MessageDefinition>();
 
     const {
         mutate: getMembershipsMutation,
         error: getMembershipsError
-    } = useMutation(() => getMemberships(), {
+    } = useMutation(() => getMemberships(user?.token), {
         onSuccess: (leagues: League[]) => {
             dispatch({
                 user: {
@@ -103,10 +103,14 @@ const AuthPage: React.FC = () => {
     });
 
     if (isSignedIn && !league) {
-        getMembershipsMutation();
-        return (
-            <Spinner />
-        );
+        if (user?.leagues == []) {
+            return (<Navigate to={"/leagues"}/>);
+        } else {
+            getMembershipsMutation();
+            return (
+                <Spinner/>
+            );
+        }
     }
 
     if (getMembershipsError) {
@@ -124,11 +128,11 @@ const AuthPage: React.FC = () => {
     }
 
     return (isSignedIn && league) ? (
-        <Navigate to="/" />
+        <Navigate to="/"/>
     ) : (
         <SpaceBetween size="l">
-            <NavigationBar />
-            <StyledFirebaseAuth uiConfig={uiConfig()} firebaseAuth={firebase.auth()} />
+            <NavigationBar/>
+            <StyledFirebaseAuth uiConfig={uiConfig()} firebaseAuth={firebase.auth()}/>
         </SpaceBetween>
     );
 };

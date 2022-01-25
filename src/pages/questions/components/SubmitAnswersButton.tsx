@@ -24,7 +24,7 @@ const SubmitAnswersButton: React.FC<SubmitAnswersButtonProps> = (props) => {
     const selectedAnswers = props.selectedAnswers;
     const competition = props.competition;
 
-    const [{league}] = useAuth();
+    const [{league, user}] = useAuth();
 
     if (!league) {
         return (<Navigate to={"/"}/>);
@@ -33,7 +33,7 @@ const SubmitAnswersButton: React.FC<SubmitAnswersButtonProps> = (props) => {
     const {
         mutate: callSaveAnswers,
         isLoading: saveAnswersIsLoading
-    } = useMutation((answers: UserAnswer[]) => saveAnswers(competition, league, answers), {
+    } = useMutation((answers: UserAnswer[]) => saveAnswers(competition, league, answers, user?.token), {
         onSuccess: () => {
             props.setSubmitMessage({
                 header: "Preguntas guardadas correctamente",

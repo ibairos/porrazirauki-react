@@ -10,6 +10,7 @@ import CollectionPreferences from "@awsui/components-react/collection-preference
 import League from "model/League";
 import JoinLeagueButton from "pages/leagues/components/JoinLeagueButton";
 import Flashbar, { FlashbarProps } from "@awsui/components-react/flashbar";
+import {useAuth} from "../../../hooks/useAuth";
 
 
 const columnDefinitions = (setSubmitMessage: Dispatch<SetStateAction<FlashbarProps.MessageDefinition | undefined>>): TableProps.ColumnDefinition<League>[] => [
@@ -39,13 +40,14 @@ const columnDefinitions = (setSubmitMessage: Dispatch<SetStateAction<FlashbarPro
 
 const LeaguesTable: React.FC = () => {
 
+    const [{user}] = useAuth();
     const [submitMessage, setSubmitMessage] = useState<FlashbarProps.MessageDefinition>();
 
     const {
         isLoading: leaguesIsLoading,
         data: leagues,
         error: getLeaguesError
-    } = useQuery(`getLeagues`, () => getLeagues());
+    } = useQuery(`getLeagues`, () => getLeagues(user?.token));
 
     const {
         preferences,

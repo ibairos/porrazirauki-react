@@ -17,7 +17,7 @@ const AllAnswersComponent: React.FC<AllAnswersComponentProps> = (props) => {
 
     const competition = props.competition;
 
-    const [{ league }] = useAuth();
+    const [{ league, user }] = useAuth();
 
     if (!league) {
         return (<Navigate to={"/"} />);
@@ -27,9 +27,7 @@ const AllAnswersComponent: React.FC<AllAnswersComponentProps> = (props) => {
         isLoading: answersIsLoading,
         data: answers,
         error: getAnswersError
-    } = useQuery(`getAnswers-${competition.code}`, () =>
-        getAnswers(competition, league)
-    );
+    } = useQuery(`getAnswers-${competition.code}`, () => getAnswers(competition, league, user?.token));
 
     if (answersIsLoading) {
         return (

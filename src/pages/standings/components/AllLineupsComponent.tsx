@@ -18,7 +18,7 @@ const AllLineupsComponent: React.FC<AllLineupsComponentProps> = (props) => {
 
     const competition = props.competition;
 
-    const [{ league }] = useAuth();
+    const [{ league, user }] = useAuth();
 
     if (!league) {
         return (<Navigate to={"/"} />);
@@ -31,7 +31,7 @@ const AllLineupsComponent: React.FC<AllLineupsComponentProps> = (props) => {
         data: lineups,
         error: getLineupsError
     } = useQuery(`getLineups-${competition.code}-${stage}`, () =>
-        getLineups(competition, stage, league)
+        getLineups(competition, stage, league, user?.token)
     );
 
     if (lineupsIsLoading) {

@@ -4,8 +4,8 @@ import {API_URL} from "common/const";
 import {fetchApiClient} from "common/fetchApiClient";
 
 
-const addQuestion = async (competition: Competition, question: NewQuestion): Promise<void> => {
-    const apiClient = fetchApiClient();
+const addQuestion = async (competition: Competition, question: NewQuestion, token: string | undefined): Promise<void> => {
+    const apiClient = fetchApiClient(token);
 
     apiClient.post(`${API_URL}/questions/${competition.code}`, {
         question: question

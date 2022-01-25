@@ -6,6 +6,7 @@ import saveLineups from "api/saveLineups";
 import Competition from "model/Competition";
 import {IconProps} from "@awsui/components-react";
 import League from "model/League";
+import {useAuth} from "../../../hooks/useAuth";
 
 
 interface SubmitLineupsButtonProps {
@@ -24,10 +25,12 @@ const SubmitLineupsButton: React.FC<SubmitLineupsButtonProps> = (props) => {
     const competition = props.competition;
     const league = props.league;
 
+    const [{user}] = useAuth();
+
     const {
         isLoading: saveLineupsIsLoading,
         refetch: callSaveLineups
-    } = useQuery(`saveLineups-${selectedRiders.map(rider => rider.riderId)}`, () => saveLineups(competition, league, selectedRiders), {
+    } = useQuery(`saveLineups-${selectedRiders.map(rider => rider.riderId)}`, () => saveLineups(competition, league, selectedRiders, user?.token), {
         enabled: false,
         onSuccess: () => {
             props.setButtonIconName("status-positive");
