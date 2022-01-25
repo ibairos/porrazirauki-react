@@ -24,7 +24,7 @@ const JoinLeagueButton: React.FC<JoinLeagueButtonProps> = (props) => {
     const {
         isLoading: addMembershipIsLoading,
         mutate: callAddMembership
-    } = useMutation(() => addMembership(league), {
+    } = useMutation(() => addMembership(league, user?.token), {
         onSuccess: () => {
             props.setSubmitMessage({
                 header: `¡Ahora perteneces a ${league.name}!`,

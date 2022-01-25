@@ -8,6 +8,7 @@ import Spinner from "@awsui/components-react/spinner";
 import { OptionDefinition } from "@awsui/components-react/internal/components/option/interfaces";
 import { OptionGroup } from "@awsui/components-react/internal/components/option/interfaces";
 import { CompetitionState } from "model/CompetitionState";
+import {useAuth} from "../hooks/useAuth";
 
 
 interface CompetitionsSelectProps {
@@ -50,13 +51,14 @@ const arrangeCompetitionItemsByYear = (arrangedCompetitions: Map<number, Competi
 
 const CompetitionsSelect: React.FC<CompetitionsSelectProps> = (props) => {
 
+    const [{user}] = useAuth();
     const [selectedOption, setSelectedOption] = useState({});
 
     const {
         isLoading: competitionsIsLoading,
         data: competitions,
         error: getCompetitionsError
-    } = useQuery("getCompetitions", () => getCompetitions(), {
+    } = useQuery("getCompetitions", () => getCompetitions(user?.token), {
         onSuccess: (comps) => {
             const initialSelectedComp = comps?.filter(competition => (
                 !props.disabledStates.includes(competition.state || CompetitionState.FINISHED)

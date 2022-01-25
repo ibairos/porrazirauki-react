@@ -6,6 +6,7 @@ import Competition from "model/Competition";
 import {FlashbarProps} from "@awsui/components-react/flashbar/interfaces";
 import UserAnswer from "model/UserAnswer";
 import parseUserAnswers from "pages/admin/util/parseUserAnswers";
+import {useAuth} from "../../../../../hooks/useAuth";
 
 
 interface SelectAnswersButtonProps {
@@ -22,10 +23,12 @@ const SelectAnswersButton: React.FC<SelectAnswersButtonProps> = (props) => {
     const selectedAnswers = props.selectedAnswers;
     const competition = props.competition;
 
+    const [{user}] = useAuth();
+
     const {
         mutate: callSaveAnswers,
         isLoading: selectAnswersIsLoading
-    } = useMutation((answers: UserAnswer[]) => selectAnswers(competition, answers), {
+    } = useMutation((answers: UserAnswer[]) => selectAnswers(competition, answers, user?.token), {
         onSuccess: () => {
             props.setSubmitMessage({
                 header: "Answers selected correctly",

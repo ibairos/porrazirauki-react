@@ -4,8 +4,8 @@ import League from "model/League";
 import {fetchApiClient} from "common/fetchApiClient";
 
 
-const getAnswers = async (competition: Competition, league: League): Promise<AllAnswers> => {
-    const apiClient = fetchApiClient();
+const getAnswers = async (competition: Competition, league: League, token: string | undefined): Promise<AllAnswers> => {
+    const apiClient = fetchApiClient(token);
 
     const url = "${API_URL}/answers/${competition.code}/${league.id}";
 

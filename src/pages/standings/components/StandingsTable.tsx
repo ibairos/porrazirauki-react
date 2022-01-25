@@ -48,7 +48,7 @@ const StandingsTable: React.FC<StandingsTableProps> = (props) => {
 
     const competition = props.competition;
 
-    const [{ league }] = useAuth();
+    const [{ league, user }] = useAuth();
 
     if (!league) {
         return (<Navigate to={"/"} />);
@@ -59,7 +59,7 @@ const StandingsTable: React.FC<StandingsTableProps> = (props) => {
         data: standings,
         error: getStandingsError
     } = useQuery(`getStandings-${competition.code}`, () =>
-        getStandings(competition, league)
+        getStandings(competition, league, user?.token)
     );
 
     const {

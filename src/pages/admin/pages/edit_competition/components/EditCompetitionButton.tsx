@@ -5,6 +5,7 @@ import Competition from "model/Competition";
 import { FlashbarProps } from "@awsui/components-react/flashbar/interfaces";
 import editCompetition from "api/editCompetition";
 import Box from "@awsui/components-react/box";
+import {useAuth} from "../../../../../hooks/useAuth";
 
 
 interface EditCompetitionButtonProps {
@@ -19,10 +20,12 @@ const EditCompetitionButton: React.FC<EditCompetitionButtonProps> = (props) => {
 
     const competition = props.competition;
 
+    const [{user}] = useAuth();
+
     const {
         mutate: editCompetitionMutation,
         isLoading: editCompetitionIsLoading
-    } = useMutation((competition: Competition) => editCompetition(competition), {
+    } = useMutation((competition: Competition) => editCompetition(competition, user?.token), {
         onSuccess: () => {
             props.setSubmitMessage({
                 header: "Competition edited correctly",

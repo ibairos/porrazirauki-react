@@ -6,6 +6,7 @@ import { FlashbarProps } from "@awsui/components-react/flashbar/interfaces";
 import addQuestion from "api/addQuestion";
 import Box from "@awsui/components-react/box";
 import NewQuestion from "model/admin/NewQuestion";
+import {useAuth} from "../../../../../hooks/useAuth";
 
 
 interface AddQuestionButtonProps {
@@ -22,10 +23,12 @@ const AddQuestionButton: React.FC<AddQuestionButtonProps> = (props) => {
     const competition = props.competition;
     const question = props.question;
 
+    const [{user}] = useAuth();
+
     const {
         mutate: addQuestionMutation,
         isLoading: addQuestionIsLoading
-    } = useMutation((question: NewQuestion) => addQuestion(competition || {}, question), {
+    } = useMutation((question: NewQuestion) => addQuestion(competition || {}, question, user?.token), {
         onSuccess: () => {
             props.setSubmitMessage({
                 header: "Question added correctly",

@@ -5,8 +5,8 @@ import {API_URL} from "common/const";
 import {fetchApiClient} from "common/fetchApiClient";
 
 
-const saveLineups = async (competition: Competition, league: League, selectedRiders: Rider[]): Promise<void> => {
-    const apiClient = fetchApiClient();
+const saveLineups = async (competition: Competition, league: League, selectedRiders: Rider[], token: string | undefined): Promise<void> => {
+    const apiClient = fetchApiClient(token);
 
     await apiClient.post(`${API_URL}/lineups/${competition.code}/${league.leagueId}`, {
         riders: selectedRiders

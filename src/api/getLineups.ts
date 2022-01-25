@@ -5,8 +5,8 @@ import {API_URL} from "common/const";
 import {fetchApiClient} from "common/fetchApiClient";
 
 
-const getLineups = async (competition: Competition, stage: number, league: League): Promise<AllLineupsItem[]> => {
-    const apiClient = fetchApiClient();
+const getLineups = async (competition: Competition, stage: number, league: League, token: string | undefined): Promise<AllLineupsItem[]> => {
+    const apiClient = fetchApiClient(token);
 
     const url = `${API_URL}/lineups/${competition.code}/${league.leagueId}`.concat(stage != -1 ? `/${stage}` : "");
 

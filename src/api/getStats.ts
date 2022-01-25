@@ -4,8 +4,8 @@ import {API_URL} from "common/const";
 import {fetchApiClient} from "common/fetchApiClient";
 
 
-const getStats = async (competition: Competition): Promise<StatsItem[]> => {
-    const apiClient = fetchApiClient();
+const getStats = async (competition: Competition, token: string | undefined): Promise<StatsItem[]> => {
+    const apiClient = fetchApiClient(token);
 
     return apiClient.get(`${API_URL}/stats/${competition.code}`)
         .then(response => {

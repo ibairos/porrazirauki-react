@@ -23,7 +23,7 @@ const QuestionsForm: React.FC<QuestionsFormProps> = (props) => {
 
     const competition = props.competition;
 
-    const [{ league }] = useAuth();
+    const [{ league, user }] = useAuth();
 
     if (!league) {
         return (<Navigate to={"/"} />);
@@ -37,7 +37,7 @@ const QuestionsForm: React.FC<QuestionsFormProps> = (props) => {
         isLoading: questionsIsLoading,
         data: questions,
         error: getQuestionsError
-    } = useQuery(`getQuestions-${competition.code}`, () => getQuestions(competition, league), {
+    } = useQuery(`getQuestions-${competition.code}`, () => getQuestions(competition, league, user?.token), {
         onSuccess: (returnedQuestions: Question[]) => {
             returnedQuestions.filter(question => {
                 return (question.answers.filter(answer => answer.selected).length === 1);

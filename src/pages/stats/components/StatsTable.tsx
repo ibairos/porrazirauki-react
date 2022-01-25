@@ -11,6 +11,7 @@ import Pagination from "@awsui/components-react/pagination";
 import StarIcon from "components/StarIcon";
 import { Box } from "@awsui/components-react";
 import CompetitionsHeader from "components/CompetitionsHeader";
+import {useAuth} from "../../../hooks/useAuth";
 
 
 interface StatsTableProps {
@@ -69,13 +70,13 @@ const StatsTable: React.FC<StatsTableProps> = (props) => {
 
     const competition = props.competition;
 
+    const [{user}] = useAuth();
+
     const {
         isLoading: statsIsLoading,
         data: stats,
         error: getStatsError
-    } = useQuery(`getStats-${competition.code}`, () =>
-        getStats(competition)
-    );
+    } = useQuery(`getStats-${competition.code}`, () => getStats(competition, user?.token));
 
     const {
         preferences,

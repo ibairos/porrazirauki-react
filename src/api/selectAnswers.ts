@@ -4,8 +4,8 @@ import {fetchApiClient} from "common/fetchApiClient";
 import UserAnswer from "model/UserAnswer";
 
 
-const selectAnswers = async (competition: Competition, selectedAnswers: UserAnswer[]): Promise<void> => {
-    const apiClient = fetchApiClient();
+const selectAnswers = async (competition: Competition, selectedAnswers: UserAnswer[], token: string | undefined): Promise<void> => {
+    const apiClient = fetchApiClient(token);
 
     await apiClient.post(`${API_URL}/answers/${competition.code}`, {
         answers: selectedAnswers
