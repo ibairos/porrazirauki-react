@@ -23,6 +23,7 @@ import EditCompetitionPage from "pages/admin/pages/edit_competition/EditCompetit
 import AddQuestionPage from "pages/admin/pages/add_question/AddQuestionPage";
 import SelectAnswersPage from "pages/admin/pages/select_answers/SelectAnswersPage";
 import LeaguesPage from "pages/leagues/LeaguesPage";
+import LeagueRoute from "components/LeagueRoute";
 
 
 const App: React.FC = () => {
@@ -34,11 +35,11 @@ const App: React.FC = () => {
                         <Route path={"/"} element={<HomePage />} />
                         <Route path={"/about"} element={<AboutPage />} />
                         <Route path={"/auth"} element={<AuthPage />} />
-                        <Route path={"/signout"} element={<ProtectedRoute><SignOutPage /></ProtectedRoute>} />
-                        <Route path={"/standings"} element={<ProtectedRoute><StandingsPage /></ProtectedRoute>} />
+                        <Route path={"/signout"} element={<SignOutPage />} />
+                        <Route path={"/standings"} element={<ProtectedRoute><LeagueRoute><StandingsPage /></LeagueRoute></ProtectedRoute>} />
                         <Route path={"/stats"} element={<ProtectedRoute><StatsPage /></ProtectedRoute>} />
-                        <Route path={"/lineups"} element={<ProtectedRoute><LineupsPage /></ProtectedRoute>} />
-                        <Route path={"/questions"} element={<ProtectedRoute><QuestionsPage /></ProtectedRoute>} />
+                        <Route path={"/lineups"} element={<ProtectedRoute><LeagueRoute><LineupsPage /></LeagueRoute></ProtectedRoute>} />
+                        <Route path={"/questions"} element={<ProtectedRoute><LeagueRoute><QuestionsPage /></LeagueRoute></ProtectedRoute>} />
                         <Route path={"/leagues"} element={<ProtectedRoute><LeaguesPage /></ProtectedRoute>} />
                         <Route path={"/admin"} element={<AdminRoute><AdminPage /></AdminRoute>} />
                         <Route path={"/admin/add_riders"} element={<AdminRoute><AddRidersPage /></AdminRoute>} />
