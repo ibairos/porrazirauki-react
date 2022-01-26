@@ -76,7 +76,7 @@ const StatsTable: React.FC<StatsTableProps> = (props) => {
         isLoading: statsIsLoading,
         data: stats,
         error: getStatsError
-    } = useQuery(`getStats-${competition.code}`, () => getStats(competition, user?.token));
+    } = useQuery<StatsItem[], Error>(`getStats-${competition.code}`, () => getStats(competition, user?.token));
 
     const {
         preferences,

@@ -59,7 +59,7 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
         isLoading: ridersIsLoading,
         data: riders,
         error: getRidersError
-    } = useQuery(`getRiders-${competition.code}`, () => getRiders(competition, league, user?.token), {
+    } = useQuery<Rider[], Error>(`getRiders-${competition.code}`, () => getRiders(competition, league, user?.token), {
         onSuccess: (returnedRiders: Rider[]) => {
             selectRiders(returnedRiders.filter(rider => rider.selected));
         }

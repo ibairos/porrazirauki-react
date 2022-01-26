@@ -6,11 +6,10 @@ import {fetchApiClient} from "common/fetchApiClient";
 const getLeagues = async (token: string | undefined): Promise<League[]> => {
     const apiClient = fetchApiClient(token);
 
-    return apiClient.get(`${API_URL}/leagues`)
+    return await apiClient.get<League[]>(`${API_URL}/leagues`)
         .then(response => {
             return response.data;
-        })
-        .catch((error: Error) => {
+        }).catch((error: Error) => {
             console.log("Error when fetching leagues", error);
             throw error;
         });

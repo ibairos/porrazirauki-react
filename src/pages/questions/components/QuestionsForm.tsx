@@ -1,6 +1,6 @@
-import React, { ReactNode, useState } from "react";
+import React, {ReactNode, useState} from "react";
 import Competition from "model/Competition";
-import { useQuery } from "react-query";
+import {useQuery} from "react-query";
 import getQuestions from "api/getQuestions";
 import Form from "@awsui/components-react/form";
 import SpaceBetween from "@awsui/components-react/space-between";
@@ -9,10 +9,10 @@ import FormField from "@awsui/components-react/form-field";
 import RadioGroup from "@awsui/components-react/radio-group";
 import Question from "model/Question";
 import Spinner from "@awsui/components-react/spinner";
-import { Flashbar, FlashbarProps, Header } from "@awsui/components-react";
+import {Flashbar, FlashbarProps, Header} from "@awsui/components-react";
 import SubmitAnswersButton from "pages/questions/components/SubmitAnswersButton";
-import { useAuth } from "hooks/useAuth";
-import { Navigate } from "react-router-dom";
+import {useAuth} from "hooks/useAuth";
+import {Navigate} from "react-router-dom";
 
 
 interface QuestionsFormProps {
@@ -23,10 +23,10 @@ const QuestionsForm: React.FC<QuestionsFormProps> = (props) => {
 
     const competition = props.competition;
 
-    const [{ league, user }] = useAuth();
+    const [{league, user}] = useAuth();
 
     if (!league) {
-        return (<Navigate to={"/"} />);
+        return (<Navigate to={"/"}/>);
     }
 
     const [answers, setAnswers] = useState<Map<number, number>>(new Map());
@@ -37,7 +37,7 @@ const QuestionsForm: React.FC<QuestionsFormProps> = (props) => {
         isLoading: questionsIsLoading,
         data: questions,
         error: getQuestionsError
-    } = useQuery(`getQuestions-${competition.code}`, () => getQuestions(competition, league, user?.token), {
+    } = useQuery<Question[], Error>(`getQuestions-${competition.code}`, () => getQuestions(competition, league, user?.token), {
         onSuccess: (returnedQuestions: Question[]) => {
             returnedQuestions.filter(question => {
                 return (question.answers.filter(answer => answer.selected).length === 1);
@@ -59,7 +59,7 @@ const QuestionsForm: React.FC<QuestionsFormProps> = (props) => {
         return questions.map(question => (
             <FormField key={question.questionId} label={<Header variant="h2">{question.text}</Header>}>
                 <RadioGroup
-                    onChange={({ detail }) => changeAnswers(question.questionId, parseInt(detail.value))}
+                    onChange={({detail}) => changeAnswers(question.questionId, parseInt(detail.value))}
                     value={`${answers.get(question.questionId)}`}
                     items={question.answers.map(answer => ({
                         label: answer.text,
@@ -96,7 +96,7 @@ const QuestionsForm: React.FC<QuestionsFormProps> = (props) => {
 
     if (questionsIsLoading || !questions) {
         return (
-            <Spinner />
+            <Spinner/>
         );
     }
 

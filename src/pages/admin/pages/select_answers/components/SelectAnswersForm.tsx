@@ -40,7 +40,7 @@ const SelectAnswersForm: React.FC<SelectAnswersFormProps> = (props) => {
         isLoading: questionsIsLoading,
         data: questions,
         error: getQuestionsError
-    } = useQuery(`getQuestions-${competition.code}`, () => getQuestions(competition, league, user?.token), {
+    } = useQuery<Question[], Error>(`getQuestions-${competition.code}`, () => getQuestions(competition, league, user?.token), {
         onSuccess: (returnedQuestions: Question[]) => {
             returnedQuestions.filter(question => {
                 return question.state === QuestionState.ANSWERED && question.answerId !== undefined;

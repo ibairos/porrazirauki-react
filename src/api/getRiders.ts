@@ -8,7 +8,7 @@ import {API_URL} from "common/const";
 const getRiders = async (competition: Competition, league: League, token: string | undefined): Promise<Rider[]> => {
     const apiClient = fetchApiClient(token);
 
-    return apiClient.get(`${API_URL}/riders/${competition.code}/${league.leagueId}`)
+    return await apiClient.get<Rider[]>(`${API_URL}/riders/${competition.code}/${league.leagueId}`)
         .then(response => {
             return response.data;
         }).catch((error: Error) => {

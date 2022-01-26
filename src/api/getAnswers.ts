@@ -9,7 +9,7 @@ const getAnswers = async (competition: Competition, league: League, token: strin
 
     const url = "${API_URL}/answers/${competition.code}/${league.id}";
 
-    return apiClient.get(url)
+    return await apiClient.get<AllAnswers>(url)
         .then(response => {
             return response.data;
         }).catch((error: Error) => {

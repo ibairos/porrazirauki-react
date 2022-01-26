@@ -9,7 +9,6 @@ import { AuthProvider } from "hooks/useAuth";
 import SignOutPage from "pages/signOut/SignOutPage";
 import StandingsPage from "pages/standings/StandingsPage";
 import { QueryClient, QueryClientProvider } from "react-query";
-import { isRetryable } from "api/errors/retries";
 import StatsPage from "pages/stats/StatsPage";
 import LineupsPage from "pages/lineups/LineupsPage";
 import ProtectedRoute from "components/ProtectedRoute";
@@ -62,11 +61,13 @@ export default App;
 const queryClient = new QueryClient({
     defaultOptions: {
         queries: {
+            refetchOnReconnect: false,
             refetchOnWindowFocus: false,
-            retry: (failureCount, error) => isRetryable(error as Error, failureCount)
+            staleTime: 2*60*1000,
+            retry: false
         },
         mutations: {
-            retry: (failureCount, error) => isRetryable(error as Error, failureCount)
+            retry: false
         }
     }
 });
