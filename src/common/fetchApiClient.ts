@@ -1,5 +1,5 @@
-import axios, { AxiosInstance, AxiosRequestConfig, Method } from "axios";
-import { API_URL } from "common/const";
+import axios, {AxiosInstance, AxiosRequestConfig, Method} from "axios";
+import {API_URL} from "common/const";
 
 
 export const fetchApiClient = (token?: string): AxiosInstance => {
@@ -9,6 +9,7 @@ export const fetchApiClient = (token?: string): AxiosInstance => {
         method: "get" as Method,
         headers: {
             "Content-Type": "application/json",
+            "Access-Control-Allow-Origin": "*",
         },
     };
 
