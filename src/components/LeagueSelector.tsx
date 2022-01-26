@@ -1,3 +1,4 @@
+import React from "react";
 import SegmentedControl from "@awsui/components-react/segmented-control";
 import { useAuth } from "hooks/useAuth";
 

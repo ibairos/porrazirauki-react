@@ -88,10 +88,10 @@ const AuthPage: React.FC = () => {
 
     const {
         mutate: getMembershipsMutation,
-        error: getMembershipsError
+        error: getMembershipsError,
+        isLoading: fetchingLeagues,
     } = useMutation<League[], Error>(() => getMemberships(user?.token), {
         onSuccess: (leagues: League[]) => {
-            console.log(leagues);
             dispatch({
                 user: {
                     ...user,
@@ -111,6 +111,9 @@ const AuthPage: React.FC = () => {
     });
 
     const getBody = (): ReactNode => {
+        if (fetchingLeagues) {
+            return (<Spinner size={"large"}/>);
+        }
         if (getMembershipsError) {
             return (
                 <Flashbar
@@ -128,9 +131,6 @@ const AuthPage: React.FC = () => {
                 return (<Navigate to={"/leagues"}/>);
             } else {
                 getMembershipsMutation();
-                return (
-                    <Spinner size={"large"} />
-                );
             }
         }
     }
