@@ -8,6 +8,7 @@ import { Flashbar, Spinner } from "@awsui/components-react";
 import StageSelect from "components/StageSelect";
 import { Navigate } from "react-router-dom";
 import { useAuth } from "hooks/useAuth";
+import AllLineupsItem from "../../../model/AllLineupsItem";
 
 
 interface AllLineupsComponentProps {
@@ -30,7 +31,7 @@ const AllLineupsComponent: React.FC<AllLineupsComponentProps> = (props) => {
         isLoading: lineupsIsLoading,
         data: lineups,
         error: getLineupsError
-    } = useQuery(`getLineups-${competition.code}-${stage}`, () =>
+    } = useQuery<AllLineupsItem[], Error>(`getLineups-${competition.code}-${stage}`, () =>
         getLineups(competition, stage, league, user?.token)
     );
 

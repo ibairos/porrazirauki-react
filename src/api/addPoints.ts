@@ -6,7 +6,7 @@ import {fetchApiClient} from "common/fetchApiClient";
 const addPoints = async (competition: Competition, stage: number, token: string | undefined): Promise<void> => {
     const apiClient = fetchApiClient(token);
 
-    apiClient.put(`${API_URL}/points/${competition.code}/${stage}`)
+    await apiClient.put(`${API_URL}/points/${competition.code}/${stage}`)
         .catch((error: Error) => {
             console.log(`Error adding points for Competition(${competition.code}) and Stage(${stage})`, error);
             throw error;

@@ -6,7 +6,7 @@ import {API_URL} from "common/const";
 const getMemberships = async (token: string | undefined): Promise<League[]> => {
     const apiClient = fetchApiClient(token);
 
-    return apiClient.get(`${API_URL}/memberships`)
+    return await apiClient.get<League[]>(`${API_URL}/memberships`)
         .then(response => {
             return response.data;
         }).catch((error: Error) => {

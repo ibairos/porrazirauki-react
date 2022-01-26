@@ -1,7 +1,7 @@
 import React, {SetStateAction, Dispatch} from "react";
 import Rider from "model/Rider";
 import Button from "@awsui/components-react/button";
-import {useQuery} from "react-query";
+import {useMutation} from "react-query";
 import saveLineups from "api/saveLineups";
 import Competition from "model/Competition";
 import {IconProps} from "@awsui/components-react";
@@ -29,9 +29,8 @@ const SubmitLineupsButton: React.FC<SubmitLineupsButtonProps> = (props) => {
 
     const {
         isLoading: saveLineupsIsLoading,
-        refetch: callSaveLineups
-    } = useQuery(`saveLineups-${selectedRiders.map(rider => rider.riderId)}`, () => saveLineups(competition, league, selectedRiders, user?.token), {
-        enabled: false,
+        mutate: callSaveLineups
+    } = useMutation(() => saveLineups(competition, league, selectedRiders, user?.token), {
         onSuccess: () => {
             props.setButtonIconName("status-positive");
         },

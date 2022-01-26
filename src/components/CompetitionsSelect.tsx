@@ -58,7 +58,7 @@ const CompetitionsSelect: React.FC<CompetitionsSelectProps> = (props) => {
         isLoading: competitionsIsLoading,
         data: competitions,
         error: getCompetitionsError
-    } = useQuery("getCompetitions", () => getCompetitions(user?.token), {
+    } = useQuery<Competition[], Error>("getCompetitions", () => getCompetitions(user?.token), {
         onSuccess: (comps) => {
             const initialSelectedComp = comps?.filter(competition => (
                 !props.disabledStates.includes(competition.state || CompetitionState.FINISHED)

@@ -7,6 +7,7 @@ import { Flashbar, Spinner } from "@awsui/components-react";
 import getAnswers from "api/getAnswers";
 import { useAuth } from "hooks/useAuth";
 import { Navigate } from "react-router-dom";
+import AllAnswers from "../../../model/AllAnswers";
 
 
 interface AllAnswersComponentProps {
@@ -27,7 +28,7 @@ const AllAnswersComponent: React.FC<AllAnswersComponentProps> = (props) => {
         isLoading: answersIsLoading,
         data: answers,
         error: getAnswersError
-    } = useQuery(`getAnswers-${competition.code}`, () => getAnswers(competition, league, user?.token));
+    } = useQuery<AllAnswers, Error>(`getAnswers-${competition.code}`, () => getAnswers(competition, league, user?.token));
 
     if (answersIsLoading) {
         return (

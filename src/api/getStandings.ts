@@ -8,7 +8,7 @@ import {API_URL} from "common/const";
 const getStandings = async (competition: Competition, league: League, token: string | undefined): Promise<StandingsItem[]> => {
     const apiClient = fetchApiClient(token);
 
-    return apiClient.get(`${API_URL}/standings/${competition.code}/${league.leagueId}`)
+    return await apiClient.get<StandingsItem[]>(`${API_URL}/standings/${competition.code}/${league.leagueId}`)
         .then(response => {
             return response.data;
         }).catch((error: Error) => {

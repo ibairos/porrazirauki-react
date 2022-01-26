@@ -7,7 +7,7 @@ import {fetchApiClient} from "common/fetchApiClient";
 const getStats = async (competition: Competition, token: string | undefined): Promise<StatsItem[]> => {
     const apiClient = fetchApiClient(token);
 
-    return apiClient.get(`${API_URL}/stats/${competition.code}`)
+    return await apiClient.get<StatsItem[]>(`${API_URL}/stats/${competition.code}`)
         .then(response => {
             return response.data;
         }).catch((error: Error) => {

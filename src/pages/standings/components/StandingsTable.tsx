@@ -58,7 +58,7 @@ const StandingsTable: React.FC<StandingsTableProps> = (props) => {
         isLoading: standingsIsLoading,
         data: standings,
         error: getStandingsError
-    } = useQuery(`getStandings-${competition.code}`, () =>
+    } = useQuery<StandingsItem[], Error>(`getStandings-${competition.code}`, () =>
         getStandings(competition, league, user?.token)
     );
 

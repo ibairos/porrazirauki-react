@@ -1,4 +1,4 @@
-import React, {useState} from "react";
+import React, {ReactNode, useState} from "react";
 import SpaceBetween from "@awsui/components-react/space-between";
 import NavigationBar from "components/NavigationBar";
 import StyledFirebaseAuth from "react-firebaseui/StyledFirebaseAuth";
@@ -89,8 +89,9 @@ const AuthPage: React.FC = () => {
     const {
         mutate: getMembershipsMutation,
         error: getMembershipsError
-    } = useMutation(() => getMemberships(user?.token), {
+    } = useMutation<League[], Error>(() => getMemberships(user?.token), {
         onSuccess: (leagues: League[]) => {
+            console.log(leagues);
             dispatch({
                 user: {
                     ...user,
@@ -99,32 +100,39 @@ const AuthPage: React.FC = () => {
                 isSignedIn: true,
                 isAdmin: user?.email === "ibai.ros@hotmail.com"
             });
+        },
+        onError: () => {
+            setSubmitMessage({
+                header: "Error al cargar las ligas a las que perteneces",
+                type: "error",
+                content: "Prueba a recargar la página."
+            });
         }
     });
 
-    if (isSignedIn && !league) {
-        if (user?.leagues == []) {
-            return (<Navigate to={"/leagues"}/>);
-        } else {
-            getMembershipsMutation();
+    const getBody = (): ReactNode => {
+        if (getMembershipsError) {
             return (
-                <Spinner/>
+                <Flashbar
+                    items={[{
+                        ...submitMessage,
+                        dismissible: true,
+                        dismissLabel: "Cerrar mensaje",
+                        onDismiss: () => setSubmitMessage(undefined)
+                    }]}
+                />
             );
         }
-    }
-
-    if (getMembershipsError) {
-        console.log("Error when fetching memberships", getMembershipsError);
-        return (
-            <Flashbar
-                items={[{
-                    ...submitMessage,
-                    dismissible: true,
-                    dismissLabel: "Cerrar mensaje",
-                    onDismiss: () => setSubmitMessage(undefined)
-                }]}
-            />
-        );
+        if (isSignedIn && !league) {
+            if (user?.leagues == []) {
+                return (<Navigate to={"/leagues"}/>);
+            } else {
+                getMembershipsMutation();
+                return (
+                    <Spinner size={"large"} />
+                );
+            }
+        }
     }
 
     return (isSignedIn && league) ? (
@@ -132,7 +140,8 @@ const AuthPage: React.FC = () => {
     ) : (
         <SpaceBetween size="l">
             <NavigationBar/>
-            <StyledFirebaseAuth uiConfig={uiConfig()} firebaseAuth={firebase.auth()}/>
+            {getBody()}
+            {!isSignedIn && (<StyledFirebaseAuth uiConfig={uiConfig()} firebaseAuth={firebase.auth()}/>)}
         </SpaceBetween>
     );
 };

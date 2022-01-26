@@ -10,7 +10,7 @@ const getLineups = async (competition: Competition, stage: number, league: Leagu
 
     const url = `${API_URL}/lineups/${competition.code}/${league.leagueId}`.concat(stage != -1 ? `/${stage}` : "");
 
-    return apiClient.get(url)
+    return await apiClient.get<AllLineupsItem[]>(url)
         .then(response => {
             return response.data;
         }).catch((error: Error) => {

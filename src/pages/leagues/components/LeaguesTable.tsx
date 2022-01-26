@@ -47,7 +47,7 @@ const LeaguesTable: React.FC = () => {
         isLoading: leaguesIsLoading,
         data: leagues,
         error: getLeaguesError
-    } = useQuery(`getLeagues`, () => getLeagues(user?.token));
+    } = useQuery<League[], Error>(`getLeagues`, () => getLeagues(user?.token));
 
     const {
         preferences,
