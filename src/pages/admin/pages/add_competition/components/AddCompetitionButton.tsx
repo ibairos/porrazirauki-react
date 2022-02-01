@@ -5,7 +5,7 @@ import Competition from "model/Competition";
 import { FlashbarProps } from "@awsui/components-react/flashbar/interfaces";
 import addCompetition from "api/addCompetition";
 import Box from "@awsui/components-react/box";
-import {useAuth} from "../../../../../hooks/useAuth";
+import {useAuth} from "hooks/useAuth";
 
 
 interface AddCompetitionButtonProps {

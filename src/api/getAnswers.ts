@@ -2,14 +2,13 @@ import AllAnswers from "model/AllAnswers";
 import Competition from "model/Competition";
 import League from "model/League";
 import {fetchApiClient} from "common/fetchApiClient";
+import {API_URL} from "common/const";
 
 
 const getAnswers = async (competition: Competition, league: League, token: string | undefined): Promise<AllAnswers> => {
     const apiClient = fetchApiClient(token);
 
-    const url = "${API_URL}/answers/${competition.code}/${league.id}";
-
-    return await apiClient.get<AllAnswers>(url)
+    return await apiClient.get<AllAnswers>(`${API_URL}/answers/${competition.code}/${league.leagueId}`)
         .then(response => {
             return response.data;
         }).catch((error: Error) => {

@@ -7,7 +7,7 @@ import {FlashbarProps} from "@awsui/components-react/flashbar/interfaces";
 import {useAuth} from "hooks/useAuth";
 import {Navigate} from "react-router-dom";
 import UserAnswer from "model/UserAnswer";
-import parseUserAnswers from "../../admin/util/parseUserAnswers";
+import parseUserAnswers from "pages/admin/util/parseUserAnswers";
 
 
 interface SubmitAnswersButtonProps {

@@ -6,7 +6,7 @@ import { FlashbarProps } from "@awsui/components-react/flashbar/interfaces";
 import addQuestion from "api/addQuestion";
 import Box from "@awsui/components-react/box";
 import NewQuestion from "model/admin/NewQuestion";
-import {useAuth} from "../../../../../hooks/useAuth";
+import {useAuth} from "hooks/useAuth";
 
 
 interface AddQuestionButtonProps {

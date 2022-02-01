@@ -8,7 +8,7 @@ import Spinner from "@awsui/components-react/spinner";
 import { OptionDefinition } from "@awsui/components-react/internal/components/option/interfaces";
 import { OptionGroup } from "@awsui/components-react/internal/components/option/interfaces";
 import { CompetitionState } from "model/CompetitionState";
-import {useAuth} from "../hooks/useAuth";
+import {useAuth} from "hooks/useAuth";
 
 
 interface CompetitionsSelectProps {
