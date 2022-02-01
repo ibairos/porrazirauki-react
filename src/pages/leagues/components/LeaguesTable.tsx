@@ -10,7 +10,7 @@ import CollectionPreferences from "@awsui/components-react/collection-preference
 import League from "model/League";
 import JoinLeagueButton from "pages/leagues/components/JoinLeagueButton";
 import Flashbar, { FlashbarProps } from "@awsui/components-react/flashbar";
-import {useAuth} from "../../../hooks/useAuth";
+import {useAuth} from "hooks/useAuth";
 
 
 const columnDefinitions = (setSubmitMessage: Dispatch<SetStateAction<FlashbarProps.MessageDefinition | undefined>>): TableProps.ColumnDefinition<League>[] => [

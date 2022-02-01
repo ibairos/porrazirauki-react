@@ -11,7 +11,7 @@ import Pagination from "@awsui/components-react/pagination";
 import StarIcon from "components/StarIcon";
 import { Box } from "@awsui/components-react";
 import CompetitionsHeader from "components/CompetitionsHeader";
-import {useAuth} from "../../../hooks/useAuth";
+import {useAuth} from "hooks/useAuth";
 
 
 interface StatsTableProps {

@@ -7,7 +7,7 @@ import { Flashbar, Spinner } from "@awsui/components-react";
 import getAnswers from "api/getAnswers";
 import { useAuth } from "hooks/useAuth";
 import { Navigate } from "react-router-dom";
-import AllAnswers from "../../../model/AllAnswers";
+import AllAnswers from "model/AllAnswers";
 
 
 interface AllAnswersComponentProps {

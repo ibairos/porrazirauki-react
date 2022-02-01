@@ -5,7 +5,7 @@ import Competition from "model/Competition";
 import { FlashbarProps } from "@awsui/components-react/flashbar/interfaces";
 import recalculatePoints from "api/recalculatePoints";
 import Box from "@awsui/components-react/box";
-import {useAuth} from "../../../../../hooks/useAuth";
+import {useAuth} from "hooks/useAuth";
 
 
 interface RecalculatePointsButtonProps {

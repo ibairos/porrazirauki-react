@@ -6,7 +6,7 @@ import saveLineups from "api/saveLineups";
 import Competition from "model/Competition";
 import {IconProps} from "@awsui/components-react";
 import League from "model/League";
-import {useAuth} from "../../../hooks/useAuth";
+import {useAuth} from "hooks/useAuth";
 
 
 interface SubmitLineupsButtonProps {

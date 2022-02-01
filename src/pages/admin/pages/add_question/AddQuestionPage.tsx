@@ -14,7 +14,7 @@ import AddQuestionButton from "pages/admin/pages/add_question/components/AddQues
 import CompetitionsSelect from "components/CompetitionsSelect";
 import {CompetitionState} from "model/CompetitionState";
 import NewQuestion from "model/admin/NewQuestion";
-import {QuestionState} from "../../../../model/QuestionState";
+import {QuestionState} from "model/QuestionState";
 
 
 const AddQuestionPage: React.FC = () => {

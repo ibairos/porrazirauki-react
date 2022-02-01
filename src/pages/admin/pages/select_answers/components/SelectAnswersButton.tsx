@@ -6,7 +6,7 @@ import Competition from "model/Competition";
 import {FlashbarProps} from "@awsui/components-react/flashbar/interfaces";
 import UserAnswer from "model/UserAnswer";
 import parseUserAnswers from "pages/admin/util/parseUserAnswers";
-import {useAuth} from "../../../../../hooks/useAuth";
+import {useAuth} from "hooks/useAuth";
 
 
 interface SelectAnswersButtonProps {

@@ -7,7 +7,7 @@ import addRiders from "api/addRiders";
 import Box from "@awsui/components-react/box";
 import parseRiders from "pages/admin/util/parseRiders";
 import Rider from "model/Rider";
-import {useAuth} from "../../../../../hooks/useAuth";
+import {useAuth} from "hooks/useAuth";
 
 
 interface AddRidersButtonProps {

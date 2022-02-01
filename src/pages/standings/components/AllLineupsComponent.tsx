@@ -8,7 +8,7 @@ import { Flashbar, Spinner } from "@awsui/components-react";
 import StageSelect from "components/StageSelect";
 import { Navigate } from "react-router-dom";
 import { useAuth } from "hooks/useAuth";
-import AllLineupsItem from "../../../model/AllLineupsItem";
+import AllLineupsItem from "model/AllLineupsItem";
 
 
 interface AllLineupsComponentProps {
