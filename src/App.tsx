@@ -10,7 +10,7 @@ import SignOutPage from "pages/signOut/SignOutPage";
 import StandingsPage from "pages/standings/StandingsPage";
 import { QueryClient, QueryClientProvider } from "react-query";
 import StatsPage from "pages/stats/StatsPage";
-import LineupsPage from "pages/lineups/LineupsPage";
+import LineupPage from "pages/lineup/LineupPage";
 import ProtectedRoute from "components/ProtectedRoute";
 import QuestionsPage from "pages/questions/QuestionsPage";
 import AdminRoute from "components/AdminRoute";
@@ -38,7 +38,7 @@ const App: React.FC = () => {
                         <Route path={"/signout"} element={<SignOutPage />} />
                         <Route path={"/standings"} element={<ProtectedRoute><LeagueRoute><StandingsPage /></LeagueRoute></ProtectedRoute>} />
                         <Route path={"/stats"} element={<ProtectedRoute><StatsPage /></ProtectedRoute>} />
-                        <Route path={"/lineups"} element={<ProtectedRoute><LeagueRoute><LineupsPage /></LeagueRoute></ProtectedRoute>} />
+                        <Route path={"/lineup"} element={<ProtectedRoute><LeagueRoute><LineupPage /></LeagueRoute></ProtectedRoute>} />
                         <Route path={"/questions"} element={<ProtectedRoute><LeagueRoute><QuestionsPage /></LeagueRoute></ProtectedRoute>} />
                         <Route path={"/leagues"} element={<ProtectedRoute><LeaguesPage /></ProtectedRoute>} />
                         <Route path={"/admin"} element={<AdminRoute><AdminPage /></AdminRoute>} />

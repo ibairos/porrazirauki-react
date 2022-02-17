@@ -13,6 +13,7 @@ import {useMutation} from "react-query";
 import League from "model/League";
 import Flashbar, {FlashbarProps} from "@awsui/components-react/flashbar";
 import Spinner from "@awsui/components-react/spinner";
+import RetryableError from "api/errors/RetryableError";
 
 
 // Fetch the firebase object
@@ -107,6 +108,9 @@ const AuthPage: React.FC = () => {
                 type: "error",
                 content: "Prueba a recargar la página."
             });
+        },
+        retry: (failureCount: number, error: Error) => {
+            return error instanceof RetryableError && failureCount < 5;
         }
     });
 

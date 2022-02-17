@@ -78,7 +78,7 @@ const AddCompetitionPage: React.FC = () => {
                                             ...competition,
                                             year: parseInt(detail.value)
                                         })}
-                                        value={`${competition?.year}`}
+                                        value={competition?.year?.toString() || ""}
                                     />
                                 </FormField>
                                 <FormField key={"code"} label={<Header variant="h2">Code</Header>}>
@@ -108,7 +108,7 @@ const AddCompetitionPage: React.FC = () => {
                                             ...competition,
                                             numberOfStages: parseInt(detail.value)
                                         })}
-                                        value={`${competition?.numberOfStages}`}
+                                        value={competition?.numberOfStages?.toString() || ""}
                                     />
                                 </FormField>
                                 <FormField key={"shortName"} label={<Header variant="h2">Short name</Header>}>

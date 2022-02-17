@@ -8,6 +8,7 @@ import { CollectionPreferencesProps } from "@awsui/components-react/collection-p
 interface UseTableOptions {
     emptyStateSubtitle: Error;
     emptyStateTitle: string;
+    pageSize?: number;
 }
 
 /* eslint-disable  @typescript-eslint/no-explicit-any */
@@ -22,7 +23,7 @@ const useTable = (allItems: Array<any>, options: UseTableOptions): any => {
         ]
     };
 
-    const { emptyStateTitle, emptyStateSubtitle } = options;
+    const { emptyStateTitle, emptyStateSubtitle, pageSize } = options;
 
     const collectionPreferencesProps = {
         pageSizePreference,
@@ -32,7 +33,7 @@ const useTable = (allItems: Array<any>, options: UseTableOptions): any => {
     };
 
     const [preferences, setPreferences] = useState<CollectionPreferencesProps.Preferences<any>>({
-        pageSize: 10
+        pageSize: pageSize || 10
     });
     const {
         items,

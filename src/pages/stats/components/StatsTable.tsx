@@ -22,34 +22,31 @@ const columnDefinitions: TableProps.ColumnDefinition<StatsItem>[] = [
     {
         id: "name",
         header: "Nombre",
-        cell: (item: StatsItem) =>
-            <Box>
-                {item.ideal && <StarIcon />} {item.name}
-            </Box>,
+        cell: (item: StatsItem) => <Box>{item.ideal ? <StarIcon /> : null} {item.name}</Box>,
         sortingField: "name"
     },
     {
         id: "team",
         header: "Equipo",
-        cell: (item: StatsItem) => item.points || "-",
+        cell: (item: StatsItem) => item.team || "-",
         sortingField: "team"
     },
     {
         id: "points",
         header: "Puntos",
-        cell: (item: StatsItem) => item.points || "-",
+        cell: (item: StatsItem) => item.points || "0",
         sortingField: "points"
     },
     {
         id: "value",
         header: "Valor",
-        cell: (item: StatsItem) => item.value || "-",
+        cell: (item: StatsItem) => `${item.value} mls.` || "-",
         sortingField: "value"
     },
     {
         id: "efficiency",
         header: "Eficiencia",
-        cell: (item: StatsItem) => Math.round(item.efficiency * 100) / 100 || "-",
+        cell: (item: StatsItem) => Math.round(item.efficiency * 100) / 100 || "0",
         sortingField: "efficiency"
     },
     {
