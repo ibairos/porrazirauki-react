@@ -1,13 +1,13 @@
-import React, { useState } from "react";
+import React, {ReactNode, useState} from "react";
 import SpaceBetween from "@awsui/components-react/space-between";
 import AllLineupsTable from "pages/standings/components/AllLineupsTable";
 import Competition from "model/Competition";
-import { useQuery } from "react-query";
+import {useQuery} from "react-query";
 import getLineups from "api/getLineups";
-import { Flashbar, Spinner } from "@awsui/components-react";
+import {Flashbar, Spinner} from "@awsui/components-react";
 import StageSelect from "components/StageSelect";
-import { Navigate } from "react-router-dom";
-import { useAuth } from "hooks/useAuth";
+import {Navigate} from "react-router-dom";
+import {useAuth} from "hooks/useAuth";
 import AllLineupsItem from "model/AllLineupsItem";
 
 
@@ -19,10 +19,10 @@ const AllLineupsComponent: React.FC<AllLineupsComponentProps> = (props) => {
 
     const competition = props.competition;
 
-    const [{ league, user }] = useAuth();
+    const [{league, user}] = useAuth();
 
     if (!league) {
-        return (<Navigate to={"/"} />);
+        return (<Navigate to={"/"}/>);
     }
 
     const [stage, setStage] = useState(-1);
@@ -35,41 +35,41 @@ const AllLineupsComponent: React.FC<AllLineupsComponentProps> = (props) => {
         getLineups(competition, stage, league, user?.token)
     );
 
-    if (lineupsIsLoading) {
-        return (
-            <Spinner size="big" variant="normal" />
-        );
-    }
-
-    if (getLineupsError) {
-        return (
-            <Flashbar
-                items={[{
-                    header: "Error al cargar las alineaciones",
-                    type: "error",
-                    content: "Prueba a recargar la página.",
-                    dismissible: false,
-                }]}
-            />
-        );
-    }
-
-    const renderedLineupTables = lineups?.map(lineup => {
-        return (
-            <AllLineupsTable
-                key={lineup.username || ""}
-                username={lineup.username || ""}
-                riders={lineup.riders}
-                points={lineup.points}
-            />
-        );
-    });
+    const renderLineupTables = (): ReactNode => {
+        if (lineupsIsLoading) {
+            return (
+                <Spinner size="big" variant="normal"/>
+            );
+        }
+        if (getLineupsError) {
+            return (
+                <Flashbar
+                    items={[{
+                        header: "Error al cargar las alineaciones",
+                        type: "error",
+                        content: "Prueba a recargar la página.",
+                        dismissible: false,
+                    }]}
+                />
+            );
+        }
+        return lineups?.map(lineup => {
+            return (
+                <AllLineupsTable
+                    key={lineup.username || ""}
+                    username={lineup.username || ""}
+                    riders={lineup.riders}
+                    points={lineup.points}
+                />
+            );
+        })
+    };
 
     return (
         <SpaceBetween size={"l"}>
-            <StageSelect setStage={setStage} />
+            <StageSelect setStage={setStage}/>
             <SpaceBetween size="m" direction="horizontal">
-                {renderedLineupTables}
+                {renderLineupTables()}
             </SpaceBetween>
         </SpaceBetween>
 

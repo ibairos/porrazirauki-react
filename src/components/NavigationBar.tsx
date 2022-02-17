@@ -27,8 +27,8 @@ const signedInUtilities = (user: User, isAdmin: boolean, league: League | undefi
   },
   {
     type: "button",
-    text: "Alineaciones",
-    href: "/lineups",
+    text: "Alineación",
+    href: "/lineup",
     externalIconAriaLabel: "Lineups"
   },
   {

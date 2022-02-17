@@ -1,9 +1,12 @@
 import React from "react";
-import Table from "@awsui/components-react/table";
+import Table, {TableProps} from "@awsui/components-react/table";
 import Box from "@awsui/components-react/box";
 import Header from "@awsui/components-react/header";
 import Rider from "model/Rider";
 import StarIcon from "components/StarIcon";
+import useTable from "hooks/useTable";
+import Pagination from "@awsui/components-react/pagination";
+import CollectionPreferences from "@awsui/components-react/collection-preferences";
 
 
 interface AllLineupsTableProps {
@@ -12,48 +15,71 @@ interface AllLineupsTableProps {
     points: number;
 }
 
-const AllLineupsTable: React.FC<AllLineupsTableProps> = (props) => (
-    <Table
-        columnDefinitions={[
-            {
-                id: "position",
-                header: "Nombre",
-                cell: (rider: Rider) => <Box>
-                    {rider.ideal && <StarIcon />} {rider.name}
-                </Box>,
-                sortingField: "position"
-            },
-            {
-                id: "value",
-                header: "Valor",
-                cell: (rider: Rider) => `${rider.value} mls.` || "-",
-                sortingField: "value"
-            },
-            {
-                id: "points",
-                header: "Puntos",
-                cell: (rider: Rider) => rider.points || "-",
-                sortingField: "points"
+const columnDefinitions: TableProps.ColumnDefinition<Rider>[] = [
+    {
+        id: "name",
+        header: "Nombre",
+        cell: (rider: Rider) => <Box>{rider.ideal ? <StarIcon/> : null} {rider.name}</Box>,
+        sortingField: "name"
+    },
+    {
+        id: "value",
+        header: "Valor",
+        cell: (rider: Rider) => `${Math.round(rider.value * 10) / 10} mls.` || "-",
+        sortingField: "value"
+    },
+    {
+        id: "points",
+        header: "Puntos",
+        cell: (rider: Rider) => rider.points || "0",
+        sortingField: "points"
+    }
+];
+
+const AllLineupsTable: React.FC<AllLineupsTableProps> = (props) => {
+
+    const {
+        preferences,
+        setPreferences,
+        items,
+        collectionProps,
+        paginationProps,
+        collectionPreferencesProps
+    } = useTable(props.riders || [], {
+        emptyStateSubtitle: new Error(),
+        emptyStateTitle: "No hay ciclistas.",
+        pageSize: 12
+    });
+
+    return (
+        <Table
+            {...collectionProps}
+            loadingText="Cargando las estadísticas"
+            columnDefinitions={columnDefinitions}
+            items={items}
+            loading={false}
+            wrapLines={false}
+            pagination={
+                <Pagination
+                    {...paginationProps}
+                    ariaLabels={{
+                        nextPageLabel: "Siguiente página",
+                        previousPageLabel: "Página anterior",
+                        pageLabel: pageNumber => `Página ${pageNumber}`
+                    }}
+                />
             }
-        ]}
-        items={props.riders}
-        loadingText="Cargando ciclistas"
-        sortingDisabled
-        variant="full-page"
-        empty={
-            <Box textAlign="center" color="inherit">
-                <Box
-                    padding={{ bottom: "s" }}
-                    variant="p"
-                    color="inherit"
-                >
-                    No hay ciclistas.
-                </Box>
-            </Box>
-        }
-        header={<Header variant="h2">{props.username}</Header>}
-        footer={<Box variant="h4" textAlign="right" color="text-status-info">{props.points} puntos</Box>}
-    />
-);
+            preferences={
+                <CollectionPreferences
+                    {...collectionPreferencesProps}
+                    preferences={preferences}
+                    onConfirm={({detail}) => setPreferences(detail)}
+                />
+            }
+            header={<Header variant="h2">{props.username}</Header>}
+            footer={<Box variant="h4" textAlign="right" color="text-status-info">{props.points} puntos</Box>}
+        />
+    );
+};
 
 export default AllLineupsTable;

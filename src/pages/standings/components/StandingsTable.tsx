@@ -39,7 +39,7 @@ const columnDefinitions: TableProps.ColumnDefinition<StandingsItem>[] = [
     {
         id: "value",
         header: "Valor de la alineación",
-        cell: (item: StandingsItem) => `${item.value} mls.` || "-",
+        cell: (item: StandingsItem) => `${Math.round((item.value * 10) / 10)} mls.` || "-",
         sortingField: "value"
     }
 ];
