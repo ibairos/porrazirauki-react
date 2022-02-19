@@ -15,6 +15,7 @@ import { IconProps } from "@awsui/components-react/icon/interfaces";
 import CompetitionsHeader from "components/CompetitionsHeader";
 import { useAuth } from "hooks/useAuth";
 import { Navigate } from "react-router-dom";
+import FlagIcon from "components/FlagIcon";
 
 
 interface LineupsTableProps {
@@ -26,19 +27,25 @@ const columnDefinitions: TableProps.ColumnDefinition<Rider>[] = [
         id: "name",
         header: "Nombre",
         cell: (item: Rider) => item.name || "-",
-        sortingField: "position"
+        sortingField: "name"
     },
     {
         id: "team",
         header: "Equipo",
         cell: (item: Rider) => item.team || "-",
-        sortingField: "user"
+        sortingField: "team"
+    },
+    {
+        id: "country",
+        header: "Nacionalidad",
+        cell: (item: Rider) => item.country && <FlagIcon country={item.country}/>,
+        sortingField: "country"
     },
     {
         id: "value",
         header: "Valor",
         cell: (item: Rider) => item.value || "-",
-        sortingField: "points"
+        sortingField: "value"
     }
 ];
 
