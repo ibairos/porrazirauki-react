@@ -1,14 +1,14 @@
 import React from "react";
 import "App.css";
-import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
+import {BrowserRouter as Router, Route, Routes} from "react-router-dom";
 import HomePage from "pages/home/HomePage";
 import NotFoundPage from "pages/notFound/NotFoundPage";
 import AboutPage from "pages/about/AboutPage";
 import AuthPage from "pages/auth/AuthPage";
-import { AuthProvider } from "hooks/useAuth";
+import {AuthProvider} from "hooks/useAuth";
 import SignOutPage from "pages/signOut/SignOutPage";
 import StandingsPage from "pages/standings/StandingsPage";
-import { QueryClient, QueryClientProvider } from "react-query";
+import {QueryClient, QueryClientProvider} from "react-query";
 import StatsPage from "pages/stats/StatsPage";
 import LineupPage from "pages/lineup/LineupPage";
 import ProtectedRoute from "components/ProtectedRoute";
@@ -24,6 +24,7 @@ import AddQuestionPage from "pages/admin/pages/add_question/AddQuestionPage";
 import SelectAnswersPage from "pages/admin/pages/select_answers/SelectAnswersPage";
 import LeaguesPage from "pages/leagues/LeaguesPage";
 import LeagueRoute from "components/LeagueRoute";
+import AddRiderSynonymsPage from "pages/admin/pages/add_rider_synonyms/AddRiderSynonymsPage";
 
 
 const App: React.FC = () => {
@@ -48,8 +49,10 @@ const App: React.FC = () => {
                         <Route path={"/admin/add_competition"} element={<AdminRoute><AddCompetitionPage /></AdminRoute>} />
                         <Route path={"/admin/edit_competition"} element={<AdminRoute><EditCompetitionPage /></AdminRoute>} />
                         <Route path={"/admin/add_question"} element={<AdminRoute><AddQuestionPage /></AdminRoute>} />
-                        <Route path={"/admin/select_answers"} element={<AdminRoute><SelectAnswersPage /></AdminRoute>} />
-                        <Route path={"*"} element={<NotFoundPage />} />
+                        <Route path={"/admin/select_answers"} element={<AdminRoute><SelectAnswersPage/></AdminRoute>}/>
+                        <Route path={"/admin/add_rider_synonyms"}
+                               element={<AdminRoute><AddRiderSynonymsPage/></AdminRoute>}/>
+                        <Route path={"*"} element={<NotFoundPage/>}/>
                     </Routes>
                 </Router>
             </QueryClientProvider>
