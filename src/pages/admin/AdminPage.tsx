@@ -58,6 +58,15 @@ const AdminPage: React.FC = () => (
                     </Box>
                 </SpaceBetween>
             </Container>
+            <Container
+                header={<Header variant="h3">Synonyms</Header>}
+            >
+                <SpaceBetween size="m">
+                    <Box>
+                        <Link variant="primary" href="/admin/add_rider_synonyms">Add rider synonyms</Link>
+                    </Box>
+                </SpaceBetween>
+            </Container>
         </Container>
     </SpaceBetween>
 );
