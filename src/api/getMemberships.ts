@@ -13,7 +13,7 @@ const getMemberships = async (token: string | undefined): Promise<League[]> => {
             return response.data;
         }).catch((error: AxiosError) => {
             console.log("Error when fetching memberships", error);
-            if (error.response!.status === 403) {
+            if (!!error.response && error.response.status === 403) {
                 throw new RetryableError("Retryable error when fetching memberships");
             }
             throw error;
