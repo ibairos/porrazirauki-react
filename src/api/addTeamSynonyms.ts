@@ -7,7 +7,7 @@ import TeamSynonym from "model/TeamSynonym";
 const addTeamSynonyms = async (synonyms: TeamSynonym[], token: string | undefined): Promise<void> => {
     const apiClient = fetchApiClient(token);
 
-    await apiClient.put<TeamAndSynonyms[]>(`${API_URL}/rider_synonyms`, {
+    await apiClient.put<TeamAndSynonyms[]>(`${API_URL}/team_synonyms`, {
         synonyms: synonyms
     }).catch((error: Error) => {
         console.log(`Error setting rider synonyms`, synonyms, error);

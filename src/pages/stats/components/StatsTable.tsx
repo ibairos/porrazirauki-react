@@ -12,6 +12,8 @@ import StarIcon from "components/StarIcon";
 import { Box } from "@awsui/components-react";
 import CompetitionsHeader from "components/CompetitionsHeader";
 import {useAuth} from "hooks/useAuth";
+import Rider from "../../../model/Rider";
+import FlagIcon from "../../../components/FlagIcon";
 
 
 interface StatsTableProps {
@@ -30,6 +32,12 @@ const columnDefinitions: TableProps.ColumnDefinition<StatsItem>[] = [
         header: "Equipo",
         cell: (item: StatsItem) => item.team || "-",
         sortingField: "team"
+    },
+    {
+        id: "country",
+        header: "País",
+        cell: (item: Rider) => item.country && <FlagIcon country={item.country}/>,
+        sortingField: "country"
     },
     {
         id: "points",

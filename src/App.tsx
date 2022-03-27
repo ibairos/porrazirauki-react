@@ -8,7 +8,7 @@ import AuthPage from "pages/auth/AuthPage";
 import {AuthProvider} from "hooks/useAuth";
 import SignOutPage from "pages/signOut/SignOutPage";
 import StandingsPage from "pages/standings/StandingsPage";
-import {QueryClient, QueryClientProvider} from "react-query";
+import {QueryCache, QueryClient, QueryClientProvider} from "react-query";
 import StatsPage from "pages/stats/StatsPage";
 import LineupPage from "pages/lineup/LineupPage";
 import ProtectedRoute from "components/ProtectedRoute";
@@ -63,6 +63,15 @@ const App: React.FC = () => {
 
 export default App;
 
+const queryCache = new QueryCache({
+    onError: (error) => {
+        console.log(error)
+    },
+    onSuccess: (data) => {
+        console.log(data)
+    }
+})
+
 const queryClient = new QueryClient({
     defaultOptions: {
         queries: {
@@ -74,5 +83,6 @@ const queryClient = new QueryClient({
         mutations: {
             retry: false
         }
-    }
+    },
+    queryCache: queryCache
 });
