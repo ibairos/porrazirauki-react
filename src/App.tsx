@@ -25,6 +25,7 @@ import SelectAnswersPage from "pages/admin/pages/select_answers/SelectAnswersPag
 import LeaguesPage from "pages/leagues/LeaguesPage";
 import LeagueRoute from "components/LeagueRoute";
 import AddRiderSynonymsPage from "pages/admin/pages/add_rider_synonyms/AddRiderSynonymsPage";
+import AddTeamSynonymsPage from "pages/admin/pages/add_team_synonyms/AddTeamSynonymsPage";
 
 
 const App: React.FC = () => {
@@ -50,8 +51,8 @@ const App: React.FC = () => {
                         <Route path={"/admin/edit_competition"} element={<AdminRoute><EditCompetitionPage /></AdminRoute>} />
                         <Route path={"/admin/add_question"} element={<AdminRoute><AddQuestionPage /></AdminRoute>} />
                         <Route path={"/admin/select_answers"} element={<AdminRoute><SelectAnswersPage/></AdminRoute>}/>
-                        <Route path={"/admin/add_rider_synonyms"}
-                               element={<AdminRoute><AddRiderSynonymsPage/></AdminRoute>}/>
+                        <Route path={"/admin/add_rider_synonyms"} element={<AdminRoute><AddRiderSynonymsPage/></AdminRoute>}/>
+                        <Route path={"/admin/add_team_synonyms"} element={<AdminRoute><AddTeamSynonymsPage/></AdminRoute>}/>
                         <Route path={"*"} element={<NotFoundPage/>}/>
                     </Routes>
                 </Router>
