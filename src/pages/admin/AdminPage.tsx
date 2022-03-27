@@ -65,6 +65,9 @@ const AdminPage: React.FC = () => (
                     <Box>
                         <Link variant="primary" href="/admin/add_rider_synonyms">Add rider synonyms</Link>
                     </Box>
+                    <Box>
+                        <Link variant="primary" href="/admin/add_team_synonyms">Add team synonyms</Link>
+                    </Box>
                 </SpaceBetween>
             </Container>
         </Container>
