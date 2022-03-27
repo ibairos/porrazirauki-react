@@ -37,14 +37,14 @@ const columnDefinitions: TableProps.ColumnDefinition<Rider>[] = [
     },
     {
         id: "country",
-        header: "Nacionalidad",
+        header: "País",
         cell: (item: Rider) => item.country && <FlagIcon country={item.country}/>,
         sortingField: "country"
     },
     {
         id: "value",
         header: "Valor",
-        cell: (item: Rider) => item.value || "-",
+        cell: (item: Rider) => `${Math.round((item.value * 10) / 10)} mls.` || "-",
         sortingField: "value"
     }
 ];

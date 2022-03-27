@@ -1,4 +1,4 @@
-import RiderSynonym from "./RiderSynonym";
+import RiderSynonym from "model/RiderSynonym";
 
 class RiderAndSynonyms {
     riderName: string;

@@ -1,4 +1,4 @@
-import TeamSynonym from "./TeamSynonym";
+import TeamSynonym from "model/TeamSynonym";
 
 class TeamAndSynonyms {
     teamName: string;

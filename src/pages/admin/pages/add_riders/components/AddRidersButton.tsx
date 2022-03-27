@@ -1,13 +1,15 @@
-import React, { SetStateAction, Dispatch } from "react";
+import React, {Dispatch, SetStateAction} from "react";
 import Button from "@awsui/components-react/button";
-import { useMutation } from "react-query";
+import {useMutation} from "react-query";
 import Competition from "model/Competition";
-import { FlashbarProps } from "@awsui/components-react/flashbar/interfaces";
+import {FlashbarProps} from "@awsui/components-react/flashbar/interfaces";
 import addRiders from "api/addRiders";
 import Box from "@awsui/components-react/box";
 import parseRiders from "pages/admin/util/parseRiders";
 import Rider from "model/Rider";
 import {useAuth} from "hooks/useAuth";
+import MissingSynonymsError from "api/errors/MissingSynonymsError";
+import Link from "@awsui/components-react/link";
 
 
 interface AddRidersButtonProps {
@@ -30,25 +32,35 @@ const AddRidersButton: React.FC<AddRidersButtonProps> = (props) => {
         mutate: addRidersMutation,
         isLoading: addRidersIsLoading
     } = useMutation((riders: Rider[]) => addRiders(competition, riders, user?.token), {
-        onSuccess: () => {
-            props.setSubmitMessage({
-                header: "Riders added correctly",
-                type: "success",
-                content: "",
-            })
-        },
-        onError: () => {
-            props.setSubmitMessage({
-                header: "Error when adding riders",
-                type: "error",
-                content: "Try to refresh the page.",
-            })
-        },
-        onSettled: () => {
-            props.setButtonEnabled(false);
-            props.setRidersText("");
+            onSuccess: () => {
+                props.setSubmitMessage({
+                    header: "Riders added correctly",
+                    type: "success",
+                    content: "",
+                })
+            },
+            onError: (error: Error) => {
+                if (error instanceof MissingSynonymsError) {
+                    props.setSubmitMessage({
+                        header: "Missing synonyms",
+                        type: "error",
+                        content: <>Go to either the <Link variant="info" href="/admin/add_rider_synonyms">rider
+                            synonyms</Link> or <Link variant="info" href="/admin/add_team_synonyms">team
+                            synonyms</Link> page.</>,
+                    })
+                } else {
+                    props.setSubmitMessage({
+                        header: "Error when adding riders",
+                        type: "error",
+                        content: "Try to refresh the page.",
+                    })
+                }
+            },
+            onSettled: () => {
+                props.setButtonEnabled(false);
+                props.setRidersText("");
+            }
         }
-    }
     );
 
     const submitRiders = () => {
