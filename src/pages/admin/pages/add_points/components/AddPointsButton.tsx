@@ -12,6 +12,7 @@ interface AddPointsButtonProps {
     competition: Competition;
     stage: number;
     buttonEnabled: boolean;
+    isTTT: boolean;
     setButtonEnabled: Dispatch<SetStateAction<boolean>>;
     setSubmitMessage: Dispatch<SetStateAction<FlashbarProps.MessageDefinition | undefined>>;
 }
@@ -20,13 +21,14 @@ const AddPointsButton: React.FC<AddPointsButtonProps> = (props) => {
 
     const competition = props.competition;
     const stage = props.stage;
+    const isTTT = props.isTTT;
 
     const [{user}] = useAuth();
 
     const {
         mutate: addPointsMutation,
         isLoading: addPointsIsLoading
-    } = useMutation(() => addPoints(competition, stage, user?.token), {
+    } = useMutation(() => addPoints(competition, stage, isTTT, user?.token), {
         onSuccess: () => {
             props.setSubmitMessage({
                 header: "Points added correctly",

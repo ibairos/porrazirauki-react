@@ -11,6 +11,7 @@ import { FlashbarProps } from "@awsui/components-react/flashbar/interfaces";
 import Flashbar from "@awsui/components-react/flashbar";
 import StageSelect from "components/StageSelect";
 import AddPointsButton from "pages/admin/pages/add_points/components/AddPointsButton";
+import {Checkbox} from "@awsui/components-react";
 
 
 const AddRidersPage: React.FC = () => {
@@ -18,6 +19,7 @@ const AddRidersPage: React.FC = () => {
     const [selectedCompetition, setSelectedCompetition] = useState<Competition>();
     const [buttonEnabled, setButtonEnabled] = useState(true);
     const [stage, setStage] = useState(-1);
+    const [isTTT, setIsTTT] = useState(false);
     const [submitMessage, setSubmitMessage] = useState<FlashbarProps.MessageDefinition>();
 
     const getSubmitFlashbar = (): ReactNode => (
@@ -51,9 +53,16 @@ const AddRidersPage: React.FC = () => {
                             <SpaceBetween size={"m"}>
                                 {submitMessage && getSubmitFlashbar()}
                                 <StageSelect setStage={setStage} />
+                                <Checkbox
+                                    checked={isTTT}
+                                    onChange={({ detail }) => setIsTTT(detail.checked)}
+                                >
+                                    TTT
+                                </Checkbox>
                                 <AddPointsButton
                                     competition={selectedCompetition}
                                     stage={stage}
+                                    isTTT={isTTT}
                                     buttonEnabled={buttonEnabled}
                                     setButtonEnabled={setButtonEnabled}
                                     setSubmitMessage={setSubmitMessage}
