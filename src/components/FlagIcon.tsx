@@ -20,7 +20,22 @@ const FlagIcon: React.FC<FlagIconProps> = (props) => {
                 ) : (
                     <Icon
                         size={"normal"}
-                        svg={"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAA3NCSVQICAjb4U/gAAAACXBIWXMAAAG7AAABuwE67OPiAAAAGXRFWHRTb2Z0d2FyZQB3d3cuaW5rc2NhcGUub3Jnm+48GgAAASNQTFRF////ICAgHBwcGhoiGxsgGh0fGx0hGRwfGhwgGh0fGhwgGhwgGhwgGhwfGhwgGyAhGyEiGycjGygkHBwgHB4iHRwgHUErHhwgHkUtHkYtHkctHkcuHkguH1ExIGE2IiQoIm05Im06Im46Im86IxwhI30+JIdCJIlCJIpCJIpDJItDJY5EJZJFJxwhJygsNRwjNTc6PRwjPh0jPx0kQh0kQx0kTlBTcx0ofx0qgB0qgR0qhB4qhR4qhh4qix4rkZKTmR4snh4spKWnqaqrsh4uuR4vvb2+wB4wwx4wxB4wxh4wxx4w0dLS2h8y4B8z4R8z5B8z5h8z6B806R806h806uvr6x807B807R808fHx9PT1+Pj4+vr6+/v8/Pz8/v7+////JkxuqgAAAA50Uk5TAAgSRGhqhauwu8jR0vv4Xdg3AAACM0lEQVRYw+2WV0PbMBSFDZRZuIw0OMwyykrTFcIOLYVSZqB2nPZSd+j//4peWZEj7zTigYecp1jjO0e2oivD6Kqrp6K+gcGhDjQ40OdN7x2GjjXcaxg9IzA+vTgHkNv7HNIJwOnZ2SnASbhnLwcwtzg9DiM9Rj9MrJVKpdUpyO/bGJAF4DLmAljBdns/D1OrNGltAvqNUVgocRUpRPmyHcBlmeyL3qQFGDXGAObFEw9xYGcB7IOmPXnOA4wZtHjZsDUbDBEH4PazW9KQXgUBzisUSbStBEJEAZ79inCjJVfOPcBd/cj0mynE9lUS4Grbtycr86h+JwCI15VWzyTkD+04gH2Yh8mWT+Ua0QegEmJzRoYIArj9zKZijypAhGj2LzdDqADPftl34PYhANarpjqEQigAxZ7wZrWOUQDizY4/aomHuJeAe26/5LN3buSMEAAdHkIM3CgAfJAA+lHYkGCz6mASQIRojZUAldqyjwWgcxwIIQCK/bGDEUDNsn7wz2wJXdBmLay/JhUloMif1olXvrACqnkA0rtv+DEXd2I0l5AiAXj/k316EdO7y0i7WYCG6/6lcb/cqJgnN1END/DAOtbD4wAayRHbW0KK2nuJaWrrM9aCm+P/N5L2Vn7EP5Pu31nzQNE90jQPVd1jPa2w/Hn75ntGYUkvbexWPieVtoziyliotkeKa0Z5Z1+/YFp5z7xg/H75ykm7YDzXveI8071kaV/ztC+a+lfdrrp6CvoHki0v7Kk2HJAAAAAASUVORK5CYII="}
+                        svg={
+                            <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px"
+                                 width="16px" height="16px" viewBox="0 0 16 16" focusable="false">
+                                <image id="image0" width="16" height="16" x="0" y="0"
+                                       href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAABGdBTUEAALGPC/xhBQAAACBjSFJN
+                                       AAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAXVBMVEX////jVVXWaT3/TFT6
+                                       mJ7fYECmiyB5qwTDdjH+S1X/S1X4wMP5T1GwgyV0rgGUlxTqWkjfYkKJnw14qwO/eC79TFT7TlO1
+                                       gCh1rQGRmhLxxb/wx77V2q7p7t7///+kJPq7AAAAB3RSTlMACVBAYQjpiXZdpQAAAAFiS0dEAIgF
+                                       HUgAAAAJcEhZcwAAAG8AAABvAfGi3EMAAAAHdElNRQfmAx8UAiRWCeLZAAAAZklEQVQY04WOSRKA
+                                       IAwEo6JIAgKyuID//6aoxxzsQ5apymQAfun64UGIt/UjTHJWiEjUiprlBNos1n2Cs4vRgOjXEBNR
+                                       imH1iE3AvO3HeR77ltsC9FDqddXyjlxgJ8yUvWXBWPRfbhN/CY1DW8f/AAAAJXRFWHRkYXRlOmNy
+                                       ZWF0ZQAyMDIyLTAzLTMxVDIwOjAyOjM2KzAwOjAwdKzFhwAAACV0RVh0ZGF0ZTptb2RpZnkAMjAy
+                                       Mi0wMy0zMVQyMDowMjozNiswMDowMAXxfTsAAAAZdEVYdFNvZnR3YXJlAHd3dy5pbmtzY2FwZS5v
+                                       cmeb7jwaAAAAAElFTkSuQmCC"/>
+                            </svg>
+                        }
                         alt={props.country}
                     />
                 )}
