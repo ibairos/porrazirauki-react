@@ -20,6 +20,9 @@ const AdminPage: React.FC = () => (
                     <Box>
                         <Link variant="primary" href="/admin/add_riders">Add riders</Link>
                     </Box>
+                    <Box>
+                        <Link variant="primary" href="/admin/set_basqueness">Set rider basqueness</Link>
+                    </Box>
                 </SpaceBetween>
             </Container>
             <Container
