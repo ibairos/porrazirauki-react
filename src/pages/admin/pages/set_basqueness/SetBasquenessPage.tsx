@@ -15,7 +15,6 @@ import Button from "@awsui/components-react/button";
 import FormField from "@awsui/components-react/form-field";
 import Select from "@awsui/components-react/select";
 import EditedRider from "model/admin/EditedRider";
-import {COUNTRIES_MAP} from "common/const";
 import SetRidersCountryButton from "pages/admin/pages/set_basqueness/components/SetRidersCountryButton";
 
 
@@ -81,7 +80,7 @@ const SetBasquenessPage: React.FC = () => {
                             country: detail.selectedOption.value || ""
                         })))
                     )}
-                    options={[...COUNTRIES_MAP.keys()].map((countryName: string) => ({
+                    options={["France", "Spain", "Basque Country"].map((countryName: string) => ({
                         label: countryName,
                         value: countryName
                     }))}
