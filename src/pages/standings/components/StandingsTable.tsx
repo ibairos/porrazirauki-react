@@ -11,6 +11,7 @@ import TextFilter from "@awsui/components-react/text-filter";
 import CollectionPreferences from "@awsui/components-react/collection-preferences";
 import { Navigate } from "react-router-dom";
 import { useAuth } from "hooks/useAuth";
+import {formatNumber} from "common/formatNumber";
 
 
 interface StandingsTableProps {
@@ -39,7 +40,7 @@ const columnDefinitions: TableProps.ColumnDefinition<StandingsItem>[] = [
     {
         id: "value",
         header: "Valor de la alineación",
-        cell: (item: StandingsItem) => `${Math.round((item.value * 10) / 10)} mls.` || "-",
+        cell: (item: StandingsItem) => `${formatNumber(item.value, 1)} mls.`,
         sortingField: "value"
     }
 ];

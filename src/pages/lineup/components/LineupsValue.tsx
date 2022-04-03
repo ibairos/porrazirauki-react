@@ -1,6 +1,7 @@
 import React from "react";
 import Box from "@awsui/components-react/box";
 import Rider from "model/Rider";
+import {formatNumber} from "common/formatNumber";
 
 
 interface LineupsValueProps {
@@ -14,6 +15,7 @@ const LineupsValue: React.FC<LineupsValueProps> = (props) => {
             .map((item: { value: number; }) => item.value)
             .reduce((previousValue: number, currentValue: number) => previousValue + currentValue)
         : 0;
+    const moneyLeft: number = formatNumber(150 - ridersValue, 1);
 
     return (
         <Box
@@ -23,7 +25,7 @@ const LineupsValue: React.FC<LineupsValueProps> = (props) => {
             color={ridersValue > 150 ? "text-status-error" : "text-body-secondary"}
             fontWeight="bold"
         >
-            {ridersValue}/150 mls. (te quedan {Math.round((150 - ridersValue) * 10) / 10} mls.)
+            {`${formatNumber(ridersValue, 1)}/150 mls. (te ${moneyLeft > 0 ? "quedan" : "sobran"} ${Math.abs(moneyLeft)} mls.)`}
         </Box>
     );
 };

@@ -7,6 +7,7 @@ import StarIcon from "components/StarIcon";
 import useTable from "hooks/useTable";
 import Pagination from "@awsui/components-react/pagination";
 import CollectionPreferences from "@awsui/components-react/collection-preferences";
+import {formatNumber} from "common/formatNumber";
 
 
 interface AllLineupsTableProps {
@@ -25,7 +26,7 @@ const columnDefinitions: TableProps.ColumnDefinition<Rider>[] = [
     {
         id: "value",
         header: "Valor",
-        cell: (rider: Rider) => `${Math.round(rider.value * 10) / 10} mls.` || "-",
+        cell: (rider: Rider) => `${formatNumber(rider.value, 1)} mls.` || "-",
         sortingField: "value"
     },
     {

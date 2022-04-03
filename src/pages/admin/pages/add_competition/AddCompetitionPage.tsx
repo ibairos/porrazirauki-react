@@ -6,20 +6,20 @@ import Header from "@awsui/components-react/header";
 import { FlashbarProps } from "@awsui/components-react/flashbar/interfaces";
 import Flashbar from "@awsui/components-react/flashbar";
 import FormField from "@awsui/components-react/form-field";
-import Competition from "model/Competition";
 import Form from "@awsui/components-react/form";
 import Input from "@awsui/components-react/input";
 import Button from "@awsui/components-react/button";
 import AddCompetitionButton from "pages/admin/pages/add_competition/components/AddCompetitionButton";
+import NewCompetition from "model/admin/NewCompetition";
 
 
 const AddCompetitionPage: React.FC = () => {
 
-    const [competition, setCompetition] = useState<Competition>({});
+    const [competition, setCompetition] = useState<NewCompetition>({});
     const [buttonEnabled, setButtonEnabled] = useState(true);
     const [submitMessage, setSubmitMessage] = useState<FlashbarProps.MessageDefinition>();
 
-    const changeCompetition = (competition: Competition): void => {
+    const changeCompetition = (competition: NewCompetition): void => {
         setCompetition(competition);
         setButtonEnabled(true);
     }
