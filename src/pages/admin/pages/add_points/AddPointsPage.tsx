@@ -1,13 +1,13 @@
 import SpaceBetween from "@awsui/components-react/space-between";
-import React, { ReactNode, useState } from "react";
+import React, {ReactNode, useState} from "react";
 import NavigationBar from "components/NavigationBar";
 import Container from "@awsui/components-react/container";
 import Header from "@awsui/components-react/header";
 import Competition from "model/Competition";
 import CompetitionsSelect from "components/CompetitionsSelect";
 import CompetitionsHeader from "components/CompetitionsHeader";
-import { CompetitionState } from "model/CompetitionState";
-import { FlashbarProps } from "@awsui/components-react/flashbar/interfaces";
+import {CompetitionState} from "model/CompetitionState";
+import {FlashbarProps} from "@awsui/components-react/flashbar/interfaces";
 import Flashbar from "@awsui/components-react/flashbar";
 import StageSelect from "components/StageSelect";
 import AddPointsButton from "pages/admin/pages/add_points/components/AddPointsButton";
@@ -52,10 +52,14 @@ const AddRidersPage: React.FC = () => {
                         >
                             <SpaceBetween size={"m"}>
                                 {submitMessage && getSubmitFlashbar()}
-                                <StageSelect setStage={setStage} />
+                                <StageSelect
+                                    setStage={setStage}
+                                    length={selectedCompetition.numberOfStages}
+                                    lastStage={selectedCompetition.lastStage}
+                                />
                                 <Checkbox
                                     checked={isTTT}
-                                    onChange={({ detail }) => setIsTTT(detail.checked)}
+                                    onChange={({detail}) => setIsTTT(detail.checked)}
                                 >
                                     TTT
                                 </Checkbox>

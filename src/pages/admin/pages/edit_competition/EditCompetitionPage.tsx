@@ -125,7 +125,7 @@ const EditCompetitionPage: React.FC = () => {
                                         }}
                                         onChange={({ detail }) => changeCompetition({
                                             ...competition,
-                                            state: CompetitionState[detail.selectedOption as keyof typeof CompetitionState]
+                                            state: CompetitionState[detail.selectedOption.value as keyof typeof CompetitionState]
                                         })}
                                         options={[CompetitionState.NOT_STARTED, CompetitionState.STARTED, CompetitionState.FINISHED].map(state => ({
                                             label: state,
@@ -152,6 +152,26 @@ const EditCompetitionPage: React.FC = () => {
                                             shortName: detail.value
                                         })}
                                         value={competition?.shortName || ""}
+                                    />
+                                </FormField>
+                                <FormField key={"lastStage"} label={<Header variant="h2">Last stage</Header>}>
+                                    <Input
+                                        inputMode="numeric"
+                                        onChange={({ detail }) => changeCompetition({
+                                            ...competition,
+                                            lastStage: parseInt(detail.value)
+                                        })}
+                                        value={`${competition?.lastStage}`}
+                                    />
+                                </FormField>
+                                <FormField key={"updating"} label={<Header variant="h2">Updating</Header>}>
+                                    <Input
+                                        inputMode="text"
+                                        onChange={({ detail }) => changeCompetition({
+                                            ...competition,
+                                            updating: JSON.parse(detail.value)
+                                        })}
+                                        value={Boolean(competition?.updating).toString()}
                                     />
                                 </FormField>
                             </SpaceBetween>
