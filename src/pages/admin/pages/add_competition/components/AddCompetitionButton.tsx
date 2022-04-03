@@ -1,16 +1,16 @@
 import React, { SetStateAction, Dispatch } from "react";
 import Button from "@awsui/components-react/button";
 import { useMutation } from "react-query";
-import Competition from "model/Competition";
 import { FlashbarProps } from "@awsui/components-react/flashbar/interfaces";
 import addCompetition from "api/addCompetition";
 import Box from "@awsui/components-react/box";
 import {useAuth} from "hooks/useAuth";
+import NewCompetition from "model/admin/NewCompetition";
 
 
 interface AddCompetitionButtonProps {
-    competition: Competition;
-    setCompetition: Dispatch<SetStateAction<Competition>>;
+    competition: NewCompetition;
+    setCompetition: Dispatch<SetStateAction<NewCompetition>>;
     buttonEnabled: boolean;
     setButtonEnabled: Dispatch<SetStateAction<boolean>>;
     setSubmitMessage: Dispatch<SetStateAction<FlashbarProps.MessageDefinition | undefined>>;
@@ -24,7 +24,7 @@ const AddCompetitionButton: React.FC<AddCompetitionButtonProps> = (props) => {
     const {
         mutate: addCompetitionMutation,
         isLoading: addCompetitionIsLoading
-    } = useMutation((competition: Competition) => addCompetition(competition, user?.token), {
+    } = useMutation((competition: NewCompetition) => addCompetition(competition, user?.token), {
         onSuccess: () => {
             props.setSubmitMessage({
                 header: "Competition added correctly",

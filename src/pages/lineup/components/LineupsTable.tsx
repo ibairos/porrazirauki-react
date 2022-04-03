@@ -16,6 +16,7 @@ import CompetitionsHeader from "components/CompetitionsHeader";
 import { useAuth } from "hooks/useAuth";
 import { Navigate } from "react-router-dom";
 import FlagIcon from "components/FlagIcon";
+import {formatNumber} from "common/formatNumber";
 
 
 interface LineupsTableProps {
@@ -44,7 +45,7 @@ const columnDefinitions: TableProps.ColumnDefinition<Rider>[] = [
     {
         id: "value",
         header: "Valor",
-        cell: (item: Rider) => `${Math.round((item.value * 10) / 10)} mls.` || "-",
+        cell: (item: Rider) => `${formatNumber(item.value, 1)} mls.`,
         sortingField: "value"
     }
 ];

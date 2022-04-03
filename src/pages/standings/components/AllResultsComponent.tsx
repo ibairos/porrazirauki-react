@@ -6,6 +6,7 @@ import Competition from "model/Competition";
 import Tabs from "@awsui/components-react/tabs";
 import AllLineupsComponent from "pages/standings/components/AllLineupsComponent";
 import AllAnswersComponent from "pages/standings/components/AllAnswersComponent";
+import {CompetitionState} from "model/CompetitionState";
 
 
 interface AllResultsProps {
@@ -14,7 +15,7 @@ interface AllResultsProps {
 
 const AllResults: React.FC<AllResultsProps> = (props) => {
 
-    return (
+    return props.competition.state !== CompetitionState.NOT_STARTED ? (
         <SpaceBetween size={"l"}>
             <Container
                 variant={"default"}
@@ -42,7 +43,7 @@ const AllResults: React.FC<AllResultsProps> = (props) => {
                 />
             </Container>
         </SpaceBetween>
-    )
+    ) : null;
 };
 
 export default AllResults;

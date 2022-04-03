@@ -14,6 +14,7 @@ import CompetitionsHeader from "components/CompetitionsHeader";
 import {useAuth} from "hooks/useAuth";
 import Rider from "model/Rider";
 import FlagIcon from "components/FlagIcon";
+import {formatNumber} from "common/formatNumber";
 
 
 interface StatsTableProps {
@@ -30,7 +31,7 @@ const columnDefinitions: TableProps.ColumnDefinition<StatsItem>[] = [
     {
         id: "team",
         header: "Equipo",
-        cell: (item: StatsItem) => item.team || "-",
+        cell: (item: StatsItem) => item.team,
         sortingField: "team"
     },
     {
@@ -42,19 +43,19 @@ const columnDefinitions: TableProps.ColumnDefinition<StatsItem>[] = [
     {
         id: "points",
         header: "Puntos",
-        cell: (item: StatsItem) => item.points || "0",
+        cell: (item: StatsItem) => item.points,
         sortingField: "points"
     },
     {
         id: "value",
         header: "Valor",
-        cell: (item: StatsItem) => `${item.value} mls.` || "-",
+        cell: (item: StatsItem) => `${item.value} mls.`,
         sortingField: "value"
     },
     {
         id: "efficiency",
         header: "Eficiencia",
-        cell: (item: StatsItem) => Math.round(item.efficiency * 100) / 100 || "0",
+        cell: (item: StatsItem) => formatNumber(item.efficiency, 2),
         sortingField: "efficiency"
     },
     {
@@ -66,7 +67,7 @@ const columnDefinitions: TableProps.ColumnDefinition<StatsItem>[] = [
     {
         id: "pickedPercentage",
         header: "Porcentaje de elección",
-        cell: (item: StatsItem) => `${Math.round(item.pickedPercentage * 100) / 100} %` || "-",
+        cell: (item: StatsItem) => `${formatNumber(item.pickedPercentage, 2)} %`,
         sortingField: "pickedPercentage"
     },
 ];

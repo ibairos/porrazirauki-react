@@ -1,9 +1,9 @@
-import Competition from "model/Competition";
 import {fetchApiClient} from "common/fetchApiClient";
 import {API_URL} from "common/const";
+import NewCompetition from "model/admin/NewCompetition";
 
 
-const addCompetition = async (competition: Competition, token: string | undefined): Promise<void> => {
+const addCompetition = async (competition: NewCompetition, token: string | undefined): Promise<void> => {
     const apiClient = fetchApiClient(token);
 
     await apiClient.put(`${API_URL}/competitions`, {

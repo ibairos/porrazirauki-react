@@ -23,6 +23,7 @@ class Competition {
         this.lastStage = lastStage;
         this.updating = updating;
     }
+
 }
 
 export default Competition;
