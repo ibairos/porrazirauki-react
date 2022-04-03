@@ -42,7 +42,6 @@ const EditCompetitionButton: React.FC<EditCompetitionButtonProps> = (props) => {
         },
         onSettled: () => {
             props.setButtonEnabled(false);
-            props.setCompetition({});
         }
     }
     );
