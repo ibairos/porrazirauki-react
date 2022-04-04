@@ -10,6 +10,8 @@ import { CompetitionState } from "model/CompetitionState";
 import { FlashbarProps } from "@awsui/components-react/flashbar/interfaces";
 import Flashbar from "@awsui/components-react/flashbar";
 import RecalculatePointsButton from "pages/admin/pages/recalculate_points/components/RecalculatePointsButton";
+import Box from "@awsui/components-react/box";
+import Link from "@awsui/components-react/link";
 
 
 const RecalculatePointsPage: React.FC = () => {
@@ -33,7 +35,12 @@ const RecalculatePointsPage: React.FC = () => {
         <SpaceBetween size="l">
             <NavigationBar />
             <Container
-                header={<Header variant="h1">Recalculate points</Header>}
+                header={
+                    <Box variant={"span"}>
+                        <Header variant="h1">Recalculate points</Header>
+                        <Link variant={"info"} href={"/admin"}>Back</Link>
+                    </Box>
+                }
             >
                 <SpaceBetween size={"m"}>
                     <CompetitionsSelect

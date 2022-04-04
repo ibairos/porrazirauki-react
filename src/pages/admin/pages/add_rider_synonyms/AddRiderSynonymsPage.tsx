@@ -6,12 +6,13 @@ import Header from "@awsui/components-react/header";
 import Textarea from "@awsui/components-react/textarea";
 import {FlashbarProps} from "@awsui/components-react/flashbar/interfaces";
 import Flashbar from "@awsui/components-react/flashbar";
-import {Box} from "@awsui/components-react";
+import Box from "@awsui/components-react/box";
 import RiderAndSynonyms from "model/RiderAndSynonyms";
 import Select from "@awsui/components-react/select";
 import RiderSynonym from "model/RiderSynonym";
 import GetRiderSynonymsButton from "pages/admin/pages/add_rider_synonyms/components/GetRiderSynonymsButton";
 import AddRiderSynonymsButton from "pages/admin/pages/add_rider_synonyms/components/AddRiderSynonymsButton";
+import Link from "@awsui/components-react/link";
 
 
 const AddRiderSynonymsPage: React.FC = () => {
@@ -50,7 +51,12 @@ const AddRiderSynonymsPage: React.FC = () => {
         <SpaceBetween size="l">
             <NavigationBar/>
             <Container
-                header={<Header variant="h1">Add rider synonyms</Header>}
+                header={
+                    <Box variant={"span"}>
+                        <Header variant="h1">Add rider synonyms</Header>
+                        <Link variant={"info"} href={"/admin"}>Back</Link>
+                    </Box>
+                }
             >
                 {submitMessage && getSubmitFlashbar()}
                 <Container header={<Header variant="h3">Initial riders</Header>}>

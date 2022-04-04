@@ -11,7 +11,9 @@ import {FlashbarProps} from "@awsui/components-react/flashbar/interfaces";
 import Flashbar from "@awsui/components-react/flashbar";
 import StageSelect from "components/StageSelect";
 import AddPointsButton from "pages/admin/pages/add_points/components/AddPointsButton";
-import {Checkbox} from "@awsui/components-react";
+import Box from "@awsui/components-react/box";
+import Checkbox from "@awsui/components-react/checkbox";
+import Link from "@awsui/components-react/link";
 
 
 const AddRidersPage: React.FC = () => {
@@ -35,9 +37,14 @@ const AddRidersPage: React.FC = () => {
 
     return (
         <SpaceBetween size="l">
-            <NavigationBar />
+            <NavigationBar/>
             <Container
-                header={<Header variant="h1">Add riders</Header>}
+                header={
+                    <Box variant={"span"}>
+                        <Header variant="h1">Add points</Header>
+                        <Link variant={"info"} href={"/admin"}>Back</Link>
+                    </Box>
+                }
             >
                 <SpaceBetween size={"m"}>
                     <CompetitionsSelect

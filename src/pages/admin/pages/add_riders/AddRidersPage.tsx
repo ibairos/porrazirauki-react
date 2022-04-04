@@ -11,6 +11,8 @@ import Textarea from "@awsui/components-react/textarea";
 import AddRidersButton from "pages/admin/pages/add_riders/components/AddRidersButton";
 import { FlashbarProps } from "@awsui/components-react/flashbar/interfaces";
 import Flashbar from "@awsui/components-react/flashbar";
+import Box from "@awsui/components-react/box";
+import Link from "@awsui/components-react/link";
 
 
 const AddRidersPage: React.FC = () => {
@@ -35,7 +37,12 @@ const AddRidersPage: React.FC = () => {
         <SpaceBetween size="l">
             <NavigationBar />
             <Container
-                header={<Header variant="h1">Add riders</Header>}
+                header={
+                    <Box variant={"span"}>
+                        <Header variant="h1">Add riders</Header>
+                        <Link variant={"info"} href={"/admin"}>Back</Link>
+                    </Box>
+                }
             >
                 <SpaceBetween size={"m"}>
                     <CompetitionsSelect

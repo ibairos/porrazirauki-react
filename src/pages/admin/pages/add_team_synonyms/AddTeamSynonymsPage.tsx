@@ -6,12 +6,13 @@ import Header from "@awsui/components-react/header";
 import Textarea from "@awsui/components-react/textarea";
 import {FlashbarProps} from "@awsui/components-react/flashbar/interfaces";
 import Flashbar from "@awsui/components-react/flashbar";
-import {Box} from "@awsui/components-react";
+import Box from "@awsui/components-react/box";
 import TeamAndSynonyms from "model/TeamAndSynonyms";
 import Select from "@awsui/components-react/select";
 import TeamSynonym from "model/TeamSynonym";
 import GetTeamSynonymsButton from "pages/admin/pages/add_team_synonyms/components/GetTeamSynonymsButton";
 import AddTeamSynonymsButton from "pages/admin/pages/add_team_synonyms/components/AddTeamSynonymsButton";
+import Link from "@awsui/components-react/link";
 
 
 const AddTeamSynonymsPage: React.FC = () => {
@@ -50,7 +51,12 @@ const AddTeamSynonymsPage: React.FC = () => {
         <SpaceBetween size="l">
             <NavigationBar/>
             <Container
-                header={<Header variant="h1">Add team synonyms</Header>}
+                header={
+                    <Box variant={"span"}>
+                        <Header variant="h1">Add team synonyms</Header>
+                        <Link variant={"info"} href={"/admin"}>Back</Link>
+                    </Box>
+                }
             >
                 {submitMessage && getSubmitFlashbar()}
                 <Container header={<Header variant="h3">Initial teams</Header>}>

@@ -16,6 +16,8 @@ import FormField from "@awsui/components-react/form-field";
 import Select from "@awsui/components-react/select";
 import EditedRider from "model/admin/EditedRider";
 import SetRidersCountryButton from "pages/admin/pages/set_basqueness/components/SetRidersCountryButton";
+import Box from "@awsui/components-react/box";
+import Link from "@awsui/components-react/link";
 
 
 const SetBasquenessPage: React.FC = () => {
@@ -94,7 +96,12 @@ const SetBasquenessPage: React.FC = () => {
         <SpaceBetween size="l">
             <NavigationBar/>
             <Container
-                header={<Header variant="h1">Set basqueness</Header>}
+                header={
+                    <Box variant={"span"}>
+                        <Header variant="h1">Set basqueness</Header>
+                        <Link variant={"info"} href={"/admin"}>Back</Link>
+                    </Box>
+                }
             >
                 <SpaceBetween size={"m"}>
                     <form onSubmit={e => e.preventDefault()}>

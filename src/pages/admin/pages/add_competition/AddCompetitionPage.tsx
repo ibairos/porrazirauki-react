@@ -11,6 +11,8 @@ import Input from "@awsui/components-react/input";
 import Button from "@awsui/components-react/button";
 import AddCompetitionButton from "pages/admin/pages/add_competition/components/AddCompetitionButton";
 import NewCompetition from "model/admin/NewCompetition";
+import Box from "@awsui/components-react/box";
+import Link from "@awsui/components-react/link";
 
 
 const AddCompetitionPage: React.FC = () => {
@@ -39,7 +41,12 @@ const AddCompetitionPage: React.FC = () => {
         <SpaceBetween size="l">
             <NavigationBar />
             <Container
-                header={<Header variant="h1">Add competition</Header>}
+                header={
+                    <Box variant={"span"}>
+                        <Header variant="h1">Add competition</Header>
+                        <Link variant={"info"} href={"/admin"}>Back</Link>
+                    </Box>
+                }
             >
                 <SpaceBetween size={"m"}>
                     {submitMessage && getSubmitFlashbar()}
