@@ -8,6 +8,8 @@ import Flashbar from "@awsui/components-react/flashbar";
 import Competition from "model/Competition";
 import CompetitionsSelect from "components/CompetitionsSelect";
 import SelectAnswersForm from "pages/admin/pages/select_answers/components/SelectAnswersForm";
+import Box from "@awsui/components-react/box";
+import Link from "@awsui/components-react/link";
 
 
 const EditCompetitionPage: React.FC = () => {
@@ -30,7 +32,12 @@ const EditCompetitionPage: React.FC = () => {
         <SpaceBetween size="l">
             <NavigationBar />
             <Container
-                header={<Header variant="h1">Edit competition</Header>}
+                header={
+                    <Box variant={"span"}>
+                        <Header variant="h1">Select answers</Header>
+                        <Link variant={"info"} href={"/admin"}>Back</Link>
+                    </Box>
+                }
             >
                 <SpaceBetween size={"m"}>
                     <CompetitionsSelect

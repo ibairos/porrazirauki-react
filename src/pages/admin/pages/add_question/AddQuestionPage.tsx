@@ -15,6 +15,8 @@ import CompetitionsSelect from "components/CompetitionsSelect";
 import {CompetitionState} from "model/CompetitionState";
 import NewQuestion from "model/admin/NewQuestion";
 import {QuestionState} from "model/QuestionState";
+import Box from "@awsui/components-react/box";
+import Link from "@awsui/components-react/link";
 
 
 const AddQuestionPage: React.FC = () => {
@@ -89,9 +91,14 @@ const AddQuestionPage: React.FC = () => {
 
     return (
         <SpaceBetween size="l">
-            <NavigationBar />
+            <NavigationBar/>
             <Container
-                header={<Header variant="h1">Add question</Header>}
+                header={
+                    <Box variant={"span"}>
+                        <Header variant="h1">Add question</Header>
+                        <Link variant={"info"} href={"/admin"}>Back</Link>
+                    </Box>
+                }
             >
                 <SpaceBetween size={"m"}>
                     <CompetitionsSelect
