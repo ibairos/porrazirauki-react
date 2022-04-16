@@ -1,6 +1,8 @@
 import Competition from "model/Competition";
 import {API_URL} from "common/const";
 import {fetchApiClient} from "common/fetchApiClient";
+import { AxiosError } from "axios";
+import UnauthorizedError from "./errors/UnauthorizedError";
 
 
 const addPoints = async (competition: Competition, stage: number, isTTT: boolean, token: string | undefined): Promise<void> => {
@@ -8,8 +10,11 @@ const addPoints = async (competition: Competition, stage: number, isTTT: boolean
 
     await apiClient.put(`${API_URL}/points/${competition.code}/${stage}`, {
         isTTT: isTTT
-    }).catch((error: Error) => {
+    }).catch((error: AxiosError) => {
         console.log(`Error adding points for Competition(${competition.code}) and Stage(${stage})`, error);
+        if (!!error.response && error.response.status === 403) {
+            throw new UnauthorizedError();
+        }
         throw error;
     })
 }

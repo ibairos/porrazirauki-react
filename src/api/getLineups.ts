@@ -3,6 +3,8 @@ import Competition from "model/Competition";
 import League from "model/League";
 import {API_URL} from "common/const";
 import {fetchApiClient} from "common/fetchApiClient";
+import { AxiosError } from "axios";
+import UnauthorizedError from "./errors/UnauthorizedError";
 
 
 const getLineups = async (competition: Competition, stage: number, league: League, token: string | undefined): Promise<AllLineupsItem[]> => {
@@ -13,8 +15,11 @@ const getLineups = async (competition: Competition, stage: number, league: Leagu
     return await apiClient.get<AllLineupsItem[]>(url)
         .then(response => {
             return response.data;
-        }).catch((error: Error) => {
+        }).catch((error: AxiosError) => {
             console.log(`Error fetching lineups for Competition(${competition.code}), League(${league.name}) and Stage(${stage})`, error);
+            if (!!error.response && error.response.status === 403) {
+                throw new UnauthorizedError();
+            }
             throw error;
         });
 }

@@ -2,6 +2,8 @@ import Rider from "model/Rider";
 import {fetchApiClient} from "common/fetchApiClient";
 import {API_URL} from "common/const";
 import RiderAndSynonyms from "model/RiderAndSynonyms";
+import { AxiosError } from "axios";
+import UnauthorizedError from "./errors/UnauthorizedError";
 
 
 const getRiderSynonyms = async (riders: Rider[], token: string | undefined): Promise<RiderAndSynonyms[]> => {
@@ -11,8 +13,11 @@ const getRiderSynonyms = async (riders: Rider[], token: string | undefined): Pro
         riders: riders
     }).then(response => {
         return response.data;
-    }).catch((error: Error) => {
+    }).catch((error: AxiosError) => {
         console.log(`Error getting rider synonyms`, riders, error);
+        if (!!error.response && error.response.status === 403) {
+            throw new UnauthorizedError();
+        }
         throw error;
     });
 }

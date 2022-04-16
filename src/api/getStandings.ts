@@ -3,6 +3,8 @@ import League from "model/League";
 import StandingsItem from "model/StandingsItem";
 import {fetchApiClient} from "common/fetchApiClient";
 import {API_URL} from "common/const";
+import UnauthorizedError from "./errors/UnauthorizedError";
+import { AxiosError } from "axios";
 
 
 const getStandings = async (competition: Competition, league: League, token: string | undefined): Promise<StandingsItem[]> => {
@@ -11,8 +13,11 @@ const getStandings = async (competition: Competition, league: League, token: str
     return await apiClient.get<StandingsItem[]>(`${API_URL}/standings/${competition.code}/${league.leagueId}`)
         .then(response => {
             return response.data;
-        }).catch((error: Error) => {
+        }).catch((error: AxiosError) => {
             console.log("Error fetching standings for Competition(${competition.code}) and League(${league.id})", competition, error);
+            if (!!error.response && error.response.status === 403) {
+                throw new UnauthorizedError();
+            }
             throw error;
         });
 }

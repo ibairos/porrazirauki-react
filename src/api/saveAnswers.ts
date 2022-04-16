@@ -3,6 +3,8 @@ import League from "model/League";
 import {fetchApiClient} from "common/fetchApiClient";
 import {API_URL} from "common/const";
 import UserAnswer from "model/UserAnswer";
+import { AxiosError } from "axios";
+import UnauthorizedError from "./errors/UnauthorizedError";
 
 
 const saveAnswers = async (competition: Competition, league: League, selectedAnswers: UserAnswer[], token: string | undefined): Promise<void> => {
@@ -10,8 +12,11 @@ const saveAnswers = async (competition: Competition, league: League, selectedAns
 
     await apiClient.put(`${API_URL}/answers/${competition.code}/${league.leagueId}`, {
         answers: selectedAnswers
-    }).catch((error: Error) => {
+    }).catch((error: AxiosError) => {
         console.log(`Error saving answers for Competition(${competition.code}) and League(${league.name})`, selectedAnswers, error);
+        if (!!error.response && error.response.status === 403) {
+            throw new UnauthorizedError();
+        }
         throw error;
     });
 }
