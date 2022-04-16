@@ -4,7 +4,7 @@ import {fetchApiClient} from "common/fetchApiClient";
 import {API_URL} from "common/const";
 import UserAnswer from "model/UserAnswer";
 import { AxiosError } from "axios";
-import UnauthorizedError from "./errors/UnauthorizedError";
+import UnauthorizedError from "api/errors/UnauthorizedError";
 
 
 const saveAnswers = async (competition: Competition, league: League, selectedAnswers: UserAnswer[], token: string | undefined): Promise<void> => {

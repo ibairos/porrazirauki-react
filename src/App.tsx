@@ -27,6 +27,7 @@ import LeagueRoute from "components/LeagueRoute";
 import AddRiderSynonymsPage from "pages/admin/pages/add_rider_synonyms/AddRiderSynonymsPage";
 import AddTeamSynonymsPage from "pages/admin/pages/add_team_synonyms/AddTeamSynonymsPage";
 import SetBasquenessPage from "pages/admin/pages/set_basqueness/SetBasquenessPage";
+import UnauthorizedError from "api/errors/UnauthorizedError";
 
 
 const App: React.FC = () => {
@@ -83,7 +84,10 @@ const queryClient = new QueryClient({
             retry: false
         },
         mutations: {
-            retry: false
+            retry: false,
+            useErrorBoundary: (error) => {
+                return error instanceof UnauthorizedError;
+            }
         }
     },
     queryCache: queryCache

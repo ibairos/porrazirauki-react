@@ -3,7 +3,7 @@ import {API_URL} from "common/const";
 import {fetchApiClient} from "common/fetchApiClient";
 import UserAnswer from "model/UserAnswer";
 import { AxiosError } from "axios";
-import UnauthorizedError from "./errors/UnauthorizedError";
+import UnauthorizedError from "api/errors/UnauthorizedError";
 
 
 const selectAnswers = async (competition: Competition, selectedAnswers: UserAnswer[], token: string | undefined): Promise<void> => {

@@ -3,7 +3,7 @@ import Competition from "model/Competition";
 import League from "model/League";
 import {fetchApiClient} from "common/fetchApiClient";
 import {API_URL} from "common/const";
-import UnauthorizedError from "./errors/UnauthorizedError";
+import UnauthorizedError from "api/errors/UnauthorizedError";
 import { AxiosError } from "axios";
 
 

@@ -2,7 +2,7 @@ import Rider from "model/Rider";
 import {fetchApiClient} from "common/fetchApiClient";
 import {API_URL} from "common/const";
 import { AxiosError } from "axios";
-import UnauthorizedError from "./errors/UnauthorizedError";
+import UnauthorizedError from "api/errors/UnauthorizedError";
 
 
 const getAllRiders = async (token: string | undefined): Promise<Rider[]> => {

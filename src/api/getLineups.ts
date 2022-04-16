@@ -4,7 +4,7 @@ import League from "model/League";
 import {API_URL} from "common/const";
 import {fetchApiClient} from "common/fetchApiClient";
 import { AxiosError } from "axios";
-import UnauthorizedError from "./errors/UnauthorizedError";
+import UnauthorizedError from "api/errors/UnauthorizedError";
 
 
 const getLineups = async (competition: Competition, stage: number, league: League, token: string | undefined): Promise<AllLineupsItem[]> => {

@@ -2,7 +2,7 @@ import {fetchApiClient} from "common/fetchApiClient";
 import {API_URL} from "common/const";
 import NewCompetition from "model/admin/NewCompetition";
 import { AxiosError } from "axios";
-import UnauthorizedError from "./errors/UnauthorizedError";
+import UnauthorizedError from "api/errors/UnauthorizedError";
 
 
 const addCompetition = async (competition: NewCompetition, token: string | undefined): Promise<void> => {

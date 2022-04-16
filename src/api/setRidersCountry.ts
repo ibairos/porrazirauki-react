@@ -2,7 +2,7 @@ import { AxiosError } from "axios";
 import {API_URL} from "common/const";
 import {fetchApiClient} from "common/fetchApiClient";
 import EditedRider from "model/admin/EditedRider";
-import UnauthorizedError from "./errors/UnauthorizedError";
+import UnauthorizedError from "api/errors/UnauthorizedError";
 
 
 const setRidersCountry = async (editedRiders: EditedRider[], token: string | undefined): Promise<void> => {

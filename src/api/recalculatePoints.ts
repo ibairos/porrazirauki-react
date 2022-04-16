@@ -2,7 +2,7 @@ import Competition from "model/Competition";
 import {fetchApiClient} from "common/fetchApiClient";
 import {API_URL} from "common/const";
 import { AxiosError } from "axios";
-import UnauthorizedError from "./errors/UnauthorizedError";
+import UnauthorizedError from "api/errors/UnauthorizedError";
 
 
 const recalculatePoints = async (competition: Competition, token: string | undefined): Promise<void> => {

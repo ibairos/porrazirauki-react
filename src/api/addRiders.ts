@@ -4,7 +4,7 @@ import {fetchApiClient} from "common/fetchApiClient";
 import {API_URL} from "common/const";
 import {AxiosError} from "axios";
 import MissingSynonymsError from "api/errors/MissingSynonymsError";
-import UnauthorizedError from "./errors/UnauthorizedError";
+import UnauthorizedError from "api/errors/UnauthorizedError";
 
 
 const addRiders = async (competition: Competition, riders: Rider[], token: string | undefined): Promise<void> => {

@@ -2,7 +2,7 @@ import League from "model/League";
 import {fetchApiClient} from "common/fetchApiClient";
 import {API_URL} from "common/const";
 import { AxiosError } from "axios";
-import UnauthorizedError from "./errors/UnauthorizedError";
+import UnauthorizedError from "api/errors/UnauthorizedError";
 
 
 const addMembership = async (league: League, token: string | undefined): Promise<void> => {

@@ -2,7 +2,7 @@ import {fetchApiClient} from "common/fetchApiClient";
 import {API_URL} from "common/const";
 import RiderAndSynonyms from "model/RiderAndSynonyms";
 import RiderSynonym from "model/RiderSynonym";
-import UnauthorizedError from "./errors/UnauthorizedError";
+import UnauthorizedError from "api/errors/UnauthorizedError";
 import { AxiosError } from "axios";
 
 
