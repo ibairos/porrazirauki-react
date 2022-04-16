@@ -1,7 +1,7 @@
 import League from "model/League";
 import {API_URL} from "common/const";
 import {fetchApiClient} from "common/fetchApiClient";
-import UnauthorizedError from "./errors/UnauthorizedError";
+import UnauthorizedError from "api/errors/UnauthorizedError";
 import { AxiosError } from "axios";
 
 

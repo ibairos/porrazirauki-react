@@ -3,7 +3,7 @@ import {fetchApiClient} from "common/fetchApiClient";
 import {API_URL} from "common/const";
 import RiderAndSynonyms from "model/RiderAndSynonyms";
 import { AxiosError } from "axios";
-import UnauthorizedError from "./errors/UnauthorizedError";
+import UnauthorizedError from "api/errors/UnauthorizedError";
 
 
 const getRiderSynonyms = async (riders: Rider[], token: string | undefined): Promise<RiderAndSynonyms[]> => {
