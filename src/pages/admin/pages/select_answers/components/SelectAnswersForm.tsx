@@ -16,6 +16,7 @@ import Flashbar from "@awsui/components-react/flashbar";
 import { QuestionState } from "model/QuestionState";
 import { useAuth } from "hooks/useAuth";
 import { Navigate } from "react-router-dom";
+import SubmitFlashbar from "components/SubmitFlashbar";
 
 
 interface SelectAnswersFormProps {
@@ -84,17 +85,6 @@ const SelectAnswersForm: React.FC<SelectAnswersFormProps> = (props) => {
         })
     }
 
-    const getSubmitFlashbar = (): ReactNode => (
-        <Flashbar
-            items={[{
-                ...submitMessage,
-                dismissible: true,
-                dismissLabel: "Cerrar mensaje",
-                onDismiss: () => setSubmitMessage(undefined)
-            }]}
-        />
-    );
-
     if (getQuestionsError) {
         return (
             <Flashbar
@@ -134,7 +124,12 @@ const SelectAnswersForm: React.FC<SelectAnswersFormProps> = (props) => {
                 }
             >
                 <SpaceBetween direction="vertical" size="l">
-                    {submitMessage && getSubmitFlashbar()}
+                    {submitMessage && (
+                        <SubmitFlashbar
+                            submitMessage={submitMessage}
+                            setSubmitMessage={setSubmitMessage}
+                        />
+                    )}
                     {questions && getQuestionsAsFormFields(questions)}
                 </SpaceBetween>
             </Form>

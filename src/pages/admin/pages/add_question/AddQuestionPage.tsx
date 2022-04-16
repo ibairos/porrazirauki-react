@@ -4,7 +4,6 @@ import NavigationBar from "components/NavigationBar";
 import Container from "@awsui/components-react/container";
 import Header from "@awsui/components-react/header";
 import {FlashbarProps} from "@awsui/components-react/flashbar/interfaces";
-import Flashbar from "@awsui/components-react/flashbar";
 import FormField from "@awsui/components-react/form-field";
 import Competition from "model/Competition";
 import Form from "@awsui/components-react/form";
@@ -17,6 +16,7 @@ import NewQuestion from "model/admin/NewQuestion";
 import {QuestionState} from "model/QuestionState";
 import Box from "@awsui/components-react/box";
 import Link from "@awsui/components-react/link";
+import SubmitFlashbar from "components/SubmitFlashbar";
 
 
 const AddQuestionPage: React.FC = () => {
@@ -78,17 +78,6 @@ const AddQuestionPage: React.FC = () => {
         });
     }
 
-    const getSubmitFlashbar = (): ReactNode => (
-        <Flashbar
-            items={[{
-                ...submitMessage,
-                dismissible: true,
-                dismissLabel: "Cerrar mensaje",
-                onDismiss: () => setSubmitMessage(undefined)
-            }]}
-        />
-    );
-
     return (
         <SpaceBetween size="l">
             <NavigationBar/>
@@ -106,7 +95,12 @@ const AddQuestionPage: React.FC = () => {
                         setSelectedCompetition={setCompetition}
                         disabledStates={[CompetitionState.STARTED, CompetitionState.FINISHED]}
                     />
-                    {submitMessage && getSubmitFlashbar()}
+                    {submitMessage && (
+                        <SubmitFlashbar
+                            submitMessage={submitMessage}
+                            setSubmitMessage={setSubmitMessage}
+                        />
+                    )}
                     <form onSubmit={e => e.preventDefault()}>
                         <Form
                             actions={

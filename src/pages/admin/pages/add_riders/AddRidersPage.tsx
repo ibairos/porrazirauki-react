@@ -1,5 +1,5 @@
 import SpaceBetween from "@awsui/components-react/space-between";
-import React, { ReactNode, useState } from "react";
+import React, { useState } from "react";
 import NavigationBar from "components/NavigationBar";
 import Container from "@awsui/components-react/container";
 import Header from "@awsui/components-react/header";
@@ -10,9 +10,9 @@ import { CompetitionState } from "model/CompetitionState";
 import Textarea from "@awsui/components-react/textarea";
 import AddRidersButton from "pages/admin/pages/add_riders/components/AddRidersButton";
 import { FlashbarProps } from "@awsui/components-react/flashbar/interfaces";
-import Flashbar from "@awsui/components-react/flashbar";
 import Box from "@awsui/components-react/box";
 import Link from "@awsui/components-react/link";
+import SubmitFlashbar from "components/SubmitFlashbar";
 
 
 const AddRidersPage: React.FC = () => {
@@ -21,17 +21,6 @@ const AddRidersPage: React.FC = () => {
     const [pointsText, setRidersText] = useState("");
     const [buttonEnabled, setButtonEnabled] = useState(true);
     const [submitMessage, setSubmitMessage] = useState<FlashbarProps.MessageDefinition>();
-
-    const getSubmitFlashbar = (): ReactNode => (
-        <Flashbar
-            items={[{
-                ...submitMessage,
-                dismissible: true,
-                dismissLabel: "Cerrar mensaje",
-                onDismiss: () => setSubmitMessage(undefined)
-            }]}
-        />
-    );
 
     return (
         <SpaceBetween size="l">
@@ -56,7 +45,12 @@ const AddRidersPage: React.FC = () => {
                             header={<CompetitionsHeader competition={selectedCompetition} />}
                         >
                             <SpaceBetween size={"m"}>
-                                {submitMessage && getSubmitFlashbar()}
+                                {submitMessage && (
+                                    <SubmitFlashbar
+                                        submitMessage={submitMessage}
+                                        setSubmitMessage={setSubmitMessage}
+                                    />
+                                )}
                                 <Textarea
                                     onChange={({ detail }) => {
                                         setRidersText(detail.value);

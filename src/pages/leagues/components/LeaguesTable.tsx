@@ -1,4 +1,4 @@
-import React, { Dispatch, ReactNode, SetStateAction, useState } from "react";
+import React, { Dispatch, SetStateAction, useState } from "react";
 import Table, { TableProps } from "@awsui/components-react/table";
 import Header from "@awsui/components-react/header";
 import getLeagues from "api/getLeagues";
@@ -9,8 +9,9 @@ import TextFilter from "@awsui/components-react/text-filter";
 import CollectionPreferences from "@awsui/components-react/collection-preferences";
 import League from "model/League";
 import JoinLeagueButton from "pages/leagues/components/JoinLeagueButton";
-import Flashbar, { FlashbarProps } from "@awsui/components-react/flashbar";
-import {useAuth} from "hooks/useAuth";
+import { FlashbarProps } from "@awsui/components-react/flashbar";
+import { useAuth } from "hooks/useAuth";
+import SubmitFlashbar from "components/SubmitFlashbar";
 
 
 const columnDefinitions = (setSubmitMessage: Dispatch<SetStateAction<FlashbarProps.MessageDefinition | undefined>>): TableProps.ColumnDefinition<League>[] => [
@@ -40,7 +41,7 @@ const columnDefinitions = (setSubmitMessage: Dispatch<SetStateAction<FlashbarPro
 
 const LeaguesTable: React.FC = () => {
 
-    const [{user}] = useAuth();
+    const [{ user }] = useAuth();
     const [submitMessage, setSubmitMessage] = useState<FlashbarProps.MessageDefinition>();
 
     const {
@@ -61,17 +62,6 @@ const LeaguesTable: React.FC = () => {
         emptyStateSubtitle: getLeaguesError as Error,
         emptyStateTitle: "No hay ligas."
     });
-
-    const getSubmitFlashbar = (): ReactNode => (
-        <Flashbar
-            items={[{
-                ...submitMessage,
-                dismissible: true,
-                dismissLabel: "Cerrar mensaje",
-                onDismiss: () => setSubmitMessage(undefined)
-            }]}
-        />
-    );
 
     return (
         <Table
@@ -105,7 +95,12 @@ const LeaguesTable: React.FC = () => {
                     onConfirm={({ detail }) => setPreferences(detail)}
                 />
             }
-            footer={submitMessage && getSubmitFlashbar()}
+            footer={submitMessage && (
+                <SubmitFlashbar
+                    submitMessage={submitMessage}
+                    setSubmitMessage={setSubmitMessage}
+                />
+            )}
         />
     );
 };
