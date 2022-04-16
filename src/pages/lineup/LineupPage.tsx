@@ -6,6 +6,7 @@ import Header from "@awsui/components-react/header";
 import LineupsTable from "pages/lineup/components/LineupsTable";
 import Competition from "model/Competition";
 import CompetitionsSelect from "components/CompetitionsSelect";
+import NoOpenCompetitionsFlashbar from "components/NoOpenCompetitionsFlashbar";
 import { CompetitionState } from "model/CompetitionState";
 
 
@@ -30,10 +31,12 @@ const LineupPage: React.FC = () => {
                         setSelectedCompetition={setSelectedCompetition}
                         disabledStates={[CompetitionState.STARTED, CompetitionState.FINISHED]}
                     />
-                    {selectedCompetition && (
+                    {!!selectedCompetition ? (
                         <LineupsTable
                             competition={selectedCompetition}
                         />
+                    ) : (
+                        <NoOpenCompetitionsFlashbar />
                     )}
                 </SpaceBetween>
             </Container>

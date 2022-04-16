@@ -8,6 +8,7 @@ import CompetitionsSelect from "components/CompetitionsSelect";
 import { CompetitionState } from "model/CompetitionState";
 import QuestionsForm from "pages/questions/components/QuestionsForm";
 import CompetitionsHeader from "components/CompetitionsHeader";
+import NoOpenCompetitionsFlashbar from "components/NoOpenCompetitionsFlashbar";
 
 
 const QuestionsPage: React.FC = () => {
@@ -34,9 +35,11 @@ const QuestionsPage: React.FC = () => {
                     <Container
                         header={<CompetitionsHeader competition={selectedCompetition} />}
                     >
-                        {selectedCompetition && (
-                            <QuestionsForm competition={selectedCompetition} />
-                        )}
+                    {!!selectedCompetition ? (
+                        <QuestionsForm competition={selectedCompetition} />
+                    ) : (
+                        <NoOpenCompetitionsFlashbar />
+                    )}
                     </Container>
                 </SpaceBetween>
             </Container>
