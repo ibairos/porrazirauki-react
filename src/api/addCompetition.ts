@@ -1,6 +1,8 @@
 import {fetchApiClient} from "common/fetchApiClient";
 import {API_URL} from "common/const";
 import NewCompetition from "model/admin/NewCompetition";
+import { AxiosError } from "axios";
+import UnauthorizedError from "./errors/UnauthorizedError";
 
 
 const addCompetition = async (competition: NewCompetition, token: string | undefined): Promise<void> => {
@@ -8,8 +10,11 @@ const addCompetition = async (competition: NewCompetition, token: string | undef
 
     await apiClient.put(`${API_URL}/competitions`, {
         competition: competition
-    }).catch((error: Error) => {
+    }).catch((error: AxiosError) => {
         console.log(`Error adding Competition(${competition})`, error);
+        if (!!error.response && error.response.status === 403) {
+            throw new UnauthorizedError();
+        }
         throw error;
     });
 }

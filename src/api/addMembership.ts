@@ -1,6 +1,8 @@
 import League from "model/League";
 import {fetchApiClient} from "common/fetchApiClient";
 import {API_URL} from "common/const";
+import { AxiosError } from "axios";
+import UnauthorizedError from "./errors/UnauthorizedError";
 
 
 const addMembership = async (league: League, token: string | undefined): Promise<void> => {
@@ -8,8 +10,11 @@ const addMembership = async (league: League, token: string | undefined): Promise
 
     await apiClient.put(`${API_URL}/memberships`, {
         league_id: league.leagueId
-    }).catch((error: Error) => {
+    }).catch((error: AxiosError) => {
         console.log(`Error adding membership for League(${league.name})`, error);
+        if (!!error.response && error.response.status === 403) {
+            throw new UnauthorizedError();
+        }
         throw error;
     });
 }
