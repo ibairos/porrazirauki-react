@@ -11,9 +11,10 @@ import {useAuth} from "hooks/useAuth";
 import getMemberships from "api/getMemberships";
 import {useMutation} from "react-query";
 import League from "model/League";
-import Flashbar, {FlashbarProps} from "@awsui/components-react/flashbar";
+import {FlashbarProps} from "@awsui/components-react/flashbar";
 import Spinner from "@awsui/components-react/spinner";
 import RetryableError from "api/errors/RetryableError";
+import SubmitFlashbar from "components/SubmitFlashbar";
 
 
 // Fetch the firebase object
@@ -120,13 +121,9 @@ const AuthPage: React.FC = () => {
         }
         if (getMembershipsError) {
             return (
-                <Flashbar
-                    items={[{
-                        ...submitMessage,
-                        dismissible: true,
-                        dismissLabel: "Cerrar mensaje",
-                        onDismiss: () => setSubmitMessage(undefined)
-                    }]}
+                <SubmitFlashbar
+                    submitMessage={submitMessage}    
+                    setSubmitMessage={setSubmitMessage}
                 />
             );
         }

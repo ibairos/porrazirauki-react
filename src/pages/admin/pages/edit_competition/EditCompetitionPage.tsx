@@ -1,10 +1,9 @@
 import SpaceBetween from "@awsui/components-react/space-between";
-import React, { ReactNode, useState } from "react";
+import React, { useState } from "react";
 import NavigationBar from "components/NavigationBar";
 import Container from "@awsui/components-react/container";
 import Header from "@awsui/components-react/header";
 import { FlashbarProps } from "@awsui/components-react/flashbar/interfaces";
-import Flashbar from "@awsui/components-react/flashbar";
 import FormField from "@awsui/components-react/form-field";
 import Competition from "model/Competition";
 import Form from "@awsui/components-react/form";
@@ -18,6 +17,7 @@ import Icon from "@awsui/components-react/icon";
 import Grid from "@awsui/components-react/grid";
 import Box from "@awsui/components-react/box";
 import Link from "@awsui/components-react/link";
+import SubmitFlashbar from "components/SubmitFlashbar";
 
 
 const EditCompetitionPage: React.FC = () => {
@@ -30,17 +30,6 @@ const EditCompetitionPage: React.FC = () => {
         setCompetition(competition);
         setButtonEnabled(true);
     }
-
-    const getSubmitFlashbar = (): ReactNode => (
-        <Flashbar
-            items={[{
-                ...submitMessage,
-                dismissible: true,
-                dismissLabel: "Cerrar mensaje",
-                onDismiss: () => setSubmitMessage(undefined)
-            }]}
-        />
-    );
 
     return (
         <SpaceBetween size="l">
@@ -59,7 +48,12 @@ const EditCompetitionPage: React.FC = () => {
                         setSelectedCompetition={setCompetition}
                         disabledStates={[]}
                     />
-                    {submitMessage && getSubmitFlashbar()}
+                    {submitMessage && (
+                        <SubmitFlashbar
+                            submitMessage={submitMessage}
+                            setSubmitMessage={setSubmitMessage}
+                        />
+                    )}
                     <form onSubmit={e => e.preventDefault()}>
                         <Form
                             actions={

@@ -1,11 +1,10 @@
 import SpaceBetween from "@awsui/components-react/space-between";
-import React, {ReactNode, useState} from "react";
+import React, {useState} from "react";
 import NavigationBar from "components/NavigationBar";
 import Container from "@awsui/components-react/container";
 import Header from "@awsui/components-react/header";
 import Textarea from "@awsui/components-react/textarea";
 import {FlashbarProps} from "@awsui/components-react/flashbar/interfaces";
-import Flashbar from "@awsui/components-react/flashbar";
 import Box from "@awsui/components-react/box";
 import RiderAndSynonyms from "model/RiderAndSynonyms";
 import Select from "@awsui/components-react/select";
@@ -13,6 +12,7 @@ import RiderSynonym from "model/RiderSynonym";
 import GetRiderSynonymsButton from "pages/admin/pages/add_rider_synonyms/components/GetRiderSynonymsButton";
 import AddRiderSynonymsButton from "pages/admin/pages/add_rider_synonyms/components/AddRiderSynonymsButton";
 import Link from "@awsui/components-react/link";
+import SubmitFlashbar from "components/SubmitFlashbar";
 
 
 const AddRiderSynonymsPage: React.FC = () => {
@@ -22,17 +22,6 @@ const AddRiderSynonymsPage: React.FC = () => {
     const [submitMessage, setSubmitMessage] = useState<FlashbarProps.MessageDefinition>();
     const [riderSynonyms, setRiderSynonyms] = useState<RiderAndSynonyms[]>();
     const [selectedSynonyms, setSelectedSynonyms] = useState<Map<string, RiderSynonym>>(new Map());
-
-    const getSubmitFlashbar = (): ReactNode => (
-        <Flashbar
-            items={[{
-                ...submitMessage,
-                dismissible: true,
-                dismissLabel: "Cerrar mensaje",
-                onDismiss: () => setSubmitMessage(undefined)
-            }]}
-        />
-    );
 
     const changeSelectedSynonyms = (riderSynonym: RiderAndSynonyms, selectedOption: string | undefined): void => {
         const selectedSynonym = riderSynonym.synonyms
@@ -58,7 +47,12 @@ const AddRiderSynonymsPage: React.FC = () => {
                     </Box>
                 }
             >
-                {submitMessage && getSubmitFlashbar()}
+                {submitMessage && (
+                    <SubmitFlashbar
+                        submitMessage={submitMessage}
+                        setSubmitMessage={setSubmitMessage}
+                    />
+                )}
                 <Container header={<Header variant="h3">Initial riders</Header>}>
                     <SpaceBetween size={"m"}>
                         <Textarea
