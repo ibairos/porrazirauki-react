@@ -27,6 +27,7 @@ import LeagueRoute from "components/LeagueRoute";
 import AddRiderSynonymsPage from "pages/admin/pages/add_rider_synonyms/AddRiderSynonymsPage";
 import AddTeamSynonymsPage from "pages/admin/pages/add_team_synonyms/AddTeamSynonymsPage";
 import SetBasquenessPage from "pages/admin/pages/set_basqueness/SetBasquenessPage";
+import ResetTokenPage from "pages/admin/pages/reset_token/ResetTokenPage";
 import UnauthorizedError from "api/errors/UnauthorizedError";
 
 
@@ -56,6 +57,7 @@ const App: React.FC = () => {
                         <Route path={"/admin/add_rider_synonyms"} element={<AdminRoute><AddRiderSynonymsPage/></AdminRoute>}/>
                         <Route path={"/admin/add_team_synonyms"} element={<AdminRoute><AddTeamSynonymsPage/></AdminRoute>}/>
                         <Route path={"/admin/set_basqueness"} element={<AdminRoute><SetBasquenessPage/></AdminRoute>}/>
+                        <Route path={"/admin/reset_token"} element={<AdminRoute><ResetTokenPage/></AdminRoute>}/>
                         <Route path={"*"} element={<NotFoundPage/>}/>
                     </Routes>
                 </Router>

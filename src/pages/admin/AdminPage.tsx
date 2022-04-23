@@ -73,6 +73,15 @@ const AdminPage: React.FC = () => (
                     </Box>
                 </SpaceBetween>
             </Container>
+            <Container
+                header={<Header variant="h3">Users</Header>}
+            >
+                <SpaceBetween size="m">
+                    <Box>
+                        <Link variant="primary" href="/admin/reset_token">Reset token</Link>
+                    </Box>
+                </SpaceBetween>
+            </Container>
         </Container>
     </SpaceBetween>
 );
