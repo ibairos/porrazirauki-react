@@ -97,7 +97,7 @@ const AuthPage: React.FC = () => {
             dispatch({
                 user: {
                     ...user,
-                    leagues: leagues
+                    leagues: leagues || []
                 },
                 isSignedIn: true,
                 isAdmin: user?.email === "ibai.ros@hotmail.com"
@@ -111,7 +111,7 @@ const AuthPage: React.FC = () => {
             });
         },
         retry: (failureCount: number, error: Error) => {
-            return error instanceof RetryableError && failureCount < 5;
+            return error instanceof RetryableError && failureCount < 10;
         }
     });
 
@@ -128,7 +128,7 @@ const AuthPage: React.FC = () => {
             );
         }
         if (isSignedIn && !league) {
-            if (user?.leagues == []) {
+            if (user?.leagues?.length === 0) {
                 return (<Navigate to={"/leagues"}/>);
             } else {
                 getMembershipsMutation();
