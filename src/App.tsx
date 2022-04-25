@@ -77,7 +77,7 @@ const queryCache = new QueryCache({
 const queryClient = new QueryClient({
     defaultOptions: {
         queries: {
-            refetchOnReconnect: false,
+            refetchOnReconnect: true,
             refetchOnWindowFocus: false,
             staleTime: 2*60*1000,
             retry: false,
