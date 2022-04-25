@@ -37,22 +37,22 @@ const App: React.FC = () => {
             <QueryClientProvider client={queryClient}>
                 <Router>
                     <Routes>
-                        <Route path={"/"} element={<HomePage />} />
-                        <Route path={"/about"} element={<AboutPage />} />
-                        <Route path={"/auth"} element={<AuthPage />} />
-                        <Route path={"/signout"} element={<SignOutPage />} />
-                        <Route path={"/standings"} element={<ProtectedRoute><LeagueRoute><StandingsPage /></LeagueRoute></ProtectedRoute>} />
-                        <Route path={"/stats"} element={<ProtectedRoute><StatsPage /></ProtectedRoute>} />
-                        <Route path={"/lineup"} element={<ProtectedRoute><LeagueRoute><LineupPage /></LeagueRoute></ProtectedRoute>} />
-                        <Route path={"/questions"} element={<ProtectedRoute><LeagueRoute><QuestionsPage /></LeagueRoute></ProtectedRoute>} />
-                        <Route path={"/leagues"} element={<ProtectedRoute><LeaguesPage /></ProtectedRoute>} />
-                        <Route path={"/admin"} element={<AdminRoute><AdminPage /></AdminRoute>} />
-                        <Route path={"/admin/add_riders"} element={<AdminRoute><AddRidersPage /></AdminRoute>} />
-                        <Route path={"/admin/add_points"} element={<AdminRoute><AddPointsPage /></AdminRoute>} />
-                        <Route path={"/admin/recalculate_points"} element={<AdminRoute><RecalculatePointsPage /></AdminRoute>} />
-                        <Route path={"/admin/add_competition"} element={<AdminRoute><AddCompetitionPage /></AdminRoute>} />
-                        <Route path={"/admin/edit_competition"} element={<AdminRoute><EditCompetitionPage /></AdminRoute>} />
-                        <Route path={"/admin/add_question"} element={<AdminRoute><AddQuestionPage /></AdminRoute>} />
+                        <Route path={"/"} element={<HomePage/>}/>
+                        <Route path={"/about"} element={<AboutPage/>}/>
+                        <Route path={"/auth"} element={<AuthPage/>}/>
+                        <Route path={"/signout"} element={<SignOutPage/>}/>
+                        <Route path={"/standings"} element={<ProtectedRoute><LeagueRoute><StandingsPage/></LeagueRoute></ProtectedRoute>}/>
+                        <Route path={"/stats"} element={<ProtectedRoute><StatsPage/></ProtectedRoute>}/>
+                        <Route path={"/lineup"} element={<ProtectedRoute><LeagueRoute><LineupPage/></LeagueRoute></ProtectedRoute>}/>
+                        <Route path={"/questions"} element={<ProtectedRoute><LeagueRoute><QuestionsPage/></LeagueRoute></ProtectedRoute>}/>
+                        <Route path={"/leagues"} element={<ProtectedRoute><LeaguesPage/></ProtectedRoute>}/>
+                        <Route path={"/admin"} element={<AdminRoute><AdminPage/></AdminRoute>}/>
+                        <Route path={"/admin/add_riders"} element={<AdminRoute><AddRidersPage/></AdminRoute>}/>
+                        <Route path={"/admin/add_points"} element={<AdminRoute><AddPointsPage/></AdminRoute>}/>
+                        <Route path={"/admin/recalculate_points"} element={<AdminRoute><RecalculatePointsPage/></AdminRoute>}/>
+                        <Route path={"/admin/add_competition"} element={<AdminRoute><AddCompetitionPage/></AdminRoute>}/>
+                        <Route path={"/admin/edit_competition"} element={<AdminRoute><EditCompetitionPage/></AdminRoute>}/>
+                        <Route path={"/admin/add_question"} element={<AdminRoute><AddQuestionPage/></AdminRoute>}/>
                         <Route path={"/admin/select_answers"} element={<AdminRoute><SelectAnswersPage/></AdminRoute>}/>
                         <Route path={"/admin/add_rider_synonyms"} element={<AdminRoute><AddRiderSynonymsPage/></AdminRoute>}/>
                         <Route path={"/admin/add_team_synonyms"} element={<AdminRoute><AddTeamSynonymsPage/></AdminRoute>}/>
@@ -71,9 +71,6 @@ export default App;
 const queryCache = new QueryCache({
     onError: (error) => {
         console.log(error)
-    },
-    onSuccess: (data) => {
-        console.log(data)
     }
 })
 
@@ -83,7 +80,10 @@ const queryClient = new QueryClient({
             refetchOnReconnect: false,
             refetchOnWindowFocus: false,
             staleTime: 2*60*1000,
-            retry: false
+            retry: false,
+            useErrorBoundary: (error) => {
+                return error instanceof UnauthorizedError;
+            }
         },
         mutations: {
             retry: false,
