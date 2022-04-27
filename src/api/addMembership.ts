@@ -9,7 +9,8 @@ const addMembership = async (league: League, token: string | undefined): Promise
     const apiClient = fetchApiClient(token);
 
     await apiClient.put(`${API_URL}/memberships`, {
-        league_id: league.leagueId
+        league_id: league.leagueId,
+        password: league.password
     }).catch((error: AxiosError) => {
         console.log(`Error adding membership for League(${league.name})`, error);
         if (!!error.response && error.response.status === 403) {

@@ -1,4 +1,4 @@
-import React from "react";
+import React, {useState} from "react";
 import Container from "@awsui/components-react/container";
 import Header from "@awsui/components-react/header";
 import SpaceBetween from "@awsui/components-react/space-between";
@@ -7,11 +7,16 @@ import {useAuth} from "hooks/useAuth";
 import Box from "@awsui/components-react/box";
 import LeagueSelector from "components/LeagueSelector";
 import LeaguesTable from "pages/leagues/components/LeaguesTable";
+import {FlashbarProps} from "@awsui/components-react/flashbar";
+import SubmitFlashbar from "components/SubmitFlashbar";
+import NewLeaguesModal from "pages/leagues/components/NewLeagueModal";
 
 
 const LeaguesPage: React.FC = () => {
 
     const [{league}] = useAuth();
+    const [submitMessage, setSubmitMessage] = useState<FlashbarProps.MessageDefinition>();
+    const [showNewLeagueModal, setShowNewLeagueModal] = useState(false);
 
     return (
         <SpaceBetween size="l">
@@ -37,7 +42,21 @@ const LeaguesPage: React.FC = () => {
                     )
                 }
             </Container>
-            <LeaguesTable/>
+            {submitMessage && (
+                <SubmitFlashbar
+                    submitMessage={submitMessage}
+                    setSubmitMessage={setSubmitMessage}
+                />
+            )}
+            <LeaguesTable
+                setSubmitMessage={setSubmitMessage}
+                showNewLeagueModal={showNewLeagueModal}
+                setShowNewLeagueModal={setShowNewLeagueModal}
+            />
+            <NewLeaguesModal
+                showModal={showNewLeagueModal}
+                setShowModal={setShowNewLeagueModal}
+            />
         </SpaceBetween>
     )
 };
