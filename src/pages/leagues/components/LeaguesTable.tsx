@@ -1,4 +1,4 @@
-import React, { Dispatch, SetStateAction, useState } from "react";
+import React, { Dispatch, SetStateAction } from "react";
 import Table, { TableProps } from "@awsui/components-react/table";
 import Header from "@awsui/components-react/header";
 import getLeagues from "api/getLeagues";
@@ -11,7 +11,7 @@ import League from "model/League";
 import JoinLeagueButton from "pages/leagues/components/JoinLeagueButton";
 import { FlashbarProps } from "@awsui/components-react/flashbar";
 import { useAuth } from "hooks/useAuth";
-import SubmitFlashbar from "components/SubmitFlashbar";
+import Button from "@awsui/components-react/button";
 
 
 const columnDefinitions = (setSubmitMessage: Dispatch<SetStateAction<FlashbarProps.MessageDefinition | undefined>>): TableProps.ColumnDefinition<League>[] => [
@@ -28,6 +28,12 @@ const columnDefinitions = (setSubmitMessage: Dispatch<SetStateAction<FlashbarPro
         sortingField: "members"
     },
     {
+        id: "isPrivate",
+        header: "Privada",
+        cell: (league: League) => league.isPrivate ? "Sí" : "No",
+        sortingField: "isPrivate"
+    },
+    {
         id: "join",
         header: "Unirse",
         cell: (league: League) =>
@@ -39,10 +45,15 @@ const columnDefinitions = (setSubmitMessage: Dispatch<SetStateAction<FlashbarPro
     }
 ];
 
-const LeaguesTable: React.FC = () => {
+interface LeaguesTableProps {
+    setSubmitMessage: Dispatch<SetStateAction<FlashbarProps.MessageDefinition | undefined>>;
+    showNewLeagueModal: boolean;
+    setShowNewLeagueModal: Dispatch<SetStateAction<boolean>>;
+}
+
+const LeaguesTable: React.FC<LeaguesTableProps> = (props) => {
 
     const [{ user }] = useAuth();
-    const [submitMessage, setSubmitMessage] = useState<FlashbarProps.MessageDefinition>();
 
     const {
         isLoading: leaguesIsLoading,
@@ -67,7 +78,7 @@ const LeaguesTable: React.FC = () => {
         <Table
             {...collectionProps}
             loadingText="Cargando las ligas"
-            columnDefinitions={columnDefinitions(setSubmitMessage)}
+            columnDefinitions={columnDefinitions(props.setSubmitMessage)}
             items={items}
             loading={leaguesIsLoading}
             wrapLines={false}
@@ -95,12 +106,15 @@ const LeaguesTable: React.FC = () => {
                     onConfirm={({ detail }) => setPreferences(detail)}
                 />
             }
-            footer={submitMessage && (
-                <SubmitFlashbar
-                    submitMessage={submitMessage}
-                    setSubmitMessage={setSubmitMessage}
-                />
-            )}
+            footer={
+                <Button
+                    variant={"normal"}
+                    iconName={"add-plus"}
+                    onClick={() => props.setShowNewLeagueModal(!props.showNewLeagueModal)}
+                >
+                    Nueva liga
+                </Button>
+            }
         />
     );
 };

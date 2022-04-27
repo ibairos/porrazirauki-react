@@ -28,7 +28,7 @@ const GetRiderSynonymsButton: React.FC<GetRiderSynonymsButtonProps> = (props) =>
     const {
         mutate: getRiderSynonymsMutation,
         isLoading: getRiderSynonymsIsLoading
-    } = useMutation((riders: Rider[]) => getRiderSynonyms(riders, user?.token), {
+    } = useMutation<RiderAndSynonyms[], Error, Rider[]>((riders: Rider[]) => getRiderSynonyms(riders, user?.token), {
             onSuccess: (riderSynonyms: RiderAndSynonyms[]) => {
                 props.setRiderSynonyms(riderSynonyms);
             },

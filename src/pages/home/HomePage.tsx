@@ -9,7 +9,7 @@ import {useQuery} from "react-query";
 import Competition from "model/Competition";
 import getCompetitions from "api/getCompetitions";
 import Spinner from "@awsui/components-react/spinner";
-import {CompetitionState} from "../../model/CompetitionState";
+import {CompetitionState} from "model/CompetitionState";
 
 
 const HomePage: React.FC = () => {
