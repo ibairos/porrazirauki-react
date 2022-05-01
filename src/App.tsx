@@ -29,6 +29,7 @@ import AddTeamSynonymsPage from "pages/admin/pages/add_team_synonyms/AddTeamSyno
 import SetBasquenessPage from "pages/admin/pages/set_basqueness/SetBasquenessPage";
 import ResetTokenPage from "pages/admin/pages/reset_token/ResetTokenPage";
 import UnauthorizedError from "api/errors/UnauthorizedError";
+import UnauthorizedContainer from "components/UnauthorizedContainer";
 
 
 const App: React.FC = () => {
@@ -37,7 +38,7 @@ const App: React.FC = () => {
             <QueryClientProvider client={queryClient}>
                 <Router>
                     <Routes>
-                        <Route path={"/"} element={<HomePage/>}/>
+                        <Route path={"/"} element={<UnauthorizedContainer><HomePage/></UnauthorizedContainer>}/>
                         <Route path={"/about"} element={<AboutPage/>}/>
                         <Route path={"/auth"} element={<AuthPage/>}/>
                         <Route path={"/signout"} element={<SignOutPage/>}/>

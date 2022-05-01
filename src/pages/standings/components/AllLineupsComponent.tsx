@@ -6,7 +6,6 @@ import {useQuery} from "react-query";
 import getLineups from "api/getLineups";
 import {Flashbar, Spinner} from "@awsui/components-react";
 import StageSelect from "components/StageSelect";
-import {Navigate} from "react-router-dom";
 import {useAuth} from "hooks/useAuth";
 import AllLineupsItem from "model/AllLineupsItem";
 
@@ -20,11 +19,6 @@ const AllLineupsComponent: React.FC<AllLineupsComponentProps> = (props) => {
     const competition = props.competition;
 
     const [{league, user}] = useAuth();
-
-    if (!league) {
-        return (<Navigate to={"/"}/>);
-    }
-
     const [stage, setStage] = useState(-1);
 
     const {

@@ -7,13 +7,13 @@ import { AxiosError } from "axios";
 import UnauthorizedError from "api/errors/UnauthorizedError";
 
 
-const saveAnswers = async (competition: Competition, league: League, selectedAnswers: UserAnswer[], token: string | undefined): Promise<void> => {
+const saveAnswers = async (competition: Competition, league: League | undefined, selectedAnswers: UserAnswer[], token: string | undefined): Promise<void> => {
     const apiClient = fetchApiClient(token);
 
-    await apiClient.put(`${API_URL}/answers/${competition.code}/${league.leagueId}`, {
+    await apiClient.put(`${API_URL}/answers/${competition.code}/${league?.leagueId}`, {
         answers: selectedAnswers
     }).catch((error: AxiosError) => {
-        console.log(`Error saving answers for Competition(${competition.code}) and League(${league.name})`, selectedAnswers, error);
+        console.log(`Error saving answers for Competition(${competition.code}) and League(${league?.name})`, selectedAnswers, error);
         if (!!error.response && error.response.status === 403) {
             throw new UnauthorizedError();
         }
