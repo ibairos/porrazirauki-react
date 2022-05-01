@@ -4,15 +4,16 @@ import "firebase/compat/auth";
 import firebase from "firebase/compat/app";
 import {Navigate} from "react-router-dom";
 import {useAuth} from "hooks/useAuth";
+import Spinner from "@awsui/components-react/spinner";
 
 
 // Fetch the firebase object
 firebase.initializeApp(firebaseConfig);
 
 const SignOutPage: React.FC = () => {
-    const [, dispatch] = useAuth();
+    const [{isSignedIn}, dispatch] = useAuth();
 
-    useEffect(() => {
+    isSignedIn && useEffect(() => {
         firebase.auth().signOut().then(() => {
             dispatch({
                 user: undefined,
@@ -24,7 +25,9 @@ const SignOutPage: React.FC = () => {
     }, [])
 
 
-    return (
+    return isSignedIn ? (
+        <Spinner size="big" />
+    ) : (
         <Navigate to={"/"}/>
     );
 };

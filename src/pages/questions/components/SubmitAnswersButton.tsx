@@ -5,7 +5,6 @@ import saveAnswers from "api/saveAnswers";
 import Competition from "model/Competition";
 import {FlashbarProps} from "@awsui/components-react/flashbar/interfaces";
 import {useAuth} from "hooks/useAuth";
-import {Navigate} from "react-router-dom";
 import UserAnswer from "model/UserAnswer";
 import parseUserAnswers from "pages/admin/util/parseUserAnswers";
 
@@ -25,10 +24,6 @@ const SubmitAnswersButton: React.FC<SubmitAnswersButtonProps> = (props) => {
     const competition = props.competition;
 
     const [{league, user}] = useAuth();
-
-    if (!league) {
-        return (<Navigate to={"/"}/>);
-    }
 
     const {
         mutate: callSaveAnswers,
