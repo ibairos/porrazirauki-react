@@ -9,7 +9,7 @@ import UnauthorizedError from "api/errors/UnauthorizedError";
 const addQuestion = async (competition: Competition, question: NewQuestion, token: string | undefined): Promise<void> => {
     const apiClient = fetchApiClient(token);
 
-    await apiClient.post(`${API_URL}/questions/${competition.code}`, {
+    await apiClient.put(`${API_URL}/questions/${competition.code}`, {
         question: question
     }).catch((error: AxiosError) => {
         console.log(`Error adding question to Competition(${competition})`, question, error);
