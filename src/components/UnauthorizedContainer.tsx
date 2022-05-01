@@ -6,6 +6,8 @@ import UnauthorizedError from "api/errors/UnauthorizedError";
 import { useAuth } from "hooks/useAuth";
 
 
+const refreshPage = () => window.location.reload();
+
 /* eslint-disable  @typescript-eslint/no-explicit-any */
 const UnauthorizedContainer: React.FC<any> = ({children}) => {
 
@@ -14,9 +16,7 @@ const UnauthorizedContainer: React.FC<any> = ({children}) => {
 
     function UnauthorizedFallback({error}: any): JSX.Element {
         if (!isUnauthorized && !isSignedIn && error instanceof UnauthorizedError) {
-            return (
-                <Navigate to={"/auth"}/>
-            );
+            refreshPage();
         }
         return (
             <Flashbar items={[{
