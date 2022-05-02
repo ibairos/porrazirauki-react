@@ -9,7 +9,7 @@ import FormField from "@awsui/components-react/form-field";
 import RadioGroup from "@awsui/components-react/radio-group";
 import Question from "model/Question";
 import Spinner from "@awsui/components-react/spinner";
-import { Flashbar, FlashbarProps, Header } from "@awsui/components-react";
+import { Flashbar, FlashbarProps, Header, IconProps } from "@awsui/components-react";
 import SubmitAnswersButton from "pages/questions/components/SubmitAnswersButton";
 import { useAuth } from "hooks/useAuth";
 import { Navigate } from "react-router-dom";
@@ -33,6 +33,7 @@ const QuestionsForm: React.FC<QuestionsFormProps> = (props) => {
     const [answers, setAnswers] = useState<Map<number, number>>(new Map());
     const [buttonEnabled, setButtonEnabled] = useState(true);
     const [submitMessage, setSubmitMessage] = useState<FlashbarProps.MessageDefinition>();
+    const [buttonIconName, setButtonIconName] = useState<IconProps.Name | undefined>();
 
     const {
         isLoading: questionsIsLoading,
@@ -54,6 +55,7 @@ const QuestionsForm: React.FC<QuestionsFormProps> = (props) => {
     const changeAnswers = (questionId: number, answerId: number): void => {
         setAnswers(new Map(answers.set(questionId, answerId)));
         setButtonEnabled(true);
+        setButtonIconName(undefined);
     }
 
     const getQuestionsAsFormFields = (questions: Question[]): ReactNode[] => {
@@ -105,6 +107,8 @@ const QuestionsForm: React.FC<QuestionsFormProps> = (props) => {
                             buttonEnabled={buttonEnabled}
                             setButtonEnabled={setButtonEnabled}
                             setSubmitMessage={setSubmitMessage}
+                            buttonIconName={buttonIconName}
+                            setButtonIconName={setButtonIconName}
                         />
                     </SpaceBetween>
                 }

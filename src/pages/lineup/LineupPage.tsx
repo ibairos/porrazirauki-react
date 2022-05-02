@@ -8,11 +8,14 @@ import Competition from "model/Competition";
 import CompetitionsSelect from "components/CompetitionsSelect";
 import NoOpenCompetitionsFlashbar from "components/NoOpenCompetitionsFlashbar";
 import { CompetitionState } from "model/CompetitionState";
+import SubmitFlashbar from "components/SubmitFlashbar";
+import { FlashbarProps } from "@awsui/components-react";
 
 
 const LineupPage: React.FC = () => {
 
     const [selectedCompetition, setSelectedCompetition] = useState<Competition>();
+    const [submitMessage, setSubmitMessage] = useState<FlashbarProps.MessageDefinition>();
 
     return (
         <SpaceBetween size={"l"}>
@@ -32,9 +35,18 @@ const LineupPage: React.FC = () => {
                         disabledStates={[CompetitionState.STARTED, CompetitionState.FINISHED]}
                     />
                     {!!selectedCompetition ? (
-                        <LineupsTable
-                            competition={selectedCompetition}
-                        />
+                        <SpaceBetween direction="vertical" size="l">
+                            {submitMessage && (
+                                <SubmitFlashbar
+                                    submitMessage={submitMessage}
+                                    setSubmitMessage={setSubmitMessage}
+                                />
+                            )}
+                            <LineupsTable
+                                competition={selectedCompetition}
+                                setSubmitMessage={setSubmitMessage}
+                            />
+                        </SpaceBetween>
                     ) : (
                         <NoOpenCompetitionsFlashbar />
                     )}

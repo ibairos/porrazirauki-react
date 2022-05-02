@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { Dispatch, SetStateAction, useState } from "react";
 import Table, { TableProps } from "@awsui/components-react/table";
 import Header from "@awsui/components-react/header";
 import Competition from "model/Competition";
@@ -17,10 +17,12 @@ import { useAuth } from "hooks/useAuth";
 import { Navigate } from "react-router-dom";
 import FlagIcon from "components/FlagIcon";
 import {formatNumber} from "common/formatNumber";
+import { FlashbarProps } from "@awsui/components-react";
 
 
 interface LineupsTableProps {
     competition: Competition;
+    setSubmitMessage: Dispatch<SetStateAction<FlashbarProps.MessageDefinition | undefined>>;
 }
 
 const columnDefinitions: TableProps.ColumnDefinition<Rider>[] = [
@@ -121,6 +123,7 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
                             setButtonEnabled={setButtonEnabled}
                             buttonIconName={buttonIconName}
                             setButtonIconName={setButtonIconName}
+                            setSubmitMessage={props.setSubmitMessage}
                         />
                     }
                 >
