@@ -18,6 +18,7 @@ import { Navigate } from "react-router-dom";
 import FlagIcon from "components/FlagIcon";
 import {formatNumber} from "common/formatNumber";
 import { FlashbarProps } from "@awsui/components-react";
+import RiderPopover from "components/RiderPopover";
 
 
 interface LineupsTableProps {
@@ -29,7 +30,7 @@ const columnDefinitions: TableProps.ColumnDefinition<Rider>[] = [
     {
         id: "name",
         header: "Nombre",
-        cell: (item: Rider) => item.name || "-",
+        cell: (item: Rider) => <RiderPopover rider={item} />,
         sortingField: "name"
     },
     {
