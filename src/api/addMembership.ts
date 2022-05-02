@@ -3,6 +3,7 @@ import {fetchApiClient} from "common/fetchApiClient";
 import {API_URL} from "common/const";
 import { AxiosError } from "axios";
 import UnauthorizedError from "api/errors/UnauthorizedError";
+import WrongPasswordError from "api/errors/WrongPasswordError";
 
 
 const addMembership = async (league: League, token: string | undefined): Promise<void> => {
@@ -13,8 +14,13 @@ const addMembership = async (league: League, token: string | undefined): Promise
         password: league.password
     }).catch((error: AxiosError) => {
         console.log(`Error adding membership for League(${league.name})`, error);
-        if (!!error.response && error.response.status === 403) {
-            throw new UnauthorizedError();
+        if (!!error.response) {
+            if (error.response.status === 403) {
+                throw new UnauthorizedError();
+            }
+            if (error.response.status === 401) {
+                throw new WrongPasswordError();
+            }
         }
         throw error;
     });
