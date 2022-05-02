@@ -1,4 +1,4 @@
-import React, { Dispatch, SetStateAction } from "react";
+import React, { Dispatch, SetStateAction, useState } from "react";
 import Table, { TableProps } from "@awsui/components-react/table";
 import Header from "@awsui/components-react/header";
 import getLeagues from "api/getLeagues";
@@ -12,38 +12,63 @@ import JoinLeagueButton from "pages/leagues/components/JoinLeagueButton";
 import { FlashbarProps } from "@awsui/components-react/flashbar";
 import { useAuth } from "hooks/useAuth";
 import Button from "@awsui/components-react/button";
+import JoinLeagueModal from "pages/leagues/components/JoinLeagueModal";
+import User from "model/User";
+import Box from "@awsui/components-react/box";
 
 
-const columnDefinitions = (setSubmitMessage: Dispatch<SetStateAction<FlashbarProps.MessageDefinition | undefined>>): TableProps.ColumnDefinition<League>[] => [
-    {
-        id: "name",
-        header: "Nombre",
-        cell: (league: League) => league.name,
-        sortingField: "name"
-    },
-    {
-        id: "members",
-        header: "Miembros",
-        cell: (league: League) => league.members,
-        sortingField: "members"
-    },
-    {
-        id: "isPrivate",
-        header: "Privada",
-        cell: (league: League) => league.isPrivate ? "Sí" : "No",
-        sortingField: "isPrivate"
-    },
-    {
-        id: "join",
-        header: "Unirse",
-        cell: (league: League) =>
-            <JoinLeagueButton
-                league={league}
-                setSubmitMessage={setSubmitMessage}
-            />,
-        sortingField: "join"
-    }
-];
+const belongsToLeague = (user: User | undefined, league: League) => {
+    return user?.leagues?.some(userLeague => userLeague.leagueId === league.leagueId) || false
+};
+
+const columnDefinitions = (setSubmitMessage: Dispatch<SetStateAction<FlashbarProps.MessageDefinition | undefined>>,
+    setLeagueToJoin: Dispatch<SetStateAction<League | undefined>>, setShowJoinLeagueModal: Dispatch<SetStateAction<boolean>>,
+    user: User | undefined): TableProps.ColumnDefinition<League>[] => [
+        {
+            id: "name",
+            header: "Nombre",
+            cell: (league: League) => league.name,
+            sortingField: "name"
+        },
+        {
+            id: "members",
+            header: "Miembros",
+            cell: (league: League) => league.members,
+            sortingField: "members"
+        },
+        {
+            id: "isPrivate",
+            header: "Privada",
+            cell: (league: League) => league.isPrivate ? "Sí" : "No",
+            sortingField: "isPrivate"
+        },
+        {
+            id: "join",
+            header: "Unirse",
+            cell: (league: League) => belongsToLeague(user, league) ? (
+                <Box variant="span">Ya perteneces a esta liga!</Box>
+            ) : (
+                league.isPrivate ? (
+                    <Button
+                        iconAlign="left"
+                        variant="normal"
+                        onClick={() => {
+                            setLeagueToJoin(league);
+                            setShowJoinLeagueModal(true);
+                        }}
+                    >
+                        Unirse
+                    </Button>
+                ) : (
+                    <JoinLeagueButton
+                        league={league}
+                        setSubmitMessage={setSubmitMessage}
+                    />
+                )
+            ),
+            sortingField: "join"
+        }
+    ];
 
 interface LeaguesTableProps {
     setSubmitMessage: Dispatch<SetStateAction<FlashbarProps.MessageDefinition | undefined>>;
@@ -54,6 +79,8 @@ interface LeaguesTableProps {
 const LeaguesTable: React.FC<LeaguesTableProps> = (props) => {
 
     const [{ user }] = useAuth();
+    const [leageToJoin, setLeagueToJoin] = useState<League>();
+    const [showJoinLeagueModal, setShowJoinLeagueModal] = useState(false);
 
     const {
         isLoading: leaguesIsLoading,
@@ -78,7 +105,7 @@ const LeaguesTable: React.FC<LeaguesTableProps> = (props) => {
         <Table
             {...collectionProps}
             loadingText="Cargando las ligas"
-            columnDefinitions={columnDefinitions(props.setSubmitMessage)}
+            columnDefinitions={columnDefinitions(props.setSubmitMessage, setLeagueToJoin, setShowJoinLeagueModal, user)}
             items={items}
             loading={leaguesIsLoading}
             wrapLines={false}
@@ -107,13 +134,21 @@ const LeaguesTable: React.FC<LeaguesTableProps> = (props) => {
                 />
             }
             footer={
-                <Button
-                    variant={"normal"}
-                    iconName={"add-plus"}
-                    onClick={() => props.setShowNewLeagueModal(!props.showNewLeagueModal)}
-                >
-                    Nueva liga
-                </Button>
+                <>
+                    <Button
+                        variant={"normal"}
+                        iconName={"add-plus"}
+                        onClick={() => props.setShowNewLeagueModal(!props.showNewLeagueModal)}
+                    >
+                        Nueva liga
+                    </Button>
+                    <JoinLeagueModal
+                        league={leageToJoin}
+                        setLeague={setLeagueToJoin}
+                        showModal={showJoinLeagueModal}
+                        setShowModal={setShowJoinLeagueModal}
+                    />
+                </>
             }
         />
     );

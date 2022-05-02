@@ -1,33 +1,33 @@
-import React, { SetStateAction, Dispatch, useState } from "react";
+import React, { SetStateAction, Dispatch } from "react";
 import Button from "@awsui/components-react/button";
 import { useMutation } from "react-query";
 import addMembership from "api/addMembership";
 import { FlashbarProps } from "@awsui/components-react/flashbar/interfaces";
 import { useAuth } from "hooks/useAuth";
 import League from "model/League";
-import { Box } from "@awsui/components-react";
+import WrongPasswordError from "api/errors/WrongPasswordError";
 
 
 interface JoinLeagueButtonProps {
     league: League;
     setSubmitMessage: Dispatch<SetStateAction<FlashbarProps.MessageDefinition | undefined>>;
+    buttonEnabled?: boolean;
+    setButtonEnabled?: Dispatch<SetStateAction<boolean>>;
 }
 
 const JoinLeagueButton: React.FC<JoinLeagueButtonProps> = (props) => {
 
-    const league = props.league;
+    const leagueToJoin = props.league;
 
     const [{ user, isSignedIn, isAdmin }, dispatch] = useAuth();
-
-    const [buttonEnabled, setButtonEnabled] = useState(true);
 
     const {
         isLoading: addMembershipIsLoading,
         mutate: callAddMembership
-    } = useMutation(() => addMembership(league, user?.token), {
+    } = useMutation((league: League) => addMembership(league, user?.token), {
         onSuccess: () => {
             props.setSubmitMessage({
-                header: `¡Ahora perteneces a ${league.name}!`,
+                header: `¡Ahora perteneces a ${leagueToJoin.name}!`,
                 type: "success",
                 content: "",
             });
@@ -39,44 +39,52 @@ const JoinLeagueButton: React.FC<JoinLeagueButtonProps> = (props) => {
                     leagues: [
                         ...user?.leagues,
                         {
-                            ...league,
-                            members: league.members + 1
+                            ...leagueToJoin,
+                            members: leagueToJoin.members + 1
                         }
                     ]
                 }
             });
         },
-        onError: () => {
-            props.setSubmitMessage({
-                header: `Error al unirte a ${league.name}`,
-                type: "error",
-                content: "Prueba a intentarlo de nuevo.",
-            })
+        onError: (error: Error) => {
+            if (error instanceof WrongPasswordError) {
+                props.setSubmitMessage({
+                    header: `Contraseña incorrecta.`,
+                    type: "error",
+                    content: "Comprueba el valor introducido.",
+                });
+            } else {
+                props.setSubmitMessage({
+                    header: `Error al unirte a ${leagueToJoin.name}`,
+                    type: "error",
+                    content: "Prueba a intentarlo de nuevo.",
+                });
+            }
         },
         onSettled: () => {
-            setButtonEnabled(false);
+            props.setButtonEnabled && props.setButtonEnabled(false);
         }
     });
 
     const joinLeague = () => {
-        callAddMembership();
+        props.setSubmitMessage(undefined);
+        callAddMembership({
+            ...leagueToJoin,
+            password: btoa(leagueToJoin.password || "")
+        });
     }
 
-    const belongsToLeague = user?.leagues?.some(userLeague => userLeague.leagueId === league.leagueId) || false;
-
-    return belongsToLeague ? (
-            <Box variant="span">Ya perteneces a esta liga!</Box>
-        ) : (
-            <Button
-                disabled={!buttonEnabled}
-                iconAlign="left"
-                loading={addMembershipIsLoading}
-                variant="normal"
-                onClick={joinLeague}
-            >
-                Unirse
-            </Button>
-        );
+    return (
+        <Button
+            disabled={!props.buttonEnabled}
+            iconAlign="left"
+            loading={addMembershipIsLoading}
+            variant="normal"
+            onClick={joinLeague}
+        >
+            Unirse
+        </Button>
+    );
 };
 
 export default JoinLeagueButton;
