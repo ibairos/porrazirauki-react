@@ -6,6 +6,7 @@ import { FlashbarProps } from "@awsui/components-react/flashbar/interfaces";
 import { useAuth } from "hooks/useAuth";
 import League from "model/League";
 import WrongPasswordError from "api/errors/WrongPasswordError";
+import AlreadyInLeagueError from "api/errors/AlreadyInLeagueError";
 
 
 interface JoinLeagueButtonProps {
@@ -49,15 +50,21 @@ const JoinLeagueButton: React.FC<JoinLeagueButtonProps> = (props) => {
         onError: (error: Error) => {
             if (error instanceof WrongPasswordError) {
                 props.setSubmitMessage({
-                    header: `Contraseña incorrecta.`,
+                    header: `Error al unirte a ${leagueToJoin.name}`,
                     type: "error",
-                    content: "Comprueba el valor introducido.",
+                    content: "Contraseña incorrecta",
+                });
+            } else if (error instanceof AlreadyInLeagueError) {
+                props.setSubmitMessage({
+                    header: `Error al unirte a ${leagueToJoin.name}`,
+                    type: "error",
+                    content: `Ya eres parte de ${leagueToJoin.name}`,
                 });
             } else {
                 props.setSubmitMessage({
                     header: `Error al unirte a ${leagueToJoin.name}`,
                     type: "error",
-                    content: "Prueba a intentarlo de nuevo.",
+                    content: "Prueba a intentarlo de nuevo",
                 });
             }
         },
@@ -79,7 +86,7 @@ const JoinLeagueButton: React.FC<JoinLeagueButtonProps> = (props) => {
             disabled={!props.buttonEnabled}
             iconAlign="left"
             loading={addMembershipIsLoading}
-            variant="normal"
+            variant="primary"
             onClick={joinLeague}
         >
             Unirse

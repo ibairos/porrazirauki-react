@@ -60,7 +60,7 @@ const JoinLeagueModal: React.FC<JoinLeagueModalProps> = (props) => {
                                 <Box textAlign={"right"}>
                                     <SpaceBetween direction="horizontal" size="xs">
                                         <Button formAction="none" variant="normal" onClick={dismissModal}>
-                                            Cancelar
+                                            Cerrar
                                         </Button>
                                         <JoinLeagueButton
                                             league={league}
