@@ -60,7 +60,7 @@ const NewLeaguesModal: React.FC<NewLeaguesModalProps> = (props) => {
                                 <Box textAlign={"right"}>
                                     <SpaceBetween direction="horizontal" size="xs">
                                         <Button formAction="none" variant="normal" onClick={dismissModal}>
-                                            Cancelar
+                                            Cerrar
                                         </Button>
                                         <CreateNewLeagueButton
                                             newLeague={newLeague}

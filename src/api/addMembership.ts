@@ -4,6 +4,7 @@ import {API_URL} from "common/const";
 import { AxiosError } from "axios";
 import UnauthorizedError from "api/errors/UnauthorizedError";
 import WrongPasswordError from "api/errors/WrongPasswordError";
+import AlreadyInLeagueError from "./errors/AlreadyInLeagueError";
 
 
 const addMembership = async (league: League, token: string | undefined): Promise<void> => {
@@ -20,6 +21,9 @@ const addMembership = async (league: League, token: string | undefined): Promise
             }
             if (error.response.status === 401) {
                 throw new WrongPasswordError();
+            }
+            if (error.response.status === 409) {
+                throw new AlreadyInLeagueError();
             }
         }
         throw error;

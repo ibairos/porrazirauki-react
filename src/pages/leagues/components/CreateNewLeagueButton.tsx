@@ -6,6 +6,7 @@ import { useAuth } from "hooks/useAuth";
 import NewLeague from "model/NewLeague";
 import League from "model/League";
 import createNewLeague from "api/createNewLeague";
+import LeagueAlreadyExistsError from "api/errors/LeagueAlreadyExistsError";
 
 
 interface CreateNewLeagueButtonProps {
@@ -45,12 +46,20 @@ const CreateNewLeagueButton: React.FC<CreateNewLeagueButtonProps> = (props) => {
                 }
             });
         },
-        onError: () => {
-            props.setSubmitMessage({
-                header: `Error al crear la liga ${newLeague.name}`,
-                type: "error",
-                content: "Prueba a intentarlo de nuevo.",
-            })
+        onError: (error: Error) => {
+            if (error instanceof LeagueAlreadyExistsError) {
+                props.setSubmitMessage({
+                    header: `Error al crear la liga ${newLeague.name}`,
+                    type: "error",
+                    content: "Ya hay una liga con ese nombre.",
+                });
+            } else {
+                props.setSubmitMessage({
+                    header: `Error al crear la liga ${newLeague.name}`,
+                    type: "error",
+                    content: "Prueba a intentarlo de nuevo.",
+                });
+            }
         },
         onSettled: () => {
             props.setButtonEnabled(false);

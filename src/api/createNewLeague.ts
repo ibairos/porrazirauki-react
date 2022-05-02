@@ -4,6 +4,7 @@ import { AxiosError } from "axios";
 import UnauthorizedError from "api/errors/UnauthorizedError";
 import NewLeague from "model/NewLeague";
 import League from "model/League";
+import LeagueAlreadyExistsError from "api/errors/LeagueAlreadyExistsError";
 
 
 const createNewLeague = async (newLeague: NewLeague, token: string | undefined): Promise<League> => {
@@ -15,8 +16,13 @@ const createNewLeague = async (newLeague: NewLeague, token: string | undefined):
         return response.data;
     }).catch((error: AxiosError) => {
         console.log(`Error creating League(${newLeague.name})`, error);
-        if (!!error.response && error.response.status === 403) {
-            throw new UnauthorizedError();
+        if (!!error.response){
+            if (error.response.status === 403) {
+                throw new UnauthorizedError();
+            }
+            if (error.response.status === 409) {
+                throw new LeagueAlreadyExistsError();
+            }
         }
         throw error;
     });
