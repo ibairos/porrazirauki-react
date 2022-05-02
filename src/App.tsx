@@ -30,6 +30,7 @@ import SetBasquenessPage from "pages/admin/pages/set_basqueness/SetBasquenessPag
 import ResetTokenPage from "pages/admin/pages/reset_token/ResetTokenPage";
 import UnauthorizedError from "api/errors/UnauthorizedError";
 import UnauthorizedContainer from "components/UnauthorizedContainer";
+import DeletePointsPage from "pages/admin/pages/delete_points/DeletePointsPage";
 
 
 const App: React.FC = () => {
@@ -59,6 +60,7 @@ const App: React.FC = () => {
                         <Route path={"/admin/add_team_synonyms"} element={<AdminRoute><AddTeamSynonymsPage/></AdminRoute>}/>
                         <Route path={"/admin/set_basqueness"} element={<AdminRoute><SetBasquenessPage/></AdminRoute>}/>
                         <Route path={"/admin/reset_token"} element={<AdminRoute><ResetTokenPage/></AdminRoute>}/>
+                        <Route path={"/admin/delete_points"} element={<AdminRoute><DeletePointsPage/></AdminRoute>}/>
                         <Route path={"*"} element={<NotFoundPage/>}/>
                     </Routes>
                 </Router>

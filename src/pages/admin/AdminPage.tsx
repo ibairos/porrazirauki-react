@@ -35,6 +35,9 @@ const AdminPage: React.FC = () => (
                     <Box>
                         <Link variant="primary" href="/admin/recalculate_points">Recalculate points</Link>
                     </Box>
+                    <Box>
+                        <Link variant="primary" href="/admin/delete_points">Delete points</Link>
+                    </Box>
                 </SpaceBetween>
             </Container>
             <Container
