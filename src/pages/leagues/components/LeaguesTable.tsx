@@ -63,6 +63,7 @@ const columnDefinitions = (setSubmitMessage: Dispatch<SetStateAction<FlashbarPro
                     <JoinLeagueButton
                         league={league}
                         setSubmitMessage={setSubmitMessage}
+                        buttonEnabled={true}
                     />
                 )
             ),
