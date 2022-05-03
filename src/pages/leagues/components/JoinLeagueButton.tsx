@@ -12,7 +12,7 @@ import AlreadyInLeagueError from "api/errors/AlreadyInLeagueError";
 interface JoinLeagueButtonProps {
     league: League;
     setSubmitMessage: Dispatch<SetStateAction<FlashbarProps.MessageDefinition | undefined>>;
-    buttonEnabled?: boolean;
+    buttonEnabled: boolean;
     setButtonEnabled?: Dispatch<SetStateAction<boolean>>;
 }
 
