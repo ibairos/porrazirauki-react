@@ -10,7 +10,7 @@ interface StageSelectProps {
 }
 
 const generalStageOption: SelectProps.Option = {
-    value: "-1",
+    value: "0",
     label: "General"
 };
 const stageOptions = (length: number): SelectProps.Option[] =>
@@ -29,7 +29,7 @@ const StageSelect: React.FC<StageSelectProps> = (props) => {
 
     const changeStage = (selected: OptionDefinition) => {
         setSelectedOption(selected);
-        props.setStage(parseInt(selected.value || "-1"));
+        props.setStage(parseInt(selected.value || "0"));
     }
 
     return (

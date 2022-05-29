@@ -20,7 +20,7 @@ const AddRidersPage: React.FC = () => {
 
     const [selectedCompetition, setSelectedCompetition] = useState<Competition>();
     const [buttonEnabled, setButtonEnabled] = useState(true);
-    const [stage, setStage] = useState(-1);
+    const [stage, setStage] = useState(selectedCompetition?.lastStage || 0);
     const [isTTT, setIsTTT] = useState(false);
     const [submitMessage, setSubmitMessage] = useState<FlashbarProps.MessageDefinition>();
 
