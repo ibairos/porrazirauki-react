@@ -14,6 +14,7 @@ const commonUtilities: TopNavigationProps.Utility[] = [{
 }];
 
 const commonSignedInItems: ButtonDropdownProps.Item[] = [
+  { id: "prefs", text: "Preferencias", href: "/prefs" },
   { id: "leagues", text: "Ligas", href: "/leagues" },
   { id: "signout", text: "Cerrar sesión", href: "/signout" }
 ];

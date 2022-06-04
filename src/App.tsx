@@ -31,43 +31,55 @@ import ResetTokenPage from "pages/admin/pages/reset_token/ResetTokenPage";
 import UnauthorizedError from "api/errors/UnauthorizedError";
 import UnauthorizedContainer from "components/UnauthorizedContainer";
 import DeletePointsPage from "pages/admin/pages/delete_points/DeletePointsPage";
+import {PrefsProvider} from "hooks/usePrefs";
+import DarkModeContainer from "components/DarkModeContainer";
+import PrefsPage from "pages/prefs/PrefsPage";
 
 
 const App: React.FC = () => {
     return (
         <AuthProvider>
-            <QueryClientProvider client={queryClient}>
-                <Router>
-                    <Routes>
-                        <Route path={"/"} element={<UnauthorizedContainer><HomePage/></UnauthorizedContainer>}/>
-                        <Route path={"/about"} element={<AboutPage/>}/>
-                        <Route path={"/auth"} element={<AuthPage/>}/>
-                        <Route path={"/signout"} element={<SignOutPage/>}/>
-                        <Route path={"/standings"} element={<ProtectedRoute><LeagueRoute><StandingsPage/></LeagueRoute></ProtectedRoute>}/>
-                        <Route path={"/stats"} element={<ProtectedRoute><StatsPage/></ProtectedRoute>}/>
-                        <Route path={"/lineup"} element={<ProtectedRoute><LeagueRoute><LineupPage/></LeagueRoute></ProtectedRoute>}/>
-                        <Route path={"/questions"} element={<ProtectedRoute><LeagueRoute><QuestionsPage/></LeagueRoute></ProtectedRoute>}/>
-                        <Route path={"/leagues"} element={<ProtectedRoute><LeaguesPage/></ProtectedRoute>}/>
-                        <Route path={"/admin"} element={<AdminRoute><AdminPage/></AdminRoute>}/>
-                        <Route path={"/admin/add_riders"} element={<AdminRoute><AddRidersPage/></AdminRoute>}/>
-                        <Route path={"/admin/add_points"} element={<AdminRoute><AddPointsPage/></AdminRoute>}/>
-                        <Route path={"/admin/recalculate_points"} element={<AdminRoute><RecalculatePointsPage/></AdminRoute>}/>
-                        <Route path={"/admin/add_competition"} element={<AdminRoute><AddCompetitionPage/></AdminRoute>}/>
-                        <Route path={"/admin/edit_competition"} element={<AdminRoute><EditCompetitionPage/></AdminRoute>}/>
-                        <Route path={"/admin/add_question"} element={<AdminRoute><AddQuestionPage/></AdminRoute>}/>
-                        <Route path={"/admin/select_answers"} element={<AdminRoute><SelectAnswersPage/></AdminRoute>}/>
-                        <Route path={"/admin/add_rider_synonyms"} element={<AdminRoute><AddRiderSynonymsPage/></AdminRoute>}/>
-                        <Route path={"/admin/add_team_synonyms"} element={<AdminRoute><AddTeamSynonymsPage/></AdminRoute>}/>
-                        <Route path={"/admin/set_basqueness"} element={<AdminRoute><SetBasquenessPage/></AdminRoute>}/>
-                        <Route path={"/admin/reset_token"} element={<AdminRoute><ResetTokenPage/></AdminRoute>}/>
-                        <Route path={"/admin/delete_points"} element={<AdminRoute><DeletePointsPage/></AdminRoute>}/>
-                        <Route path={"*"} element={<NotFoundPage/>}/>
-                    </Routes>
-                </Router>
-            </QueryClientProvider>
+            <PrefsProvider>
+                <DarkModeContainer>
+                    <QueryClientProvider client={queryClient}>
+                        <Router>
+                            <AllRoutes/>
+                        </Router>
+                    </QueryClientProvider>
+                </DarkModeContainer>
+            </PrefsProvider>
         </AuthProvider>
     )
 };
+
+const AllRoutes = () => (
+    <Routes>
+        <Route path={"/"} element={<UnauthorizedContainer><HomePage/></UnauthorizedContainer>}/>
+        <Route path={"/about"} element={<AboutPage/>}/>
+        <Route path={"/auth"} element={<AuthPage/>}/>
+        <Route path={"/signout"} element={<SignOutPage/>}/>
+        <Route path={"/standings"} element={<ProtectedRoute><LeagueRoute><StandingsPage/></LeagueRoute></ProtectedRoute>}/>
+        <Route path={"/stats"} element={<ProtectedRoute><StatsPage/></ProtectedRoute>}/>
+        <Route path={"/lineup"} element={<ProtectedRoute><LeagueRoute><LineupPage/></LeagueRoute></ProtectedRoute>}/>
+        <Route path={"/questions"} element={<ProtectedRoute><LeagueRoute><QuestionsPage/></LeagueRoute></ProtectedRoute>}/>
+        <Route path={"/leagues"} element={<ProtectedRoute><LeaguesPage/></ProtectedRoute>}/>
+        <Route path={"/admin"} element={<AdminRoute><AdminPage/></AdminRoute>}/>
+        <Route path={"/admin/add_riders"} element={<AdminRoute><AddRidersPage/></AdminRoute>}/>
+        <Route path={"/admin/add_points"} element={<AdminRoute><AddPointsPage/></AdminRoute>}/>
+        <Route path={"/admin/recalculate_points"} element={<AdminRoute><RecalculatePointsPage/></AdminRoute>}/>
+        <Route path={"/admin/add_competition"} element={<AdminRoute><AddCompetitionPage/></AdminRoute>}/>
+        <Route path={"/admin/edit_competition"} element={<AdminRoute><EditCompetitionPage/></AdminRoute>}/>
+        <Route path={"/admin/add_question"} element={<AdminRoute><AddQuestionPage/></AdminRoute>}/>
+        <Route path={"/admin/select_answers"} element={<AdminRoute><SelectAnswersPage/></AdminRoute>}/>
+        <Route path={"/admin/add_rider_synonyms"} element={<AdminRoute><AddRiderSynonymsPage/></AdminRoute>}/>
+        <Route path={"/admin/add_team_synonyms"} element={<AdminRoute><AddTeamSynonymsPage/></AdminRoute>}/>
+        <Route path={"/admin/set_basqueness"} element={<AdminRoute><SetBasquenessPage/></AdminRoute>}/>
+        <Route path={"/admin/reset_token"} element={<AdminRoute><ResetTokenPage/></AdminRoute>}/>
+        <Route path={"/admin/delete_points"} element={<AdminRoute><DeletePointsPage/></AdminRoute>}/>
+        <Route path={"/prefs"} element={<ProtectedRoute><PrefsPage/></ProtectedRoute>}/>
+        <Route path={"*"} element={<NotFoundPage/>}/>
+    </Routes>
+);
 
 export default App;
 
