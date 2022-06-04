@@ -6,6 +6,7 @@ import FlagIcon from "components/FlagIcon";
 import KeyValueItem from "components/KeyValueItem";
 import SpaceBetween from "@awsui/components-react/space-between";
 import { Link } from "@awsui/components-react";
+import StarIcon from "./StarIcon";
 
 
 interface RiderPopoverProps {
@@ -46,7 +47,7 @@ const RiderPopover: React.FC<RiderPopoverProps> = (props) => {
                 </SpaceBetween>
             }
         >
-            <Box variant="span">{rider.name}</Box>
+            <Box variant="span">{rider.ideal ? <StarIcon /> : null} {rider.name}</Box>
         </Popover>
     );
 };
