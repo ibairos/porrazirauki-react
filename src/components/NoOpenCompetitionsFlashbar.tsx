@@ -8,7 +8,7 @@ const NoOpenCompetitionsFlashbar: React.FC = () => {
         <Flashbar items={[{
             type: "info",
             header: "No hay competiciones abiertas.",
-            content: <>Vete a <Link href="/standings" variant="primary" color="inverted">la clasificación</Link> si quieres ver los puntos de las competiciones cerradas.</>,
+            content: <>Vete a <Link href="/standings" variant="primary" color="inverted">la clasificación</Link> si quieres ver los puntos de las competiciones anteriores.</>,
             dismissible: false
         }]} />
     );
