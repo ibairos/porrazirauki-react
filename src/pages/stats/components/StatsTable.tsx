@@ -8,13 +8,12 @@ import TextFilter from "@awsui/components-react/text-filter";
 import CollectionPreferences from "@awsui/components-react/collection-preferences";
 import useTable from "hooks/useTable";
 import Pagination from "@awsui/components-react/pagination";
-import StarIcon from "components/StarIcon";
-import { Box } from "@awsui/components-react";
 import CompetitionsHeader from "components/CompetitionsHeader";
 import {useAuth} from "hooks/useAuth";
 import Rider from "model/Rider";
 import FlagIcon from "components/FlagIcon";
 import {formatNumber} from "common/formatNumber";
+import RiderPopover from "components/RiderPopover";
 
 
 interface StatsTableProps {
@@ -25,7 +24,7 @@ const columnDefinitions: TableProps.ColumnDefinition<StatsItem>[] = [
     {
         id: "name",
         header: "Nombre",
-        cell: (item: StatsItem) => <Box>{item.ideal ? <StarIcon /> : null} {item.name}</Box>,
+        cell: (item: StatsItem) => <RiderPopover rider={item} />,
         sortingField: "name"
     },
     {
