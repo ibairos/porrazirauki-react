@@ -66,7 +66,7 @@ const columnDefinitions: TableProps.ColumnDefinition<StatsItem>[] = [
     {
         id: "pickedPercentage",
         header: "Porcentaje de elección",
-        cell: (item: StatsItem) => `${formatNumber(item.pickedPercentage, 2)} %`,
+        cell: (item: StatsItem) => item.pickedPercentage ? `${formatNumber(item.pickedPercentage, 2)} %` : "-",
         sortingField: "pickedPercentage"
     },
 ];
