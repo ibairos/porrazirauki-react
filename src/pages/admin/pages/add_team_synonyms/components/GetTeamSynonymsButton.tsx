@@ -8,6 +8,7 @@ import Rider from "model/Rider";
 import {useAuth} from "hooks/useAuth";
 import TeamAndSynonyms from "model/TeamAndSynonyms";
 import getTeamSynonyms from "api/getTeamSynonyms";
+import Competition from "../../../../../model/Competition";
 
 
 interface GetTeamSynonymsButtonProps {
@@ -17,18 +18,20 @@ interface GetTeamSynonymsButtonProps {
     setButtonEnabled: Dispatch<SetStateAction<boolean>>;
     setSubmitMessage: Dispatch<SetStateAction<FlashbarProps.MessageDefinition | undefined>>;
     setTeamSynonyms: Dispatch<SetStateAction<TeamAndSynonyms[] | undefined>>;
+    competition: Competition;
 }
 
 const GetTeamSynonymsButton: React.FC<GetTeamSynonymsButtonProps> = (props) => {
 
     const ridersText = props.ridersText;
+    const competition = props.competition;
 
     const [{user}] = useAuth();
 
     const {
         mutate: getTeamSynonymsMutation,
         isLoading: getTeamSynonymsIsLoading
-    } = useMutation((riders: Rider[]) => getTeamSynonyms(riders, user?.token), {
+    } = useMutation((riders: Rider[]) => getTeamSynonyms(riders, competition, user?.token), {
             onSuccess: (riderSynonyms: TeamAndSynonyms[]) => {
                 props.setTeamSynonyms(riderSynonyms);
             },
