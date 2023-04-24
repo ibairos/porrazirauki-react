@@ -33,14 +33,14 @@ const CreateNewLeagueButton: React.FC<CreateNewLeagueButtonProps> = (props) => {
                 type: "success",
                 content: "",
             });
-            user?.leagues && dispatch({
+            dispatch({
                 isSignedIn: isSignedIn,
                 isAdmin: isAdmin,
                 league: league,
                 user: {
                     ...user,
                     leagues: [
-                        ...user?.leagues,
+                        ...(user?.leagues || []),
                         league
                     ]
                 }
