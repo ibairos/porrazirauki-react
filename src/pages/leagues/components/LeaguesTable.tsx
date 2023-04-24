@@ -80,7 +80,7 @@ interface LeaguesTableProps {
 const LeaguesTable: React.FC<LeaguesTableProps> = (props) => {
 
     const [{ user }] = useAuth();
-    const [leageToJoin, setLeagueToJoin] = useState<League>();
+    const [leagueToJoin, setLeagueToJoin] = useState<League>();
     const [showJoinLeagueModal, setShowJoinLeagueModal] = useState(false);
 
     const {
@@ -144,7 +144,7 @@ const LeaguesTable: React.FC<LeaguesTableProps> = (props) => {
                         Nueva liga
                     </Button>
                     <JoinLeagueModal
-                        league={leageToJoin}
+                        league={leagueToJoin}
                         setLeague={setLeagueToJoin}
                         showModal={showJoinLeagueModal}
                         setShowModal={setShowJoinLeagueModal}

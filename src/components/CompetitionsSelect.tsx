@@ -29,6 +29,10 @@ const arrangeCompetitions = (competitions: Competition[] | undefined): Map<numbe
         }
     });
 
+    arranged.forEach((value, key) => {
+        arranged.set(key, value.sort((a, b) => (a.name || "") > (b.name || "") ? 1 : -1));
+    })
+
     return arranged;
 }
 
