@@ -17,7 +17,7 @@ const commonUtilities: TopNavigationProps.Utility[] = [{
     text: "Sobre la porra"
 }];
 
-const lineupAndQuestions = (isOpenForPolls: boolean | undefined): TopNavigationProps.Utility[] => isOpenForPolls ? [{
+const lineupAndQuestions = (isOpenForPolls: boolean): TopNavigationProps.Utility[] => isOpenForPolls ? [{
     type: "button",
     text: "Alineación",
     href: "/lineup",
@@ -32,12 +32,18 @@ const lineupAndQuestions = (isOpenForPolls: boolean | undefined): TopNavigationP
 ] : [];
 
 const commonSignedInItems: ButtonDropdownProps.Item[] = [
-    {id: "prefs", text: "Preferencias", href: "/prefs"},
-    {id: "leagues", text: "Ligas", href: "/leagues"},
-    {id: "signout", text: "Cerrar sesión", href: "/signout"}
+    {
+        id: "prefs", text: "Preferencias", href: "/prefs"
+    },
+    {
+        id: "leagues", text: "Ligas", href: "/leagues"
+    },
+    {
+        id: "signout", text: "Cerrar sesión", href: "/signout"
+    }
 ];
 
-const signedInUtilities = (user: User, isAdmin: boolean, isOpenForPolls: boolean | undefined, league: League | undefined): TopNavigationProps.Utility[] => [
+const signedInUtilities = (user: User, isAdmin: boolean, isOpenForPolls: boolean, league: League | undefined): TopNavigationProps.Utility[] => [
     {
         type: "button",
         text: "Clasificación",
@@ -78,17 +84,24 @@ const notSignedInUtilities: TopNavigationProps.Utility[] = [
         iconName: "user-profile"
     }];
 
+const isOpenForPolls = (token?: string): boolean => {
+    if (token) {
+        return false;
+    }
+
+    const {
+        data: competitions
+    } = useQuery<Competition[], Error>("getCompetitions", () => getCompetitions(token));
+
+    return competitions?.some(comp => comp.state == CompetitionState.NOT_STARTED) || false;
+}
+
 const NavigationBar: React.FC = () => {
 
     const [{user, isSignedIn, isAdmin, league}] = useAuth();
-    const {
-        data: competitions
-    } = useQuery<Competition[], Error>("getCompetitions", () => getCompetitions(user?.token));
-
-    const isOpenForPolls = competitions?.some(comp => comp.state == CompetitionState.NOT_STARTED);
 
     const utilities: TopNavigationProps.Utility[] = (isSignedIn && !!user)
-        ? signedInUtilities(user, isAdmin, isOpenForPolls, league)
+        ? signedInUtilities(user, isAdmin, isOpenForPolls(user?.token), league)
         : notSignedInUtilities;
 
     return (
