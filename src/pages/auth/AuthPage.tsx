@@ -15,6 +15,7 @@ import {FlashbarProps} from "@awsui/components-react/flashbar";
 import Spinner from "@awsui/components-react/spinner";
 import RetryableError from "api/errors/RetryableError";
 import SubmitFlashbar from "components/SubmitFlashbar";
+import Box from "@awsui/components-react/box";
 
 
 // Fetch the firebase object
@@ -117,7 +118,12 @@ const AuthPage: React.FC = () => {
 
     const getBody = (): ReactNode => {
         if (fetchingLeagues) {
-            return (<Spinner size={"large"}/>);
+            return (
+                <Box variant={"h4"} display={"inline-block"} >
+                    <Spinner size={"large"}/>
+                    Iniciando sesión, NO cierres esta ventana...
+                </Box>
+            );
         }
         if (getMembershipsError) {
             return (
