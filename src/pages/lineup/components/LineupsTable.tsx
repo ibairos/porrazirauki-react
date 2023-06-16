@@ -15,7 +15,7 @@ import { IconProps } from "@awsui/components-react/icon/interfaces";
 import CompetitionsHeader from "components/CompetitionsHeader";
 import { useAuth } from "hooks/useAuth";
 import { Navigate } from "react-router-dom";
-import FlagIcon from "components/FlagIcon";
+import FlagIcon from "components/icons/FlagIcon";
 import {formatNumber} from "common/formatNumber";
 import { FlashbarProps } from "@awsui/components-react";
 import RiderPopover from "components/RiderPopover";

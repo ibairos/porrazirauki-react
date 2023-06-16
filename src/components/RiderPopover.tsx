@@ -2,11 +2,11 @@ import Box from "@awsui/components-react/box";
 import Popover from "@awsui/components-react/popover";
 import Rider from "model/Rider";
 import React from "react";
-import FlagIcon from "components/FlagIcon";
+import FlagIcon from "components/icons/FlagIcon";
 import KeyValueItem from "components/KeyValueItem";
 import SpaceBetween from "@awsui/components-react/space-between";
 import { Link } from "@awsui/components-react";
-import StarIcon from "./StarIcon";
+import StarIcon from "./icons/StarIcon";
 
 
 interface RiderPopoverProps {
