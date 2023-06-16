@@ -11,7 +11,7 @@ import Pagination from "@awsui/components-react/pagination";
 import CompetitionsHeader from "components/CompetitionsHeader";
 import {useAuth} from "hooks/useAuth";
 import Rider from "model/Rider";
-import FlagIcon from "components/FlagIcon";
+import FlagIcon from "components/icons/FlagIcon";
 import {formatNumber} from "common/formatNumber";
 import RiderPopover from "components/RiderPopover";
 
