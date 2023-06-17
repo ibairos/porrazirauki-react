@@ -8,6 +8,8 @@ import getCompetitions from "../api/getCompetitions";
 import Competition from "../model/Competition";
 import {useQuery} from "react-query";
 import {CompetitionState} from "../model/CompetitionState";
+import getNotifications from "../api/getNotifications";
+import Notification, {getNotificationMenuItem} from "../model/Notification";
 
 
 const commonUtilities: TopNavigationProps.Utility[] = [{
@@ -30,6 +32,24 @@ const lineupAndQuestions = (isOpenForPolls: boolean): TopNavigationProps.Utility
         externalIconAriaLabel: "Questions"
     }
 ] : [];
+
+const notificationsComponent = (user: User, league: League | undefined): TopNavigationProps.MenuDropdownUtility[] => {
+    if (!league) {
+        return [];
+    }
+    const {
+        data: notifications
+    } = useQuery<Notification[]>("getNotifications", () => getNotifications(league, user.token));
+
+    console.log(notifications);
+
+    return notifications?.length ? [{
+        type: "menu-dropdown",
+        iconName: "notification",
+        badge: true,
+        items: notifications.map(notification => getNotificationMenuItem(notification.code, notification.competition))
+    }] : [];
+}
 
 const commonSignedInItems: ButtonDropdownProps.Item[] = [
     {
@@ -58,6 +78,7 @@ const signedInUtilities = (user: User, isAdmin: boolean, isOpenForPolls: boolean
         externalIconAriaLabel: "Stats"
     },
     ...commonUtilities,
+    ...notificationsComponent(user, league),
     {
         type: "menu-dropdown",
         text: `${user.name}`.concat(league ? ` | ${league?.name}` : ""),

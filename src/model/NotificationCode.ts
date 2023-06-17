@@ -1,0 +1,4 @@
+export enum NotificationCode {
+    LINEUP_NOT_DONE = "LINEUP_NOT_DONE",
+    QUESTIONS_NOT_ANSWERED = "QUESTIONS_NOT_ANSWERED",
+}
