@@ -34,6 +34,7 @@ import DeletePointsPage from "pages/admin/pages/delete_points/DeletePointsPage";
 import {PrefsProvider} from "hooks/usePrefs";
 import DarkModeContainer from "components/DarkModeContainer";
 import PrefsPage from "pages/prefs/PrefsPage";
+import PalmaresPage from "./pages/palmares/PalmaresPage";
 
 
 const App: React.FC = () => {
@@ -62,6 +63,7 @@ const AllRoutes = () => (
         <Route path={"/stats"} element={<ProtectedRoute><StatsPage/></ProtectedRoute>}/>
         <Route path={"/lineup"} element={<ProtectedRoute><LeagueRoute><LineupPage/></LeagueRoute></ProtectedRoute>}/>
         <Route path={"/questions"} element={<ProtectedRoute><LeagueRoute><QuestionsPage/></LeagueRoute></ProtectedRoute>}/>
+        <Route path={"/palmares"} element={<ProtectedRoute><LeagueRoute><PalmaresPage/></LeagueRoute></ProtectedRoute>}/>
         <Route path={"/leagues"} element={<ProtectedRoute><LeaguesPage/></ProtectedRoute>}/>
         <Route path={"/admin"} element={<AdminRoute><AdminPage/></AdminRoute>}/>
         <Route path={"/admin/add_riders"} element={<AdminRoute><AddRidersPage/></AdminRoute>}/>

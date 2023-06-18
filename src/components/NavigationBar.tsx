@@ -41,8 +41,6 @@ const notificationsComponent = (user: User, league: League | undefined): TopNavi
         data: notifications
     } = useQuery<Notification[]>("getNotifications", () => getNotifications(league, user.token));
 
-    console.log(notifications);
-
     return notifications?.length ? [{
         type: "menu-dropdown",
         iconName: "notification",
@@ -76,6 +74,12 @@ const signedInUtilities = (user: User, isAdmin: boolean, isOpenForPolls: boolean
         text: "Estadísticas",
         href: "/stats",
         externalIconAriaLabel: "Stats"
+    },
+    {
+        type: "button",
+        text: "Palmarés",
+        href: "/palmares",
+        externalIconAriaLabel: "Palmares"
     },
     ...commonUtilities,
     ...notificationsComponent(user, league),
