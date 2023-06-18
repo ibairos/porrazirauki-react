@@ -1,7 +1,7 @@
 import React from "react";
 import Icon from "@awsui/components-react/icon";
 
-const StarIcon: React.FC = () => {
+const LastPositionIcon: React.FC = () => {
     return (
         <Icon
             url="https://img.icons8.com/emoji/96/black-heart.png"
@@ -9,4 +9,4 @@ const StarIcon: React.FC = () => {
     );
 };
 
-export default StarIcon;
+export default LastPositionIcon;
