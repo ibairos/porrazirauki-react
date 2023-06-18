@@ -12,12 +12,8 @@ import CollectionPreferences from "@awsui/components-react/collection-preference
 import {Navigate} from "react-router-dom";
 import {useAuth} from "hooks/useAuth";
 import {formatNumber} from "common/formatNumber";
-import FirstPositionIcon from "../../../components/icons/FirstPositionIcon";
-import ThirdPositionIcon from "../../../components/icons/ThirdPositionIcon";
-import SecondPositionIcon from "../../../components/icons/SecondPositionIcon";
 import Box from "@awsui/components-react/box";
-import LastPositionIcon from "../../../components/icons/LastPositionIcon";
-import {CompetitionState} from "../../../model/CompetitionState";
+import PositionIcon from "../../../components/icons/PositionIcon";
 
 
 interface StandingsTableProps {
@@ -25,21 +21,6 @@ interface StandingsTableProps {
 }
 
 const StandingsTable: React.FC<StandingsTableProps> = (props) => {
-    const getPositionIcon = (position: number): React.ReactElement | null => {
-        if (competition.state !== CompetitionState.FINISHED) {
-            return null;
-        }
-        switch (position) {
-            case 1:
-                return <FirstPositionIcon/>;
-            case 2:
-                return <SecondPositionIcon/>;
-            case 3:
-                return <ThirdPositionIcon/>;
-            default:
-                return position == standings?.length ? <LastPositionIcon/> : null;
-        }
-    };
 
     const columnDefinitions: TableProps.ColumnDefinition<StandingsItem>[] = [
         {
@@ -51,8 +32,11 @@ const StandingsTable: React.FC<StandingsTableProps> = (props) => {
         {
             id: "username",
             header: "Usuario",
-            cell: (item: StandingsItem) => <Box
-                variant="span">{getPositionIcon(item.position)} {item.user || "-"}</Box>,
+            cell: (item: StandingsItem) =>
+                <Box variant="span">
+                    <PositionIcon competition={competition} length={standings?.length} position={item.position}/>
+                    {item.user || "-"}
+                </Box>,
             sortingField: "user"
         },
         {
