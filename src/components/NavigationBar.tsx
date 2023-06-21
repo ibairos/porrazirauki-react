@@ -19,19 +19,20 @@ const commonUtilities: TopNavigationProps.Utility[] = [{
     text: "Sobre la porra"
 }];
 
-const lineupAndQuestions = (isOpenForPolls: boolean): TopNavigationProps.Utility[] => isOpenForPolls ? [{
-    type: "button",
-    text: "Alineación",
-    href: "/lineup",
-    externalIconAriaLabel: "Lineups"
-},
-    {
+const lineupAndQuestions = (isOpenForPolls: boolean): TopNavigationProps.Utility[] => isOpenForPolls ?
+    [{
         type: "button",
-        text: "Preguntas",
-        href: "/questions",
-        externalIconAriaLabel: "Questions"
-    }
-] : [];
+        text: "Alineación",
+        href: "/lineup",
+        externalIconAriaLabel: "Lineups"
+    },
+        {
+            type: "button",
+            text: "Preguntas",
+            href: "/questions",
+            externalIconAriaLabel: "Questions"
+        }
+    ] : [];
 
 const notificationsComponent = (user: User, league: League | undefined): TopNavigationProps.MenuDropdownUtility[] => {
     if (!league) {
@@ -110,7 +111,7 @@ const notSignedInUtilities: TopNavigationProps.Utility[] = [
     }];
 
 const isOpenForPolls = (token?: string): boolean => {
-    if (token) {
+    if (!token) {
         return false;
     }
 
