@@ -22,7 +22,7 @@ const LineupsValue: React.FC<LineupsValueProps> = (props) => {
             textAlign={"left"}
             variant="span"
             fontSize="heading-xs"
-            color={ridersValue > 150 ? "text-status-error" : "text-body-secondary"}
+            color={ridersValue > 150.05 ? "text-status-error" : "text-body-secondary"}
             fontWeight="bold"
         >
             {`${formatNumber(ridersValue, 1)}/150 mls. (te ${moneyLeft > 0 ? "quedan" : "sobran"} ${Math.abs(moneyLeft)} mls.)`}

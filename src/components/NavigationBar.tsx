@@ -110,8 +110,8 @@ const notSignedInUtilities: TopNavigationProps.Utility[] = [
         iconName: "user-profile"
     }];
 
-const isOpenForPolls = (token?: string): boolean => {
-    if (!token) {
+const isOpenForPolls = (league: League | undefined, token?: string): boolean => {
+    if (!token || !league) {
         return false;
     }
 
@@ -127,7 +127,7 @@ const NavigationBar: React.FC = () => {
     const [{user, isSignedIn, isAdmin, league}] = useAuth();
 
     const utilities: TopNavigationProps.Utility[] = (isSignedIn && !!user)
-        ? signedInUtilities(user, isAdmin, isOpenForPolls(user?.token), league)
+        ? signedInUtilities(user, isAdmin, isOpenForPolls(league, user?.token), league)
         : notSignedInUtilities;
 
     return (
