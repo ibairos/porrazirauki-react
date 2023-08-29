@@ -69,7 +69,7 @@ const SubmitLineupsButton: React.FC<SubmitLineupsButtonProps> = (props) => {
             iconAlign="left"
             iconName={props.buttonIconName}
             loading={saveLineupsIsLoading}
-            variant="normal"
+            variant="primary"
             onClick={saveRiders}
         >
             Guardar
