@@ -5,7 +5,6 @@ import StyledFirebaseAuth from "react-firebaseui/StyledFirebaseAuth";
 import {firebaseConfig} from "repository/firebaseUtils";
 import "firebase/compat/auth";
 import firebase from "firebase/compat/app";
-import {setFirebaseUser} from "repository/database";
 import {Navigate} from "react-router-dom";
 import {useAuth} from "hooks/useAuth";
 import getMemberships from "api/getMemberships";
@@ -13,81 +12,112 @@ import {useMutation} from "react-query";
 import League from "model/League";
 import {FlashbarProps} from "@awsui/components-react/flashbar";
 import Spinner from "@awsui/components-react/spinner";
-import RetryableError from "api/errors/RetryableError";
 import SubmitFlashbar from "components/SubmitFlashbar";
 import Box from "@awsui/components-react/box";
+import User from "../../model/User";
+import signUp from "../../api/signUp";
+import signIn from "../../api/signIn";
+import {TextContent} from "@awsui/components-react";
 
 
 // Fetch the firebase object
 firebase.initializeApp(firebaseConfig);
 
-
-// Configure FirebaseUI.
-const uiConfig = () => {
-    const [, dispatch] = useAuth();
-
-    return ({
-        // Callbacks
-        callbacks: {
-            signInSuccessWithAuthResult: (authResult: { user: firebase.User; additionalUserInfo: { isNewUser: boolean; providerId: string; }; }) => {
-                const user: firebase.User = authResult.user;
-                const isNewUser: boolean = authResult.additionalUserInfo.isNewUser;
-                const providerId: string = authResult.additionalUserInfo.providerId;
-
-                user.getIdToken()
-                    .then((accessToken: string) => {
-                        setFirebaseUser(user, accessToken, isNewUser, providerId);
-                        const internalUser = {
-                            name: user.displayName || "",
-                            email: user.email || "",
-                            photoUrl: user.photoURL || "",
-                            uid: user.uid || "",
-                            method: providerId,
-                            token: accessToken,
-                        };
-                        // Save auth state and cause redirect
-                        dispatch({
-                            user: internalUser,
-                            isSignedIn: true,
-                            isAdmin: internalUser.email === "ibai.ros@hotmail.com"
-                        });
-                    }).catch((error: Error) => {
-                    console.error("GetIdToken error: ", error);
-                });
-
-                // Do something with the returned AuthResult.
-                // Return type determines whether we continue the redirect automatically
-                // or whether we leave that to developer to handle.
-                return false;
-            }
-        },
-        queryParameterForSignInSuccessUrl: "signInSuccessUrl",
-        // Popup signin flow rather than redirect flow.
-        signInFlow: "popup",
-        // Redirect to / after sign in is successful. Alternatively you can provide a callbacks.signInSuccess function.
-        signInSuccessUrl: "/",
-        // We will display Google and Facebook as auth providers.
-        signInOptions: [
-            firebase.auth.GoogleAuthProvider.PROVIDER_ID,
-            {
-                provider: firebase.auth.EmailAuthProvider.PROVIDER_ID,
-                // Whether the display name should be displayed in the Sign Up page.
-                requireDisplayName: true
-            }
-        ],
-        // tosUrl and privacyPolicyUrl accept either url string or a callback function.
-        // Terms of service url/callback.
-        tosUrl: "about",
-        privacyPolicyUrl: function () {
-            window.location.assign("/about");
-        }
-    })
-};
-
 const AuthPage: React.FC = () => {
 
     const [{isSignedIn, user, league}, dispatch] = useAuth();
     const [submitMessage, setSubmitMessage] = useState<FlashbarProps.MessageDefinition>();
+
+    const uiConfig = () => {
+        return ({
+            // Callbacks
+            callbacks: {
+                signInSuccessWithAuthResult: (authResult: { user: firebase.User; additionalUserInfo: { isNewUser: boolean; providerId: string; }; }) => {
+                    const user: firebase.User = authResult.user;
+                    const isNewUser: boolean = authResult.additionalUserInfo.isNewUser;
+                    const providerId: string = authResult.additionalUserInfo.providerId;
+
+                    user.getIdToken()
+                        .then((accessToken: string) => {
+                            const internalUser = new User(
+                                user.displayName || "",
+                                user.email || "",
+                                user.photoURL || "",
+                                user.uid || "",
+                                accessToken,
+                                providerId
+                            );
+
+                            if (isNewUser) {
+                                signUpMutation(internalUser);
+                            } else {
+                                signInMutation(internalUser);
+                            }
+                        }).catch((error: Error) => {
+                        console.error("GetIdToken error: ", error);
+                    });
+
+                    return false;
+                }
+            },
+            queryParameterForSignInSuccessUrl: "signInSuccessUrl",
+            signInFlow: "popup",
+            signInSuccessUrl: "/",
+            signInOptions: [
+                firebase.auth.GoogleAuthProvider.PROVIDER_ID,
+                {
+                    provider: firebase.auth.EmailAuthProvider.PROVIDER_ID,
+                    requireDisplayName: true
+                }
+            ],
+            tosUrl: "about",
+            privacyPolicyUrl: function () {
+                window.location.assign("/about");
+            }
+        })
+    };
+
+    const {
+        mutate: signUpMutation,
+        error: signUpError,
+        isLoading: signUpLoading,
+    } = useMutation<User, Error, User>((signedUpUser: User) => signUp(signedUpUser, signedUpUser?.token), {
+        onSuccess: (signedUpUser: User) => {
+            dispatch({
+                user: signedUpUser,
+                isSignedIn: true,
+                isAdmin: signedUpUser?.email === "ibai.ros@hotmail.com"
+            });
+        },
+        onError: () => {
+            setSubmitMessage({
+                header: "Error al registrarte",
+                type: "error",
+                content: "Prueba a recargar la página."
+            });
+        }
+    });
+
+    const {
+        mutate: signInMutation,
+        error: signInError,
+        isLoading: signInLoading,
+    } = useMutation<User, Error, User>((signedInUser: User) => signIn(signedInUser, signedInUser?.token), {
+        onSuccess: (signedInUser: User) => {
+            dispatch({
+                user: signedInUser,
+                isSignedIn: true,
+                isAdmin: signedInUser?.email === "ibai.ros@hotmail.com"
+            });
+        },
+        onError: () => {
+            setSubmitMessage({
+                header: "Error al iniciar sesión",
+                type: "error",
+                content: "Prueba a recargar la página."
+            });
+        }
+    });
 
     const {
         mutate: getMembershipsMutation,
@@ -110,22 +140,19 @@ const AuthPage: React.FC = () => {
                 type: "error",
                 content: "Prueba a recargar la página."
             });
-        },
-        retry: (failureCount: number, error: Error) => {
-            return error instanceof RetryableError && failureCount < 10;
         }
     });
 
     const getBody = (): ReactNode => {
-        if (fetchingLeagues) {
+        if (fetchingLeagues || signUpLoading || signInLoading) {
             return (
                 <Box variant={"h4"} display={"inline-block"} >
                     <Spinner size={"large"}/>
-                    Iniciando sesión, NO cierres esta ventana...
+                    <TextContent>Iniciando sesión...</TextContent>
                 </Box>
             );
         }
-        if (getMembershipsError) {
+        if (getMembershipsError || signUpError || signInError) {
             return (
                 <SubmitFlashbar
                     submitMessage={submitMessage}    
