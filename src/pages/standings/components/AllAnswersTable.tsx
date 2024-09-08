@@ -1,4 +1,4 @@
-import React, { ReactNode } from "react";
+import React, {ReactNode} from "react";
 import Table from "@awsui/components-react/table";
 import Box from "@awsui/components-react/box";
 import Header from "@awsui/components-react/header";
@@ -6,7 +6,8 @@ import UserAnswer from "model/UserAnswer";
 import Question from "model/Question";
 import Answer from "model/Answer";
 import Icon from "@awsui/components-react/icon";
-import { QuestionState } from "model/QuestionState";
+import {QuestionState} from "model/QuestionState";
+import PossibleAnswersPopover from "components/PossibleAnswersPopover";
 
 
 interface AllAnswersTableProps {
@@ -28,9 +29,9 @@ const AllAnswersTable: React.FC<AllAnswersTableProps> = (props) => {
         const question = fetchQuestion(questionId);
         return question?.state === QuestionState.ANSWERED
             ? question.answerId == answerId
-                ? (<Icon name="status-positive" />)
-                : (<Icon name="status-negative" />)
-            : (<Icon name="status-in-progress" />);
+                ? (<Icon name="status-positive"/>)
+                : (<Icon name="status-negative"/>)
+            : (<Icon name="status-in-progress"/>);
     }
 
     return (
@@ -45,7 +46,14 @@ const AllAnswersTable: React.FC<AllAnswersTableProps> = (props) => {
                 {
                     id: "answer",
                     header: "Respuesta",
-                    cell: (answer: UserAnswer) => <Box variant="span">{fetchAnswer(answer.questionId, answer.answerId)?.text}</Box>,
+                    cell: (answer: UserAnswer) => {
+                        const question = fetchQuestion(answer.questionId);
+                        const userAnswerText = fetchAnswer(answer.questionId, answer.answerId)?.text;
+                        return question && userAnswerText && (
+                            <PossibleAnswersPopover answers={question.answers} userAnswerId={answer.answerId}
+                                                    userAnswerText={userAnswerText} correctAnswerId={question.answerId}/>
+                        );
+                    },
                     sortingField: "answer"
                 },
                 {
@@ -62,7 +70,7 @@ const AllAnswersTable: React.FC<AllAnswersTableProps> = (props) => {
             empty={
                 <Box textAlign="center" color="inherit">
                     <Box
-                        padding={{ bottom: "s" }}
+                        padding={{bottom: "s"}}
                         variant="p"
                         color="inherit"
                     >
