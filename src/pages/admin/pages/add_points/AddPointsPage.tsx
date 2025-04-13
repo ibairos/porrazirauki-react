@@ -22,6 +22,7 @@ const AddRidersPage: React.FC = () => {
     const [buttonEnabled, setButtonEnabled] = useState(true);
     const [stage, setStage] = useState(selectedCompetition?.lastStage || 0);
     const [isTTT, setIsTTT] = useState(false);
+    const [useAlternateSource, setUseAlternateSource] = useState(false);
     const [submitMessage, setSubmitMessage] = useState<FlashbarProps.MessageDefinition>();
 
     return (
@@ -64,10 +65,17 @@ const AddRidersPage: React.FC = () => {
                                 >
                                     TTT
                                 </Checkbox>
+                                <Checkbox
+                                    checked={useAlternateSource}
+                                    onChange={({ detail }) => setUseAlternateSource(detail.checked)}
+                                >
+                                    Alternate Source
+                                </Checkbox>
                                 <AddPointsButton
                                     competition={selectedCompetition}
                                     stage={stage}
                                     isTTT={isTTT}
+                                    useAlternateSource={useAlternateSource}
                                     buttonEnabled={buttonEnabled}
                                     setButtonEnabled={setButtonEnabled}
                                     setSubmitMessage={setSubmitMessage}

@@ -25,3 +25,6 @@ yarn-error.log*
 # Jetbrains
 /.idea
 .idea/
+
+# VS Code
+/.vscode
