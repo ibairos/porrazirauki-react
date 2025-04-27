@@ -75,6 +75,8 @@ interface LeaguesTableProps {
     setSubmitMessage: Dispatch<SetStateAction<FlashbarProps.MessageDefinition | undefined>>;
     showNewLeagueModal: boolean;
     setShowNewLeagueModal: Dispatch<SetStateAction<boolean>>;
+    leagues?: League[];
+    setLeagues: Dispatch<SetStateAction<League[] | undefined>>;
 }
 
 const LeaguesTable: React.FC<LeaguesTableProps> = (props) => {
@@ -82,12 +84,17 @@ const LeaguesTable: React.FC<LeaguesTableProps> = (props) => {
     const [{ user }] = useAuth();
     const [leagueToJoin, setLeagueToJoin] = useState<League>();
     const [showJoinLeagueModal, setShowJoinLeagueModal] = useState(false);
+    const leagues = props.leagues;
+    const setLeagues = props.setLeagues;
 
     const {
         isLoading: leaguesIsLoading,
-        data: leagues,
         error: getLeaguesError
-    } = useQuery<League[], Error>(`getLeagues`, () => getLeagues(user?.token));
+    } = useQuery<League[], Error>(`getLeagues`, () => getLeagues(user?.token), {
+        onSuccess: (loadedLeagues: League[]) => {
+            setLeagues(loadedLeagues);
+        }
+    });
 
     const {
         preferences,
