@@ -7,7 +7,7 @@ import Textarea from "@awsui/components-react/textarea";
 import {FlashbarProps} from "@awsui/components-react/flashbar/interfaces";
 import Box from "@awsui/components-react/box";
 import RiderAndSynonyms from "model/RiderAndSynonyms";
-import Select from "@awsui/components-react/select";
+import Select, { SelectProps } from "@awsui/components-react/select";
 import RiderSynonym from "model/RiderSynonym";
 import GetRiderSynonymsButton from "pages/admin/pages/add_rider_synonyms/components/GetRiderSynonymsButton";
 import AddRiderSynonymsButton from "pages/admin/pages/add_rider_synonyms/components/AddRiderSynonymsButton";
@@ -22,17 +22,21 @@ const AddRiderSynonymsPage: React.FC = () => {
     const [submitMessage, setSubmitMessage] = useState<FlashbarProps.MessageDefinition>();
     const [riderSynonyms, setRiderSynonyms] = useState<RiderAndSynonyms[]>();
     const [selectedSynonyms, setSelectedSynonyms] = useState<Map<string, RiderSynonym>>(new Map());
+    const [selectedOptions, setSelectedOptions] = useState<Map<string, SelectProps.Option>>(new Map());
 
     const changeSelectedSynonyms = (riderSynonym: RiderAndSynonyms, selectedOption: string | undefined): void => {
         const selectedSynonym = riderSynonym.synonyms
             .filter(synonym => synonym.synonym === selectedOption)
             .find(s => s);
         if (!!selectedSynonym) {
-            console.log("SelectedSynonym: ", selectedSynonym);
-            console.log("SelectedSynonyms: ", selectedSynonyms);
-            console.log("SelectedSynonyms.get: ", selectedSynonyms.get(riderSynonym.riderName));
             const newMap = selectedSynonyms.set(riderSynonym.riderName, selectedSynonym);
             setSelectedSynonyms(newMap);
+            const selectedOptionsCopy = new Map(selectedOptions);
+            selectedOptionsCopy.set(riderSynonym.riderName, {
+                label: selectedSynonyms.get(riderSynonym.riderName)?.synonym,
+                value: selectedSynonyms.get(riderSynonym.riderName)?.synonym
+            });
+            setSelectedOptions(selectedOptionsCopy);
         }
     }
 
@@ -86,10 +90,7 @@ const AddRiderSynonymsPage: React.FC = () => {
                                         <Header variant={"h3"}>{riderSynonym.riderName}</Header>
                                         <Select
                                             name={riderSynonym.riderName}
-                                            selectedOption={{
-                                                label: selectedSynonyms.get(riderSynonym.riderName)?.synonym,
-                                                value: selectedSynonyms.get(riderSynonym.riderName)?.synonym
-                                            }}
+                                            selectedOption={selectedOptions.get(riderSynonym.riderName) || null}
                                             onChange={({detail}) =>
                                                 changeSelectedSynonyms(riderSynonym, detail.selectedOption.value)}
                                             options={riderSynonym.synonyms.map((synonym, index) => ({
