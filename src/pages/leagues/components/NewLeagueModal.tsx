@@ -12,11 +12,14 @@ import Button from "@awsui/components-react/button";
 import FormField from "@awsui/components-react/form-field";
 import Input from "@awsui/components-react/input";
 import Select from "@awsui/components-react/select";
+import League from "model/League";
 
 
 interface NewLeaguesModalProps {
     showModal: boolean;
     setShowModal: Dispatch<SetStateAction<boolean>>;
+    leagues?: League[];
+    setLeagues: Dispatch<SetStateAction<League[] | undefined>>;
 }
 
 enum LeaguePrivacy {
@@ -68,6 +71,8 @@ const NewLeaguesModal: React.FC<NewLeaguesModalProps> = (props) => {
                                             buttonEnabled={buttonEnabled}
                                             setButtonEnabled={setButtonEnabled}
                                             setSubmitMessage={setSubmitMessage}
+                                            leagues={props.leagues}
+                                            setLeagues={props.setLeagues}
                                         />
                                     </SpaceBetween>
                                 </Box>

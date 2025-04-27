@@ -15,6 +15,8 @@ interface CreateNewLeagueButtonProps {
     buttonEnabled: boolean;
     setButtonEnabled: Dispatch<SetStateAction<boolean>>;
     setShowModal: Dispatch<SetStateAction<boolean>>;
+    leagues?: League[];
+    setLeagues: Dispatch<SetStateAction<League[] | undefined>>;
 }
 
 const CreateNewLeagueButton: React.FC<CreateNewLeagueButtonProps> = (props) => {
@@ -33,6 +35,7 @@ const CreateNewLeagueButton: React.FC<CreateNewLeagueButtonProps> = (props) => {
                 type: "success",
                 content: "",
             });
+            props.setLeagues([...props.leagues || [], league]);
             dispatch({
                 isSignedIn: isSignedIn,
                 isAdmin: isAdmin,
