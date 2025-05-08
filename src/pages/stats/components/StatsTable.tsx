@@ -93,7 +93,8 @@ const StatsTable: React.FC<StatsTableProps> = (props) => {
         collectionPreferencesProps
     } = useTable(stats || [], {
         emptyStateSubtitle: getStatsError as Error,
-        emptyStateTitle: "No hay estadísticas."
+        emptyStateTitle: "No hay estadísticas.",
+        pageSize: 50
     });
 
 

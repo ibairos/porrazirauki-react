@@ -79,7 +79,8 @@ const StandingsTable: React.FC<StandingsTableProps> = (props) => {
         collectionPreferencesProps
     } = useTable(standings || [], {
         emptyStateSubtitle: getStandingsError as Error,
-        emptyStateTitle: "No hay estadísticas."
+        emptyStateTitle: "No hay estadísticas.",
+        pageSize: 10
     });
 
     return (

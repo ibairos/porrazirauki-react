@@ -106,7 +106,8 @@ const LeaguesTable: React.FC<LeaguesTableProps> = (props) => {
         collectionPreferencesProps
     } = useTable(leagues || [], {
         emptyStateSubtitle: getLeaguesError as Error,
-        emptyStateTitle: "No hay ligas."
+        emptyStateTitle: "No hay ligas.",
+        pageSize: 10
     });
 
     return (
