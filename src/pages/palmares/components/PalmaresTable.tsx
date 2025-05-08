@@ -63,7 +63,8 @@ const PalmaresTable: React.FC = () => {
         collectionPreferencesProps
     } = useTable(standings || [], {
         emptyStateSubtitle: getPalmaresError as Error,
-        emptyStateTitle: "No hay palmarés."
+        emptyStateTitle: "No hay palmarés.",
+        pageSize: 10
     });
 
     return (

@@ -33,7 +33,7 @@ const useTable = (allItems: Array<any>, options: UseTableOptions): any => {
     };
 
     const [preferences, setPreferences] = useState<CollectionPreferencesProps.Preferences<any>>({
-        pageSize: pageSize || 10
+        pageSize: pageSize || 50
     });
     const {
         items,

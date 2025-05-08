@@ -88,7 +88,8 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
         collectionPreferencesProps
     } = useTable(riders || [], {
         emptyStateSubtitle: getRidersError as Error,
-        emptyStateTitle: "No hay corredores."
+        emptyStateTitle: "No hay corredores.",
+        pageSize: 50
     });
 
     const selectRiders = (riders: Rider[]) => {
