@@ -1,17 +1,17 @@
 import React from "react";
-import Table, {TableProps} from "@awsui/components-react/table";
+import Table, { TableProps } from "@awsui/components-react/table";
 import Header from "@awsui/components-react/header";
 import Competition from "model/Competition";
 import StandingsItem from "model/StandingsItem";
 import getStandings from "api/getStandings";
-import {useQuery} from "react-query";
+import { useQuery } from "react-query";
 import useTable from "hooks/useTable";
 import Pagination from "@awsui/components-react/pagination";
 import TextFilter from "@awsui/components-react/text-filter";
 import CollectionPreferences from "@awsui/components-react/collection-preferences";
-import {Navigate} from "react-router-dom";
-import {useAuth} from "hooks/useAuth";
-import {formatNumber} from "common/formatNumber";
+import { Navigate } from "react-router-dom";
+import { useAuth } from "hooks/useAuth";
+import { formatNumber } from "common/formatNumber";
 import Box from "@awsui/components-react/box";
 import PositionIcon from "../../../components/icons/PositionIcon";
 
@@ -34,31 +34,43 @@ const StandingsTable: React.FC<StandingsTableProps> = (props) => {
             header: "Usuario",
             cell: (item: StandingsItem) =>
                 <Box variant="span">
-                    <PositionIcon competition={competition} length={standings?.length} position={item.position}/>
+                    <PositionIcon competition={competition} length={standings?.length} position={item.position} />
                     {item.user || "-"}
                 </Box>,
             sortingField: "user"
         },
         {
             id: "points",
-            header: "Puntos",
+            header: "Puntos totales",
             cell: (item: StandingsItem) => item.points || "-",
             sortingField: "points"
         },
         {
             id: "value",
-            header: "Valor de la alineación",
+            header: "Valor alineación",
             cell: (item: StandingsItem) => `${formatNumber(item.value, 1)} mls.`,
             sortingField: "value"
+        },
+        {
+            id: "lineup_points",
+            header: "Puntos alineación",
+            cell: (item: StandingsItem) => item.lineupPoints || "-",
+            sortingField: "lineupPoints",
+        },
+        {
+            id: "questions_points",
+            header: "Puntos preguntas",
+            cell: (item: StandingsItem) => (item.answeredQuestions) ? item.questionsPoints || "-" : "Sin responder",
+            sortingField: "questionsPoints",
         }
     ];
 
     const competition = props.competition;
 
-    const [{league, user}] = useAuth();
+    const [{ league, user }] = useAuth();
 
     if (!league) {
-        return (<Navigate to={"/"}/>);
+        return (<Navigate to={"/"} />);
     }
 
     const {
@@ -112,7 +124,7 @@ const StandingsTable: React.FC<StandingsTableProps> = (props) => {
                 <CollectionPreferences
                     {...collectionPreferencesProps}
                     preferences={preferences}
-                    onConfirm={({detail}) => setPreferences(detail)}
+                    onConfirm={({ detail }) => setPreferences(detail)}
                 />
             }
         />
