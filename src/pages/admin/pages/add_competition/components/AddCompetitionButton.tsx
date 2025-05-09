@@ -53,7 +53,7 @@ const AddCompetitionButton: React.FC<AddCompetitionButtonProps> = (props) => {
     return (
         <Box float="right">
             <Button
-                disabled={!props.buttonEnabled || (competition === {})}
+                disabled={!props.buttonEnabled || Object.keys(competition).length === 0}
                 iconAlign="left"
                 loading={addCompetitionIsLoading}
                 variant="primary"
