@@ -56,7 +56,7 @@ const AddQuestionButton: React.FC<AddQuestionButtonProps> = (props) => {
     return (
         <Box float="right">
             <Button
-                disabled={!props.buttonEnabled || (question === {} || !question.answers)}
+                disabled={!props.buttonEnabled || (Object.keys(question).length === 0 || !question.answers)}
                 iconAlign="left"
                 loading={addQuestionIsLoading}
                 variant="primary"
