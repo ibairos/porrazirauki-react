@@ -21,8 +21,8 @@ const SignOutPage: React.FC = () => {
 
     useEffect(() => {
         if (isSignedIn && user) {
+            signOutMutation(user);
             firebase.auth().signOut().then(() => {
-                signOutMutation(user);
                 dispatch({
                     user: undefined,
                     isSignedIn: false,
