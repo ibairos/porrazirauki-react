@@ -102,7 +102,6 @@ const NewLeaguesModal: React.FC<NewLeaguesModalProps> = (props) => {
                                             ...newLeague,
                                             isPrivate: detail.selectedOption.value === LeaguePrivacy.PRIVATE
                                         })}
-                                        name={"isPrivate"}
                                         options={[
                                             {
                                                 label: "Pública",

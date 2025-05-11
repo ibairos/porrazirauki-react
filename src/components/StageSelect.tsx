@@ -9,23 +9,29 @@ interface StageSelectProps {
     lastStage?: number | undefined;
 }
 
+const allStagesOption: SelectProps.Option = {
+    value: "-1",
+    label: "Todas las etapas"
+};
+
 const generalStageOption: SelectProps.Option = {
     value: "0",
-    label: "General"
+    label: "General final"
 };
+
 const stageOptions = (length: number): SelectProps.Option[] =>
-    [generalStageOption].concat([...Array(length).keys()].map(value => ({
+    [allStagesOption].concat([...Array(length).keys()].map(value => ({
         value: `${value + 1}`,
-        label: `${value + 1}`
-    })));
+        label: `Etapa ${value + 1}`
+    }))).concat([generalStageOption]);
 
 const StageSelect: React.FC<StageSelectProps> = (props) => {
 
     const [selectedOption, setSelectedOption] = useState(props.lastStage !== undefined
         ? {
             value: `${props.lastStage + 1}`,
-            label: `${props.lastStage + 1}`
-        } : generalStageOption);
+            label: `Etapa ${props.lastStage + 1}`
+        } : allStagesOption);
 
     const changeStage = (selected: OptionDefinition) => {
         setSelectedOption(selected);
@@ -34,7 +40,6 @@ const StageSelect: React.FC<StageSelectProps> = (props) => {
 
     return (
         <Select
-            name="Etapa"
             selectedOption={selectedOption}
             onChange={({detail}) => (
                 changeStage(detail.selectedOption)
