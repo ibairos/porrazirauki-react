@@ -119,7 +119,6 @@ const EditCompetitionPage: React.FC = () => {
                                 </FormField>
                                 <FormField key={"state"} label={<Header variant="h2">State</Header>}>
                                     <Select
-                                        name="State"
                                         selectedOption={{
                                             label: competition?.state,
                                             value: competition?.state

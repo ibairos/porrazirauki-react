@@ -89,7 +89,6 @@ const AddRiderSynonymsPage: React.FC = () => {
                                     <Box key={`${riderSynonym.riderName}-box`}>
                                         <Header variant={"h3"}>{riderSynonym.riderName}</Header>
                                         <Select
-                                            name={riderSynonym.riderName}
                                             selectedOption={selectedOptions.get(riderSynonym.riderName) || null}
                                             onChange={({detail}) =>
                                                 changeSelectedSynonyms(riderSynonym, detail.selectedOption.value)}

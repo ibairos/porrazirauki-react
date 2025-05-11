@@ -102,7 +102,6 @@ const AddTeamSynonymsPage: React.FC = () => {
                                                 <Box key={`${teamSynonym.teamName}-box`}>
                                                     <Header variant={"h3"}>{teamSynonym.teamName}</Header>
                                                     <Select
-                                                        name={teamSynonym.teamName}
                                                         selectedOption={selectedOptions.get(teamSynonym.teamName) || null}
                                                         onChange={({detail}) =>
                                                             changeSelectedSynonyms(teamSynonym, detail.selectedOption.value)}
