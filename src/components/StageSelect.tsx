@@ -1,4 +1,4 @@
-import React, {Dispatch, SetStateAction, useState} from "react";
+import React, {Dispatch, SetStateAction, useEffect, useState} from "react";
 import Select, {SelectProps} from "@awsui/components-react/select";
 import {OptionDefinition} from "@awsui/components-react/internal/components/option/interfaces";
 
@@ -32,6 +32,12 @@ const StageSelect: React.FC<StageSelectProps> = (props) => {
             value: `${props.lastStage + 1}`,
             label: `Etapa ${props.lastStage + 1}`
         } : allStagesOption);
+
+    useEffect(() => {
+        if (props.lastStage !== undefined) {
+            props.setStage(props.lastStage + 1);
+        }
+    }, []);
 
     const changeStage = (selected: OptionDefinition) => {
         setSelectedOption(selected);
