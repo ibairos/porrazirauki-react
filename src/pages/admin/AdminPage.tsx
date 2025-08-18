@@ -76,6 +76,18 @@ const AdminPage: React.FC = () => (
                     </Box>
                 </SpaceBetween>
             </Container>
+            <Container
+                header={<Header variant="h3">Penalties</Header>}
+            >
+                <SpaceBetween size="m">
+                    <Box>
+                        <Link variant="primary" href="/admin/add_penalty">Add penalty</Link>
+                    </Box>
+                    <Box>
+                        <Link variant="primary" href="/admin/remove_penalty">Remove penalty</Link>
+                    </Box>
+                </SpaceBetween>
+            </Container>
         </Container>
     </SpaceBetween>
 );

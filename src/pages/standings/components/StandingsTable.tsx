@@ -42,7 +42,17 @@ const StandingsTable: React.FC<StandingsTableProps> = (props) => {
         {
             id: "points",
             header: "Puntos totales",
-            cell: (item: StandingsItem) => item.points || "-",
+            cell: (item: StandingsItem) => {
+                const penaltyPoints = item.penaltyPoints || 0;
+                if (penaltyPoints > 0) {
+                    return (
+                        <Box variant="span">
+                            {item.points || "-"} <span style={{ color: "red" }}>(-{penaltyPoints})</span>
+                        </Box>
+                    );
+                }
+                return item.points || "-"
+            },
             sortingField: "points"
         },
         {
