@@ -34,6 +34,8 @@ import {PrefsProvider} from "hooks/usePrefs";
 import DarkModeContainer from "components/DarkModeContainer";
 import PrefsPage from "pages/prefs/PrefsPage";
 import PalmaresPage from "./pages/palmares/PalmaresPage";
+import AddPenaltyPage from "pages/admin/pages/add_penalty/AddPenaltyPage";
+import RemovePenaltyPage from "pages/admin/pages/remove_penalty/RemovePenaltyPage";
 
 
 const App: React.FC = () => {
@@ -67,6 +69,8 @@ const AllRoutes = () => (
         <Route path={"/admin"} element={<AdminRoute><AdminPage/></AdminRoute>}/>
         <Route path={"/admin/add_riders"} element={<AdminRoute><AddRidersPage/></AdminRoute>}/>
         <Route path={"/admin/add_points"} element={<AdminRoute><AddPointsPage/></AdminRoute>}/>
+        <Route path={"/admin/add_penalty"} element={<AdminRoute><AddPenaltyPage/></AdminRoute>}/>
+        <Route path={"/admin/remove_penalty"} element={<AdminRoute><RemovePenaltyPage/></AdminRoute>}/>
         <Route path={"/admin/recalculate_points"} element={<AdminRoute><RecalculatePointsPage/></AdminRoute>}/>
         <Route path={"/admin/add_competition"} element={<AdminRoute><AddCompetitionPage/></AdminRoute>}/>
         <Route path={"/admin/edit_competition"} element={<AdminRoute><EditCompetitionPage/></AdminRoute>}/>
