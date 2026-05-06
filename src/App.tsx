@@ -1,6 +1,10 @@
 import React from "react";
 import "App.css";
+import {ErrorBoundary, FallbackProps} from "react-error-boundary";
 import {BrowserRouter as Router, Route, Routes} from "react-router-dom";
+import Box from "@awsui/components-react/box";
+import Flashbar from "@awsui/components-react/flashbar";
+import SpaceBetween from "@awsui/components-react/space-between";
 import HomePage from "pages/home/HomePage";
 import NotFoundPage from "pages/notFound/NotFoundPage";
 import AboutPage from "pages/about/AboutPage";
@@ -38,15 +42,41 @@ import AddPenaltyPage from "pages/admin/pages/add_penalty/AddPenaltyPage";
 import RemovePenaltyPage from "pages/admin/pages/remove_penalty/RemovePenaltyPage";
 
 
+const GlobalErrorFallback: React.FC<FallbackProps> = ({resetErrorBoundary}) => (
+    <Box padding="l">
+        <SpaceBetween size="m">
+            <Flashbar items={[{
+                type: "error",
+                header: "Se ha producido un error inesperado",
+                content: "Intenta recargar la página. Si el problema persiste, vuelve al inicio.",
+                dismissible: false,
+            }]}/>
+            <SpaceBetween direction="horizontal" size="xs">
+                <a href="/" onClick={resetErrorBoundary}>Volver al inicio</a>
+            </SpaceBetween>
+        </SpaceBetween>
+    </Box>
+);
+
 const App: React.FC = () => {
     return (
         <AuthProvider>
             <PrefsProvider>
                 <DarkModeContainer>
                     <QueryClientProvider client={queryClient}>
-                        <Router>
-                            <AllRoutes/>
-                        </Router>
+                        {/*
+                            Outer boundary catches everything that wasn't an auth error —
+                            render crashes, unexpected sync throws, etc. Auth-specific
+                            errors go through <UnauthorizedContainer> inside individual
+                            routes (they set `useErrorBoundary: error instanceof
+                            UnauthorizedError` on the react-query client below, so only
+                            UnauthorizedError bubbles up to a boundary in the first place).
+                        */}
+                        <ErrorBoundary FallbackComponent={GlobalErrorFallback}>
+                            <Router>
+                                <AllRoutes/>
+                            </Router>
+                        </ErrorBoundary>
                     </QueryClientProvider>
                 </DarkModeContainer>
             </PrefsProvider>
