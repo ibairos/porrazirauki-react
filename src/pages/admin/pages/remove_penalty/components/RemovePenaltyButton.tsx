@@ -25,14 +25,14 @@ const RemovePenaltyButton: React.FC<RemovePenaltyButtonProps> = (props) => {
     } = useMutation((penaltyUser: User) => removePenalty(penaltyUser, competitionCode, leagueId, user?.token), {
         onSuccess: () => {
             props.setSubmitMessage({
-                header: "Penalty removeed correctly",
+                header: "Penalty removed correctly",
                 type: "success",
                 content: "",
             })
         },
         onError: () => {
             props.setSubmitMessage({
-                header: "Error when removeing penalty",
+                header: "Error when removing penalty",
                 type: "error",
                 content: "Try to refresh the page.",
             })
