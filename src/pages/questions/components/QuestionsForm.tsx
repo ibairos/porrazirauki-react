@@ -61,7 +61,7 @@ const QuestionsForm: React.FC<QuestionsFormProps> = (props) => {
         return questions.map(question => (
             <FormField key={question.questionId} label={<Header variant="h2">{question.text}</Header>}>
                 <RadioGroup
-                    onChange={({ detail }) => changeAnswers(question.questionId, parseInt(detail.value))}
+                    onChange={({ detail }) => changeAnswers(question.questionId, parseInt(detail.value, 10))}
                     value={`${answers.get(question.questionId)}`}
                     items={question.answers.map(answer => ({
                         label: answer.text,
