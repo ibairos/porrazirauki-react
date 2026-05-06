@@ -26,13 +26,13 @@ const columnDefinitions: TableProps.ColumnDefinition<Rider>[] = [
     {
         id: "value",
         header: "Valor",
-        cell: (rider: Rider) => `${formatNumber(rider.value, 1)} mls.` || "-",
+        cell: (rider: Rider) => rider.value != null ? `${formatNumber(rider.value, 1)} mls.` : "-",
         sortingField: "value"
     },
     {
         id: "points",
         header: "Puntos",
-        cell: (rider: Rider) => rider.points || "0",
+        cell: (rider: Rider) => rider.points ?? 0,
         sortingField: "points"
     }
 ];
