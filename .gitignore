@@ -28,3 +28,9 @@ yarn-error.log*
 
 # VS Code
 /.vscode
+
+# Local-only review / planning docs (not meant to be committed)
+/CODE_REVIEW_FINDINGS.md
+/IMPLEMENTATION_PLAN.md
+/IMPLEMENTATION_TASK_PROMPT.md
+/FOLLOWUPS.md
