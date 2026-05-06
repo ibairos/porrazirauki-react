@@ -1,5 +1,6 @@
-import axios, {AxiosInstance, AxiosRequestConfig, Method} from "axios";
+import axios, {AxiosError, AxiosInstance, AxiosRequestConfig, Method} from "axios";
 import {API_URL} from "common/const";
+import UnauthorizedError from "api/errors/UnauthorizedError";
 
 
 export const fetchApiClient = (token?: string): AxiosInstance => {
@@ -24,6 +25,26 @@ export const fetchApiClient = (token?: string): AxiosInstance => {
         }
         return config;
     });
+
+    // Centralized 403 → UnauthorizedError mapping. Every callsite used to do
+    // this themselves with `if (error.response?.status === 403) throw new
+    // UnauthorizedError()`. Keeping it here means (a) new endpoints can't
+    // forget to do the mapping, and (b) we fix getMemberships which was
+    // previously throwing RetryableError for 403 (§4.2 of the review).
+    //
+    // Per-endpoint handlers for other status codes (401 for wrong password,
+    // 409 for conflicts, 428 for missing-synonyms, ...) keep running after
+    // this interceptor because they live in each file's .catch() and only
+    // fire for non-403 responses.
+    instance.interceptors.response.use(
+        (response) => response,
+        (error: AxiosError) => {
+            if (error.response?.status === 403) {
+                throw new UnauthorizedError();
+            }
+            throw error;
+        }
+    );
 
     return instance;
 };

@@ -1,21 +1,18 @@
 import League from "model/League";
 import {fetchApiClient} from "common/fetchApiClient";
-import {API_URL} from "common/const";
 import {AxiosError} from "axios";
-import RetryableError from "api/errors/RetryableError";
 
 
 const getMemberships = async (token: string | undefined): Promise<League[]> => {
     const apiClient = fetchApiClient(token);
 
-    return await apiClient.get<League[]>(`${API_URL}/memberships`)
+    return await apiClient.get<League[]>(`/memberships`)
         .then(response => {
             return response.data;
         }).catch((error: AxiosError) => {
+            // 403 is already mapped to UnauthorizedError by the axios response
+            // interceptor in fetchApiClient. Everything else just propagates.
             console.log("Error when fetching memberships", error);
-            if (!!error.response && error.response.status === 403) {
-                throw new RetryableError("Retryable error when fetching memberships");
-            }
             throw error;
         });
 }
