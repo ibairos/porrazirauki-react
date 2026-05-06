@@ -13,7 +13,7 @@ const getPalmares = async (league: League, token: string | undefined): Promise<P
         .then(response => {
             return response.data;
         }).catch((error: AxiosError) => {
-            console.log("Error fetching palmares for League(${league.id})", error);
+            console.log(`Error fetching palmares for League(${league.leagueId})`, error);
             if (!!error.response && error.response.status === 403) {
                 throw new UnauthorizedError();
             }

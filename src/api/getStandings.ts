@@ -14,7 +14,7 @@ const getStandings = async (competition: Competition, league: League, token: str
         .then(response => {
             return response.data;
         }).catch((error: AxiosError) => {
-            console.log("Error fetching standings for Competition(${competition.code}) and League(${league.id})", competition, error);
+            console.log(`Error fetching standings for Competition(${competition.code}) and League(${league.leagueId})`, competition, error);
             if (!!error.response && error.response.status === 403) {
                 throw new UnauthorizedError();
             }
