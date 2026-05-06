@@ -30,15 +30,15 @@ const PossibleAnswersPopover: React.FC<PossibleAnswersPopoverProps> = (props) =>
                     {answers.map(answer => {
                         if (correctAnswerId) {
                             if (answer.answerId === correctAnswerId) {
-                                return <StatusIndicator type="success">{answer.text}</StatusIndicator>
+                                return <StatusIndicator key={answer.answerId} type="success">{answer.text}</StatusIndicator>
                             } else if (answer.answerId === userAnswerId) {
-                                return <StatusIndicator type="error">{answer.text}</StatusIndicator>
+                                return <StatusIndicator key={answer.answerId} type="error">{answer.text}</StatusIndicator>
                             } else {
-                                return <Box variant="span">{answer.text}</Box>;
+                                return <Box key={answer.answerId} variant="span">{answer.text}</Box>;
                             }
                         } else {
                             const variant = answer.answerId === userAnswerId ? "strong" : "span";
-                            return <Box variant={variant}>{answer.text}</Box>;
+                            return <Box key={answer.answerId} variant={variant}>{answer.text}</Box>;
                         }
                     })}
                 </SpaceBetween>
