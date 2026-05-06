@@ -1,11 +1,14 @@
 import { useAuth } from "hooks/useAuth";
-import React from "react";
+import React, { ReactNode } from "react";
 import { Navigate } from "react-router-dom";
 import ProtectedRoute from "components/ProtectedRoute";
 
 
-/* eslint-disable  @typescript-eslint/no-explicit-any */
-const AdminRoute: React.FC<any> = ({ children }) => {
+interface AdminRouteProps {
+    children: ReactNode;
+}
+
+const AdminRoute: React.FC<AdminRouteProps> = ({ children }) => {
 
     const [{ isAdmin }] = useAuth();
 
@@ -16,6 +19,6 @@ const AdminRoute: React.FC<any> = ({ children }) => {
     ) : (
         <Navigate to={"/"} />
     );
-}
+};
 
 export default AdminRoute;

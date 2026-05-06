@@ -1,11 +1,14 @@
 import {useAuth} from "hooks/useAuth";
-import React from "react";
+import React, {ReactNode} from "react";
 import {Navigate} from "react-router-dom";
 import UnauthorizedContainer from "components/UnauthorizedContainer";
 
 
-/* eslint-disable  @typescript-eslint/no-explicit-any */
-const ProtectedRoute: React.FC<any> = ({children}) => {
+interface ProtectedRouteProps {
+    children: ReactNode;
+}
+
+const ProtectedRoute: React.FC<ProtectedRouteProps> = ({children}) => {
 
     const [{isSignedIn}] = useAuth();
 
@@ -16,6 +19,6 @@ const ProtectedRoute: React.FC<any> = ({children}) => {
     ) : (
         <Navigate to={"/"}/>
     );
-}
+};
 
 export default ProtectedRoute;

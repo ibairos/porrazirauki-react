@@ -1,10 +1,13 @@
-import React, {useEffect} from "react";
+import React, {ReactNode, useEffect} from "react";
 import {usePrefs} from "hooks/usePrefs";
 import AwsuiDarkMode from "awsui-dark-mode";
 
 
-/* eslint-disable  @typescript-eslint/no-explicit-any */
-const DarkModeContainer: React.FC<any> = ({children}) => {
+interface DarkModeContainerProps {
+    children: ReactNode;
+}
+
+const DarkModeContainer: React.FC<DarkModeContainerProps> = ({children}) => {
 
     const [{darkModeEnabled}] = usePrefs();
 
@@ -14,13 +17,13 @@ const DarkModeContainer: React.FC<any> = ({children}) => {
         } else {
             document.body.setAttribute("data-theme", "light");
         }
-    }, [darkModeEnabled])
+    }, [darkModeEnabled]);
 
     return (
         <AwsuiDarkMode disabled={!darkModeEnabled}>
             {children}
         </AwsuiDarkMode>
     );
-}
+};
 
 export default DarkModeContainer;
