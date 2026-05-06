@@ -1,41 +1,47 @@
-import React, {useState} from "react";
+import React, {ReactNode, useEffect, useState} from "react";
 import {Navigate} from "react-router-dom";
-import {ErrorBoundary} from 'react-error-boundary'
+import {ErrorBoundary, FallbackProps} from "react-error-boundary";
 import Flashbar from "@awsui/components-react/flashbar";
 import UnauthorizedError from "api/errors/UnauthorizedError";
-import { useAuth } from "hooks/useAuth";
+import {useAuth} from "hooks/useAuth";
 
 
-const refreshPage = () => window.location.reload();
+interface UnauthorizedContainerProps {
+    children: ReactNode;
+}
 
-/* eslint-disable  @typescript-eslint/no-explicit-any */
-const UnauthorizedContainer: React.FC<any> = ({children}) => {
+const UnauthorizedContainer: React.FC<UnauthorizedContainerProps> = ({children}) => {
 
     const [isUnauthorized, setIsUnauthorized] = useState(false);
     const [{isSignedIn}] = useAuth();
 
-    function UnauthorizedFallback({error}: any): JSX.Element {
-        if (!isUnauthorized && !isSignedIn && error instanceof UnauthorizedError) {
-            refreshPage();
+    // If an UnauthorizedError is thrown while the user was not signed in (e.g. a stale
+    // page with an expired token), reload once to flush in-memory state. Doing this
+    // inside useEffect instead of during render keeps the render function pure and
+    // avoids infinite re-render loops.
+    useEffect(() => {
+        if (isUnauthorized && !isSignedIn) {
+            window.location.reload();
         }
-        return (
-            <Flashbar items={[{
-                type: "info",
-                header: "Ha habido un error. Pruebe a recargar la página",
-                content: "",
-                dismissible: false
-            }]}/>
-        );
-    }
+    }, [isUnauthorized, isSignedIn]);
+
+    const UnauthorizedFallback: React.FC<FallbackProps> = () => (
+        <Flashbar items={[{
+            type: "info",
+            header: "Ha habido un error. Pruebe a recargar la página",
+            content: "",
+            dismissible: false
+        }]}/>
+    );
 
     const handleError = (error: Error): void => {
-        if (error instanceof UnauthorizedError && isSignedIn) {
+        if (error instanceof UnauthorizedError) {
             setIsUnauthorized(true);
         }
-    }
+    };
 
     if (isUnauthorized && isSignedIn) {
-        return (        
+        return (
             <Navigate to={"/signout"}/>
         );
     }
@@ -45,6 +51,6 @@ const UnauthorizedContainer: React.FC<any> = ({children}) => {
             {children}
         </ErrorBoundary>
     );
-}
+};
 
 export default UnauthorizedContainer;
