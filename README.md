@@ -1,6 +1,29 @@
-# Getting Started with Create React App
+# Porra Zirauki — React frontend
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+
+## Getting started
+
+Requirements:
+
+- Node 18 (newer versions currently break `react-scripts` 4's postcss chain;
+  the CI workflow pins Node 18).
+- `NODE_OPTIONS=--openssl-legacy-provider` when running `npm run build` or
+  `npm start` locally on Node 17+; see `.github/workflows/ci.yml` for the
+  pattern.
+
+Environment variables:
+
+- Copy `.env.example` to `.env.local` and fill in overrides you need.
+- If you skip this step everything still works — `src/common/const.ts` and
+  `src/repository/firebaseUtils.ts` fall back to hardcoded production
+  values. See `DEPLOY.md` for the full rationale.
+
+-----
+
+Original CRA boilerplate documentation follows.
+
+-----
 
 ## Available Scripts
 
