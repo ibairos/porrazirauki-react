@@ -30,7 +30,7 @@ const PrefsProvider: React.FC = ({ children }) => {
     );
 };
 
-const prefsStateReducer = (state: PrefsState, action: PrefsState) => {
+const prefsStateReducer = (_state: PrefsState, action: PrefsState) => {
     return {
         darkModeEnabled: action.darkModeEnabled,
     };
