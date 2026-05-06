@@ -36,16 +36,19 @@ const AuthProvider: React.FC = ({ children }) => {
     );
 };
 
-const authStateReducer = (state: AuthState, action: AuthState) => {
+const authStateReducer = (state: AuthState, action: AuthState): AuthState => {
+    // Preserve the selected league across dispatches that don't explicitly touch it.
+    // Previous behaviour overwrote state.league every time, so e.g. a notification-
+    // triggered re-dispatch would reset the league picker back to the first entry.
     return {
-        user: action.user || state.user,
+        user: action.user !== undefined ? action.user : state.user,
         isSignedIn: action.isSignedIn,
         isAdmin: action.isAdmin,
-        league: action.league
+        league: action.league !== undefined
             ? action.league
-            : action.user?.leagues?.find(league => league),
+            : state.league ?? action.user?.leagues?.find(Boolean),
     };
-}
+};
 
 const useAuth = (): [AuthState, Dispatch<AuthState>] => {
     return [useAuthState(), useAuthDispatch()];
