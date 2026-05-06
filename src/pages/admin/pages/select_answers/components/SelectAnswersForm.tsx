@@ -71,7 +71,7 @@ const SelectAnswersForm: React.FC<SelectAnswersFormProps> = (props) => {
                             value: `${answers.get(question.questionId)}`
                         }}
                         onChange={({ detail }) => (
-                            changeAnswers(question.questionId, parseInt(detail.selectedOption.value || ""))
+                            changeAnswers(question.questionId, parseInt(detail.selectedOption.value || "", 10))
                         )}
                         options={question.answers.map(answer => ({
                             label: answer.text,

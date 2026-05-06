@@ -77,7 +77,7 @@ const AddCompetitionPage: React.FC = () => {
                                         inputMode="numeric"
                                         onChange={({ detail }) => changeCompetition({
                                             ...competition,
-                                            year: parseInt(detail.value)
+                                            year: parseInt(detail.value, 10)
                                         })}
                                         value={competition?.year?.toString() || ""}
                                     />
@@ -107,7 +107,7 @@ const AddCompetitionPage: React.FC = () => {
                                         inputMode="numeric"
                                         onChange={({ detail }) => changeCompetition({
                                             ...competition,
-                                            numberOfStages: parseInt(detail.value)
+                                            numberOfStages: parseInt(detail.value, 10)
                                         })}
                                         value={competition?.numberOfStages?.toString() || ""}
                                     />

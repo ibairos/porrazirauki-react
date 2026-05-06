@@ -28,7 +28,7 @@ const LeaguesSelect: React.FC<LeaguesSelectProps> = (props) => {
     const changeLeague = (selected: OptionDefinition, leagues: League[]) => {
         setSelectedOption(selected);
         const selectedLeague: League = leagues?.filter(league => (
-            league.leagueId === parseInt(selected.value || "")
+            league.leagueId === parseInt(selected.value || "", 10)
         ))[0];
         props.setSelectedLeague(selectedLeague);
     }
