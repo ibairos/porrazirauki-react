@@ -34,21 +34,13 @@ const lineupAndQuestions = (isOpenForPolls: boolean): TopNavigationProps.Utility
         }
     ] : [];
 
-const notificationsComponent = (user: User, league: League | undefined): TopNavigationProps.MenuDropdownUtility[] => {
-    if (!league) {
-        return [];
-    }
-    const {
-        data: notifications
-    } = useQuery<Notification[]>("getNotifications", () => getNotifications(league, user.token));
-
-    return notifications?.length ? [{
+const notificationsComponent = (notifications: Notification[] | undefined): TopNavigationProps.MenuDropdownUtility[] =>
+    notifications?.length ? [{
         type: "menu-dropdown",
         iconName: "notification",
         badge: true,
         items: notifications.map(notification => getNotificationMenuItem(notification.code, notification.competition))
     }] : [];
-}
 
 const commonSignedInItems: ButtonDropdownProps.Item[] = [
     {
@@ -62,7 +54,7 @@ const commonSignedInItems: ButtonDropdownProps.Item[] = [
     }
 ];
 
-const signedInUtilities = (user: User, isAdmin: boolean, isOpenForPolls: boolean, league: League | undefined): TopNavigationProps.Utility[] => [
+const signedInUtilities = (user: User, isAdmin: boolean, isOpenForPolls: boolean, league: League | undefined, notifications: Notification[] | undefined): TopNavigationProps.Utility[] => [
     {
         type: "button",
         text: "Clasificación",
@@ -83,7 +75,7 @@ const signedInUtilities = (user: User, isAdmin: boolean, isOpenForPolls: boolean
         externalIconAriaLabel: "Palmares"
     },
     ...commonUtilities,
-    ...notificationsComponent(user, league),
+    ...notificationsComponent(notifications),
     {
         type: "menu-dropdown",
         text: `${user.name}`.concat(league ? ` | ${league?.name}` : ""),
@@ -110,24 +102,32 @@ const notSignedInUtilities: TopNavigationProps.Utility[] = [
         iconName: "user-profile"
     }];
 
-const isOpenForPolls = (league: League | undefined, token?: string): boolean => {
-    if (!token || !league) {
-        return false;
-    }
-
-    const {
-        data: competitions
-    } = useQuery<Competition[], Error>("getCompetitions", () => getCompetitions(token));
-
-    return competitions?.some(comp => comp.state == CompetitionState.NOT_STARTED) || false;
-}
+const computeIsOpenForPolls = (competitions: Competition[] | undefined): boolean =>
+    competitions?.some(comp => comp.state == CompetitionState.NOT_STARTED) || false;
 
 const NavigationBar: React.FC = () => {
 
     const [{user, isSignedIn, isAdmin, league}] = useAuth();
 
+    // Hooks live at the top level so the call order is identical on every render.
+    // Queries are gated via `enabled` so they only fire when the data is actually useful.
+    const notificationsEnabled = !!user?.token && !!league;
+    const {data: notifications} = useQuery<Notification[]>(
+        "getNotifications",
+        () => getNotifications(league as League, (user as User).token),
+        {enabled: notificationsEnabled}
+    );
+
+    const {data: competitions} = useQuery<Competition[], Error>(
+        "getCompetitions",
+        () => getCompetitions((user as User).token),
+        {enabled: notificationsEnabled}
+    );
+
+    const isOpenForPolls = computeIsOpenForPolls(competitions);
+
     const utilities: TopNavigationProps.Utility[] = (isSignedIn && !!user)
-        ? signedInUtilities(user, isAdmin, isOpenForPolls(league, user?.token), league)
+        ? signedInUtilities(user, isAdmin, isOpenForPolls, league, notifications)
         : notSignedInUtilities;
 
     return (
