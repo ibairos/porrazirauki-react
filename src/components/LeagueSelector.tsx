@@ -1,6 +1,7 @@
 import React from "react";
 import SegmentedControl from "@awsui/components-react/segmented-control";
 import { useAuth } from "hooks/useAuth";
+import { isAdminEmail } from "common/adminEmails";
 
 
 const LeagueSelector: React.FC = () => {
@@ -11,11 +12,12 @@ const LeagueSelector: React.FC = () => {
         <SegmentedControl
             selectedId={`${league?.leagueId}`}
             onChange={({ detail }) => {
-                const newLeague = user?.leagues?.find(league => league.leagueId === parseInt(detail.selectedId));
+                const newLeague = user?.leagues?.find(league => league.leagueId === parseInt(detail.selectedId, 10));
                 dispatch({
                     user: user,
                     isSignedIn: true,
-                    isAdmin: user?.email === "ibai.ros@hotmail.com",
+                    // Server-side admin check lives in backend; this is UI-only.
+                    isAdmin: isAdminEmail(user?.email),
                     league: newLeague
                 })
             }}
