@@ -64,14 +64,23 @@ const AddPenaltyPage: React.FC = () => {
                     )}
                     {selectedLeague && selectedUser && selectedCompetition && (
                         <Textarea
-                            onChange={({ detail }) => setPenaltyPoints(Number(detail.value))}
+                            onChange={({ detail }) => {
+                                // Only accept a valid finite number. Empty or garbled input would
+                                // otherwise drop NaN into component state, which the backend then
+                                // rejects (or worse, the submit silently ships an invalid value).
+                                const n = Number(detail.value);
+                                if (Number.isFinite(n)) {
+                                    setPenaltyPoints(n);
+                                }
+                            }}
                             value={String(penaltyPoints)}
                             disableBrowserAutocorrect
                             rows={1}
                             placeholder="Add penalty points"
                         />
                     )}
-                    {selectedLeague && selectedUser && selectedCompetition?.code && (
+                    {selectedLeague && selectedUser && selectedCompetition?.code &&
+                        Number.isFinite(penaltyPoints) && penaltyPoints > 0 && (
                         <AddPenaltyButton
                             userToPenalty={selectedUser}
                             setSubmitMessage={setSubmitMessage}
