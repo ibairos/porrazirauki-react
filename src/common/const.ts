@@ -1,6 +1,7 @@
-export const API_ENDPOINT = "https://porrazirauki.ddns.net";
-export const API_PORT = 5000;
-export const API_URL = `${API_ENDPOINT}:${API_PORT}`;
+// REACT_APP_API_URL is injected at build time by CRA. The fallback keeps
+// existing dev flows working without a .env file; production deploys should
+// always set REACT_APP_API_URL explicitly. See .env.example and README.
+export const API_URL = process.env.REACT_APP_API_URL ?? "https://porrazirauki.ddns.net:5000";
 export const COUNTRIES_MAP: Map<string, string> = new Map<string, string>([
     ["Andorra", "ad"],
     ["United Arab Emirates", "ae"],
