@@ -40,7 +40,14 @@
       "react-app",
       "react-app/jest",
       "plugin:@typescript-eslint/recommended"
-    ]
+    ],
+    "rules": {
+      "react-hooks/rules-of-hooks": "error",
+      "react-hooks/exhaustive-deps": "error",
+      "eqeqeq": "off",
+      "array-callback-return": "off",
+      "@typescript-eslint/no-useless-constructor": "off"
+    }
   },
   "browserslist": {
     "production": [
