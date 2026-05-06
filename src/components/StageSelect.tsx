@@ -27,22 +27,24 @@ const stageOptions = (length: number): SelectProps.Option[] =>
 
 const StageSelect: React.FC<StageSelectProps> = (props) => {
 
-    const [selectedOption, setSelectedOption] = useState(props.lastStage !== undefined
+    const {lastStage, setStage, length} = props;
+
+    const [selectedOption, setSelectedOption] = useState(lastStage !== undefined
         ? {
-            value: `${props.lastStage + 1}`,
-            label: `Etapa ${props.lastStage + 1}`
+            value: `${lastStage + 1}`,
+            label: `Etapa ${lastStage + 1}`
         } : allStagesOption);
 
     useEffect(() => {
-        if (props.lastStage !== undefined) {
-            props.setStage(props.lastStage + 1);
+        if (lastStage !== undefined) {
+            setStage(lastStage + 1);
         }
-    }, []);
+    }, [lastStage, setStage]);
 
     const changeStage = (selected: OptionDefinition) => {
         setSelectedOption(selected);
-        props.setStage(parseInt(selected.value || "0"));
-    }
+        setStage(parseInt(selected.value || "0", 10));
+    };
 
     return (
         <Select
@@ -50,10 +52,10 @@ const StageSelect: React.FC<StageSelectProps> = (props) => {
             onChange={({detail}) => (
                 changeStage(detail.selectedOption)
             )}
-            options={stageOptions(props.length || 21)}
+            options={stageOptions(length || 21)}
             selectedAriaLabel="Selected"
         />
     );
-}
+};
 
 export default StageSelect;
