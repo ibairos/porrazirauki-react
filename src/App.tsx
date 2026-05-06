@@ -75,7 +75,7 @@ const AllRoutes = () => (
         <Route path={"/admin/add_competition"} element={<AdminRoute><AddCompetitionPage/></AdminRoute>}/>
         <Route path={"/admin/edit_competition"} element={<AdminRoute><EditCompetitionPage/></AdminRoute>}/>
         <Route path={"/admin/add_question"} element={<AdminRoute><AddQuestionPage/></AdminRoute>}/>
-        <Route path={"/admin/select_answers"} element={<AdminRoute><SelectAnswersPage/></AdminRoute>}/>
+        <Route path={"/admin/select_answers"} element={<AdminRoute><LeagueRoute><SelectAnswersPage/></LeagueRoute></AdminRoute>}/>
         <Route path={"/admin/add_rider_synonyms"} element={<AdminRoute><AddRiderSynonymsPage/></AdminRoute>}/>
         <Route path={"/admin/add_team_synonyms"} element={<AdminRoute><AddTeamSynonymsPage/></AdminRoute>}/>
         <Route path={"/admin/set_basqueness"} element={<AdminRoute><SetBasquenessPage/></AdminRoute>}/>

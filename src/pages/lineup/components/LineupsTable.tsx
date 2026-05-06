@@ -14,7 +14,6 @@ import SubmitLineupsButton from "pages/lineup/components/SubmitLineupsButton";
 import { IconProps } from "@awsui/components-react/icon/interfaces";
 import CompetitionsHeader from "components/CompetitionsHeader";
 import { useAuth } from "hooks/useAuth";
-import { Navigate } from "react-router-dom";
 import FlagIcon from "components/icons/FlagIcon";
 import {formatNumber} from "common/formatNumber";
 import { FlashbarProps } from "@awsui/components-react";
@@ -59,9 +58,9 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
 
     const [{ league, user }] = useAuth();
 
-    if (!league) {
-        return (<Navigate to={"/"} />);
-    }
+    // <LeagueRoute> wraps /lineup in App.tsx, so league is always defined here.
+    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+    const leagueForApi = league!;
 
     const [buttonEnabled, setButtonEnabled] = useState(true);
     const [buttonIconName, setButtonIconName] = useState<IconProps.Name | undefined>();
@@ -70,7 +69,7 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
         isLoading: ridersIsLoading,
         data: riders,
         error: getRidersError
-    } = useQuery<Rider[], Error>(`getRiders-${competition.code}`, () => getRiders(competition, league, user?.token), {
+    } = useQuery<Rider[], Error>(`getRiders-${competition.code}`, () => getRiders(competition, leagueForApi, user?.token), {
         onSuccess: (returnedRiders: Rider[]) => {
             selectRiders(returnedRiders.filter(rider => rider.selected));
         }
@@ -120,7 +119,7 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
                         <SubmitLineupsButton
                             selectedRiders={selectedItems}
                             competition={competition}
-                            league={league}
+                            league={leagueForApi}
                             buttonEnabled={buttonEnabled}
                             setButtonEnabled={setButtonEnabled}
                             buttonIconName={buttonIconName}

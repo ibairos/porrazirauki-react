@@ -6,7 +6,6 @@ import { useQuery } from "react-query";
 import { Flashbar, Spinner } from "@awsui/components-react";
 import getAnswers from "api/getAnswers";
 import { useAuth } from "hooks/useAuth";
-import { Navigate } from "react-router-dom";
 import AllAnswers from "model/AllAnswers";
 
 
@@ -20,15 +19,15 @@ const AllAnswersComponent: React.FC<AllAnswersComponentProps> = (props) => {
 
     const [{ league, user }] = useAuth();
 
-    if (!league) {
-        return (<Navigate to={"/"} />);
-    }
+    // <LeagueRoute> wraps /standings in App.tsx, so league is always defined here.
+    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+    const leagueForApi = league!;
 
     const {
         isLoading: answersIsLoading,
         data: answers,
         error: getAnswersError
-    } = useQuery<AllAnswers, Error>(`getAnswers-${competition.code}`, () => getAnswers(competition, league, user?.token));
+    } = useQuery<AllAnswers, Error>(`getAnswers-${competition.code}`, () => getAnswers(competition, leagueForApi, user?.token));
 
     if (answersIsLoading) {
         return (

@@ -12,7 +12,6 @@ import Spinner from "@awsui/components-react/spinner";
 import { Flashbar, FlashbarProps, Header, IconProps } from "@awsui/components-react";
 import SubmitAnswersButton from "pages/questions/components/SubmitAnswersButton";
 import { useAuth } from "hooks/useAuth";
-import { Navigate } from "react-router-dom";
 import SubmitFlashbar from "components/SubmitFlashbar";
 
 
@@ -26,9 +25,9 @@ const QuestionsForm: React.FC<QuestionsFormProps> = (props) => {
 
     const [{ league, user }] = useAuth();
 
-    if (!league) {
-        return (<Navigate to={"/"} />);
-    }
+    // <LeagueRoute> wraps /questions in App.tsx, so league is always defined here.
+    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+    const leagueForApi = league!;
 
     const [answers, setAnswers] = useState<Map<number, number>>(new Map());
     const [buttonEnabled, setButtonEnabled] = useState(true);
@@ -39,7 +38,7 @@ const QuestionsForm: React.FC<QuestionsFormProps> = (props) => {
         isLoading: questionsIsLoading,
         data: questions,
         error: getQuestionsError
-    } = useQuery<Question[], Error>(`getQuestions-${competition.code}`, () => getQuestions(competition, league, user?.token), {
+    } = useQuery<Question[], Error>(`getQuestions-${competition.code}`, () => getQuestions(competition, leagueForApi, user?.token), {
         onSuccess: (returnedQuestions: Question[]) => {
             returnedQuestions.filter(question => {
                 return (question.answers.filter(answer => answer.selected).length === 1);

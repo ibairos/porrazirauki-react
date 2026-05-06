@@ -9,7 +9,6 @@ import useTable from "hooks/useTable";
 import Pagination from "@awsui/components-react/pagination";
 import TextFilter from "@awsui/components-react/text-filter";
 import CollectionPreferences from "@awsui/components-react/collection-preferences";
-import { Navigate } from "react-router-dom";
 import { useAuth } from "hooks/useAuth";
 import { formatNumber } from "common/formatNumber";
 import Box from "@awsui/components-react/box";
@@ -79,16 +78,16 @@ const StandingsTable: React.FC<StandingsTableProps> = (props) => {
 
     const [{ league, user }] = useAuth();
 
-    if (!league) {
-        return (<Navigate to={"/"} />);
-    }
+    // <LeagueRoute> wraps /standings in App.tsx, so league is always defined here.
+    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+    const leagueForApi = league!;
 
     const {
         isLoading: standingsIsLoading,
         data: standings,
         error: getStandingsError
     } = useQuery<StandingsItem[], Error>(`getStandings-${competition.code}`, () =>
-        getStandings(competition, league, user?.token)
+        getStandings(competition, leagueForApi, user?.token)
     );
 
     const {
