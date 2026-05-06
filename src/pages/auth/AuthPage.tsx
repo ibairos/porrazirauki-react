@@ -18,6 +18,7 @@ import User from "../../model/User";
 import signUp from "../../api/signUp";
 import signIn from "../../api/signIn";
 import {TextContent} from "@awsui/components-react";
+import {isAdminEmail} from "common/adminEmails";
 
 
 // Fetch the firebase object
@@ -86,7 +87,7 @@ const AuthPage: React.FC = () => {
             dispatch({
                 user: signedUpUser,
                 isSignedIn: true,
-                isAdmin: signedUpUser?.email === "ibai.ros@hotmail.com"
+                isAdmin: isAdminEmail(signedUpUser?.email)
             });
         },
         onError: () => {
@@ -107,7 +108,7 @@ const AuthPage: React.FC = () => {
             dispatch({
                 user: signedInUser,
                 isSignedIn: true,
-                isAdmin: signedInUser?.email === "ibai.ros@hotmail.com"
+                isAdmin: isAdminEmail(signedInUser?.email)
             });
         },
         onError: () => {
@@ -131,7 +132,7 @@ const AuthPage: React.FC = () => {
                     leagues: leagues || []
                 },
                 isSignedIn: true,
-                isAdmin: user?.email === "ibai.ros@hotmail.com"
+                isAdmin: isAdminEmail(user?.email)
             });
         },
         onError: () => {
