@@ -29,6 +29,9 @@ yarn-error.log*
 # VS Code
 /.vscode
 
+# Local npm config (overrides user ~/.npmrc CodeArtifact registry)
+/.npmrc
+
 # Local-only review / planning docs (not meant to be committed)
 /CODE_REVIEW_FINDINGS.md
 /IMPLEMENTATION_PLAN.md

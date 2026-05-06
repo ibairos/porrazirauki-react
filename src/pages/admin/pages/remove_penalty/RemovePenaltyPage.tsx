@@ -14,8 +14,6 @@ import RemovePenaltyButton from "pages/admin/pages/remove_penalty/components/Rem
 import SubmitFlashbar from "components/SubmitFlashbar";
 import CompetitionsSelect from "components/CompetitionsSelect";
 import Competition from "model/Competition";
-import { CompetitionState } from "model/CompetitionState";
-import Textarea from "@awsui/components-react/textarea";
 
 
 const RemovePenaltyPage: React.FC = () => {
