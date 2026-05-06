@@ -16,21 +16,27 @@ const SignOutPage: React.FC = () => {
     const [{isSignedIn, user}, dispatch] = useAuth();
 
     const {
-        mutate: signOutMutation,
+        mutateAsync: signOutMutation,
     } = useMutation((signedInUser: User) => signOut(signedInUser?.token));
 
     useEffect(() => {
-        if (isSignedIn && user) {
-            signOutMutation(user);
-            firebase.auth().signOut().then(() => {
+        let cancelled = false;
+        (async () => {
+            if (!isSignedIn || !user) return;
+            // Sequence the sign-out so each step completes before the next.
+            // Swallow errors so one failure doesn't leave the user stuck signed-in.
+            try { await signOutMutation(user); } catch { /* continue */ }
+            try { await firebase.auth().signOut(); } catch { /* continue */ }
+            if (!cancelled) {
                 dispatch({
                     user: undefined,
                     isSignedIn: false,
                     isAdmin: false,
                     league: undefined
                 });
-            });
-        }
+            }
+        })();
+        return () => { cancelled = true; };
     }, [isSignedIn, user, dispatch, signOutMutation]);
 
 
