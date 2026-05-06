@@ -11,7 +11,6 @@ import CollectionPreferences from "@awsui/components-react/collection-preference
 import {useAuth} from "hooks/useAuth";
 import Box from "@awsui/components-react/box";
 import PositionIcon from "../../../components/icons/PositionIcon";
-import {Navigate} from "react-router-dom";
 
 
 const PalmaresTable: React.FC = () => {
@@ -43,15 +42,15 @@ const PalmaresTable: React.FC = () => {
 
     const [{league, user}] = useAuth();
 
-    if (!league) {
-        return (<Navigate to={"/"}/>);
-    }
+    // <LeagueRoute> wraps /palmares in App.tsx, so league is always defined here.
+    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+    const leagueForApi = league!;
 
     const {
         isLoading: standingsIsLoading,
         data: standings,
         error: getPalmaresError
-    } = useQuery<PalmaresItem[], Error>(`getPalmares-${league?.leagueId}`, () => getPalmares(league, user?.token));
+    } = useQuery<PalmaresItem[], Error>(`getPalmares-${leagueForApi.leagueId}`, () => getPalmares(leagueForApi, user?.token));
 
     const {
         preferences,

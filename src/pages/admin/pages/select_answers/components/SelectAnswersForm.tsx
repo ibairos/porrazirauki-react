@@ -15,7 +15,6 @@ import Select from "@awsui/components-react/select";
 import Flashbar from "@awsui/components-react/flashbar";
 import { QuestionState } from "model/QuestionState";
 import { useAuth } from "hooks/useAuth";
-import { Navigate } from "react-router-dom";
 import SubmitFlashbar from "components/SubmitFlashbar";
 
 
@@ -29,9 +28,9 @@ const SelectAnswersForm: React.FC<SelectAnswersFormProps> = (props) => {
 
     const [{ league, user }] = useAuth();
 
-    if (!league) {
-        return (<Navigate to={"/leagues"} />);
-    }
+    // <LeagueRoute> wraps /admin/select_answers in App.tsx, so league is always defined here.
+    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+    const leagueForApi = league!;
 
     const [answers, setAnswers] = useState<Map<number, number>>(new Map());
     const [buttonEnabled, setButtonEnabled] = useState(true);
@@ -41,7 +40,7 @@ const SelectAnswersForm: React.FC<SelectAnswersFormProps> = (props) => {
         isLoading: questionsIsLoading,
         data: questions,
         error: getQuestionsError
-    } = useQuery<Question[], Error>(`getQuestions-${competition.code}`, () => getQuestions(competition, league, user?.token), {
+    } = useQuery<Question[], Error>(`getQuestions-${competition.code}`, () => getQuestions(competition, leagueForApi, user?.token), {
         onSuccess: (returnedQuestions: Question[]) => {
             returnedQuestions.filter(question => {
                 return question.state === QuestionState.ANSWERED && question.answerId !== undefined;
