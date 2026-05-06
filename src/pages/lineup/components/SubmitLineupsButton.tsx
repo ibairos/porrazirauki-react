@@ -7,6 +7,7 @@ import Competition from "model/Competition";
 import {FlashbarProps, IconProps} from "@awsui/components-react";
 import League from "model/League";
 import {useAuth} from "hooks/useAuth";
+import {MAX_BUDGET, TEAM_SIZE} from "common/const";
 
 
 interface SubmitLineupsButtonProps {
@@ -65,7 +66,7 @@ const SubmitLineupsButton: React.FC<SubmitLineupsButtonProps> = (props) => {
 
     return (
         <Button
-            disabled={!props.buttonEnabled || (ridersValue > 150.05 || selectedRiders.length != 12)}
+            disabled={!props.buttonEnabled || (ridersValue > MAX_BUDGET || selectedRiders.length !== TEAM_SIZE)}
             iconAlign="left"
             iconName={props.buttonIconName}
             loading={saveLineupsIsLoading}

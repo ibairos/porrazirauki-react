@@ -2,6 +2,11 @@
 // existing dev flows working without a .env file; production deploys should
 // always set REACT_APP_API_URL explicitly. See .env.example and README.
 export const API_URL = process.env.REACT_APP_API_URL ?? "https://porrazirauki.ddns.net:5000";
+
+// Game rules — mirrored on the backend. If either of these moves the backend
+// will reject submissions, so they MUST change together.
+export const MAX_BUDGET = 150.05;
+export const TEAM_SIZE = 12;
 export const COUNTRIES_MAP: Map<string, string> = new Map<string, string>([
     ["Andorra", "ad"],
     ["United Arab Emirates", "ae"],
