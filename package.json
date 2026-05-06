@@ -3,7 +3,6 @@
   "version": "0.1.0",
   "private": true,
   "homepage": "https://porrazirauki.tk",
-  "proxy": "https://porrazirauki.tk:5000",
   "dependencies": {
     "@awsui/collection-hooks": "^1.0.22",
     "@awsui/components-react": "^3.0.384",
