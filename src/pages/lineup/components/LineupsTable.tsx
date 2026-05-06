@@ -1,4 +1,5 @@
 import React, { Dispatch, SetStateAction, useState } from "react";
+import { TEAM_SIZE } from "common/const";
 import Table, { TableProps } from "@awsui/components-react/table";
 import Header from "@awsui/components-react/header";
 import Competition from "model/Competition";
@@ -109,8 +110,8 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
                 <Header
                     counter={
                         selectedItems.length
-                            ? `(${selectedItems.length}/12) `
-                            : "(0/12) "
+                            ? `(${selectedItems.length}/${TEAM_SIZE}) `
+                            : `(0/${TEAM_SIZE}) `
                     }
                     info={
                         <LineupsValue selectedRiders={selectedItems} />
