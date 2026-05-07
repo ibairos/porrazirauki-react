@@ -1,0 +1,37 @@
+{
+  "title": "Standings",
+  "selectCompetition": "Select a competition",
+  "columns": {
+    "position": "Position",
+    "user": "User",
+    "totalPoints": "Total points",
+    "lineupValue": "Lineup value",
+    "lineupPoints": "Lineup points",
+    "questionsPoints": "Questions points"
+  },
+  "empty": "No standings.",
+  "loading": "Loading standings",
+  "allResultsTitle": "All results",
+  "tabs": {
+    "lineups": "Lineups",
+    "questions": "Questions"
+  },
+  "answersTable": {
+    "columns": {
+      "question": "Question",
+      "answer": "Answer",
+      "correct": "Correct"
+    },
+    "empty": "No answers.",
+    "loading": "Loading questions"
+  },
+  "lineupsTable": {
+    "columns": {
+      "name": "Name",
+      "value": "Value",
+      "points": "Points"
+    },
+    "empty": "No riders.",
+    "loading": "Loading lineups"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Histórico",
+  "historicalRanking": "Clasificación histórica",
+  "columns": {
+    "position": "Puesto",
+    "user": "Usuario",
+    "points": "Puntos"
+  },
+  "empty": "No hay palmarés.",
+  "loading": "Cargando el palmarés"
+}

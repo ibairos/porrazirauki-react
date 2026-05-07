@@ -1,0 +1,50 @@
+{
+  "buttons": {
+    "save": "Guardar",
+    "submit": "Enviar",
+    "cancel": "Cancelar",
+    "close": "Cerrar",
+    "back": "Atrás",
+    "backToHome": "Volver a inicio",
+    "accept": "Aceptar",
+    "dismiss": "Cerrar mensaje",
+    "clearFilter": "Limpiar filtro",
+    "reload": "Recargar"
+  },
+  "yes": "Sí",
+  "no": "No",
+  "loading": "Cargando",
+  "table": {
+    "filterPlaceholder": "Buscar por texto",
+    "filterByNamePlaceholder": "Buscar por nombre",
+    "nextPage": "Siguiente página",
+    "previousPage": "Página anterior",
+    "page": "Página {{page}}",
+    "preferences": "Preferencias",
+    "pageSizeTitle": "Selecciona el tamaño de página",
+    "pageSizeOption": "{{count}} elementos",
+    "confirm": "Confirmar",
+    "cancel": "Cancelar",
+    "noMatch": "No hemos podido encontrar nada"
+  },
+  "errors": {
+    "unexpected": {
+      "header": "Se ha producido un error inesperado",
+      "content": "Intenta recargar la página. Si el problema persiste, vuelve al inicio."
+    },
+    "reloadHint": "Ha habido un error. Pruebe a recargar la página",
+    "tryReload": "Prueba a recargar la página.",
+    "tryAgain": "Prueba a intentarlo de nuevo."
+  },
+  "common": {
+    "selected": "Seleccionado",
+    "points": "puntos",
+    "million": "mls.",
+    "opensInNewTab": "Se abre en una pestaña nueva",
+    "notAnswered": "Sin responder"
+  },
+  "riderPopover": {
+    "team": "Equipo",
+    "country": "País"
+  }
+}

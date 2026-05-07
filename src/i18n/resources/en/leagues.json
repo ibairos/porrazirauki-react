@@ -1,0 +1,38 @@
+{
+  "title": "My leagues",
+  "selectedFooter": "Your selected league is: ",
+  "chooseLeague": "Choose a league!",
+  "allLeaguesTitle": "All leagues",
+  "leagueSelectorLabel": "My leagues",
+  "columns": {
+    "name": "Name",
+    "members": "Members",
+    "private": "Private",
+    "join": "Join"
+  },
+  "alreadyMember": "You already belong to this league!",
+  "joinButton": "Join",
+  "newLeagueButton": "New league",
+  "empty": "No leagues.",
+  "loading": "Loading leagues",
+  "joinedSuccessHeader": "You are now a member of {{name}}!",
+  "joinErrorHeader": "Failed to join {{name}}",
+  "wrongPassword": "Incorrect password",
+  "alreadyInLeague": "You are already a member of {{name}}",
+  "joinModal": {
+    "title": "Join {{name}}",
+    "passwordLabel": "Password"
+  },
+  "newLeagueModal": {
+    "title": "Create a new league",
+    "nameLabel": "Name",
+    "privacyLabel": "Private / Public",
+    "public": "Public",
+    "private": "Private",
+    "passwordLabel": "Password",
+    "createButton": "Create league"
+  },
+  "createdSuccessHeader": "League {{name}} created!",
+  "createErrorHeader": "Failed to create league {{name}}",
+  "leagueAlreadyExists": "A league with that name already exists."
+}

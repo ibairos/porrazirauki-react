@@ -1,0 +1,108 @@
+{
+  "adminPage": "Admin page",
+  "back": "Back",
+  "sections": {
+    "riders": "Riders",
+    "points": "Points",
+    "competitions": "Competitions",
+    "questions": "Questions",
+    "synonyms": "Synonyms",
+    "penalties": "Penalties"
+  },
+  "links": {
+    "addRiders": "Add riders",
+    "setBasqueness": "Set rider basqueness",
+    "addPoints": "Add points",
+    "recalculatePoints": "Recalculate points",
+    "deletePoints": "Delete points",
+    "addCompetition": "Add competition",
+    "editCompetition": "Edit competition",
+    "addQuestion": "Add questions",
+    "selectAnswers": "Select answers",
+    "addRiderSynonyms": "Add rider synonyms",
+    "addTeamSynonyms": "Add team synonyms",
+    "addPenalty": "Add penalty",
+    "removePenalty": "Remove penalty"
+  },
+  "common": {
+    "submit": "Submit",
+    "cancel": "Cancel",
+    "back": "Back",
+    "name": "Name",
+    "year": "Year",
+    "code": "Code",
+    "logoUrl": "Logo URL",
+    "numberOfStages": "Number of stages",
+    "shortName": "Short name",
+    "ttt": "TTT",
+    "alternateSource": "Alternate source",
+    "addPenaltyPoints": "Add penalty points"
+  },
+  "pages": {
+    "addCompetition": {
+      "title": "Add competition",
+      "success": "Competition added correctly",
+      "error": "Error when adding competition"
+    },
+    "editCompetition": {
+      "title": "Edit competition",
+      "success": "Competition edited correctly",
+      "error": "Error when editing competition"
+    },
+    "addRiders": {
+      "title": "Add riders",
+      "success": "Riders added correctly",
+      "error": "Error when adding riders"
+    },
+    "addPoints": {
+      "title": "Add points",
+      "success": "Points added correctly",
+      "error": "Error when adding points"
+    },
+    "recalculatePoints": {
+      "title": "Recalculate points",
+      "success": "Points recalculated correctly",
+      "error": "Error when recalculating points"
+    },
+    "deletePoints": {
+      "title": "Delete points",
+      "success": "Points deleted correctly",
+      "error": "Error when deleting points"
+    },
+    "addQuestion": {
+      "title": "Add questions",
+      "success": "Question added correctly",
+      "error": "Error when adding question"
+    },
+    "selectAnswers": {
+      "title": "Select answers",
+      "success": "Answers selected correctly",
+      "error": "Error when selecting answers"
+    },
+    "addRiderSynonyms": {
+      "title": "Add rider synonyms",
+      "success": "Synonyms added correctly",
+      "error": "Error when adding synonyms"
+    },
+    "addTeamSynonyms": {
+      "title": "Add team synonyms",
+      "success": "Synonyms added correctly",
+      "error": "Error when adding synonyms"
+    },
+    "setBasqueness": {
+      "title": "Set rider basqueness",
+      "success": "Basqueness updated correctly",
+      "error": "Error when updating basqueness"
+    },
+    "addPenalty": {
+      "title": "Add penalty",
+      "success": "Penalty added correctly",
+      "error": "Error when adding penalty"
+    },
+    "removePenalty": {
+      "title": "Remove penalty",
+      "success": "Penalty removed correctly",
+      "error": "Error when removing penalty"
+    }
+  }
+}

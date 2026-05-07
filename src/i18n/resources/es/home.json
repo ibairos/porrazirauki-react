@@ -1,0 +1,12 @@
+{
+  "welcomeTitle": "Bienvenido {{name}}",
+  "welcomeTitleAnonymous": "Bienvenido",
+  "welcomeBody": "¡Bienvenido a la porra de Zirauki! ¡Disfruta de la nueva experiencia!",
+  "aboutTitle": "Sobre la porra",
+  "aboutIntro": "Para saber más sobre la porra, ve a <1>Sobre la porra</1>.",
+  "aboutSignedIn": "Para ver resultados de competiciones antiguas, ve a <1>Clasificación</1>. Para crear o modificar tu alineación o preguntas para una competición que no ha empezado, ve a <3>Alineación</3> o <5>Preguntas</5>. Para ver estadísticas sobre competiciones anteriores, ve a <7>Estadísticas</7>. Para ver las ligas a las que perteneces, ve a <9>Ligas</9>.",
+  "openCompetitionsTitle": "Competiciones abiertas",
+  "openCompetitions_one": "Hay {{count}} competición abierta: {{names}}. ¡Corre a hacer tu porra!",
+  "openCompetitions_other": "Hay {{count}} competiciones abiertas: {{names}}. ¡Corre a hacer tu porra!",
+  "noOpenCompetitions": "No hay competiciones abiertas"
+}

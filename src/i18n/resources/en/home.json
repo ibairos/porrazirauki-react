@@ -1,0 +1,12 @@
+{
+  "welcomeTitle": "Welcome {{name}}",
+  "welcomeTitleAnonymous": "Welcome",
+  "welcomeBody": "Welcome to Porra Zirauki! Enjoy the new experience!",
+  "aboutTitle": "About",
+  "aboutIntro": "To learn more about the porra, visit <1>About</1>.",
+  "aboutSignedIn": "To see results from past competitions, visit <1>Standings</1>. To create or modify your lineup or answer questions for a competition that hasn't started, go to <3>Lineup</3> or <5>Questions</5>. To see stats from past competitions, visit <7>Stats</7>. To see the leagues you belong to, visit <9>Leagues</9>.",
+  "openCompetitionsTitle": "Open competitions",
+  "openCompetitions_one": "There is {{count}} open competition: {{names}}. Go set your lineup!",
+  "openCompetitions_other": "There are {{count}} open competitions: {{names}}. Go set your lineup!",
+  "noOpenCompetitions": "There are no open competitions"
+}

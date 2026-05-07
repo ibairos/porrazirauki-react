@@ -1,0 +1,50 @@
+{
+  "buttons": {
+    "save": "Save",
+    "submit": "Submit",
+    "cancel": "Cancel",
+    "close": "Close",
+    "back": "Back",
+    "backToHome": "Back to home",
+    "accept": "Accept",
+    "dismiss": "Dismiss",
+    "clearFilter": "Clear filter",
+    "reload": "Reload"
+  },
+  "yes": "Yes",
+  "no": "No",
+  "loading": "Loading",
+  "table": {
+    "filterPlaceholder": "Search by text",
+    "filterByNamePlaceholder": "Search by name",
+    "nextPage": "Next page",
+    "previousPage": "Previous page",
+    "page": "Page {{page}}",
+    "preferences": "Preferences",
+    "pageSizeTitle": "Select the page size",
+    "pageSizeOption": "{{count}} items",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "noMatch": "We couldn't find anything"
+  },
+  "errors": {
+    "unexpected": {
+      "header": "An unexpected error occurred",
+      "content": "Try reloading the page. If the problem persists, go back to the home page."
+    },
+    "reloadHint": "An error occurred. Please try reloading the page",
+    "tryReload": "Try reloading the page.",
+    "tryAgain": "Please try again."
+  },
+  "common": {
+    "selected": "Selected",
+    "points": "points",
+    "million": "mls.",
+    "opensInNewTab": "Opens in a new tab",
+    "notAnswered": "Not answered"
+  },
+  "riderPopover": {
+    "team": "Team",
+    "country": "Country"
+  }
+}

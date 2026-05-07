@@ -1,0 +1,108 @@
+{
+  "adminPage": "Página de administración",
+  "back": "Atrás",
+  "sections": {
+    "riders": "Ciclistas",
+    "points": "Puntos",
+    "competitions": "Competiciones",
+    "questions": "Preguntas",
+    "synonyms": "Sinónimos",
+    "penalties": "Penalizaciones"
+  },
+  "links": {
+    "addRiders": "Añadir ciclistas",
+    "setBasqueness": "Marcar vasquismo de ciclistas",
+    "addPoints": "Añadir puntos",
+    "recalculatePoints": "Recalcular puntos",
+    "deletePoints": "Borrar puntos",
+    "addCompetition": "Añadir competición",
+    "editCompetition": "Editar competición",
+    "addQuestion": "Añadir preguntas",
+    "selectAnswers": "Seleccionar respuestas",
+    "addRiderSynonyms": "Añadir sinónimos de ciclistas",
+    "addTeamSynonyms": "Añadir sinónimos de equipos",
+    "addPenalty": "Añadir penalización",
+    "removePenalty": "Eliminar penalización"
+  },
+  "common": {
+    "submit": "Enviar",
+    "cancel": "Cancelar",
+    "back": "Atrás",
+    "name": "Nombre",
+    "year": "Año",
+    "code": "Código",
+    "logoUrl": "URL del logo",
+    "numberOfStages": "Número de etapas",
+    "shortName": "Nombre corto",
+    "ttt": "CRE",
+    "alternateSource": "Fuente alternativa",
+    "addPenaltyPoints": "Añadir puntos de penalización"
+  },
+  "pages": {
+    "addCompetition": {
+      "title": "Añadir competición",
+      "success": "Competición añadida correctamente",
+      "error": "Error al añadir la competición"
+    },
+    "editCompetition": {
+      "title": "Editar competición",
+      "success": "Competición editada correctamente",
+      "error": "Error al editar la competición"
+    },
+    "addRiders": {
+      "title": "Añadir ciclistas",
+      "success": "Ciclistas añadidos correctamente",
+      "error": "Error al añadir los ciclistas"
+    },
+    "addPoints": {
+      "title": "Añadir puntos",
+      "success": "Puntos añadidos correctamente",
+      "error": "Error al añadir los puntos"
+    },
+    "recalculatePoints": {
+      "title": "Recalcular puntos",
+      "success": "Puntos recalculados correctamente",
+      "error": "Error al recalcular los puntos"
+    },
+    "deletePoints": {
+      "title": "Borrar puntos",
+      "success": "Puntos borrados correctamente",
+      "error": "Error al borrar los puntos"
+    },
+    "addQuestion": {
+      "title": "Añadir preguntas",
+      "success": "Pregunta añadida correctamente",
+      "error": "Error al añadir la pregunta"
+    },
+    "selectAnswers": {
+      "title": "Seleccionar respuestas",
+      "success": "Respuestas seleccionadas correctamente",
+      "error": "Error al seleccionar las respuestas"
+    },
+    "addRiderSynonyms": {
+      "title": "Añadir sinónimos de ciclistas",
+      "success": "Sinónimos añadidos correctamente",
+      "error": "Error al añadir los sinónimos"
+    },
+    "addTeamSynonyms": {
+      "title": "Añadir sinónimos de equipos",
+      "success": "Sinónimos añadidos correctamente",
+      "error": "Error al añadir los sinónimos"
+    },
+    "setBasqueness": {
+      "title": "Marcar vasquismo de ciclistas",
+      "success": "Vasquismo actualizado correctamente",
+      "error": "Error al actualizar el vasquismo"
+    },
+    "addPenalty": {
+      "title": "Añadir penalización",
+      "success": "Penalización añadida correctamente",
+      "error": "Error al añadir la penalización"
+    },
+    "removePenalty": {
+      "title": "Eliminar penalización",
+      "success": "Penalización eliminada correctamente",
+      "error": "Error al eliminar la penalización"
+    }
+  }
+}

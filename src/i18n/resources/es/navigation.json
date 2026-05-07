@@ -1,0 +1,25 @@
+{
+  "title": "Porra Zirauki",
+  "logoAlt": "Porra Zirauki",
+  "about": "Sobre la porra",
+  "standings": "Clasificación",
+  "lineup": "Alineación",
+  "questions": "Preguntas",
+  "stats": "Estadísticas",
+  "palmares": "Palmarés",
+  "signIn": "Iniciar sesión",
+  "signOut": "Cerrar sesión",
+  "preferences": "Preferencias",
+  "leagues": "Ligas",
+  "admin": "Admin",
+  "search": "Buscar",
+  "dismissSearch": "Cerrar búsqueda",
+  "overflowMenu": "Más",
+  "externalLabels": {
+    "standings": "Clasificación",
+    "lineup": "Alineación",
+    "questions": "Preguntas",
+    "stats": "Estadísticas",
+    "palmares": "Palmarés"
+  }
+}

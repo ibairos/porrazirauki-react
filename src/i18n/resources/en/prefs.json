@@ -1,0 +1,9 @@
+{
+  "title": "Preferences",
+  "darkMode": "Dark mode",
+  "language": "Language",
+  "languages": {
+    "es": "Spanish",
+    "en": "English"
+  }
+}
