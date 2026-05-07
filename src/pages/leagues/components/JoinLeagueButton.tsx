@@ -1,4 +1,5 @@
 import React, { SetStateAction, Dispatch } from "react";
+import {useTranslation} from "react-i18next";
 import Button from "@awsui/components-react/button";
 import { useMutation } from "react-query";
 import addMembership from "api/addMembership";
@@ -18,6 +19,7 @@ interface JoinLeagueButtonProps {
 
 const JoinLeagueButton: React.FC<JoinLeagueButtonProps> = (props) => {
 
+    const {t} = useTranslation(["leagues", "common"]);
     const leagueToJoin = props.league;
 
     const [{ user, isSignedIn, isAdmin }, dispatch] = useAuth();
@@ -28,7 +30,7 @@ const JoinLeagueButton: React.FC<JoinLeagueButtonProps> = (props) => {
     } = useMutation((league: League) => addMembership(league, user?.token), {
         onSuccess: () => {
             props.setSubmitMessage({
-                header: `¡Ahora perteneces a ${leagueToJoin.name}!`,
+                header: t("leagues:joinedSuccessHeader", {name: leagueToJoin.name}),
                 type: "success",
                 content: "",
             });
@@ -50,21 +52,21 @@ const JoinLeagueButton: React.FC<JoinLeagueButtonProps> = (props) => {
         onError: (error: Error) => {
             if (error instanceof WrongPasswordError) {
                 props.setSubmitMessage({
-                    header: `Error al unirte a ${leagueToJoin.name}`,
+                    header: t("leagues:joinErrorHeader", {name: leagueToJoin.name}),
                     type: "error",
-                    content: "Contraseña incorrecta",
+                    content: t("leagues:wrongPassword"),
                 });
             } else if (error instanceof AlreadyInLeagueError) {
                 props.setSubmitMessage({
-                    header: `Error al unirte a ${leagueToJoin.name}`,
+                    header: t("leagues:joinErrorHeader", {name: leagueToJoin.name}),
                     type: "error",
-                    content: `Ya eres parte de ${leagueToJoin.name}`,
+                    content: t("leagues:alreadyInLeague", {name: leagueToJoin.name}),
                 });
             } else {
                 props.setSubmitMessage({
-                    header: `Error al unirte a ${leagueToJoin.name}`,
+                    header: t("leagues:joinErrorHeader", {name: leagueToJoin.name}),
                     type: "error",
-                    content: "Prueba a intentarlo de nuevo",
+                    content: t("common:errors.tryAgain"),
                 });
             }
         },
@@ -79,7 +81,7 @@ const JoinLeagueButton: React.FC<JoinLeagueButtonProps> = (props) => {
             ...leagueToJoin,
             password: btoa(leagueToJoin.password || "")
         });
-    }
+    };
 
     return (
         <Button
@@ -89,7 +91,7 @@ const JoinLeagueButton: React.FC<JoinLeagueButtonProps> = (props) => {
             variant="primary"
             onClick={joinLeague}
         >
-            Unirse
+            {t("leagues:joinButton")}
         </Button>
     );
 };

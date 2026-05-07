@@ -1,4 +1,5 @@
 import React, { SetStateAction, Dispatch } from "react";
+import {useTranslation} from "react-i18next";
 import Button from "@awsui/components-react/button";
 import { useMutation } from "react-query";
 import { FlashbarProps } from "@awsui/components-react/flashbar/interfaces";
@@ -21,6 +22,7 @@ interface CreateNewLeagueButtonProps {
 
 const CreateNewLeagueButton: React.FC<CreateNewLeagueButtonProps> = (props) => {
 
+    const {t} = useTranslation(["leagues", "common"]);
     const newLeague = props.newLeague;
 
     const [{ user, isSignedIn, isAdmin }, dispatch] = useAuth();
@@ -31,7 +33,7 @@ const CreateNewLeagueButton: React.FC<CreateNewLeagueButtonProps> = (props) => {
     } = useMutation<League, Error, NewLeague>((newLeague: NewLeague) => createNewLeague(newLeague, user?.token), {
         onSuccess: (league: League) => {
             props.setSubmitMessage({
-                header: `¡Liga ${newLeague.name} creada!`,
+                header: t("leagues:createdSuccessHeader", {name: newLeague.name}),
                 type: "success",
                 content: "",
             });
@@ -52,15 +54,15 @@ const CreateNewLeagueButton: React.FC<CreateNewLeagueButtonProps> = (props) => {
         onError: (error: Error) => {
             if (error instanceof LeagueAlreadyExistsError) {
                 props.setSubmitMessage({
-                    header: `Error al crear la liga ${newLeague.name}`,
+                    header: t("leagues:createErrorHeader", {name: newLeague.name}),
                     type: "error",
-                    content: "Ya hay una liga con ese nombre.",
+                    content: t("leagues:leagueAlreadyExists"),
                 });
             } else {
                 props.setSubmitMessage({
-                    header: `Error al crear la liga ${newLeague.name}`,
+                    header: t("leagues:createErrorHeader", {name: newLeague.name}),
                     type: "error",
-                    content: "Prueba a intentarlo de nuevo.",
+                    content: t("common:errors.tryAgain"),
                 });
             }
         },
@@ -75,18 +77,18 @@ const CreateNewLeagueButton: React.FC<CreateNewLeagueButtonProps> = (props) => {
             ...props.newLeague,
             password: password
         });
-    }
+    };
 
     return (
-            <Button
-                loading={createLeagueIsLoading}
-                variant="primary"
-                onClick={createLeague}
-                disabled={!props.buttonEnabled}
-            >
-                Crear liga
-            </Button>
-        );
+        <Button
+            loading={createLeagueIsLoading}
+            variant="primary"
+            onClick={createLeague}
+            disabled={!props.buttonEnabled}
+        >
+            {t("leagues:newLeagueModal.createButton")}
+        </Button>
+    );
 };
 
 export default CreateNewLeagueButton;

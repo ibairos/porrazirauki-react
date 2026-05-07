@@ -1,4 +1,6 @@
 import React, { Dispatch, SetStateAction, useState } from "react";
+import {TFunction} from "i18next";
+import {useTranslation} from "react-i18next";
 import Table, { TableProps } from "@awsui/components-react/table";
 import Header from "@awsui/components-react/header";
 import getLeagues from "api/getLeagues";
@@ -18,35 +20,36 @@ import Box from "@awsui/components-react/box";
 
 
 const belongsToLeague = (user: User | undefined, league: League) => {
-    return user?.leagues?.some(userLeague => userLeague.leagueId === league.leagueId) || false
+    return user?.leagues?.some(userLeague => userLeague.leagueId === league.leagueId) || false;
 };
 
-const columnDefinitions = (setSubmitMessage: Dispatch<SetStateAction<FlashbarProps.MessageDefinition | undefined>>,
+const columnDefinitions = (t: TFunction, tCommon: TFunction,
+    setSubmitMessage: Dispatch<SetStateAction<FlashbarProps.MessageDefinition | undefined>>,
     setLeagueToJoin: Dispatch<SetStateAction<League | undefined>>, setShowJoinLeagueModal: Dispatch<SetStateAction<boolean>>,
     user: User | undefined): TableProps.ColumnDefinition<League>[] => [
         {
             id: "name",
-            header: "Nombre",
+            header: t("columns.name"),
             cell: (league: League) => league.name,
             sortingField: "name"
         },
         {
             id: "members",
-            header: "Miembros",
+            header: t("columns.members"),
             cell: (league: League) => league.members,
             sortingField: "members"
         },
         {
             id: "isPrivate",
-            header: "Privada",
-            cell: (league: League) => league.isPrivate ? "Sí" : "No",
+            header: t("columns.private"),
+            cell: (league: League) => league.isPrivate ? tCommon("yes") : tCommon("no"),
             sortingField: "isPrivate"
         },
         {
             id: "join",
-            header: "Unirse",
+            header: t("columns.join"),
             cell: (league: League) => belongsToLeague(user, league) ? (
-                <Box variant="span">Ya perteneces a esta liga!</Box>
+                <Box variant="span">{t("alreadyMember")}</Box>
             ) : (
                 league.isPrivate ? (
                     <Button
@@ -57,7 +60,7 @@ const columnDefinitions = (setSubmitMessage: Dispatch<SetStateAction<FlashbarPro
                             setShowJoinLeagueModal(true);
                         }}
                     >
-                        Unirse
+                        {t("joinButton")}
                     </Button>
                 ) : (
                     <JoinLeagueButton
@@ -81,6 +84,8 @@ interface LeaguesTableProps {
 
 const LeaguesTable: React.FC<LeaguesTableProps> = (props) => {
 
+    const {t} = useTranslation("leagues");
+    const {t: tCommon} = useTranslation("common");
     const [{ user }] = useAuth();
     const [leagueToJoin, setLeagueToJoin] = useState<League>();
     const [showJoinLeagueModal, setShowJoinLeagueModal] = useState(false);
@@ -90,7 +95,7 @@ const LeaguesTable: React.FC<LeaguesTableProps> = (props) => {
     const {
         isLoading: leaguesIsLoading,
         error: getLeaguesError
-    } = useQuery<League[], Error>(`getLeagues`, () => getLeagues(user?.token), {
+    } = useQuery<League[], Error>("getLeagues", () => getLeagues(user?.token), {
         onSuccess: (loadedLeagues: League[]) => {
             setLeagues(loadedLeagues);
         }
@@ -106,33 +111,33 @@ const LeaguesTable: React.FC<LeaguesTableProps> = (props) => {
         collectionPreferencesProps
     } = useTable(leagues || [], {
         emptyStateSubtitle: getLeaguesError as Error,
-        emptyStateTitle: "No hay ligas.",
+        emptyStateTitle: t("empty"),
         pageSize: 10
     });
 
     return (
         <Table
             {...collectionProps}
-            loadingText="Cargando las ligas"
-            columnDefinitions={columnDefinitions(props.setSubmitMessage, setLeagueToJoin, setShowJoinLeagueModal, user)}
+            loadingText={t("loading")}
+            columnDefinitions={columnDefinitions(t, tCommon, props.setSubmitMessage, setLeagueToJoin, setShowJoinLeagueModal, user)}
             items={items}
             loading={leaguesIsLoading}
             wrapLines={false}
-            header={<Header>Todas las ligas</Header>}
+            header={<Header>{t("allLeaguesTitle")}</Header>}
             pagination={
                 <Pagination
                     {...paginationProps}
                     ariaLabels={{
-                        nextPageLabel: "Siguiente página",
-                        previousPageLabel: "Página anterior",
-                        pageLabel: pageNumber => `Página ${pageNumber}`
+                        nextPageLabel: tCommon("table.nextPage"),
+                        previousPageLabel: tCommon("table.previousPage"),
+                        pageLabel: pageNumber => tCommon("table.page", {page: pageNumber})
                     }}
                 />
             }
             filter={
                 <TextFilter
                     {...filterProps}
-                    filteringPlaceholder="Buscar por nombre"
+                    filteringPlaceholder={tCommon("table.filterByNamePlaceholder")}
                 />
             }
             preferences={
@@ -149,7 +154,7 @@ const LeaguesTable: React.FC<LeaguesTableProps> = (props) => {
                         iconName={"add-plus"}
                         onClick={() => props.setShowNewLeagueModal(!props.showNewLeagueModal)}
                     >
-                        Nueva liga
+                        {t("newLeagueButton")}
                     </Button>
                     <JoinLeagueModal
                         league={leagueToJoin}
