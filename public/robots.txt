@@ -1,3 +1,10 @@
 # https://www.robotstxt.org/robotstxt.html
 User-agent: *
-Disallow:
+Allow: /
+
+# Don't waste crawl budget on admin/auth-only pages
+Disallow: /admin
+Disallow: /auth
+Disallow: /signOut
+
+Sitemap: https://porrazirauki.ddns.net/sitemap.xml

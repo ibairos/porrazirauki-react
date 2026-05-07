@@ -1,6 +1,8 @@
 {
   "short_name": "Porra Zirauki",
-  "name": "Porra Zirauki",
+  "name": "Porra Zirauki — Porra online de ciclismo",
+  "description": "Porra online de ciclismo: alinea tu equipo, contesta preguntas y compite en ligas privadas.",
+  "lang": "es-ES",
   "icons": [
     {
       "src": "favicon.ico",
@@ -8,7 +10,8 @@
       "type": "image/x-icon"
     }
   ],
-  "start_url": ".",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "theme_color": "#000000",
   "background_color": "#ffffff"
