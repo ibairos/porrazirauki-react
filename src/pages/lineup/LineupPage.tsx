@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import {useTranslation} from "react-i18next";
 import SpaceBetween from "@awsui/components-react/space-between";
 import NavigationBar from "components/NavigationBar";
 import Container from "@awsui/components-react/container";
@@ -14,6 +15,7 @@ import { FlashbarProps } from "@awsui/components-react";
 
 const LineupPage: React.FC = () => {
 
+    const {t} = useTranslation("lineup");
     const [selectedCompetition, setSelectedCompetition] = useState<Competition>();
     const [submitMessage, setSubmitMessage] = useState<FlashbarProps.MessageDefinition>();
 
@@ -24,7 +26,7 @@ const LineupPage: React.FC = () => {
                 variant={"default"}
                 header={
                     <Header variant={"h2"}>
-                        Alineación
+                        {t("title")}
                     </Header>
                 }
             >
@@ -53,7 +55,7 @@ const LineupPage: React.FC = () => {
                 </SpaceBetween>
             </Container>
         </SpaceBetween>
-    )
+    );
 };
 
 export default LineupPage;

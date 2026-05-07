@@ -1,4 +1,5 @@
 import React from "react";
+import {useTranslation} from "react-i18next";
 import Box from "@awsui/components-react/box";
 import Rider from "model/Rider";
 import {formatNumber} from "common/formatNumber";
@@ -11,6 +12,7 @@ interface LineupsValueProps {
 
 const LineupsValue: React.FC<LineupsValueProps> = (props) => {
 
+    const {t} = useTranslation("lineup");
     const ridersValue: number = props.selectedRiders.length
         ? props.selectedRiders
             .map((item: { value: number; }) => item.value)
@@ -26,7 +28,11 @@ const LineupsValue: React.FC<LineupsValueProps> = (props) => {
             color={ridersValue > MAX_BUDGET ? "text-status-error" : "text-body-secondary"}
             fontWeight="bold"
         >
-            {`${formatNumber(ridersValue, 1)}/150 mls. (te ${moneyLeft > 0 ? "quedan" : "sobran"} ${Math.abs(moneyLeft)} mls.)`}
+            {t("budget", {
+                used: formatNumber(ridersValue, 1),
+                remaining: Math.abs(moneyLeft),
+                verb: moneyLeft > 0 ? t("budgetVerbLeft") : t("budgetVerbOver")
+            })}
         </Box>
     );
 };

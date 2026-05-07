@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import {useTranslation} from "react-i18next";
 import SpaceBetween from "@awsui/components-react/space-between";
 import NavigationBar from "components/NavigationBar";
 import Container from "@awsui/components-react/container";
@@ -13,6 +14,7 @@ import NoOpenCompetitionsFlashbar from "components/NoOpenCompetitionsFlashbar";
 
 const QuestionsPage: React.FC = () => {
 
+    const {t} = useTranslation("questions");
     const [selectedCompetition, setSelectedCompetition] = useState<Competition>();
 
     return (
@@ -22,7 +24,7 @@ const QuestionsPage: React.FC = () => {
                 variant={"default"}
                 header={
                     <Header variant={"h2"}>
-                        Preguntas
+                        {t("title")}
                     </Header>
                 }
             >
@@ -44,7 +46,7 @@ const QuestionsPage: React.FC = () => {
                 </SpaceBetween>
             </Container>
         </SpaceBetween>
-    )
+    );
 };
 
 export default QuestionsPage;

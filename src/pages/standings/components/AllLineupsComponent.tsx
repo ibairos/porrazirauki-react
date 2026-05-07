@@ -1,4 +1,5 @@
 import React, {ReactNode, useState} from "react";
+import {useTranslation} from "react-i18next";
 import SpaceBetween from "@awsui/components-react/space-between";
 import AllLineupsTable from "pages/standings/components/AllLineupsTable";
 import Competition from "model/Competition";
@@ -16,6 +17,7 @@ interface AllLineupsComponentProps {
 
 const AllLineupsComponent: React.FC<AllLineupsComponentProps> = (props) => {
 
+    const {t} = useTranslation(["common", "errors"]);
     const competition = props.competition;
 
     const [{league, user}] = useAuth();
@@ -39,9 +41,9 @@ const AllLineupsComponent: React.FC<AllLineupsComponentProps> = (props) => {
             return (
                 <Flashbar
                     items={[{
-                        header: "Error al cargar las alineaciones",
+                        header: t("errors:lineupsLoad"),
                         type: "error",
-                        content: "Prueba a recargar la página.",
+                        content: t("common:errors.tryReload"),
                         dismissible: false,
                     }]}
                 />
@@ -56,7 +58,7 @@ const AllLineupsComponent: React.FC<AllLineupsComponentProps> = (props) => {
                     points={lineup.points}
                 />
             );
-        })
+        });
     };
 
     return (
@@ -66,8 +68,7 @@ const AllLineupsComponent: React.FC<AllLineupsComponentProps> = (props) => {
                 {renderLineupTables()}
             </SpaceBetween>
         </SpaceBetween>
-
-    )
+    );
 };
 
 export default AllLineupsComponent;

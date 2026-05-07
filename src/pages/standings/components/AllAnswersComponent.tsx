@@ -1,4 +1,5 @@
 import React from "react";
+import {useTranslation} from "react-i18next";
 import SpaceBetween from "@awsui/components-react/space-between";
 import AllAnswersTable from "pages/standings/components/AllAnswersTable";
 import Competition from "model/Competition";
@@ -15,6 +16,7 @@ interface AllAnswersComponentProps {
 
 const AllAnswersComponent: React.FC<AllAnswersComponentProps> = (props) => {
 
+    const {t} = useTranslation(["common", "errors"]);
     const competition = props.competition;
 
     const [{ league, user }] = useAuth();
@@ -39,9 +41,9 @@ const AllAnswersComponent: React.FC<AllAnswersComponentProps> = (props) => {
         return (
             <Flashbar
                 items={[{
-                    header: "Error al cargar las preguntas",
+                    header: t("errors:answersLoad"),
                     type: "error",
-                    content: "Prueba a recargar la página.",
+                    content: t("common:errors.tryReload"),
                     dismissible: false,
                 }]}
             />
@@ -64,7 +66,7 @@ const AllAnswersComponent: React.FC<AllAnswersComponentProps> = (props) => {
         <SpaceBetween size="m" direction="horizontal">
             {renderedAnswerTables}
         </SpaceBetween>
-    )
+    );
 };
 
 export default AllAnswersComponent;

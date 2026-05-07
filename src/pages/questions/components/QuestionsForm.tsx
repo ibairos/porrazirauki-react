@@ -1,4 +1,5 @@
 import React, { ReactNode, useState } from "react";
+import {useTranslation} from "react-i18next";
 import Competition from "model/Competition";
 import { useQuery } from "react-query";
 import getQuestions from "api/getQuestions";
@@ -21,6 +22,7 @@ interface QuestionsFormProps {
 
 const QuestionsForm: React.FC<QuestionsFormProps> = (props) => {
 
+    const {t} = useTranslation(["questions", "common", "errors"]);
     const competition = props.competition;
 
     const [{ league, user }] = useAuth();
@@ -55,7 +57,7 @@ const QuestionsForm: React.FC<QuestionsFormProps> = (props) => {
         setAnswers(new Map(answers.set(questionId, answerId)));
         setButtonEnabled(true);
         setButtonIconName(undefined);
-    }
+    };
 
     const getQuestionsAsFormFields = (questions: Question[]): ReactNode[] => {
         return questions.map(question => (
@@ -69,16 +71,16 @@ const QuestionsForm: React.FC<QuestionsFormProps> = (props) => {
                     }))}
                 />
             </FormField>
-        ))
-    }
+        ));
+    };
 
     if (getQuestionsError) {
         return (
             <Flashbar
                 items={[{
-                    header: "Error al cargar las preguntas",
+                    header: t("errors:questionsLoad"),
                     type: "error",
-                    content: "Prueba a recargar la página.",
+                    content: t("common:errors.tryReload"),
                     dismissible: false,
                 }]}
             />
@@ -97,7 +99,7 @@ const QuestionsForm: React.FC<QuestionsFormProps> = (props) => {
                 actions={
                     <SpaceBetween direction="horizontal" size="xs">
                         <Button formAction="none" variant="link" href="/">
-                            Cancelar
+                            {t("common:buttons.cancel")}
                         </Button>
                         <SubmitAnswersButton
                             selectedAnswers={answers}

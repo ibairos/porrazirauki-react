@@ -1,4 +1,6 @@
 import React from "react";
+import {TFunction} from "i18next";
+import {useTranslation} from "react-i18next";
 import Table, {TableProps} from "@awsui/components-react/table";
 import Box from "@awsui/components-react/box";
 import Header from "@awsui/components-react/header";
@@ -16,28 +18,31 @@ interface AllLineupsTableProps {
     points: number;
 }
 
-const columnDefinitions: TableProps.ColumnDefinition<Rider>[] = [
+const columnDefinitions = (t: TFunction, tCommon: TFunction): TableProps.ColumnDefinition<Rider>[] => [
     {
         id: "name",
-        header: "Nombre",
+        header: t("lineupsTable.columns.name"),
         cell: (rider: Rider) => <RiderPopover rider={rider} />,
         sortingField: "name"
     },
     {
         id: "value",
-        header: "Valor",
-        cell: (rider: Rider) => rider.value != null ? `${formatNumber(rider.value, 1)} mls.` : "-",
+        header: t("lineupsTable.columns.value"),
+        cell: (rider: Rider) => rider.value != null ? `${formatNumber(rider.value, 1)} ${tCommon("common.million")}` : "-",
         sortingField: "value"
     },
     {
         id: "points",
-        header: "Puntos",
+        header: t("lineupsTable.columns.points"),
         cell: (rider: Rider) => rider.points ?? 0,
         sortingField: "points"
     }
 ];
 
 const AllLineupsTable: React.FC<AllLineupsTableProps> = (props) => {
+
+    const {t} = useTranslation(["standings", "common"]);
+    const {t: tCommon} = useTranslation("common");
 
     const {
         preferences,
@@ -48,15 +53,15 @@ const AllLineupsTable: React.FC<AllLineupsTableProps> = (props) => {
         collectionPreferencesProps
     } = useTable(props.riders || [], {
         emptyStateSubtitle: new Error(),
-        emptyStateTitle: "No hay ciclistas.",
+        emptyStateTitle: t("standings:lineupsTable.empty"),
         pageSize: 12
     });
 
     return (
         <Table
             {...collectionProps}
-            loadingText="Cargando las estadísticas"
-            columnDefinitions={columnDefinitions}
+            loadingText={t("standings:lineupsTable.loading")}
+            columnDefinitions={columnDefinitions(t, tCommon)}
             items={items}
             loading={false}
             wrapLines={false}
@@ -64,9 +69,9 @@ const AllLineupsTable: React.FC<AllLineupsTableProps> = (props) => {
                 <Pagination
                     {...paginationProps}
                     ariaLabels={{
-                        nextPageLabel: "Siguiente página",
-                        previousPageLabel: "Página anterior",
-                        pageLabel: pageNumber => `Página ${pageNumber}`
+                        nextPageLabel: tCommon("table.nextPage"),
+                        previousPageLabel: tCommon("table.previousPage"),
+                        pageLabel: pageNumber => tCommon("table.page", {page: pageNumber})
                     }}
                 />
             }
@@ -78,7 +83,7 @@ const AllLineupsTable: React.FC<AllLineupsTableProps> = (props) => {
                 />
             }
             header={<Header variant="h2">{props.username}</Header>}
-            footer={<Box variant="h4" textAlign="right" color="text-status-info">{props.points} puntos</Box>}
+            footer={<Box variant="h4" textAlign="right" color="text-status-info">{props.points} {tCommon("common.points")}</Box>}
         />
     );
 };

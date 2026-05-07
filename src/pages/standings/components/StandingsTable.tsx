@@ -1,4 +1,6 @@
 import React from "react";
+import {TFunction} from "i18next";
+import {useTranslation} from "react-i18next";
 import Table, { TableProps } from "@awsui/components-react/table";
 import Header from "@awsui/components-react/header";
 import Competition from "model/Competition";
@@ -19,61 +21,68 @@ interface StandingsTableProps {
     competition: Competition;
 }
 
+const buildColumnDefinitions = (
+    t: TFunction,
+    tCommon: TFunction,
+    competition: Competition,
+    standings: StandingsItem[] | undefined
+): TableProps.ColumnDefinition<StandingsItem>[] => [
+    {
+        id: "position",
+        header: t("columns.position"),
+        cell: (item: StandingsItem) => item.position || "-",
+        sortingField: "position"
+    },
+    {
+        id: "username",
+        header: t("columns.user"),
+        cell: (item: StandingsItem) =>
+            <Box variant="span">
+                <PositionIcon competition={competition} length={standings?.length} position={item.position} />
+                {item.user || "-"}
+            </Box>,
+        sortingField: "user"
+    },
+    {
+        id: "points",
+        header: t("columns.totalPoints"),
+        cell: (item: StandingsItem) => {
+            const penaltyPoints = item.penaltyPoints || 0;
+            if (penaltyPoints > 0) {
+                return (
+                    <Box variant="span">
+                        {item.points || "-"} <span style={{ color: "red" }}>(-{penaltyPoints})</span>
+                    </Box>
+                );
+            }
+            return item.points || "-";
+        },
+        sortingField: "points"
+    },
+    {
+        id: "value",
+        header: t("columns.lineupValue"),
+        cell: (item: StandingsItem) => `${formatNumber(item.value, 1)} ${tCommon("common.million")}`,
+        sortingField: "value"
+    },
+    {
+        id: "lineup_points",
+        header: t("columns.lineupPoints"),
+        cell: (item: StandingsItem) => item.lineupPoints || "-",
+        sortingField: "lineupPoints",
+    },
+    {
+        id: "questions_points",
+        header: t("columns.questionsPoints"),
+        cell: (item: StandingsItem) => (item.answeredQuestions) ? item.questionsPoints || "-" : tCommon("common.notAnswered"),
+        sortingField: "questionsPoints",
+    }
+];
+
 const StandingsTable: React.FC<StandingsTableProps> = (props) => {
 
-    const columnDefinitions: TableProps.ColumnDefinition<StandingsItem>[] = [
-        {
-            id: "position",
-            header: "Puesto",
-            cell: (item: StandingsItem) => item.position || "-",
-            sortingField: "position"
-        },
-        {
-            id: "username",
-            header: "Usuario",
-            cell: (item: StandingsItem) =>
-                <Box variant="span">
-                    <PositionIcon competition={competition} length={standings?.length} position={item.position} />
-                    {item.user || "-"}
-                </Box>,
-            sortingField: "user"
-        },
-        {
-            id: "points",
-            header: "Puntos totales",
-            cell: (item: StandingsItem) => {
-                const penaltyPoints = item.penaltyPoints || 0;
-                if (penaltyPoints > 0) {
-                    return (
-                        <Box variant="span">
-                            {item.points || "-"} <span style={{ color: "red" }}>(-{penaltyPoints})</span>
-                        </Box>
-                    );
-                }
-                return item.points || "-"
-            },
-            sortingField: "points"
-        },
-        {
-            id: "value",
-            header: "Valor alineación",
-            cell: (item: StandingsItem) => `${formatNumber(item.value, 1)} mls.`,
-            sortingField: "value"
-        },
-        {
-            id: "lineup_points",
-            header: "Puntos alineación",
-            cell: (item: StandingsItem) => item.lineupPoints || "-",
-            sortingField: "lineupPoints",
-        },
-        {
-            id: "questions_points",
-            header: "Puntos preguntas",
-            cell: (item: StandingsItem) => (item.answeredQuestions) ? item.questionsPoints || "-" : "Sin responder",
-            sortingField: "questionsPoints",
-        }
-    ];
-
+    const {t} = useTranslation("standings");
+    const {t: tCommon} = useTranslation("common");
     const competition = props.competition;
 
     const [{ league, user }] = useAuth();
@@ -100,33 +109,33 @@ const StandingsTable: React.FC<StandingsTableProps> = (props) => {
         collectionPreferencesProps
     } = useTable(standings || [], {
         emptyStateSubtitle: getStandingsError as Error,
-        emptyStateTitle: "No hay estadísticas.",
+        emptyStateTitle: t("empty"),
         pageSize: 10
     });
 
     return (
         <Table
             {...collectionProps}
-            loadingText="Cargando las estadísticas"
-            columnDefinitions={columnDefinitions}
+            loadingText={t("loading")}
+            columnDefinitions={buildColumnDefinitions(t, tCommon, competition, standings)}
             items={items}
             loading={standingsIsLoading}
             wrapLines={false}
-            header={<Header>Clasificación</Header>}
+            header={<Header>{t("title")}</Header>}
             pagination={
                 <Pagination
                     {...paginationProps}
                     ariaLabels={{
-                        nextPageLabel: "Siguiente página",
-                        previousPageLabel: "Página anterior",
-                        pageLabel: pageNumber => `Página ${pageNumber}`
+                        nextPageLabel: tCommon("table.nextPage"),
+                        previousPageLabel: tCommon("table.previousPage"),
+                        pageLabel: pageNumber => tCommon("table.page", {page: pageNumber})
                     }}
                 />
             }
             filter={
                 <TextFilter
                     {...filterProps}
-                    filteringPlaceholder="Buscar por texto"
+                    filteringPlaceholder={tCommon("table.filterPlaceholder")}
                 />
             }
             preferences={
