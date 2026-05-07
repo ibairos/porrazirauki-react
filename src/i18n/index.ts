@@ -36,8 +36,42 @@ import prefsEn from "./resources/en/prefs.json";
 import notFoundEn from "./resources/en/notFound.json";
 import adminEn from "./resources/en/admin.json";
 
+import commonEu from "./resources/eu/common.json";
+import navigationEu from "./resources/eu/navigation.json";
+import notificationsEu from "./resources/eu/notifications.json";
+import errorsEu from "./resources/eu/errors.json";
+import homeEu from "./resources/eu/home.json";
+import aboutEu from "./resources/eu/about.json";
+import authEu from "./resources/eu/auth.json";
+import leaguesEu from "./resources/eu/leagues.json";
+import lineupEu from "./resources/eu/lineup.json";
+import questionsEu from "./resources/eu/questions.json";
+import standingsEu from "./resources/eu/standings.json";
+import statsEu from "./resources/eu/stats.json";
+import palmaresEu from "./resources/eu/palmares.json";
+import prefsEu from "./resources/eu/prefs.json";
+import notFoundEu from "./resources/eu/notFound.json";
+import adminEu from "./resources/eu/admin.json";
 
-export const SUPPORTED_LANGUAGES = ["es", "en"] as const;
+import commonCa from "./resources/ca/common.json";
+import navigationCa from "./resources/ca/navigation.json";
+import notificationsCa from "./resources/ca/notifications.json";
+import errorsCa from "./resources/ca/errors.json";
+import homeCa from "./resources/ca/home.json";
+import aboutCa from "./resources/ca/about.json";
+import authCa from "./resources/ca/auth.json";
+import leaguesCa from "./resources/ca/leagues.json";
+import lineupCa from "./resources/ca/lineup.json";
+import questionsCa from "./resources/ca/questions.json";
+import standingsCa from "./resources/ca/standings.json";
+import statsCa from "./resources/ca/stats.json";
+import palmaresCa from "./resources/ca/palmares.json";
+import prefsCa from "./resources/ca/prefs.json";
+import notFoundCa from "./resources/ca/notFound.json";
+import adminCa from "./resources/ca/admin.json";
+
+
+export const SUPPORTED_LANGUAGES = ["es", "en", "eu", "ca"] as const;
 export type SupportedLanguage = typeof SUPPORTED_LANGUAGES[number];
 
 const resources = {
@@ -76,6 +110,42 @@ const resources = {
         prefs: prefsEn,
         notFound: notFoundEn,
         admin: adminEn,
+    },
+    eu: {
+        common: commonEu,
+        navigation: navigationEu,
+        notifications: notificationsEu,
+        errors: errorsEu,
+        home: homeEu,
+        about: aboutEu,
+        auth: authEu,
+        leagues: leaguesEu,
+        lineup: lineupEu,
+        questions: questionsEu,
+        standings: standingsEu,
+        stats: statsEu,
+        palmares: palmaresEu,
+        prefs: prefsEu,
+        notFound: notFoundEu,
+        admin: adminEu,
+    },
+    ca: {
+        common: commonCa,
+        navigation: navigationCa,
+        notifications: notificationsCa,
+        errors: errorsCa,
+        home: homeCa,
+        about: aboutCa,
+        auth: authCa,
+        leagues: leaguesCa,
+        lineup: lineupCa,
+        questions: questionsCa,
+        standings: standingsCa,
+        stats: statsCa,
+        palmares: palmaresCa,
+        prefs: prefsCa,
+        notFound: notFoundCa,
+        admin: adminCa,
     }
 };
 

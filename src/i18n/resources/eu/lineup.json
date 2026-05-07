@@ -1,0 +1,19 @@
+{
+  "title": "Formazioa",
+  "noOpenCompetitions": {
+    "header": "Ez dago lehiaketa irekirik.",
+    "content": "Joan <1>sailkapenera</1> aurreko lehiaketen puntuak ikusteko."
+  },
+  "columns": {
+    "name": "Izena",
+    "team": "Taldea",
+    "country": "Herrialdea",
+    "value": "Balioa"
+  },
+  "empty": "Ez dago txirrindularirik.",
+  "loading": "Txirrindulariak kargatzen",
+  "budget": "{{used}}/150 mls. ({{remaining}} mls. {{verb}})",
+  "budgetVerbLeft": "geratzen zaizkizu",
+  "budgetVerbOver": "gainditu dituzu",
+  "saveSuccess": "Formazioa ondo gorde da"
+}

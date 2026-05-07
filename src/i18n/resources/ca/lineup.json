@@ -1,0 +1,19 @@
+{
+  "title": "Alineació",
+  "noOpenCompetitions": {
+    "header": "No hi ha competicions obertes.",
+    "content": "Vés a <1>la classificació</1> si vols veure els punts de les competicions anteriors."
+  },
+  "columns": {
+    "name": "Nom",
+    "team": "Equip",
+    "country": "País",
+    "value": "Valor"
+  },
+  "empty": "No hi ha ciclistes.",
+  "loading": "Carregant els ciclistes",
+  "budget": "{{used}}/150 mls. (et {{verb}} {{remaining}} mls.)",
+  "budgetVerbLeft": "queden",
+  "budgetVerbOver": "sobren",
+  "saveSuccess": "Alineació desada correctament"
+}

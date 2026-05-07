@@ -1,0 +1,38 @@
+{
+  "title": "Nire ligak",
+  "selectedFooter": "Aukeratutako liga: ",
+  "chooseLeague": "Aukeratu liga bat!",
+  "allLeaguesTitle": "Liga guztiak",
+  "leagueSelectorLabel": "Nire ligak",
+  "columns": {
+    "name": "Izena",
+    "members": "Kideak",
+    "private": "Pribatua",
+    "join": "Sartu"
+  },
+  "alreadyMember": "Liga honetakoa zara jada!",
+  "joinButton": "Sartu",
+  "newLeagueButton": "Liga berria",
+  "empty": "Ez dago ligarik.",
+  "loading": "Ligak kargatzen",
+  "joinedSuccessHeader": "Orain {{name}}-ko kidea zara!",
+  "joinErrorHeader": "Errorea {{name}}-ra sartzean",
+  "wrongPassword": "Pasahitz okerra",
+  "alreadyInLeague": "{{name}}-ko kidea zara jada",
+  "joinModal": {
+    "title": "{{name}}-ra sartu",
+    "passwordLabel": "Pasahitza"
+  },
+  "newLeagueModal": {
+    "title": "Sortu liga berria",
+    "nameLabel": "Izena",
+    "privacyLabel": "Pribatua / Publikoa",
+    "public": "Publikoa",
+    "private": "Pribatua",
+    "passwordLabel": "Pasahitza",
+    "createButton": "Sortu liga"
+  },
+  "createdSuccessHeader": "{{name}} liga sortu da!",
+  "createErrorHeader": "Errorea {{name}} liga sortzean",
+  "leagueAlreadyExists": "Izen horretako liga bat badago."
+}

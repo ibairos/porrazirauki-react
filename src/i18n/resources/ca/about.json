@@ -1,0 +1,25 @@
+{
+  "title": "Sobre la porra",
+  "tabs": {
+    "pointsPerStage": "Punts per etapa",
+    "pointsPerGc": "Punts per la general"
+  },
+  "tables": {
+    "stagePosition": "Classificació de l'etapa",
+    "stageGc": "Classificació general",
+    "stageTtt": "Contrarellotge per equips (per ciclista)",
+    "finalGc": "Classificació general final",
+    "mountain": "Muntanya",
+    "regularity": "Regularitat",
+    "young": "Joves",
+    "firstBasque": "Primer basc",
+    "teamClassification": "Classificació per equips (per ciclista)",
+    "questions": "Preguntes"
+  },
+  "columns": {
+    "position": "Posició",
+    "points": "Punts"
+  },
+  "loading": "Carregant recursos",
+  "empty": "No hi ha punts."
+}

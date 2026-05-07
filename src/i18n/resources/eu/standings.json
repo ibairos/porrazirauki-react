@@ -1,0 +1,37 @@
+{
+  "title": "Sailkapena",
+  "selectCompetition": "Aukeratu lehiaketa bat",
+  "columns": {
+    "position": "Postua",
+    "user": "Erabiltzailea",
+    "totalPoints": "Puntu guztiak",
+    "lineupValue": "Formazioaren balioa",
+    "lineupPoints": "Formazioaren puntuak",
+    "questionsPoints": "Galderen puntuak"
+  },
+  "empty": "Ez dago sailkapenik.",
+  "loading": "Sailkapena kargatzen",
+  "allResultsTitle": "Porra guztiak",
+  "tabs": {
+    "lineups": "Formazioak",
+    "questions": "Galderak"
+  },
+  "answersTable": {
+    "columns": {
+      "question": "Galdera",
+      "answer": "Erantzuna",
+      "correct": "Zuzena"
+    },
+    "empty": "Ez dago erantzunik.",
+    "loading": "Galderak kargatzen"
+  },
+  "lineupsTable": {
+    "columns": {
+      "name": "Izena",
+      "value": "Balioa",
+      "points": "Puntuak"
+    },
+    "empty": "Ez dago txirrindularirik.",
+    "loading": "Formazioak kargatzen"
+  }
+}

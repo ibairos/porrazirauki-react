@@ -1,0 +1,11 @@
+{
+  "title": "Palmarès",
+  "historicalRanking": "Classificació històrica",
+  "columns": {
+    "position": "Lloc",
+    "user": "Usuari",
+    "points": "Punts"
+  },
+  "empty": "No hi ha palmarès.",
+  "loading": "Carregant el palmarès"
+}

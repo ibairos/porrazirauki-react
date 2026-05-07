@@ -1,0 +1,38 @@
+{
+  "title": "Les meves lligues",
+  "selectedFooter": "La lliga seleccionada és: ",
+  "chooseLeague": "Tria una lliga!",
+  "allLeaguesTitle": "Totes les lligues",
+  "leagueSelectorLabel": "Les meves lligues",
+  "columns": {
+    "name": "Nom",
+    "members": "Membres",
+    "private": "Privada",
+    "join": "Uneix-te"
+  },
+  "alreadyMember": "Ja pertanys a aquesta lliga!",
+  "joinButton": "Uneix-te",
+  "newLeagueButton": "Nova lliga",
+  "empty": "No hi ha lligues.",
+  "loading": "Carregant les lligues",
+  "joinedSuccessHeader": "Ja pertanys a {{name}}!",
+  "joinErrorHeader": "Error en unir-te a {{name}}",
+  "wrongPassword": "Contrasenya incorrecta",
+  "alreadyInLeague": "Ja formes part de {{name}}",
+  "joinModal": {
+    "title": "Uneix-te a {{name}}",
+    "passwordLabel": "Contrasenya"
+  },
+  "newLeagueModal": {
+    "title": "Crear nova lliga",
+    "nameLabel": "Nom",
+    "privacyLabel": "Privada / Pública",
+    "public": "Pública",
+    "private": "Privada",
+    "passwordLabel": "Contrasenya",
+    "createButton": "Crear lliga"
+  },
+  "createdSuccessHeader": "Lliga {{name}} creada!",
+  "createErrorHeader": "Error en crear la lliga {{name}}",
+  "leagueAlreadyExists": "Ja hi ha una lliga amb aquest nom."
+}

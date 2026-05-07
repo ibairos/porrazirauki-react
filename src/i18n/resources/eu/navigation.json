@@ -1,0 +1,25 @@
+{
+  "title": "Porra Zirauki",
+  "logoAlt": "Porra Zirauki",
+  "about": "Porrari buruz",
+  "standings": "Sailkapena",
+  "lineup": "Formazioa",
+  "questions": "Galderak",
+  "stats": "Estatistikak",
+  "palmares": "Palmaresa",
+  "signIn": "Hasi saioa",
+  "signOut": "Amaitu saioa",
+  "preferences": "Hobespenak",
+  "leagues": "Ligak",
+  "admin": "Administrazioa",
+  "search": "Bilatu",
+  "dismissSearch": "Itxi bilaketa",
+  "overflowMenu": "Gehiago",
+  "externalLabels": {
+    "standings": "Sailkapena",
+    "lineup": "Formazioa",
+    "questions": "Galderak",
+    "stats": "Estatistikak",
+    "palmares": "Palmaresa"
+  }
+}

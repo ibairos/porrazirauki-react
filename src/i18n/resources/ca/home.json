@@ -1,0 +1,12 @@
+{
+  "welcomeTitle": "Benvingut/uda {{name}}",
+  "welcomeTitleAnonymous": "Benvingut/uda",
+  "welcomeBody": "Benvingut a la porra de Zirauki! Gaudeix de la nova experiència!",
+  "aboutTitle": "Sobre la porra",
+  "aboutIntro": "Per saber-ne més, vés a <1>Sobre la porra</1>.",
+  "aboutSignedIn": "Per veure resultats de competicions anteriors, vés a <1>Classificació</1>. Per crear o modificar la teva alineació o les preguntes d'una competició que no ha començat, vés a <3>Alineació</3> o <5>Preguntes</5>. Per veure estadístiques de competicions anteriors, vés a <7>Estadístiques</7>. Per veure les lligues a què pertanys, vés a <9>Lligues</9>.",
+  "openCompetitionsTitle": "Competicions obertes",
+  "openCompetitions_one": "Hi ha {{count}} competició oberta: {{names}}. Fes la teva porra!",
+  "openCompetitions_other": "Hi ha {{count}} competicions obertes: {{names}}. Fes la teva porra!",
+  "noOpenCompetitions": "No hi ha competicions obertes"
+}

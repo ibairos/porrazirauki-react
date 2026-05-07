@@ -1,0 +1,55 @@
+{
+  "buttons": {
+    "save": "Gorde",
+    "submit": "Bidali",
+    "cancel": "Utzi",
+    "close": "Itxi",
+    "back": "Atzera",
+    "backToHome": "Itzuli hasierara",
+    "accept": "Onartu",
+    "dismiss": "Itxi mezua",
+    "clearFilter": "Garbitu iragazkia",
+    "reload": "Birkargatu"
+  },
+  "yes": "Bai",
+  "no": "Ez",
+  "loading": "Kargatzen",
+  "table": {
+    "filterPlaceholder": "Bilatu testuaren arabera",
+    "filterByNamePlaceholder": "Bilatu izenaren arabera",
+    "nextPage": "Hurrengo orria",
+    "previousPage": "Aurreko orria",
+    "page": "{{page}}. orria",
+    "preferences": "Hobespenak",
+    "pageSizeTitle": "Aukeratu orri-tamaina",
+    "pageSizeOption": "{{count}} elementu",
+    "confirm": "Berretsi",
+    "cancel": "Utzi",
+    "noMatch": "Ezin izan dugu ezer aurkitu"
+  },
+  "errors": {
+    "unexpected": {
+      "header": "Ustekabeko errore bat gertatu da",
+      "content": "Saiatu orria birkargatzen. Arazoak jarraitzen badu, itzuli hasierara."
+    },
+    "reloadHint": "Errore bat gertatu da. Saiatu orria birkargatzen",
+    "tryReload": "Saiatu orria birkargatzen.",
+    "tryAgain": "Saiatu berriz."
+  },
+  "common": {
+    "selected": "Aukeratua",
+    "points": "puntu",
+    "million": "mls.",
+    "opensInNewTab": "Fitxa berri batean irekitzen da",
+    "notAnswered": "Erantzun gabe"
+  },
+  "riderPopover": {
+    "team": "Taldea",
+    "country": "Herrialdea"
+  },
+  "stages": {
+    "all": "Etapa guztiak",
+    "overall": "Azken sailkapena",
+    "stageN": "{{n}}. etapa"
+  }
+}

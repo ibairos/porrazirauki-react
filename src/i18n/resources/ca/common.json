@@ -1,0 +1,55 @@
+{
+  "buttons": {
+    "save": "Desa",
+    "submit": "Envia",
+    "cancel": "Cancel·la",
+    "close": "Tanca",
+    "back": "Enrere",
+    "backToHome": "Torna a l'inici",
+    "accept": "Accepta",
+    "dismiss": "Tanca el missatge",
+    "clearFilter": "Neteja el filtre",
+    "reload": "Recarrega"
+  },
+  "yes": "Sí",
+  "no": "No",
+  "loading": "Carregant",
+  "table": {
+    "filterPlaceholder": "Cerca per text",
+    "filterByNamePlaceholder": "Cerca per nom",
+    "nextPage": "Pàgina següent",
+    "previousPage": "Pàgina anterior",
+    "page": "Pàgina {{page}}",
+    "preferences": "Preferències",
+    "pageSizeTitle": "Selecciona la mida de pàgina",
+    "pageSizeOption": "{{count}} elements",
+    "confirm": "Confirma",
+    "cancel": "Cancel·la",
+    "noMatch": "No hem pogut trobar res"
+  },
+  "errors": {
+    "unexpected": {
+      "header": "S'ha produït un error inesperat",
+      "content": "Prova de recarregar la pàgina. Si el problema persisteix, torna a l'inici."
+    },
+    "reloadHint": "Hi ha hagut un error. Prova de recarregar la pàgina",
+    "tryReload": "Prova de recarregar la pàgina.",
+    "tryAgain": "Torna-ho a provar."
+  },
+  "common": {
+    "selected": "Seleccionat",
+    "points": "punts",
+    "million": "mls.",
+    "opensInNewTab": "S'obre en una pestanya nova",
+    "notAnswered": "Sense resposta"
+  },
+  "riderPopover": {
+    "team": "Equip",
+    "country": "País"
+  },
+  "stages": {
+    "all": "Totes les etapes",
+    "overall": "Classificació final",
+    "stageN": "Etapa {{n}}"
+  }
+}
