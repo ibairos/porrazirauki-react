@@ -1,4 +1,5 @@
 import React, {Dispatch, SetStateAction, useState} from "react";
+import {useTranslation} from "react-i18next";
 import {Modal} from "@awsui/components-react";
 import Header from "@awsui/components-react/header";
 import Box from "@awsui/components-react/box";
@@ -29,6 +30,7 @@ enum LeaguePrivacy {
 
 const NewLeaguesModal: React.FC<NewLeaguesModalProps> = (props) => {
 
+    const {t} = useTranslation(["leagues", "common"]);
     const [newLeague, setNewLeague] = useState<NewLeague>({});
     const [submitMessage, setSubmitMessage] = useState<FlashbarProps.MessageDefinition>();
     const [buttonEnabled, setButtonEnabled] = useState(true);
@@ -36,18 +38,18 @@ const NewLeaguesModal: React.FC<NewLeaguesModalProps> = (props) => {
     const dismissModal = () => {
         props.setShowModal(false);
         setSubmitMessage(undefined);
-    }
+    };
 
     const changeLeague = (newLeague: NewLeague): void => {
         setNewLeague(newLeague);
         setButtonEnabled(true);
-    }
+    };
 
     return (
         <Modal
             visible={props.showModal}
             onDismiss={dismissModal}
-            header={<Header variant={"h2"}>Crear nueva liga</Header>}
+            header={<Header variant={"h2"}>{t("leagues:newLeagueModal.title")}</Header>}
         >
             <SpaceBetween size={"s"}>
                 <SpaceBetween size={"m"}>
@@ -63,7 +65,7 @@ const NewLeaguesModal: React.FC<NewLeaguesModalProps> = (props) => {
                                 <Box textAlign={"right"}>
                                     <SpaceBetween direction="horizontal" size="xs">
                                         <Button formAction="none" variant="normal" onClick={dismissModal}>
-                                            Cerrar
+                                            {t("common:buttons.close")}
                                         </Button>
                                         <CreateNewLeagueButton
                                             newLeague={newLeague}
@@ -79,7 +81,7 @@ const NewLeaguesModal: React.FC<NewLeaguesModalProps> = (props) => {
                             }
                         >
                             <SpaceBetween direction="vertical" size="l">
-                                <FormField key={"name"} label={<Header variant="h2">Nombre</Header>}>
+                                <FormField key={"name"} label={<Header variant="h2">{t("leagues:newLeagueModal.nameLabel")}</Header>}>
                                     <Input
                                         inputMode={"text"}
                                         onChange={({detail}) => changeLeague({
@@ -89,13 +91,13 @@ const NewLeaguesModal: React.FC<NewLeaguesModalProps> = (props) => {
                                         value={newLeague?.name || ""}
                                     />
                                 </FormField>
-                                <FormField key={"isPrivate"} label={<Header variant="h2">Privada / Pública</Header>}>
+                                <FormField key={"isPrivate"} label={<Header variant="h2">{t("leagues:newLeagueModal.privacyLabel")}</Header>}>
                                     <Select
                                         selectedOption={newLeague.isPrivate ? {
-                                            label: "Privada",
+                                            label: t("leagues:newLeagueModal.private"),
                                             value: LeaguePrivacy.PRIVATE
                                         } : {
-                                            label: "Pública",
+                                            label: t("leagues:newLeagueModal.public"),
                                             value: LeaguePrivacy.PUBLIC
                                         }}
                                         onChange={({detail}) => changeLeague({
@@ -104,18 +106,18 @@ const NewLeaguesModal: React.FC<NewLeaguesModalProps> = (props) => {
                                         })}
                                         options={[
                                             {
-                                                label: "Pública",
+                                                label: t("leagues:newLeagueModal.public"),
                                                 value: LeaguePrivacy.PUBLIC
                                             },
                                             {
-                                                label: "Privada",
+                                                label: t("leagues:newLeagueModal.private"),
                                                 value: LeaguePrivacy.PRIVATE
                                             }
                                         ]}
                                     />
                                 </FormField>
                                 {newLeague.isPrivate && (
-                                    <FormField key={"password"} label={<Header variant="h2">Contraseña</Header>}>
+                                    <FormField key={"password"} label={<Header variant="h2">{t("leagues:newLeagueModal.passwordLabel")}</Header>}>
                                         <Input
                                             inputMode={"text"}
                                             type={"password"}

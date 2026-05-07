@@ -1,4 +1,5 @@
 import React, {Dispatch, SetStateAction, useState} from "react";
+import {useTranslation} from "react-i18next";
 import {Modal} from "@awsui/components-react";
 import Header from "@awsui/components-react/header";
 import Box from "@awsui/components-react/box";
@@ -22,6 +23,7 @@ interface JoinLeagueModalProps {
 
 const JoinLeagueModal: React.FC<JoinLeagueModalProps> = (props) => {
 
+    const {t} = useTranslation(["leagues", "common"]);
     const league = props.league;
 
     const [submitMessage, setSubmitMessage] = useState<FlashbarProps.MessageDefinition>();
@@ -30,7 +32,7 @@ const JoinLeagueModal: React.FC<JoinLeagueModalProps> = (props) => {
     const dismissModal = () => {
         props.setShowModal(false);
         setSubmitMessage(undefined);
-    }
+    };
 
     const changePassword = (newPassword: string): void => {
         league && props.setLeague({
@@ -38,13 +40,13 @@ const JoinLeagueModal: React.FC<JoinLeagueModalProps> = (props) => {
             password: newPassword
         });
         setJoinButtonEnabled(true);
-    }
+    };
 
     return !!league ? (
         <Modal
             visible={props.showModal}
             onDismiss={dismissModal}
-            header={<Header variant={"h2"}>Únete a {league.name}</Header>}
+            header={<Header variant={"h2"}>{t("leagues:joinModal.title", {name: league.name})}</Header>}
         >
             <SpaceBetween size={"s"}>
                 <SpaceBetween size={"m"}>
@@ -60,7 +62,7 @@ const JoinLeagueModal: React.FC<JoinLeagueModalProps> = (props) => {
                                 <Box textAlign={"right"}>
                                     <SpaceBetween direction="horizontal" size="xs">
                                         <Button formAction="none" variant="normal" onClick={dismissModal}>
-                                            Cerrar
+                                            {t("common:buttons.close")}
                                         </Button>
                                         <JoinLeagueButton
                                             league={league}
@@ -72,7 +74,7 @@ const JoinLeagueModal: React.FC<JoinLeagueModalProps> = (props) => {
                                 </Box>
                             }
                         >
-                            <FormField key={"password"} label={<Header variant="h2">Contraseña</Header>}>
+                            <FormField key={"password"} label={<Header variant="h2">{t("leagues:joinModal.passwordLabel")}</Header>}>
                                 <Input
                                     inputMode={"text"}
                                     type={"password"}

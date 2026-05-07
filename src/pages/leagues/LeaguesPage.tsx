@@ -1,4 +1,5 @@
 import React, {useState} from "react";
+import {useTranslation} from "react-i18next";
 import Container from "@awsui/components-react/container";
 import Header from "@awsui/components-react/header";
 import SpaceBetween from "@awsui/components-react/space-between";
@@ -15,6 +16,7 @@ import League from "model/League";
 
 const LeaguesPage: React.FC = () => {
 
+    const {t} = useTranslation("leagues");
     const [{league}] = useAuth();
     const [submitMessage, setSubmitMessage] = useState<FlashbarProps.MessageDefinition>();
     const [showNewLeagueModal, setShowNewLeagueModal] = useState(false);
@@ -26,11 +28,11 @@ const LeaguesPage: React.FC = () => {
             <Container
                 variant="default"
                 header={
-                    <Header variant="h2">Mis ligas</Header>
+                    <Header variant="h2">{t("title")}</Header>
                 }
                 footer={
                     <Box fontSize="heading-s">
-                        {"La liga seleccionada es: "}
+                        {t("selectedFooter")}
                         <Box variant="span" fontSize="heading-s" fontWeight="heavy">{league?.name}</Box>
                     </Box>
                 }
@@ -40,7 +42,7 @@ const LeaguesPage: React.FC = () => {
                         <LeagueSelector/>
                     )
                     : (
-                        <Header variant="h3">{"Escoge una liga!"}</Header>
+                        <Header variant="h3">{t("chooseLeague")}</Header>
                     )
                 }
             </Container>
@@ -64,7 +66,7 @@ const LeaguesPage: React.FC = () => {
                 setLeagues={setLeagues}
             />
         </SpaceBetween>
-    )
+    );
 };
 
 export default LeaguesPage;
