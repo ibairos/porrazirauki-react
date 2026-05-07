@@ -46,5 +46,10 @@
   "riderPopover": {
     "team": "Equipo",
     "country": "País"
+  },
+  "stages": {
+    "all": "Todas las etapas",
+    "overall": "General final",
+    "stageN": "Etapa {{n}}"
   }
 }

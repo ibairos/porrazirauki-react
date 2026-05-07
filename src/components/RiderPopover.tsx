@@ -1,7 +1,8 @@
+import React from "react";
+import {useTranslation} from "react-i18next";
 import Box from "@awsui/components-react/box";
 import Popover from "@awsui/components-react/popover";
 import Rider from "model/Rider";
-import React from "react";
 import FlagIcon from "components/icons/FlagIcon";
 import KeyValueItem from "components/KeyValueItem";
 import SpaceBetween from "@awsui/components-react/space-between";
@@ -15,6 +16,7 @@ interface RiderPopoverProps {
 
 const RiderPopover: React.FC<RiderPopoverProps> = (props) => {
 
+    const {t} = useTranslation("common");
     const rider = props.rider;
 
     return (
@@ -28,19 +30,19 @@ const RiderPopover: React.FC<RiderPopoverProps> = (props) => {
                         <Box variant="strong">{rider.name}</Box>
                         <Link
                             external
-                            externalIconAriaLabel={"Opens in a new tab"}
+                            externalIconAriaLabel={t("common.opensInNewTab")}
                             href={rider.link}
                         />
                     </SpaceBetween>
 
                     <SpaceBetween direction="horizontal" size="s">
                         {rider.img && (
-                            <img style={{ width: '60px', resize: 'inline', flex: 1 }} src={rider.img} alt={rider.name} />
+                            <img style={{ width: "60px", resize: "inline", flex: 1 }} src={rider.img} alt={rider.name} />
                         )}
                         <SpaceBetween size={"xxs"} direction={"vertical"}>
-                            <KeyValueItem keyItem={"Equipo"} valueItem={<Box>{rider.team}</Box>} />
+                            <KeyValueItem keyItem={t("riderPopover.team")} valueItem={<Box>{rider.team}</Box>} />
                             {rider.country && (
-                                <KeyValueItem keyItem={"País"} valueItem={<FlagIcon country={rider.country} />} />
+                                <KeyValueItem keyItem={t("riderPopover.country")} valueItem={<FlagIcon country={rider.country} />} />
                             )}
                         </SpaceBetween>
                     </SpaceBetween>

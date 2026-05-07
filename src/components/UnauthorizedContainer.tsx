@@ -1,4 +1,5 @@
 import React, {ReactNode, useEffect, useState} from "react";
+import {useTranslation} from "react-i18next";
 import {Navigate} from "react-router-dom";
 import {ErrorBoundary, FallbackProps} from "react-error-boundary";
 import Flashbar from "@awsui/components-react/flashbar";
@@ -12,6 +13,7 @@ interface UnauthorizedContainerProps {
 
 const UnauthorizedContainer: React.FC<UnauthorizedContainerProps> = ({children}) => {
 
+    const {t} = useTranslation("common");
     const [isUnauthorized, setIsUnauthorized] = useState(false);
     const [{isSignedIn}] = useAuth();
 
@@ -28,7 +30,7 @@ const UnauthorizedContainer: React.FC<UnauthorizedContainerProps> = ({children})
     const UnauthorizedFallback: React.FC<FallbackProps> = () => (
         <Flashbar items={[{
             type: "info",
-            header: "Ha habido un error. Pruebe a recargar la página",
+            header: t("errors.reloadHint"),
             content: "",
             dismissible: false
         }]}/>

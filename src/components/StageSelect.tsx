@@ -1,4 +1,5 @@
 import React, {Dispatch, SetStateAction, useEffect, useState} from "react";
+import {useTranslation} from "react-i18next";
 import Select, {SelectProps} from "@awsui/components-react/select";
 import {OptionDefinition} from "@awsui/components-react/internal/components/option/interfaces";
 
@@ -9,30 +10,32 @@ interface StageSelectProps {
     lastStage?: number | undefined;
 }
 
-const allStagesOption: SelectProps.Option = {
-    value: "-1",
-    label: "Todas las etapas"
-};
-
-const generalStageOption: SelectProps.Option = {
-    value: "0",
-    label: "General final"
-};
-
-const stageOptions = (length: number): SelectProps.Option[] =>
-    [allStagesOption].concat([...Array(length).keys()].map(value => ({
-        value: `${value + 1}`,
-        label: `Etapa ${value + 1}`
-    }))).concat([generalStageOption]);
-
 const StageSelect: React.FC<StageSelectProps> = (props) => {
+
+    const {t} = useTranslation("common");
+
+    const allStagesOption: SelectProps.Option = {
+        value: "-1",
+        label: t("stages.all")
+    };
+
+    const generalStageOption: SelectProps.Option = {
+        value: "0",
+        label: t("stages.overall")
+    };
+
+    const stageOptions = (length: number): SelectProps.Option[] =>
+        [allStagesOption].concat([...Array(length).keys()].map(value => ({
+            value: `${value + 1}`,
+            label: t("stages.stageN", {n: value + 1})
+        }))).concat([generalStageOption]);
 
     const {lastStage, setStage, length} = props;
 
-    const [selectedOption, setSelectedOption] = useState(lastStage !== undefined
+    const [selectedOption, setSelectedOption] = useState<SelectProps.Option>(lastStage !== undefined
         ? {
             value: `${lastStage + 1}`,
-            label: `Etapa ${lastStage + 1}`
+            label: t("stages.stageN", {n: lastStage + 1})
         } : allStagesOption);
 
     useEffect(() => {
@@ -53,7 +56,7 @@ const StageSelect: React.FC<StageSelectProps> = (props) => {
                 changeStage(detail.selectedOption)
             )}
             options={stageOptions(length || 21)}
-            selectedAriaLabel="Selected"
+            selectedAriaLabel={t("common.selected")}
         />
     );
 };

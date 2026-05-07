@@ -1,4 +1,5 @@
 import React, { Dispatch, SetStateAction, useState } from "react";
+import {useTranslation} from "react-i18next";
 import Select from "@awsui/components-react/select";
 import League from "model/League";
 import { useQuery } from "react-query";
@@ -16,6 +17,7 @@ interface LeaguesSelectProps {
 
 const LeaguesSelect: React.FC<LeaguesSelectProps> = (props) => {
 
+    const {t} = useTranslation(["common", "errors"]);
     const [{user}] = useAuth();
     const [selectedOption, setSelectedOption] = useState({});
 
@@ -31,15 +33,15 @@ const LeaguesSelect: React.FC<LeaguesSelectProps> = (props) => {
             league.leagueId === parseInt(selected.value || "", 10)
         ))[0];
         props.setSelectedLeague(selectedLeague);
-    }
+    };
 
     if (getLeaguesError) {
         return (
             <Flashbar
                 items={[{
-                    header: "Error al cargar las ligas",
+                    header: t("errors:leaguesLoad"),
                     type: "error",
-                    content: "Prueba a recargar la página.",
+                    content: t("common:errors.tryReload"),
                     dismissible: false,
                 }]}
             />
@@ -62,9 +64,9 @@ const LeaguesSelect: React.FC<LeaguesSelectProps> = (props) => {
                 label: league.name,
                 value: `${league.leagueId}`
             }))}
-            selectedAriaLabel="Selected"
+            selectedAriaLabel={t("common:common.selected")}
         />
     );
-}
+};
 
 export default LeaguesSelect;

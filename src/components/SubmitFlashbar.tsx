@@ -1,4 +1,7 @@
+import React from "react";
+import {useTranslation} from "react-i18next";
 import Flashbar, { FlashbarProps } from "@awsui/components-react/flashbar";
+
 
 interface SubmitFlashbarProps {
     submitMessage: FlashbarProps.MessageDefinition | undefined;
@@ -6,12 +9,13 @@ interface SubmitFlashbarProps {
 }
 
 const SubmitFlashbar: React.FC<SubmitFlashbarProps> = (props: SubmitFlashbarProps) => {
+    const {t} = useTranslation("common");
     return (
         <Flashbar
             items={[{
                 ...props.submitMessage,
                 dismissible: true,
-                dismissLabel: "Cerrar mensaje",
+                dismissLabel: t("buttons.dismiss"),
                 onDismiss: () => props.setSubmitMessage(undefined)
             }]}
         />
