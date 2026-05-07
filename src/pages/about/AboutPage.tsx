@@ -1,4 +1,5 @@
 import React from "react";
+import {useTranslation} from "react-i18next";
 import SpaceBetween from "@awsui/components-react/space-between";
 import NavigationBar from "components/NavigationBar";
 import Container from "@awsui/components-react/container";
@@ -20,77 +21,80 @@ const finalTeamPoints: number[] = [50];
 
 const questionsPoints: number[] = [50];
 
-const AboutPage: React.FC = () => (
-    <SpaceBetween size={"l"}>
-        <NavigationBar />
-        <Container
-            variant={"default"}
-            header={
-                <Header variant={"h2"}>
-                    Sobre la porra
-                </Header>
-            }
-        >
-            <Tabs
-                tabs={[
-                    {
-                        label: "Puntos por etapa",
-                        id: "pointsPerStageTab",
-                        content:
-                            <SpaceBetween size="m" direction="horizontal">
-                                <PointsTable
-                                    title={"Clasificación de la etapa"}
-                                    points={stagePositionPoints}
-                                />
-                                <PointsTable
-                                    title={"Clasificación general"}
-                                    points={stageGCPoints}
-                                />
-                                <PointsTable
-                                    title={"Contrarreloj por equipos (por ciclista)"}
-                                    points={stageTTTPoints}
-                                />
-                            </SpaceBetween>
-                    },
-                    {
-                        label: "Puntos por la general",
-                        id: "pointsPerGCTab",
-                        content:
-                            <SpaceBetween size="m" direction="horizontal">
-                                <PointsTable
-                                    title={"Clasificación general"}
-                                    points={finalGCPoints}
-                                />
-                                <PointsTable
-                                    title={"Montaña"}
-                                    points={finalMountainPoints}
-                                />
-                                <PointsTable
-                                    title={"Regularidad"}
-                                    points={finalGreenPoints}
-                                />
-                                <PointsTable
-                                    title={"Jóvenes"}
-                                    points={finalYoungPoints}
-                                />
-                                <PointsTable
-                                    title={"Primer vasco"}
-                                    points={finalFirstBasquePoints}
-                                />
-                                <PointsTable
-                                    title={"Clasificación por equipos (por ciclista)"}
-                                    points={finalTeamPoints}
-                                />
-                                <PointsTable
-                                    title={"Preguntas"}
-                                    points={questionsPoints}
-                                />
-                            </SpaceBetween>
-                    }
-                ]}
-            />
-        </Container>
-    </SpaceBetween>
-);
+const AboutPage: React.FC = () => {
+    const {t} = useTranslation("about");
+    return (
+        <SpaceBetween size={"l"}>
+            <NavigationBar />
+            <Container
+                variant={"default"}
+                header={
+                    <Header variant={"h2"}>
+                        {t("title")}
+                    </Header>
+                }
+            >
+                <Tabs
+                    tabs={[
+                        {
+                            label: t("tabs.pointsPerStage"),
+                            id: "pointsPerStageTab",
+                            content:
+                                <SpaceBetween size="m" direction="horizontal">
+                                    <PointsTable
+                                        title={t("tables.stagePosition")}
+                                        points={stagePositionPoints}
+                                    />
+                                    <PointsTable
+                                        title={t("tables.stageGc")}
+                                        points={stageGCPoints}
+                                    />
+                                    <PointsTable
+                                        title={t("tables.stageTtt")}
+                                        points={stageTTTPoints}
+                                    />
+                                </SpaceBetween>
+                        },
+                        {
+                            label: t("tabs.pointsPerGc"),
+                            id: "pointsPerGCTab",
+                            content:
+                                <SpaceBetween size="m" direction="horizontal">
+                                    <PointsTable
+                                        title={t("tables.finalGc")}
+                                        points={finalGCPoints}
+                                    />
+                                    <PointsTable
+                                        title={t("tables.mountain")}
+                                        points={finalMountainPoints}
+                                    />
+                                    <PointsTable
+                                        title={t("tables.regularity")}
+                                        points={finalGreenPoints}
+                                    />
+                                    <PointsTable
+                                        title={t("tables.young")}
+                                        points={finalYoungPoints}
+                                    />
+                                    <PointsTable
+                                        title={t("tables.firstBasque")}
+                                        points={finalFirstBasquePoints}
+                                    />
+                                    <PointsTable
+                                        title={t("tables.teamClassification")}
+                                        points={finalTeamPoints}
+                                    />
+                                    <PointsTable
+                                        title={t("tables.questions")}
+                                        points={questionsPoints}
+                                    />
+                                </SpaceBetween>
+                        }
+                    ]}
+                />
+            </Container>
+        </SpaceBetween>
+    );
+};
 
 export default AboutPage;
