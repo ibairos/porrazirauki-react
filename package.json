@@ -2,7 +2,7 @@
   "name": "porrazirauki-react",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://porrazirauki.tk",
+  "homepage": "https://porrazirauki.ddns.net",
   "dependencies": {
     "@awsui/collection-hooks": "^1.0.22",
     "@awsui/components-react": "^3.0.384",

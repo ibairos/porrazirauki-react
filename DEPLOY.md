@@ -66,3 +66,54 @@ sudo rm -rf /var/www/pz
 sudo mv /var/www/pz.old.<timestamp> /var/www/pz
 sudo systemctl reload nginx
 ```
+
+## SEO / Google Search discoverability
+
+The app is a client-side-rendered CRA bundle. Googlebot *does* execute
+JavaScript, but it indexes the static HTML shell much more aggressively,
+so the important SEO signals live in `public/index.html`, `public/robots.txt`
+and `public/sitemap.xml`. After every deploy, verify:
+
+- `https://porrazirauki.ddns.net/robots.txt` returns the committed file
+  (and points at `/sitemap.xml`).
+- `https://porrazirauki.ddns.net/sitemap.xml` is served as `application/xml`.
+- `view-source:https://porrazirauki.ddns.net/` shows the `<title>`,
+  `<meta name="description">`, canonical link and JSON-LD block from
+  `public/index.html`.
+
+### nginx: make sure crawlers can fetch robots.txt and sitemap.xml
+
+CRA's SPA fallback usually rewrites everything to `index.html`. Make sure
+the two crawler files are served as-is (not as HTML). A typical location
+block:
+
+```
+location = /robots.txt   { try_files $uri =404; add_header Content-Type text/plain; }
+location = /sitemap.xml  { try_files $uri =404; add_header Content-Type application/xml; }
+
+location / {
+    try_files $uri /index.html;
+}
+```
+
+### Register the site in Google Search Console
+
+1. Go to https://search.google.com/search-console and add a new property
+   of type **URL prefix** with value `https://porrazirauki.ddns.net/`.
+2. Pick **HTML file** verification. Google gives you a file like
+   `google<hash>.html`. Drop it in `public/` **unchanged** and deploy:
+   once `https://porrazirauki.ddns.net/google<hash>.html` serves the
+   file, click *Verify*. (Keep the file committed so it survives future
+   deploys.)
+3. In Search Console → *Sitemaps*, submit `sitemap.xml`. Google will
+   schedule a crawl; it may take several days for pages to appear in
+   results.
+4. Optional but useful: use *URL Inspection* → *Request indexing* on the
+   home page and `/about` to speed up the first crawl.
+
+### Update the sitemap when routes change
+
+`public/sitemap.xml` is a static file. If you add or rename a public
+(unauthenticated) route in `src/App.tsx`, update `sitemap.xml` in the
+same change. Authenticated-only routes should stay out of the sitemap
+and are already `Disallow`'d in `robots.txt`.
