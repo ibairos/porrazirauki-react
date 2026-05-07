@@ -1,4 +1,5 @@
-import React, { ReactNode} from "react";
+import React, { ReactNode } from "react";
+import {useTranslation} from "react-i18next";
 import Competition from "model/Competition";
 import Icon from "@awsui/components-react/icon";
 import SpaceBetween from "@awsui/components-react/space-between";
@@ -11,20 +12,21 @@ interface CompetitionsHeaderProps {
 
 const CompetitionsHeader: React.FC<CompetitionsHeaderProps> = (props) => {
 
+    const {t} = useTranslation("standings");
     const selectedCompetition = props.competition;
     const competitionIcon: ReactNode = selectedCompetition?.logoUrl && (<Icon size={"big"} url={selectedCompetition.logoUrl} />);
-    
+
     return (
         <SpaceBetween direction="horizontal" size="s" >
             {competitionIcon}
             <Header variant={"h2"}>
                 {selectedCompetition
                     ? `${selectedCompetition.name} ${selectedCompetition.year}`
-                    : "Selecciona una competitición"
+                    : t("selectCompetition")
                 }
             </Header>
         </SpaceBetween>
     );
-}
+};
 
 export default CompetitionsHeader;

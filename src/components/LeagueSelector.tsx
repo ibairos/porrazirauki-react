@@ -1,4 +1,5 @@
 import React from "react";
+import {useTranslation} from "react-i18next";
 import SegmentedControl from "@awsui/components-react/segmented-control";
 import { useAuth } from "hooks/useAuth";
 import { isAdminEmail } from "common/adminEmails";
@@ -6,6 +7,7 @@ import { isAdminEmail } from "common/adminEmails";
 
 const LeagueSelector: React.FC = () => {
 
+    const {t} = useTranslation("leagues");
     const [{ user, league }, dispatch] = useAuth();
 
     return (
@@ -19,15 +21,15 @@ const LeagueSelector: React.FC = () => {
                     // Server-side admin check lives in backend; this is UI-only.
                     isAdmin: isAdminEmail(user?.email),
                     league: newLeague
-                })
+                });
             }}
-            label="Mis ligas"
+            label={t("leagueSelectorLabel")}
             options={user?.leagues?.map(league => ({
                 id: `${league.leagueId}`,
                 text: league.name
             })) || []}
         />
     );
-}
+};
 
 export default LeagueSelector;

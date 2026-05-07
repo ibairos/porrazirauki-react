@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useCollection } from "@awsui/collection-hooks";
 import Button from "@awsui/components-react/button";
 import EmptyState from "components/EmptyState";
@@ -13,13 +14,15 @@ interface UseTableOptions {
 
 /* eslint-disable  @typescript-eslint/no-explicit-any */
 const useTable = (allItems: Array<any>, options: UseTableOptions): any => {
+    const { t } = useTranslation("common");
+
     const pageSizePreference = {
-        title: "Selecciona el tamaño de página",
+        title: t("table.pageSizeTitle"),
         options: [
-            { value: 10, label: "10 elementos" },
-            { value: 20, label: "20 elementos" },
-            { value: 50, label: "50 elementos" },
-            { value: 200, label: "200 elementos" }
+            { value: 10, label: t("table.pageSizeOption", { count: 10 }) },
+            { value: 20, label: t("table.pageSizeOption", { count: 20 }) },
+            { value: 50, label: t("table.pageSizeOption", { count: 50 }) },
+            { value: 200, label: t("table.pageSizeOption", { count: 200 }) }
         ]
     };
 
@@ -27,9 +30,9 @@ const useTable = (allItems: Array<any>, options: UseTableOptions): any => {
 
     const collectionPreferencesProps = {
         pageSizePreference,
-        cancelLabel: "Cancelar",
-        confirmLabel: "Confirmar",
-        title: "Preferencias"
+        cancelLabel: t("table.cancel"),
+        confirmLabel: t("table.confirm"),
+        title: t("table.preferences")
     };
 
     const [preferences, setPreferences] = useState<CollectionPreferencesProps.Preferences<any>>({
@@ -53,10 +56,10 @@ const useTable = (allItems: Array<any>, options: UseTableOptions): any => {
             noMatch: (
                 <EmptyState
                     title={emptyStateTitle}
-                    subtitle="No hemos podido encontrar nada"
+                    subtitle={t("table.noMatch")}
                     action={
                         <Button onClick={() => actions.setFiltering("")}>
-                            Limpiar filtro
+                            {t("buttons.clearFilter")}
                         </Button>
                     }
                 />

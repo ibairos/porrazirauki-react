@@ -1,4 +1,5 @@
 import React, { Dispatch, SetStateAction, useState } from "react";
+import {useTranslation} from "react-i18next";
 import Select from "@awsui/components-react/select";
 import Competition from "model/Competition";
 import { useQuery } from "react-query";
@@ -14,7 +15,7 @@ import {useAuth} from "hooks/useAuth";
 interface CompetitionsSelectProps {
     selectedCompetition: Competition | undefined;
     setSelectedCompetition: Dispatch<SetStateAction<Competition | undefined>>;
-    disabledStates: CompetitionState[]; 
+    disabledStates: CompetitionState[];
 }
 
 const arrangeCompetitions = (competitions: Competition[] | undefined): Map<number, Competition[]> => {
@@ -31,10 +32,10 @@ const arrangeCompetitions = (competitions: Competition[] | undefined): Map<numbe
 
     arranged.forEach((value, key) => {
         arranged.set(key, value.sort((a, b) => (a.name || "") > (b.name || "") ? 1 : -1));
-    })
+    });
 
     return arranged;
-}
+};
 
 const arrangeCompetitionItemsByYear = (arrangedCompetitions: Map<number, Competition[]>, disabledStates: CompetitionState[]): OptionGroup[] => {
     const items: OptionGroup[] = [];
@@ -42,7 +43,7 @@ const arrangeCompetitionItemsByYear = (arrangedCompetitions: Map<number, Competi
         items.push({
             label: `${year}`,
             options: comps.map(comp => ({
-                label: comp.name, 
+                label: comp.name,
                 value: comp.code,
                 disabled: disabledStates.includes(comp.state || CompetitionState.FINISHED)
             })),
@@ -51,10 +52,11 @@ const arrangeCompetitionItemsByYear = (arrangedCompetitions: Map<number, Competi
     });
 
     return items;
-}
+};
 
 const CompetitionsSelect: React.FC<CompetitionsSelectProps> = (props) => {
 
+    const {t} = useTranslation(["common", "errors"]);
     const [{user}] = useAuth();
     const [selectedOption, setSelectedOption] = useState({});
 
@@ -80,15 +82,15 @@ const CompetitionsSelect: React.FC<CompetitionsSelectProps> = (props) => {
             competition.code === selected.value
         ))[0];
         props.setSelectedCompetition(selectedComp);
-    }
+    };
 
     if (getCompetitionsError) {
         return (
             <Flashbar
                 items={[{
-                    header: "Error al cargar las competiciones",
+                    header: t("errors:competitionsLoad"),
                     type: "error",
-                    content: "Prueba a recargar la página.",
+                    content: t("common:errors.tryReload"),
                     dismissible: false,
                 }]}
             />
@@ -108,9 +110,9 @@ const CompetitionsSelect: React.FC<CompetitionsSelectProps> = (props) => {
                 changeCompetition(detail.selectedOption, competitions || [])
             )}
             options={arrangeCompetitionItemsByYear(arrangeCompetitions(competitions), props.disabledStates)}
-            selectedAriaLabel="Selected"
+            selectedAriaLabel={t("common:common.selected")}
         />
     );
-}
+};
 
 export default CompetitionsSelect;

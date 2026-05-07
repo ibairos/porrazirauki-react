@@ -1,4 +1,5 @@
 import React, { Dispatch, SetStateAction, useState } from "react";
+import {useTranslation} from "react-i18next";
 import Select from "@awsui/components-react/select";
 import User from "model/User";
 import { useQuery } from "react-query";
@@ -17,6 +18,7 @@ interface UsersSelectProps {
 
 const UsersSelect: React.FC<UsersSelectProps> = (props) => {
 
+    const {t} = useTranslation(["common", "errors"]);
     const [{user}] = useAuth();
     const [selectedOption, setSelectedOption] = useState({});
 
@@ -32,15 +34,15 @@ const UsersSelect: React.FC<UsersSelectProps> = (props) => {
             user.uid === selected.value
         ))[0];
         props.setSelectedUser(selectedUser);
-    }
+    };
 
     if (getUsersError) {
         return (
             <Flashbar
                 items={[{
-                    header: "Error al cargar los usuarios",
+                    header: t("errors:usersLoad"),
                     type: "error",
-                    content: "Prueba a recargar la página.",
+                    content: t("common:errors.tryReload"),
                     dismissible: false,
                 }]}
             />
@@ -63,9 +65,9 @@ const UsersSelect: React.FC<UsersSelectProps> = (props) => {
                 label: `${user.name} (${user.email})`,
                 value: user.uid
             }))}
-            selectedAriaLabel="Selected"
+            selectedAriaLabel={t("common:common.selected")}
         />
     );
-}
+};
 
 export default UsersSelect;
