@@ -1,0 +1,13 @@
+{
+  "competitionsLoad": "Errorea lehiaketak kargatzean",
+  "leaguesLoad": "Errorea ligak kargatzean",
+  "usersLoad": "Errorea erabiltzaileak kargatzean",
+  "membershipsLoad": "Errorea zure ligak kargatzean",
+  "answersLoad": "Errorea galderak kargatzean",
+  "questionsLoad": "Errorea galderak kargatzean",
+  "lineupsLoad": "Errorea formazioak kargatzean",
+  "signUp": "Errorea izena ematean",
+  "signIn": "Errorea saioa hastean",
+  "saveLineup": "Errorea formazioa gordetzean",
+  "saveAnswers": "Errorea galderak gordetzean"
+}

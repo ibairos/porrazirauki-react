@@ -1,0 +1,25 @@
+{
+  "title": "Porrari buruz",
+  "tabs": {
+    "pointsPerStage": "Etapako puntuak",
+    "pointsPerGc": "Sailkapen orokorreko puntuak"
+  },
+  "tables": {
+    "stagePosition": "Etapako sailkapena",
+    "stageGc": "Sailkapen orokorra",
+    "stageTtt": "Taldekako erlojupekoa (txirrindulariko)",
+    "finalGc": "Azken sailkapen orokorra",
+    "mountain": "Mendia",
+    "regularity": "Erregulartasuna",
+    "young": "Gazteak",
+    "firstBasque": "Lehen euskalduna",
+    "teamClassification": "Taldeen sailkapena (txirrindulariko)",
+    "questions": "Galderak"
+  },
+  "columns": {
+    "position": "Postua",
+    "points": "Puntuak"
+  },
+  "loading": "Baliabideak kargatzen",
+  "empty": "Ez dago punturik."
+}

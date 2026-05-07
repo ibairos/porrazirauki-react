@@ -1,0 +1,37 @@
+{
+  "title": "Classificació",
+  "selectCompetition": "Selecciona una competició",
+  "columns": {
+    "position": "Lloc",
+    "user": "Usuari",
+    "totalPoints": "Punts totals",
+    "lineupValue": "Valor alineació",
+    "lineupPoints": "Punts alineació",
+    "questionsPoints": "Punts preguntes"
+  },
+  "empty": "No hi ha estadístiques.",
+  "loading": "Carregant les estadístiques",
+  "allResultsTitle": "Totes les porres",
+  "tabs": {
+    "lineups": "Alineacions",
+    "questions": "Preguntes"
+  },
+  "answersTable": {
+    "columns": {
+      "question": "Pregunta",
+      "answer": "Resposta",
+      "correct": "Correcta"
+    },
+    "empty": "No hi ha respostes.",
+    "loading": "Carregant preguntes"
+  },
+  "lineupsTable": {
+    "columns": {
+      "name": "Nom",
+      "value": "Valor",
+      "points": "Punts"
+    },
+    "empty": "No hi ha ciclistes.",
+    "loading": "Carregant les estadístiques"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Porra Zirauki",
+  "logoAlt": "Porra Zirauki",
+  "about": "Sobre la porra",
+  "standings": "Classificació",
+  "lineup": "Alineació",
+  "questions": "Preguntes",
+  "stats": "Estadístiques",
+  "palmares": "Palmarès",
+  "signIn": "Inicia sessió",
+  "signOut": "Tanca sessió",
+  "preferences": "Preferències",
+  "leagues": "Lligues",
+  "admin": "Administració",
+  "search": "Cerca",
+  "dismissSearch": "Tanca la cerca",
+  "overflowMenu": "Més",
+  "externalLabels": {
+    "standings": "Classificació",
+    "lineup": "Alineació",
+    "questions": "Preguntes",
+    "stats": "Estadístiques",
+    "palmares": "Palmarès"
+  }
+}

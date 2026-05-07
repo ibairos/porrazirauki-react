@@ -1,0 +1,11 @@
+{
+  "title": "Preferències",
+  "darkMode": "Mode fosc",
+  "language": "Idioma",
+  "languages": {
+    "es": "Espanyol",
+    "en": "Anglès",
+    "eu": "Basc",
+    "ca": "Català"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "title": "Estatistikak",
+  "columns": {
+    "name": "Izena",
+    "team": "Taldea",
+    "country": "Herrialdea",
+    "points": "Puntuak",
+    "value": "Balioa",
+    "efficiency": "Eraginkortasuna",
+    "ideal": "Talde ideala",
+    "pickedPercentage": "Aukera ehunekoa"
+  },
+  "empty": "Ez dago estatistikarik.",
+  "loading": "Estatistikak kargatzen"
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Palmaresa",
+  "historicalRanking": "Sailkapen historikoa",
+  "columns": {
+    "position": "Postua",
+    "user": "Erabiltzailea",
+    "points": "Puntuak"
+  },
+  "empty": "Ez dago palmaresik.",
+  "loading": "Palmaresa kargatzen"
+}

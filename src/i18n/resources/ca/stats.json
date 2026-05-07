@@ -1,0 +1,15 @@
+{
+  "title": "Estadístiques",
+  "columns": {
+    "name": "Nom",
+    "team": "Equip",
+    "country": "País",
+    "points": "Punts",
+    "value": "Valor",
+    "efficiency": "Eficiència",
+    "ideal": "Equip ideal",
+    "pickedPercentage": "Percentatge d'elecció"
+  },
+  "empty": "No hi ha estadístiques.",
+  "loading": "Carregant les estadístiques"
+}

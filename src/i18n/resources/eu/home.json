@@ -1,0 +1,12 @@
+{
+  "welcomeTitle": "Ongi etorri {{name}}",
+  "welcomeTitleAnonymous": "Ongi etorri",
+  "welcomeBody": "Ongi etorri Porra Zirauki-ra! Gozatu esperientzia berriaz!",
+  "aboutTitle": "Porrari buruz",
+  "aboutIntro": "Porrari buruz gehiago jakiteko, joan <1>Porrari buruz</1> atalera.",
+  "aboutSignedIn": "Aurreko lehiaketen emaitzak ikusteko, joan <1>Sailkapena</1> atalera. Hasi gabeko lehiaketa batentzat zure formazioa edo galderak sortzeko edo aldatzeko, joan <3>Formazioa</3> edo <5>Galderak</5> atalera. Aurreko lehiaketen estatistikak ikusteko, joan <7>Estatistikak</7> atalera. Zure ligak ikusteko, joan <9>Ligak</9> atalera.",
+  "openCompetitionsTitle": "Lehiaketa irekiak",
+  "openCompetitions_one": "Lehiaketa ireki {{count}} dago: {{names}}. Egin zure porra!",
+  "openCompetitions_other": "{{count}} lehiaketa ireki daude: {{names}}. Egin zure porra!",
+  "noOpenCompetitions": "Ez dago lehiaketa irekirik"
+}

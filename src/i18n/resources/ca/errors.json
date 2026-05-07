@@ -1,0 +1,13 @@
+{
+  "competitionsLoad": "Error en carregar les competicions",
+  "leaguesLoad": "Error en carregar les lligues",
+  "usersLoad": "Error en carregar els usuaris",
+  "membershipsLoad": "Error en carregar les teves lligues",
+  "answersLoad": "Error en carregar les preguntes",
+  "questionsLoad": "Error en carregar les preguntes",
+  "lineupsLoad": "Error en carregar les alineacions",
+  "signUp": "Error en registrar-te",
+  "signIn": "Error en iniciar sessió",
+  "saveLineup": "Error en desar l'alineació",
+  "saveAnswers": "Error en desar les preguntes"
+}

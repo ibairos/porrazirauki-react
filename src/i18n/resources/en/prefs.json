@@ -4,6 +4,8 @@
   "language": "Language",
   "languages": {
     "es": "Spanish",
-    "en": "English"
+    "en": "English",
+    "eu": "Basque",
+    "ca": "Catalan"
   }
 }
