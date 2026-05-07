@@ -1,0 +1,11 @@
+{
+  "title": "Palmares",
+  "historicalRanking": "Historical ranking",
+  "columns": {
+    "position": "Position",
+    "user": "User",
+    "points": "Points"
+  },
+  "empty": "No palmares.",
+  "loading": "Loading palmares"
+}

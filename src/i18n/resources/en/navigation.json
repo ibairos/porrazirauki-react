@@ -1,0 +1,25 @@
+{
+  "title": "Porra Zirauki",
+  "logoAlt": "Porra Zirauki",
+  "about": "About",
+  "standings": "Standings",
+  "lineup": "Lineup",
+  "questions": "Questions",
+  "stats": "Stats",
+  "palmares": "Palmares",
+  "signIn": "Sign in",
+  "signOut": "Sign out",
+  "preferences": "Preferences",
+  "leagues": "Leagues",
+  "admin": "Admin",
+  "search": "Search",
+  "dismissSearch": "Close search",
+  "overflowMenu": "More",
+  "externalLabels": {
+    "standings": "Standings",
+    "lineup": "Lineup",
+    "questions": "Questions",
+    "stats": "Stats",
+    "palmares": "Palmares"
+  }
+}

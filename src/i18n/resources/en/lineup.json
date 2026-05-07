@@ -1,0 +1,19 @@
+{
+  "title": "Lineup",
+  "noOpenCompetitions": {
+    "header": "There are no open competitions.",
+    "content": "Go to <1>standings</1> if you want to see the points from previous competitions."
+  },
+  "columns": {
+    "name": "Name",
+    "team": "Team",
+    "country": "Country",
+    "value": "Value"
+  },
+  "empty": "No riders.",
+  "loading": "Loading riders",
+  "budget": "{{used}}/150 mls. (you have {{remaining}} mls. {{verb}})",
+  "budgetVerbLeft": "left",
+  "budgetVerbOver": "over",
+  "saveSuccess": "Lineup saved successfully"
+}

@@ -1,0 +1,37 @@
+{
+  "title": "Clasificación",
+  "selectCompetition": "Selecciona una competición",
+  "columns": {
+    "position": "Puesto",
+    "user": "Usuario",
+    "totalPoints": "Puntos totales",
+    "lineupValue": "Valor alineación",
+    "lineupPoints": "Puntos alineación",
+    "questionsPoints": "Puntos preguntas"
+  },
+  "empty": "No hay estadísticas.",
+  "loading": "Cargando las estadísticas",
+  "allResultsTitle": "Todas las porras",
+  "tabs": {
+    "lineups": "Alineaciones",
+    "questions": "Preguntas"
+  },
+  "answersTable": {
+    "columns": {
+      "question": "Pregunta",
+      "answer": "Respuesta",
+      "correct": "Correcto"
+    },
+    "empty": "No hay respuestas.",
+    "loading": "Cargando preguntas"
+  },
+  "lineupsTable": {
+    "columns": {
+      "name": "Nombre",
+      "value": "Valor",
+      "points": "Puntos"
+    },
+    "empty": "No hay ciclistas.",
+    "loading": "Cargando las estadísticas"
+  }
+}

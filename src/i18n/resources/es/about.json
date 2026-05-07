@@ -1,0 +1,25 @@
+{
+  "title": "Sobre la porra",
+  "tabs": {
+    "pointsPerStage": "Puntos por etapa",
+    "pointsPerGc": "Puntos por la general"
+  },
+  "tables": {
+    "stagePosition": "Clasificación de la etapa",
+    "stageGc": "Clasificación general",
+    "stageTtt": "Contrarreloj por equipos (por ciclista)",
+    "finalGc": "Clasificación general",
+    "mountain": "Montaña",
+    "regularity": "Regularidad",
+    "young": "Jóvenes",
+    "firstBasque": "Primer vasco",
+    "teamClassification": "Clasificación por equipos (por ciclista)",
+    "questions": "Preguntas"
+  },
+  "columns": {
+    "position": "Posición",
+    "points": "Puntos"
+  },
+  "loading": "Cargando recursos",
+  "empty": "No hay puntos."
+}

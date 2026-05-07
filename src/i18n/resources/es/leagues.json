@@ -1,0 +1,38 @@
+{
+  "title": "Mis ligas",
+  "selectedFooter": "La liga seleccionada es: ",
+  "chooseLeague": "¡Escoge una liga!",
+  "allLeaguesTitle": "Todas las ligas",
+  "leagueSelectorLabel": "Mis ligas",
+  "columns": {
+    "name": "Nombre",
+    "members": "Miembros",
+    "private": "Privada",
+    "join": "Unirse"
+  },
+  "alreadyMember": "¡Ya perteneces a esta liga!",
+  "joinButton": "Unirse",
+  "newLeagueButton": "Nueva liga",
+  "empty": "No hay ligas.",
+  "loading": "Cargando las ligas",
+  "joinedSuccessHeader": "¡Ahora perteneces a {{name}}!",
+  "joinErrorHeader": "Error al unirte a {{name}}",
+  "wrongPassword": "Contraseña incorrecta",
+  "alreadyInLeague": "Ya eres parte de {{name}}",
+  "joinModal": {
+    "title": "Únete a {{name}}",
+    "passwordLabel": "Contraseña"
+  },
+  "newLeagueModal": {
+    "title": "Crear nueva liga",
+    "nameLabel": "Nombre",
+    "privacyLabel": "Privada / Pública",
+    "public": "Pública",
+    "private": "Privada",
+    "passwordLabel": "Contraseña",
+    "createButton": "Crear liga"
+  },
+  "createdSuccessHeader": "¡Liga {{name}} creada!",
+  "createErrorHeader": "Error al crear la liga {{name}}",
+  "leagueAlreadyExists": "Ya hay una liga con ese nombre."
+}

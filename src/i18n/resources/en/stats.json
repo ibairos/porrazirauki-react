@@ -1,0 +1,15 @@
+{
+  "title": "Stats",
+  "columns": {
+    "name": "Name",
+    "team": "Team",
+    "country": "Country",
+    "points": "Points",
+    "value": "Value",
+    "efficiency": "Efficiency",
+    "ideal": "Ideal team",
+    "pickedPercentage": "Pick percentage"
+  },
+  "empty": "No stats.",
+  "loading": "Loading stats"
+}

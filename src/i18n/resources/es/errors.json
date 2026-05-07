@@ -1,0 +1,13 @@
+{
+  "competitionsLoad": "Error al cargar las competiciones",
+  "leaguesLoad": "Error al cargar las ligas",
+  "usersLoad": "Error al cargar los usuarios",
+  "membershipsLoad": "Error al cargar las ligas a las que perteneces",
+  "answersLoad": "Error al cargar las preguntas",
+  "questionsLoad": "Error al cargar las preguntas",
+  "lineupsLoad": "Error al cargar las alineaciones",
+  "signUp": "Error al registrarte",
+  "signIn": "Error al iniciar sesión",
+  "saveLineup": "Error al guardar la alineación",
+  "saveAnswers": "Error al guardar las preguntas"
+}

@@ -1,0 +1,25 @@
+{
+  "title": "About",
+  "tabs": {
+    "pointsPerStage": "Points per stage",
+    "pointsPerGc": "Points per overall GC"
+  },
+  "tables": {
+    "stagePosition": "Stage classification",
+    "stageGc": "Overall GC",
+    "stageTtt": "Team time trial (per rider)",
+    "finalGc": "Final GC",
+    "mountain": "Mountain",
+    "regularity": "Points classification",
+    "young": "Young riders",
+    "firstBasque": "First Basque",
+    "teamClassification": "Team classification (per rider)",
+    "questions": "Questions"
+  },
+  "columns": {
+    "position": "Position",
+    "points": "Points"
+  },
+  "loading": "Loading resources",
+  "empty": "No points."
+}

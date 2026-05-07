@@ -1,0 +1,19 @@
+{
+  "title": "Alineación",
+  "noOpenCompetitions": {
+    "header": "No hay competiciones abiertas.",
+    "content": "Vete a <1>la clasificación</1> si quieres ver los puntos de las competiciones anteriores."
+  },
+  "columns": {
+    "name": "Nombre",
+    "team": "Equipo",
+    "country": "País",
+    "value": "Valor"
+  },
+  "empty": "No hay corredores.",
+  "loading": "Cargando los corredores",
+  "budget": "{{used}}/150 mls. (te {{verb}} {{remaining}} mls.)",
+  "budgetVerbLeft": "quedan",
+  "budgetVerbOver": "sobran",
+  "saveSuccess": "Alineación guardada correctamente"
+}

@@ -1,0 +1,13 @@
+{
+  "competitionsLoad": "Failed to load competitions",
+  "leaguesLoad": "Failed to load leagues",
+  "usersLoad": "Failed to load users",
+  "membershipsLoad": "Failed to load the leagues you belong to",
+  "answersLoad": "Failed to load questions",
+  "questionsLoad": "Failed to load questions",
+  "lineupsLoad": "Failed to load lineups",
+  "signUp": "Failed to sign up",
+  "signIn": "Failed to sign in",
+  "saveLineup": "Failed to save the lineup",
+  "saveAnswers": "Failed to save the questions"
+}
