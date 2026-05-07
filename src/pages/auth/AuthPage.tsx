@@ -1,4 +1,5 @@
 import React, {ReactNode, useState} from "react";
+import {useTranslation} from "react-i18next";
 import SpaceBetween from "@awsui/components-react/space-between";
 import NavigationBar from "components/NavigationBar";
 import StyledFirebaseAuth from "react-firebaseui/StyledFirebaseAuth";
@@ -26,6 +27,7 @@ firebase.initializeApp(firebaseConfig);
 
 const AuthPage: React.FC = () => {
 
+    const {t} = useTranslation(["auth", "errors", "common"]);
     const [{isSignedIn, user, league}, dispatch] = useAuth();
     const [submitMessage, setSubmitMessage] = useState<FlashbarProps.MessageDefinition>();
 
@@ -92,9 +94,9 @@ const AuthPage: React.FC = () => {
         },
         onError: () => {
             setSubmitMessage({
-                header: "Error al registrarte",
+                header: t("errors:signUp"),
                 type: "error",
-                content: "Prueba a recargar la página."
+                content: t("common:errors.tryReload")
             });
         }
     });
@@ -113,9 +115,9 @@ const AuthPage: React.FC = () => {
         },
         onError: () => {
             setSubmitMessage({
-                header: "Error al iniciar sesión",
+                header: t("errors:signIn"),
                 type: "error",
-                content: "Prueba a recargar la página."
+                content: t("common:errors.tryReload")
             });
         }
     });
@@ -137,9 +139,9 @@ const AuthPage: React.FC = () => {
         },
         onError: () => {
             setSubmitMessage({
-                header: "Error al cargar las ligas a las que perteneces",
+                header: t("errors:membershipsLoad"),
                 type: "error",
-                content: "Prueba a recargar la página."
+                content: t("common:errors.tryReload")
             });
         }
     });
@@ -149,14 +151,14 @@ const AuthPage: React.FC = () => {
             return (
                 <Box variant={"h4"} display={"inline-block"} >
                     <Spinner size={"large"}/>
-                    <TextContent>Iniciando sesión...</TextContent>
+                    <TextContent>{t("auth:signingIn")}</TextContent>
                 </Box>
             );
         }
         if (getMembershipsError || signUpError || signInError) {
             return (
                 <SubmitFlashbar
-                    submitMessage={submitMessage}    
+                    submitMessage={submitMessage}
                     setSubmitMessage={setSubmitMessage}
                 />
             );
@@ -168,7 +170,7 @@ const AuthPage: React.FC = () => {
                 getMembershipsMutation();
             }
         }
-    }
+    };
 
     return (isSignedIn && league) ? (
         <Navigate to="/"/>

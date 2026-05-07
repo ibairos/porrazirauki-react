@@ -1,4 +1,5 @@
 import React, {useState} from "react";
+import {Trans, useTranslation} from "react-i18next";
 import Container from "@awsui/components-react/container";
 import Header from "@awsui/components-react/header";
 import Link from "@awsui/components-react/link";
@@ -14,6 +15,7 @@ import {CompetitionState} from "model/CompetitionState";
 
 const HomePage: React.FC = () => {
 
+    const {t} = useTranslation("home");
     const [{isSignedIn, user}] = useAuth();
     const [openCompetitions, setOpenCompetitions] = useState<Competition[]>([]);
 
@@ -36,29 +38,42 @@ const HomePage: React.FC = () => {
             <Container
                 variant="default"
                 header={
-                    <Header variant="h2">Bienvenido {user && `${user.name}!`}</Header>
+                    <Header variant="h2">
+                        {user ? t("welcomeTitle", {name: `${user.name}!`}) : t("welcomeTitleAnonymous")}
+                    </Header>
                 }
             >
-                ¡Bienvenido a la porra de Zirauki! ¡Disfruta de la nueva experiencia!
+                {t("welcomeBody")}
             </Container>
             <Container
                 variant="default"
                 header={
-                    <Header variant="h2">Sobre la porra</Header>
+                    <Header variant="h2">{t("aboutTitle")}</Header>
                 }
             >
-                Para saber más sobre la porra, ve a <Link variant={"primary"} href={"/about"}>Sobre la porra</Link>.
+                <Trans
+                    t={t}
+                    i18nKey="aboutIntro"
+                    components={[<Link variant={"primary"} href={"/about"}>about</Link>]}
+                />
                 {isSignedIn && (
                     <>
-                        Para ver resultados de competiciones antiguas, ve a <Link variant={"primary"}
-                                                                                  href={"/standings"}>Clasificación</Link>.
-                        Para crear o modificar tu alineación o preguntas para una competición que no ha empezado, ve
-                        a <Link variant={"primary"} href={"/lineup"}>Alineación</Link> o <Link variant={"primary"}
-                                                                                               href={"/questions"}>Preguntas</Link>.
-                        Para ver estadísticas sobre competiciones anteriores, ve a <Link variant={"primary"}
-                                                                                         href={"/stats"}>Estadísticas</Link>.
-                        Para ver las ligas a las que perteneces, ve a <Link variant={"primary"}
-                                                                            href={"/leagues"}>Ligas</Link>.
+                        {" "}
+                        <Trans
+                            t={t}
+                            i18nKey="aboutSignedIn"
+                            components={[
+                                <Link variant={"primary"} href={"/standings"}>standings</Link>,
+                                <></>,
+                                <Link variant={"primary"} href={"/lineup"}>lineup</Link>,
+                                <></>,
+                                <Link variant={"primary"} href={"/questions"}>questions</Link>,
+                                <></>,
+                                <Link variant={"primary"} href={"/stats"}>stats</Link>,
+                                <></>,
+                                <Link variant={"primary"} href={"/leagues"}>leagues</Link>
+                            ]}
+                        />
                     </>
                 )}
             </Container>
@@ -66,26 +81,25 @@ const HomePage: React.FC = () => {
                 <Container
                     variant="default"
                     header={
-                        <Header variant="h2">Competiciones abiertas</Header>
+                        <Header variant="h2">{t("openCompetitionsTitle")}</Header>
                     }
                 >
                     {competitionsIsLoading ? (
                         <Spinner size="big"/>
                     ) : (
                         (openCompetitions && openCompetitions.length > 0) ? (
-                            <>
-                                Hay {openCompetitions.length} competiciones
-                                abiertas: {openCompetitions.map(competition => competition.name).join(", ")}.
-                                ¡Corre a hacer tu porra!
-                            </>
+                            t("openCompetitions", {
+                                count: openCompetitions.length,
+                                names: openCompetitions.map(c => c.name).join(", ")
+                            })
                         ) : (
-                            <>No hay competiciones abiertas</>
+                            t("noOpenCompetitions")
                         )
                     )}
                 </Container>
             )}
         </SpaceBetween>
-    )
+    );
 };
 
 export default HomePage;
