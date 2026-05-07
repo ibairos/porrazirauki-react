@@ -1,4 +1,6 @@
 import React from "react";
+import {TFunction} from "i18next";
+import {useTranslation} from "react-i18next";
 import Table, {TableProps} from "@awsui/components-react/table";
 import Header from "@awsui/components-react/header";
 import PalmaresItem from "model/PalmaresItem";
@@ -13,33 +15,38 @@ import Box from "@awsui/components-react/box";
 import PositionIcon from "../../../components/icons/PositionIcon";
 
 
+const buildColumnDefinitions = (
+    t: TFunction,
+    standings: PalmaresItem[] | undefined
+): TableProps.ColumnDefinition<PalmaresItem>[] => [
+    {
+        id: "position",
+        header: t("columns.position"),
+        cell: (item: PalmaresItem) => item.position || "-",
+        sortingField: "position"
+    },
+    {
+        id: "username",
+        header: t("columns.user"),
+        cell: (item: PalmaresItem) =>
+            <Box variant="span">
+                <PositionIcon length={standings?.length} position={item.position}/>
+                {item.user || "-"}
+            </Box>,
+        sortingField: "user"
+    },
+    {
+        id: "points",
+        header: t("columns.points"),
+        cell: (item: PalmaresItem) => item.points || "-",
+        sortingField: "points"
+    }
+];
+
 const PalmaresTable: React.FC = () => {
 
-    const columnDefinitions: TableProps.ColumnDefinition<PalmaresItem>[] = [
-        {
-            id: "position",
-            header: "Puesto",
-            cell: (item: PalmaresItem) => item.position || "-",
-            sortingField: "position"
-        },
-        {
-            id: "username",
-            header: "Usuario",
-            cell: (item: PalmaresItem) =>
-                <Box variant="span">
-                    <PositionIcon length={standings?.length} position={item.position}/>
-                    {item.user || "-"}
-                </Box>,
-            sortingField: "user"
-        },
-        {
-            id: "points",
-            header: "Puntos",
-            cell: (item: PalmaresItem) => item.points || "-",
-            sortingField: "points"
-        }
-    ];
-
+    const {t} = useTranslation("palmares");
+    const {t: tCommon} = useTranslation("common");
     const [{league, user}] = useAuth();
 
     // <LeagueRoute> wraps /palmares in App.tsx, so league is always defined here.
@@ -62,33 +69,33 @@ const PalmaresTable: React.FC = () => {
         collectionPreferencesProps
     } = useTable(standings || [], {
         emptyStateSubtitle: getPalmaresError as Error,
-        emptyStateTitle: "No hay palmarés.",
+        emptyStateTitle: t("empty"),
         pageSize: 10
     });
 
     return (
         <Table
             {...collectionProps}
-            loadingText="Cargando el palmarés"
-            columnDefinitions={columnDefinitions}
+            loadingText={t("loading")}
+            columnDefinitions={buildColumnDefinitions(t, standings)}
             items={items}
             loading={standingsIsLoading}
             wrapLines={false}
-            header={<Header>Clasificación histórica</Header>}
+            header={<Header>{t("historicalRanking")}</Header>}
             pagination={
                 <Pagination
                     {...paginationProps}
                     ariaLabels={{
-                        nextPageLabel: "Siguiente página",
-                        previousPageLabel: "Página anterior",
-                        pageLabel: pageNumber => `Página ${pageNumber}`
+                        nextPageLabel: tCommon("table.nextPage"),
+                        previousPageLabel: tCommon("table.previousPage"),
+                        pageLabel: pageNumber => tCommon("table.page", {page: pageNumber})
                     }}
                 />
             }
             filter={
                 <TextFilter
                     {...filterProps}
-                    filteringPlaceholder="Buscar por texto"
+                    filteringPlaceholder={tCommon("table.filterPlaceholder")}
                 />
             }
             preferences={

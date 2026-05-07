@@ -1,4 +1,6 @@
 import React, { Dispatch, SetStateAction, useState } from "react";
+import {TFunction} from "i18next";
+import {useTranslation} from "react-i18next";
 import { TEAM_SIZE } from "common/const";
 import Table, { TableProps } from "@awsui/components-react/table";
 import Header from "@awsui/components-react/header";
@@ -26,35 +28,37 @@ interface LineupsTableProps {
     setSubmitMessage: Dispatch<SetStateAction<FlashbarProps.MessageDefinition | undefined>>;
 }
 
-const columnDefinitions: TableProps.ColumnDefinition<Rider>[] = [
+const columnDefinitions = (t: TFunction, tCommon: TFunction): TableProps.ColumnDefinition<Rider>[] => [
     {
         id: "name",
-        header: "Nombre",
+        header: t("columns.name"),
         cell: (item: Rider) => <RiderPopover rider={item} />,
         sortingField: "name"
     },
     {
         id: "team",
-        header: "Equipo",
+        header: t("columns.team"),
         cell: (item: Rider) => item.team || "-",
         sortingField: "team"
     },
     {
         id: "country",
-        header: "País",
+        header: t("columns.country"),
         cell: (item: Rider) => item.country && <FlagIcon country={item.country}/>,
         sortingField: "country"
     },
     {
         id: "value",
-        header: "Valor",
-        cell: (item: Rider) => `${formatNumber(item.value, 1)} mls.`,
+        header: t("columns.value"),
+        cell: (item: Rider) => `${formatNumber(item.value, 1)} ${tCommon("common.million")}`,
         sortingField: "value"
     }
 ];
 
 const LineupsTable: React.FC<LineupsTableProps> = (props) => {
 
+    const {t} = useTranslation("lineup");
+    const {t: tCommon} = useTranslation("common");
     const competition = props.competition;
 
     const [{ league, user }] = useAuth();
@@ -88,7 +92,7 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
         collectionPreferencesProps
     } = useTable(riders || [], {
         emptyStateSubtitle: getRidersError as Error,
-        emptyStateTitle: "No hay corredores.",
+        emptyStateTitle: t("empty"),
         pageSize: 50
     });
 
@@ -96,13 +100,13 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
         actions.setSelectedItems(riders);
         setButtonEnabled(true);
         setButtonIconName(undefined);
-    }
+    };
 
     return (
         <Table
             {...collectionProps}
-            loadingText="Cargando los corredores"
-            columnDefinitions={columnDefinitions}
+            loadingText={t("loading")}
+            columnDefinitions={columnDefinitions(t, tCommon)}
             items={items}
             loading={ridersIsLoading}
             wrapLines={false}
@@ -139,16 +143,16 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
                 <Pagination
                     {...paginationProps}
                     ariaLabels={{
-                        nextPageLabel: "Siguiente página",
-                        previousPageLabel: "Página anterior",
-                        pageLabel: pageNumber => `Página ${pageNumber}`
+                        nextPageLabel: tCommon("table.nextPage"),
+                        previousPageLabel: tCommon("table.previousPage"),
+                        pageLabel: pageNumber => tCommon("table.page", {page: pageNumber})
                     }}
                 />
             }
             filter={
                 <TextFilter
                     {...filterProps}
-                    filteringPlaceholder="Buscar por texto"
+                    filteringPlaceholder={tCommon("table.filterPlaceholder")}
                 />
             }
             preferences={

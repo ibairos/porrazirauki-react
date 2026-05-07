@@ -1,4 +1,6 @@
 import React from "react";
+import {TFunction} from "i18next";
+import {useTranslation} from "react-i18next";
 import Table, { TableProps } from "@awsui/components-react/table";
 import Competition from "model/Competition";
 import StatsItem from "model/StatsItem";
@@ -20,52 +22,52 @@ interface StatsTableProps {
     competition: Competition;
 }
 
-const columnDefinitions: TableProps.ColumnDefinition<StatsItem>[] = [
+const buildColumnDefinitions = (t: TFunction, tCommon: TFunction): TableProps.ColumnDefinition<StatsItem>[] => [
     {
         id: "name",
-        header: "Nombre",
+        header: t("columns.name"),
         cell: (item: StatsItem) => <RiderPopover rider={item} />,
         sortingField: "name"
     },
     {
         id: "team",
-        header: "Equipo",
+        header: t("columns.team"),
         cell: (item: StatsItem) => item.team,
         sortingField: "team"
     },
     {
         id: "country",
-        header: "País",
+        header: t("columns.country"),
         cell: (item: Rider) => item.country && <FlagIcon country={item.country}/>,
         sortingField: "country"
     },
     {
         id: "points",
-        header: "Puntos",
+        header: t("columns.points"),
         cell: (item: StatsItem) => item.points,
         sortingField: "points"
     },
     {
         id: "value",
-        header: "Valor",
-        cell: (item: StatsItem) => `${item.value} mls.`,
+        header: t("columns.value"),
+        cell: (item: StatsItem) => `${item.value} ${tCommon("common.million")}`,
         sortingField: "value"
     },
     {
         id: "efficiency",
-        header: "Eficiencia",
+        header: t("columns.efficiency"),
         cell: (item: StatsItem) => formatNumber(item.efficiency, 2),
         sortingField: "efficiency"
     },
     {
         id: "ideal",
-        header: "Equipo ideal",
-        cell: (item: StatsItem) => item.ideal ? "Sí" : "No",
+        header: t("columns.ideal"),
+        cell: (item: StatsItem) => item.ideal ? tCommon("yes") : tCommon("no"),
         sortingField: "ideal"
     },
     {
         id: "pickedPercentage",
-        header: "Porcentaje de elección",
+        header: t("columns.pickedPercentage"),
         cell: (item: StatsItem) => item.pickedPercentage ? `${formatNumber(item.pickedPercentage, 2)} %` : "-",
         sortingField: "pickedPercentage"
     },
@@ -73,6 +75,8 @@ const columnDefinitions: TableProps.ColumnDefinition<StatsItem>[] = [
 
 const StatsTable: React.FC<StatsTableProps> = (props) => {
 
+    const {t} = useTranslation("stats");
+    const {t: tCommon} = useTranslation("common");
     const competition = props.competition;
 
     const [{user}] = useAuth();
@@ -93,7 +97,7 @@ const StatsTable: React.FC<StatsTableProps> = (props) => {
         collectionPreferencesProps
     } = useTable(stats || [], {
         emptyStateSubtitle: getStatsError as Error,
-        emptyStateTitle: "No hay estadísticas.",
+        emptyStateTitle: t("empty"),
         pageSize: 50
     });
 
@@ -101,8 +105,8 @@ const StatsTable: React.FC<StatsTableProps> = (props) => {
     return (
         <Table
             {...collectionProps}
-            loadingText="Cargando las estadísticas"
-            columnDefinitions={columnDefinitions}
+            loadingText={t("loading")}
+            columnDefinitions={buildColumnDefinitions(t, tCommon)}
             items={items}
             loading={statsIsLoading}
             wrapLines={false}
@@ -111,16 +115,16 @@ const StatsTable: React.FC<StatsTableProps> = (props) => {
                 <Pagination
                     {...paginationProps}
                     ariaLabels={{
-                        nextPageLabel: "Siguiente página",
-                        previousPageLabel: "Página anterior",
-                        pageLabel: pageNumber => `Página ${pageNumber}`
+                        nextPageLabel: tCommon("table.nextPage"),
+                        previousPageLabel: tCommon("table.previousPage"),
+                        pageLabel: pageNumber => tCommon("table.page", {page: pageNumber})
                     }}
                 />
             }
             filter={
                 <TextFilter
                     {...filterProps}
-                    filteringPlaceholder="Buscar por texto"
+                    filteringPlaceholder={tCommon("table.filterPlaceholder")}
                 />
             }
             preferences={

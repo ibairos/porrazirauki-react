@@ -1,4 +1,5 @@
 import React, {SetStateAction, Dispatch} from "react";
+import {useTranslation} from "react-i18next";
 import Button from "@awsui/components-react/button";
 import {useMutation} from "react-query";
 import saveAnswers from "api/saveAnswers";
@@ -23,6 +24,7 @@ interface SubmitAnswersButtonProps {
 
 const SubmitAnswersButton: React.FC<SubmitAnswersButtonProps> = (props) => {
 
+    const {t} = useTranslation(["questions", "common", "errors"]);
     const selectedAnswers = props.selectedAnswers;
     const competition = props.competition;
 
@@ -34,7 +36,7 @@ const SubmitAnswersButton: React.FC<SubmitAnswersButtonProps> = (props) => {
     } = useMutation((answers: UserAnswer[]) => saveAnswers(competition, league, answers, user?.token), {
         onSuccess: () => {
             props.setSubmitMessage({
-                header: "Preguntas guardadas correctamente",
+                header: t("questions:saveSuccess"),
                 type: "success",
                 content: "",
             });
@@ -42,9 +44,9 @@ const SubmitAnswersButton: React.FC<SubmitAnswersButtonProps> = (props) => {
         },
         onError: () => {
             props.setSubmitMessage({
-                header: "Error al guardar las preguntas",
+                header: t("errors:saveAnswers"),
                 type: "error",
-                content: "Prueba a intentarlo de nuevo.",
+                content: t("common:errors.tryAgain"),
             });
             props.setButtonIconName("status-negative");
         },
@@ -55,7 +57,7 @@ const SubmitAnswersButton: React.FC<SubmitAnswersButtonProps> = (props) => {
 
     const submitAnswers = () => {
         callSaveAnswers(parseUserAnswers(selectedAnswers));
-    }
+    };
 
     return (
         <Button
@@ -66,7 +68,7 @@ const SubmitAnswersButton: React.FC<SubmitAnswersButtonProps> = (props) => {
             onClick={submitAnswers}
             iconName={props.buttonIconName}
         >
-            Guardar
+            {t("common:buttons.save")}
         </Button>
     );
 };

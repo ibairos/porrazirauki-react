@@ -1,4 +1,5 @@
 import React from "react";
+import {useTranslation} from "react-i18next";
 import SpaceBetween from "@awsui/components-react/space-between";
 import NavigationBar from "components/NavigationBar";
 import PalmaresTable from "./components/PalmaresTable";
@@ -7,6 +8,7 @@ import Container from "@awsui/components-react/container";
 
 
 const PalmaresPage: React.FC = () => {
+    const {t} = useTranslation("palmares");
     return (
         <SpaceBetween size={"l"}>
             <NavigationBar/>
@@ -14,14 +16,14 @@ const PalmaresPage: React.FC = () => {
                 variant={"default"}
                 header={
                     <Header variant={"h2"}>
-                        Histórico
+                        {t("title")}
                     </Header>
                 }
             >
                 <PalmaresTable />
             </Container>
         </SpaceBetween>
-    )
+    );
 };
 
 export default PalmaresPage;
