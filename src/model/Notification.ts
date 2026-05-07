@@ -1,21 +1,26 @@
 import {NotificationCode} from "./NotificationCode";
 import {ButtonDropdownProps} from "@awsui/components-react/button-dropdown/interfaces";
 import Competition from "./Competition";
+import type {TFunction} from "i18next";
 
 
-export const getNotificationMenuItem = (code: NotificationCode, competition?: Competition): ButtonDropdownProps.Item => {
+export const buildNotificationMenuItem = (
+    t: TFunction,
+    code: NotificationCode,
+    competition?: Competition
+): ButtonDropdownProps.Item => {
     switch (code) {
         case NotificationCode.LINEUP_NOT_DONE:
             return {
                 id: `${code}-${competition?.code}`,
-                text: `¡Aún no has hecho la alineación para ${competition?.name}!`,
+                text: t("notifications:lineupNotDone", {competition: competition?.name}),
                 href: "/lineup",
                 iconName: "status-warning"
             };
         case NotificationCode.QUESTIONS_NOT_ANSWERED:
             return {
                 id: `${code}-${competition?.code}`,
-                text: `¡Aún no has respondido a las preguntas para ${competition?.name}!`,
+                text: t("notifications:questionsNotAnswered", {competition: competition?.name}),
                 href: "/questions",
                 iconName: "status-warning"
             };

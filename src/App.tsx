@@ -1,5 +1,6 @@
 import React from "react";
 import "App.css";
+import {useTranslation} from "react-i18next";
 import {ErrorBoundary, FallbackProps} from "react-error-boundary";
 import {BrowserRouter as Router, Route, Routes} from "react-router-dom";
 import Box from "@awsui/components-react/box";
@@ -42,21 +43,24 @@ import AddPenaltyPage from "pages/admin/pages/add_penalty/AddPenaltyPage";
 import RemovePenaltyPage from "pages/admin/pages/remove_penalty/RemovePenaltyPage";
 
 
-const GlobalErrorFallback: React.FC<FallbackProps> = ({resetErrorBoundary}) => (
-    <Box padding="l">
-        <SpaceBetween size="m">
-            <Flashbar items={[{
-                type: "error",
-                header: "Se ha producido un error inesperado",
-                content: "Intenta recargar la página. Si el problema persiste, vuelve al inicio.",
-                dismissible: false,
-            }]}/>
-            <SpaceBetween direction="horizontal" size="xs">
-                <a href="/" onClick={resetErrorBoundary}>Volver al inicio</a>
+const GlobalErrorFallback: React.FC<FallbackProps> = ({resetErrorBoundary}) => {
+    const {t} = useTranslation();
+    return (
+        <Box padding="l">
+            <SpaceBetween size="m">
+                <Flashbar items={[{
+                    type: "error",
+                    header: t("errors.unexpected.header"),
+                    content: t("errors.unexpected.content"),
+                    dismissible: false,
+                }]}/>
+                <SpaceBetween direction="horizontal" size="xs">
+                    <a href="/" onClick={resetErrorBoundary}>{t("buttons.backToHome")}</a>
+                </SpaceBetween>
             </SpaceBetween>
-        </SpaceBetween>
-    </Box>
-);
+        </Box>
+    );
+};
 
 const App: React.FC = () => {
     return (
