@@ -12,6 +12,10 @@ import {useQuery} from "react-query";
 import {CompetitionState} from "../model/CompetitionState";
 import getNotifications from "../api/getNotifications";
 import Notification, {buildNotificationMenuItem} from "../model/Notification";
+import {
+    buildLanguagePickerUtility,
+    resolveSupportedLanguage,
+} from "../i18n/languagePicker";
 
 
 const commonUtilities = (t: TFunction): TopNavigationProps.Utility[] => [{
@@ -116,8 +120,11 @@ const computeIsOpenForPolls = (competitions: Competition[] | undefined): boolean
 
 const NavigationBar: React.FC = () => {
 
-    const {t} = useTranslation(["navigation", "notifications"]);
+    const {t, i18n} = useTranslation(["navigation", "notifications", "prefs"]);
     const [{user, isSignedIn, isAdmin, league}] = useAuth();
+
+    const currentLanguage = resolveSupportedLanguage(i18n.resolvedLanguage || i18n.language);
+    const languagePickerUtility = buildLanguagePickerUtility(t, i18n, currentLanguage);
 
     // Hooks live at the top level so the call order is identical on every render.
     // Queries are gated via `enabled` so they only fire when the data is actually useful.
@@ -136,9 +143,23 @@ const NavigationBar: React.FC = () => {
 
     const isOpenForPolls = computeIsOpenForPolls(competitions);
 
-    const utilities: TopNavigationProps.Utility[] = (isSignedIn && !!user)
+    const baseUtilities: TopNavigationProps.Utility[] = (isSignedIn && !!user)
         ? signedInUtilities(t, user, isAdmin, isOpenForPolls, league, notifications)
         : notSignedInUtilities(t);
+
+    // Insert the language picker right after the "About" link so it's reachable
+    // by both signed-in and signed-out users without crowding the right edge.
+    const aboutIndex = baseUtilities.findIndex(
+        utility => utility.type === "button" && utility.href === "/about"
+    );
+    const utilities: TopNavigationProps.Utility[] =
+        aboutIndex >= 0
+            ? [
+                ...baseUtilities.slice(0, aboutIndex + 1),
+                languagePickerUtility,
+                ...baseUtilities.slice(aboutIndex + 1),
+            ]
+            : [languagePickerUtility, ...baseUtilities];
 
     return (
         <TopNavigation
