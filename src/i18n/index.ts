@@ -154,6 +154,11 @@ i18n
     .use(initReactI18next)
     .init({
         resources,
+        // Spanish is the default for first-time visitors. Browser language is
+        // intentionally NOT consulted — the language picker (top nav + Prefs)
+        // lets users opt into other languages, and that choice persists in
+        // localStorage so subsequent visits honor it.
+        lng: "es",
         fallbackLng: "es",
         supportedLngs: [...SUPPORTED_LANGUAGES],
         // Strip region subtags (e.g. "en-US" -> "en") so our short codes still match.
@@ -164,7 +169,10 @@ i18n
             escapeValue: false,
         },
         detection: {
-            order: ["localStorage", "navigator", "htmlTag"],
+            // Only consult localStorage. If the user has never picked a language
+            // we fall through to `lng: "es"` above instead of guessing from the
+            // browser.
+            order: ["localStorage"],
             caches: ["localStorage"],
         },
         returnNull: false,
