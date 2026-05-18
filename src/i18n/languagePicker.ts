@@ -18,30 +18,40 @@ const LANGUAGE_ICON_SVG: string =
         "</svg>"
     );
 
-// Inline base64 of the Ikurriña used by FlagIcon.tsx — the Basque flag isn't
-// served by flagcdn.com, so we embed it directly to keep parity with the rest
-// of the app.
-const BASQUE_FLAG_PNG: string =
-    "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAABGdBTUEAALGPC/xhBQAAACBjSFJN" +
-    "AAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAXVBMVEX////jVVXWaT3/TFT6" +
-    "mJ7fYECmiyB5qwTDdjH+S1X/S1X4wMP5T1GwgyV0rgGUlxTqWkjfYkCJnw14qwO/eC79TFT7TlO1" +
-    "gCh1rQGRmhLxxb/wx77V2q7p7t7///+kJPq7AAAAB3RSTlMACVBAYQjpiXZdpQAAAAFiS0dEAIgF" +
-    "HUgAAAAJcEhZcwAAAG8AAABvAfGi3EMAAAAHdElNRQfmAx8UAiRWCeLZAAAAZklEQVQY04WOSRKA" +
-    "IAwEo6JIAgKyuID//6aoxxzsQ5apymQAfun64UGIt/UjTHJWiEjUiprlBNos1n2Cs4vRgOjXEBNR" +
-    "imH1iE3AvO3HeR77ltsC9FDqddXyjlxgJ8yUvWXBWPRfbhN/CY1DW8f/AAAAJXRFWHRkYXRlOmNy" +
-    "ZWF0ZQAyMDIyLTAzLTMxVDIwOjAyOjM2KzAwOjAwdKzFhwAAACV0RVh0ZGF0ZTptb2RpZnkAMjAy" +
-    "Mi0wMy0zMVQyMDowMjozNiswMDowMAXxfTsAAAAZdEVYdFNvZnR3YXJlAHd3dy5pbmtzY2FwZS5v" +
-    "cmeb7jwaAAAAAElFTkSuQmCC";
+// flagcdn.com only serves national flags, so we draw the Ikurriña (Basque) and
+// the Senyera (Catalan) as inline SVG data URLs. Keeping them inline avoids
+// any network dependency and renders identically across platforms.
+const inlineSvgDataUrl = (svg: string): string =>
+    `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 
-// Catalan: flagcdn.com serves the Senyera under the ISO 3166-2 subdivision
-// code es-ct. English is represented with the GB flag, since flagcdn has no
-// "language" endpoint and showing the country we'd most associate with the
-// language is the convention here.
+// Ikurriña: red field, white cross over a green saltire.
+const BASQUE_FLAG_SVG = inlineSvgDataUrl(
+    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 20'>" +
+        "<rect width='30' height='20' fill='#D52B1E'/>" +
+        "<path d='M0 0 L30 20 M30 0 L0 20' stroke='#009B48' stroke-width='4'/>" +
+        "<path d='M15 0 V20 M0 10 H30' stroke='#FFFFFF' stroke-width='4'/>" +
+    "</svg>"
+);
+
+// Senyera: 9 horizontal stripes (5 yellow, 4 red) — drawn as a yellow
+// background with 4 red stripes overlaid at fixed offsets.
+const CATALAN_FLAG_SVG = inlineSvgDataUrl(
+    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 60'>" +
+        "<rect width='90' height='60' fill='#FCDD09'/>" +
+        "<rect y='6.67'  width='90' height='6.67' fill='#DA121A'/>" +
+        "<rect y='20'    width='90' height='6.67' fill='#DA121A'/>" +
+        "<rect y='33.33' width='90' height='6.67' fill='#DA121A'/>" +
+        "<rect y='46.67' width='90' height='6.67' fill='#DA121A'/>" +
+    "</svg>"
+);
+
+// English is represented with the GB flag (flagcdn has no "language" endpoint
+// and showing the country most associated with the language is the convention).
 const FLAG_URL_BY_LANGUAGE: Record<SupportedLanguage, string> = {
     es: "https://flagcdn.com/40x30/es.png",
     en: "https://flagcdn.com/40x30/gb.png",
-    eu: BASQUE_FLAG_PNG,
-    ca: "https://flagcdn.com/40x30/es-ct.png",
+    eu: BASQUE_FLAG_SVG,
+    ca: CATALAN_FLAG_SVG,
 };
 
 export const getFlagUrlForLanguage = (code: SupportedLanguage): string =>
