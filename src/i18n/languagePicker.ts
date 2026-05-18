@@ -4,6 +4,20 @@ import type {TopNavigationProps} from "@awsui/components-react/top-navigation";
 import {SUPPORTED_LANGUAGES, SupportedLanguage} from "i18n";
 
 
+// Material Design "globe" / "language" icon, embedded as a data URL so the
+// trigger stays language-agnostic (no flag) and renders identically on every
+// browser. currentColor inherits the TopNavigation foreground color so it
+// adapts to dark mode automatically.
+const LANGUAGE_ICON_SVG: string =
+    "data:image/svg+xml;utf8," +
+    encodeURIComponent(
+        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='20' height='20' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>" +
+            "<circle cx='12' cy='12' r='10'/>" +
+            "<path d='M2 12h20'/>" +
+            "<path d='M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z'/>" +
+        "</svg>"
+    );
+
 // Inline base64 of the Ikurriña used by FlagIcon.tsx — the Basque flag isn't
 // served by flagcdn.com, so we embed it directly to keep parity with the rest
 // of the app.
@@ -54,7 +68,7 @@ export const buildLanguagePickerUtility = (
 ): TopNavigationProps.MenuDropdownUtility => ({
     type: "menu-dropdown",
     ariaLabel: t("prefs:language"),
-    iconUrl: getFlagUrlForLanguage(currentLanguage),
+    iconUrl: LANGUAGE_ICON_SVG,
     onItemClick: ({detail}) => {
         if (detail.id.startsWith("lang-")) {
             i18n.changeLanguage(detail.id.replace(/^lang-/, ""));
