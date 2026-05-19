@@ -74,6 +74,28 @@ import adminCa from "./resources/ca/admin.json";
 export const SUPPORTED_LANGUAGES = ["es", "en", "eu", "ca"] as const;
 export type SupportedLanguage = typeof SUPPORTED_LANGUAGES[number];
 
+// Key used by i18next-browser-languagedetector when caching to localStorage.
+const I18N_LANG_STORAGE_KEY = "i18nextLng";
+
+/**
+ * Read the saved language synchronously from localStorage at module load
+ * time. This is what we pass as the explicit `lng` option to i18n.init() so
+ * that the user's choice is honored on every page reload, even if the
+ * LanguageDetector somehow fails to apply it in time. Returns undefined when
+ * nothing is saved yet (first-time visitors), so the `fallbackLng: "es"`
+ * still kicks in.
+ */
+const readSavedLanguage = (): SupportedLanguage | undefined => {
+    try {
+        const raw = window.localStorage.getItem(I18N_LANG_STORAGE_KEY);
+        if (!raw) return undefined;
+        const base = raw.split("-")[0] as SupportedLanguage;
+        return (SUPPORTED_LANGUAGES as readonly string[]).includes(base) ? base : undefined;
+    } catch {
+        return undefined;
+    }
+};
+
 const resources = {
     es: {
         common: commonEs,
@@ -159,12 +181,14 @@ i18n
         // lets users opt into other languages, and that choice persists in
         // localStorage so subsequent visits honor it.
         //
-        // NOTE: do NOT set `lng` here. Setting `lng` makes i18next ignore the
-        // LanguageDetector entirely, so the user's saved choice in localStorage
-        // would be wiped on every full page load (the top nav is built on
-        // plain anchor tags, so navigating between pages triggers a reload).
-        // Instead, rely on the detector to read localStorage and on
-        // `fallbackLng: "es"` to default to Spanish when nothing is saved.
+        // The top nav is built on Cloudscape buttons whose `href` renders as
+        // plain anchor tags, so navigating between pages triggers a full
+        // reload and re-runs i18n.init(). To avoid the user's saved language
+        // ever being lost mid-flow, we read localStorage *synchronously* here
+        // and pass it as the explicit `lng`. The LanguageDetector is still
+        // wired below so `i18n.changeLanguage(...)` keeps caching to
+        // localStorage automatically.
+        lng: readSavedLanguage(),
         fallbackLng: "es",
         supportedLngs: [...SUPPORTED_LANGUAGES],
         // Strip region subtags (e.g. "en-US" -> "en") so our short codes still match.
@@ -175,13 +199,29 @@ i18n
             escapeValue: false,
         },
         detection: {
-            // Only consult localStorage. If the user has never picked a language
-            // we fall through to `fallbackLng: "es"` above instead of guessing
-            // from the browser.
+            // Only consult localStorage. We never want to guess from the
+            // browser — first-time visitors should always start in Spanish.
             order: ["localStorage"],
             caches: ["localStorage"],
+            lookupLocalStorage: I18N_LANG_STORAGE_KEY,
         },
         returnNull: false,
     });
+
+// Belt-and-suspenders: i18next normally writes to localStorage on every
+// language change via the detector's cache, but we also do it explicitly here
+// so the value is guaranteed to be on disk before any subsequent navigation.
+i18n.on("languageChanged", (lng) => {
+    try {
+        if (lng) {
+            const base = lng.split("-")[0];
+            if ((SUPPORTED_LANGUAGES as readonly string[]).includes(base)) {
+                window.localStorage.setItem(I18N_LANG_STORAGE_KEY, base);
+            }
+        }
+    } catch {
+        // Ignore — private mode / disabled storage shouldn't break i18n.
+    }
+});
 
 export default i18n;
