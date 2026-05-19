@@ -158,7 +158,13 @@ i18n
         // intentionally NOT consulted — the language picker (top nav + Prefs)
         // lets users opt into other languages, and that choice persists in
         // localStorage so subsequent visits honor it.
-        lng: "es",
+        //
+        // NOTE: do NOT set `lng` here. Setting `lng` makes i18next ignore the
+        // LanguageDetector entirely, so the user's saved choice in localStorage
+        // would be wiped on every full page load (the top nav is built on
+        // plain anchor tags, so navigating between pages triggers a reload).
+        // Instead, rely on the detector to read localStorage and on
+        // `fallbackLng: "es"` to default to Spanish when nothing is saved.
         fallbackLng: "es",
         supportedLngs: [...SUPPORTED_LANGUAGES],
         // Strip region subtags (e.g. "en-US" -> "en") so our short codes still match.
@@ -170,8 +176,8 @@ i18n
         },
         detection: {
             // Only consult localStorage. If the user has never picked a language
-            // we fall through to `lng: "es"` above instead of guessing from the
-            // browser.
+            // we fall through to `fallbackLng: "es"` above instead of guessing
+            // from the browser.
             order: ["localStorage"],
             caches: ["localStorage"],
         },
