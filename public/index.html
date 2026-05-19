@@ -6,6 +6,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#000000" />
 
+    <!--
+      Defensive: tell intermediate caches and the browser to never reuse a
+      stale index.html. Each deploy ships new hashed chunk filenames; if a
+      browser keeps an old index.html around it will request chunks that no
+      longer exist and the SPA fallback in nginx returns index.html as the
+      response, which the browser then tries to parse as JS — yielding
+      "Unexpected token '<'". Pair this with the matching nginx headers
+      documented in DEPLOY.md.
+    -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+
     <!-- Primary SEO -->
     <title>Porra Zirauki — Porra online de ciclismo</title>
     <meta
