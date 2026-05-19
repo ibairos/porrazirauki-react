@@ -57,6 +57,53 @@ Use the updated `deploy.sh` (Phase 10). It builds into a staging directory
 and atomically swaps it with the live one, keeping the previous build
 around for quick rollback.
 
+## nginx: cache headers and 404 for missing chunks
+
+Every `npm run build` produces new hashed chunk filenames
+(`2.<hash>.chunk.js`). If a browser keeps an old `index.html` cached after
+a deploy, it requests chunk filenames that no longer exist on disk. Two
+problems compound that:
+
+1. The default SPA `try_files $uri /index.html;` block returns
+   `index.html` for any unknown path — including the missing chunk URL —
+   so the browser tries to parse HTML as JS and you get
+   **`Uncaught SyntaxError: Unexpected token '<'`**.
+2. Without explicit cache headers nginx may also let intermediate caches
+   keep the stale `index.html` indefinitely.
+
+The fix is two-fold. The static `<meta http-equiv="Cache-Control">` tags
+in `public/index.html` already cover most browsers, but the authoritative
+fix lives at the nginx layer:
+
+```
+# Long-cache the hashed assets — their filenames change on every deploy,
+# so we can safely tell browsers to keep them forever.
+location /static/ {
+    try_files $uri =404;
+    add_header Cache-Control "public, max-age=31536000, immutable" always;
+}
+
+# Never cache the entry points; they get rewritten on every deploy.
+location = /index.html  { add_header Cache-Control "no-store, must-revalidate" always; }
+location = /             { add_header Cache-Control "no-store, must-revalidate" always; try_files $uri /index.html; }
+
+# Crawler files (see SEO section below).
+location = /robots.txt   { try_files $uri =404; add_header Content-Type text/plain; }
+location = /sitemap.xml  { try_files $uri =404; add_header Content-Type application/xml; }
+
+# Anything else falls back to index.html for the SPA router.
+location / {
+    try_files $uri /index.html;
+}
+```
+
+The crucial change vs. the previous setup is the `=404` in
+`location /static/` — chunk requests that miss now return a real 404
+instead of the HTML shell, which is what produces the
+"Unexpected token '<'" error in stale-cache scenarios. The browser will
+just re-request `index.html`, get the fresh one, and pick up the new
+chunk hashes.
+
 ## Rollback
 
 If a bad build goes out:
