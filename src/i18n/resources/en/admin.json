@@ -20,6 +20,7 @@
     "addQuestion": "Add questions",
     "selectAnswers": "Select answers",
     "addRiderSynonyms": "Add rider synonyms",
+    "addRiderSynonym": "Add rider synonym (manual)",
     "addTeamSynonyms": "Add team synonyms",
     "addPenalty": "Add penalty",
     "removePenalty": "Remove penalty"

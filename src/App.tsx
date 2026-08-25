@@ -29,6 +29,7 @@ import AddQuestionPage from "pages/admin/pages/add_question/AddQuestionPage";
 import SelectAnswersPage from "pages/admin/pages/select_answers/SelectAnswersPage";
 import LeaguesPage from "pages/leagues/LeaguesPage";
 import LeagueRoute from "components/LeagueRoute";
+import AddRiderSynonymPage from "pages/admin/pages/add_rider_synonym/AddRiderSynonymPage";
 import AddRiderSynonymsPage from "pages/admin/pages/add_rider_synonyms/AddRiderSynonymsPage";
 import AddTeamSynonymsPage from "pages/admin/pages/add_team_synonyms/AddTeamSynonymsPage";
 import SetBasquenessPage from "pages/admin/pages/set_basqueness/SetBasquenessPage";
@@ -111,6 +112,7 @@ const AllRoutes = () => (
         <Route path={"/admin/add_question"} element={<AdminRoute><AddQuestionPage/></AdminRoute>}/>
         <Route path={"/admin/select_answers"} element={<AdminRoute><LeagueRoute><SelectAnswersPage/></LeagueRoute></AdminRoute>}/>
         <Route path={"/admin/add_rider_synonyms"} element={<AdminRoute><AddRiderSynonymsPage/></AdminRoute>}/>
+        <Route path={"/admin/add_rider_synonym"} element={<AdminRoute><AddRiderSynonymPage/></AdminRoute>}/>
         <Route path={"/admin/add_team_synonyms"} element={<AdminRoute><AddTeamSynonymsPage/></AdminRoute>}/>
         <Route path={"/admin/set_basqueness"} element={<AdminRoute><SetBasquenessPage/></AdminRoute>}/>
         <Route path={"/admin/delete_points"} element={<AdminRoute><DeletePointsPage/></AdminRoute>}/>
