@@ -31,6 +31,9 @@ const AddRiderSynonymPage: React.FC = () => {
         // rider's preferredNameId under the new spelling.
         setCandidates(undefined);
         setSelectedCandidate(undefined);
+        // Same reasoning for the flashbar: "«T. Pogacar» already resolves" names a
+        // specific spelling, so it must not outlive the spelling it describes.
+        setSubmitMessage(undefined);
     }
 
     const changeSelectedCandidate = (preferredNameId: string | undefined): void => {
