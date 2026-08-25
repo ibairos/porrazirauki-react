@@ -35,7 +35,10 @@ const createRiders = async (riders: NewRider[], token: string | undefined): Prom
     }).then(response => {
         return response.data.riderIds;
     }).catch((error: AxiosError) => {
-        console.log(`Error creating riders`, riders, error);
+        // console.error, not the console.log every sibling api file uses — §4.4 of
+        // CODE_REVIEW_FINDINGS.md flags that as a finding, and a new file may as
+        // well start out right.
+        console.error(`Error creating riders`, riders, error);
         throw error;
     });
 }
