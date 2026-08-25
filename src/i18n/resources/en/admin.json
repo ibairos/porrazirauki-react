@@ -11,6 +11,7 @@
   },
   "links": {
     "addRiders": "Add riders",
+    "addRider": "Add rider (manual)",
     "setBasqueness": "Set rider basqueness",
     "addPoints": "Add points",
     "recalculatePoints": "Recalculate points",

@@ -29,6 +29,7 @@ import AddQuestionPage from "pages/admin/pages/add_question/AddQuestionPage";
 import SelectAnswersPage from "pages/admin/pages/select_answers/SelectAnswersPage";
 import LeaguesPage from "pages/leagues/LeaguesPage";
 import LeagueRoute from "components/LeagueRoute";
+import AddRiderPage from "pages/admin/pages/add_rider/AddRiderPage";
 import AddRiderSynonymPage from "pages/admin/pages/add_rider_synonym/AddRiderSynonymPage";
 import AddRiderSynonymsPage from "pages/admin/pages/add_rider_synonyms/AddRiderSynonymsPage";
 import AddTeamSynonymsPage from "pages/admin/pages/add_team_synonyms/AddTeamSynonymsPage";
@@ -103,6 +104,7 @@ const AllRoutes = () => (
         <Route path={"/leagues"} element={<ProtectedRoute><LeaguesPage/></ProtectedRoute>}/>
         <Route path={"/admin"} element={<AdminRoute><AdminPage/></AdminRoute>}/>
         <Route path={"/admin/add_riders"} element={<AdminRoute><AddRidersPage/></AdminRoute>}/>
+        <Route path={"/admin/add_rider"} element={<AdminRoute><AddRiderPage/></AdminRoute>}/>
         <Route path={"/admin/add_points"} element={<AdminRoute><AddPointsPage/></AdminRoute>}/>
         <Route path={"/admin/add_penalty"} element={<AdminRoute><AddPenaltyPage/></AdminRoute>}/>
         <Route path={"/admin/remove_penalty"} element={<AdminRoute><RemovePenaltyPage/></AdminRoute>}/>
