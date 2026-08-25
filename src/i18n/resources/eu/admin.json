@@ -11,6 +11,7 @@
   },
   "links": {
     "addRiders": "Gehitu txirrindulariak",
+    "addRider": "Gehitu txirrindularia (eskuz)",
     "setBasqueness": "Markatu txirrindularien euskalduntasuna",
     "addPoints": "Gehitu puntuak",
     "recalculatePoints": "Birkalkulatu puntuak",

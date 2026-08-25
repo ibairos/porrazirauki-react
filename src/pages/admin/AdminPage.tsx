@@ -24,6 +24,9 @@ const AdminPage: React.FC = () => {
                             <Link variant="primary" href="/admin/add_riders">{t("links.addRiders")}</Link>
                         </Box>
                         <Box>
+                            <Link variant="primary" href="/admin/add_rider">{t("links.addRider")}</Link>
+                        </Box>
+                        <Box>
                             <Link variant="primary" href="/admin/set_basqueness">{t("links.setBasqueness")}</Link>
                         </Box>
                     </SpaceBetween>

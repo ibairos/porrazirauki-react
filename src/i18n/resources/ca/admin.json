@@ -11,6 +11,7 @@
   },
   "links": {
     "addRiders": "Afegir ciclistes",
+    "addRider": "Afegir ciclista (manual)",
     "setBasqueness": "Marcar basquitat dels ciclistes",
     "addPoints": "Afegir punts",
     "recalculatePoints": "Recalcular punts",
