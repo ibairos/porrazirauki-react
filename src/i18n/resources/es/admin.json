@@ -20,6 +20,7 @@
     "addQuestion": "Añadir preguntas",
     "selectAnswers": "Seleccionar respuestas",
     "addRiderSynonyms": "Añadir sinónimos de ciclistas",
+    "addRiderSynonym": "Añadir sinónimo de ciclista (manual)",
     "addTeamSynonyms": "Añadir sinónimos de equipos",
     "addPenalty": "Añadir penalización",
     "removePenalty": "Eliminar penalización"

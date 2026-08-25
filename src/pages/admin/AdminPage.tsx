@@ -75,6 +75,9 @@ const AdminPage: React.FC = () => {
                             <Link variant="primary" href="/admin/add_rider_synonyms">{t("links.addRiderSynonyms")}</Link>
                         </Box>
                         <Box>
+                            <Link variant="primary" href="/admin/add_rider_synonym">{t("links.addRiderSynonym")}</Link>
+                        </Box>
+                        <Box>
                             <Link variant="primary" href="/admin/add_team_synonyms">{t("links.addTeamSynonyms")}</Link>
                         </Box>
                     </SpaceBetween>
