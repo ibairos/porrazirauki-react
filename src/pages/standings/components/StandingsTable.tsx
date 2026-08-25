@@ -62,7 +62,21 @@ const buildColumnDefinitions = (
     {
         id: "value",
         header: t("columns.lineupValue"),
-        cell: (item: StandingsItem) => `${formatNumber(item.value, 1)} ${tCommon("common.million")}`,
+        cell: (item: StandingsItem) => {
+            const value = `${formatNumber(item.value, 1)} ${tCommon("common.million")}`;
+            // The backend only sends completeLineup=false for users with 1-11 picks
+            // (users with zero picks aren't in the response at all). Testing for an
+            // explicit `false` means a frontend deployed ahead of the backend simply
+            // shows no marker, rather than flagging every single user.
+            if (item.completeLineup === false) {
+                return (
+                    <Box variant="span">
+                        {value} <Box variant="span" color="text-body-secondary">({t("missingRiders")})</Box>
+                    </Box>
+                );
+            }
+            return value;
+        },
         sortingField: "value"
     },
     {

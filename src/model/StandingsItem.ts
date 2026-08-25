@@ -7,8 +7,9 @@ class StandingsItem {
     penaltyPoints: number;
     questionsPoints: number;
     answeredQuestions: boolean;
+    completeLineup: boolean;
 
-    constructor(position: number, user: string, points: number, value: number, lineupPoints: number, questionsPoints: number, penaltyPoints: number, answeredQuestions: boolean) {
+    constructor(position: number, user: string, points: number, value: number, lineupPoints: number, questionsPoints: number, penaltyPoints: number, answeredQuestions: boolean, completeLineup: boolean) {
         this.position = position;
         this.user = user;
         this.points = points;
@@ -17,6 +18,7 @@ class StandingsItem {
         this.questionsPoints = questionsPoints;
         this.penaltyPoints = penaltyPoints;
         this.answeredQuestions = answeredQuestions;
+        this.completeLineup = completeLineup;
     }
 }
 

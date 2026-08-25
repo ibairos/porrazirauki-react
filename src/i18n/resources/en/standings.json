@@ -9,6 +9,7 @@
     "lineupPoints": "Lineup points",
     "questionsPoints": "Questions points"
   },
+  "missingRiders": "missing riders",
   "empty": "No standings.",
   "loading": "Loading standings",
   "allResultsTitle": "All results",
