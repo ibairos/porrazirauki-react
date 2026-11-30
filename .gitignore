@@ -38,3 +38,6 @@ yarn-error.log*
 /IMPLEMENTATION_PLAN.md
 /IMPLEMENTATION_TASK_PROMPT.md
 /FOLLOWUPS.md
+
+# IDE
+.idea/

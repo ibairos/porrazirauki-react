@@ -51,11 +51,11 @@ Notes:
 - `frame-ancestors 'none'` is a clickjacking defence; strictly we could
   also send `X-Frame-Options: DENY` but CSP supersedes it.
 
-## Zero-downtime deploy
+## Deploy
 
-Use the updated `deploy.sh` (Phase 10). It builds into a staging directory
-and atomically swaps it with the live one, keeping the previous build
-around for quick rollback.
+`deploy.sh` runs on the Pi: it installs dependencies, builds, empties
+`/var/www/pz/` and copies the new `build/` into it. The site is briefly
+empty between those two steps, and the previous build is not kept.
 
 ## nginx: cache headers and 404 for missing chunks
 
@@ -106,12 +106,13 @@ chunk hashes.
 
 ## Rollback
 
-If a bad build goes out:
+`deploy.sh` doesn't keep the previous build, so roll back by rebuilding
+the last good commit:
 
 ```sh
-sudo rm -rf /var/www/pz
-sudo mv /var/www/pz.old.<timestamp> /var/www/pz
-sudo systemctl reload nginx
+git checkout <last-good-sha>
+./deploy.sh
+git checkout main
 ```
 
 ## SEO / Google Search discoverability
