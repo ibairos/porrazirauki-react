@@ -1,69 +1,99 @@
-# Porra Zirauki — React frontend
+# Porra Zirauki — web app
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Porra Zirauki is a fantasy-cycling prediction league. Before a stage race
+starts, each player picks a lineup of 12 riders within a 150-million budget
+and answers a few prediction questions. The lineup then earns points from
+every stage result, the general classification and the final jerseys, and
+players compete in public or password-protected leagues.
+
+This repo is the React frontend. The backend lives in
+[API_Porrazirauki](https://github.com/ibairos/API_Porrazirauki).
+
+- **Live:** <https://porrazirauki.ddns.net>
+- **Who uses it:** a group of friends and friends of friends. It has run every
+  season since 2019, with a few hundred registered players and 50–100 active
+  each season. It has never been advertised.
+- **Languages:** Spanish, Basque, Catalan and English.
+
+## What it does
+
+| Area | Pages |
+|------|-------|
+| Playing | Lineup builder with a live budget check, prediction questions, league standings with every player's lineup and answers, palmarès, all-time stats |
+| Leagues | Create a league, join one (password for private leagues) |
+| Admin console | Create competitions and questions, import riders and their aliases, trigger the points scrape for a stage, apply penalties, recalculate points |
+| General | Firebase sign-in (Google and email), dark mode, language picker |
+
+The admin console is how the league is actually run during a race: after
+each stage an admin triggers the scrape, and the backend pulls the results
+from procyclingstats.com, validates them and awards the points.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    B[Browser] -->|static bundle| N[nginx on a Raspberry Pi]
+    B -->|sign-in| F[Firebase Auth]
+    B -->|REST + x-auth-token| A[Flask API]
+    A -->|verifies ID token at sign-in| F
+    A --> M[(MySQL)]
+    A -->|scrapes results| P[procyclingstats.com]
+```
+
+- **React 17 + TypeScript**, built with Create React App.
+- **UI:** AWS UI components (`@awsui/components-react`, now open-sourced as
+  Cloudscape) with a dark-mode wrapper.
+- **Data fetching:** React Query over a small Axios client
+  (`src/common/fetchApiClient.ts`). Each endpoint has its own module under
+  `src/api/`, and errors are mapped to typed classes (`src/api/errors/`).
+- **Auth:** Firebase UI on the client. At sign-in the API verifies the
+  Firebase ID token and stores it, and later calls send it in an
+  `x-auth-token` header that the API checks against that stored session.
+  Admin rights are enforced by the backend. `src/common/adminEmails.ts` only decides whether to show the
+  admin menu.
+- **i18n:** i18next with one JSON namespace per page
+  (`src/i18n/resources/<lang>/`).
+- **Game rules** shared with the backend (team size, budget) live in
+  `src/common/const.ts`.
 
 ## Getting started
 
 Requirements:
 
-- Node 18 (newer versions currently break `react-scripts` 4's postcss chain;
-  the CI workflow pins Node 18).
-- `NODE_OPTIONS=--openssl-legacy-provider` when running `npm run build` or
-  `npm start` locally on Node 17+; see `.github/workflows/ci.yml` for the
-  pattern.
+- Node 18. Newer versions break the PostCSS chain in `react-scripts` 4,
+  which is why CI pins Node 18.
+- On Node 17+, set `NODE_OPTIONS=--openssl-legacy-provider` for `npm start`
+  and `npm run build` (see `.github/workflows/ci.yml`).
 
-Environment variables:
+```bash
+npm ci
+cp .env.example .env.local   # optional, see below
+NODE_OPTIONS=--openssl-legacy-provider npm start
+```
 
-- Copy `.env.example` to `.env.local` and fill in overrides you need.
-- If you skip this step everything still works — `src/common/const.ts` and
-  `src/repository/firebaseUtils.ts` fall back to hardcoded production
-  values. See `DEPLOY.md` for the full rationale.
+Open <http://localhost:3000>.
 
------
+Environment variables are optional. Without them, `src/common/const.ts` and
+`src/repository/firebaseUtils.ts` fall back to the production API and
+Firebase project, so the app runs against the live backend. Set
+`REACT_APP_API_URL` in `.env.local` to point it at a local API instead.
+[`DEPLOY.md`](DEPLOY.md) has the full list and the reasoning.
 
-Original CRA boilerplate documentation follows.
+| Command | What it does |
+|---------|--------------|
+| `npm start` | Dev server with hot reload |
+| `npm run build` | Production bundle in `build/` |
+| `npm test` | Jest runner (CI runs it with `--watchAll=false`) |
 
------
+## Deployment
 
-## Available Scripts
+The app is a static bundle served by nginx on the same Raspberry Pi as the
+API. [`DEPLOY.md`](DEPLOY.md) covers environment variables, nginx headers
+(CSP, caching, the stale-chunk fix), rollback and Search Console.
 
-In the project directory, you can run:
+## Related
 
-### `npm start`
-
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
-
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
-
-### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+- [API_Porrazirauki](https://github.com/ibairos/API_Porrazirauki): Flask API,
+  scoring and results scraper.
+- [WorldCup-Poll](https://github.com/ibairos/WorldCup-Poll): a World Cup
+  prediction game built later with Next.js.
