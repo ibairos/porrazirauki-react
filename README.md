@@ -15,11 +15,6 @@ This repo is the React frontend. The backend lives in
   each season. It has never been advertised.
 - **Languages:** Spanish, Basque, Catalan and English.
 
-<!-- Screenshots: add images under docs/screenshots/ and uncomment.
-![Lineup builder with live budget](docs/screenshots/lineup.png)
-![League standings](docs/screenshots/standings.png)
--->
-
 ## What it does
 
 | Area | Pages |
