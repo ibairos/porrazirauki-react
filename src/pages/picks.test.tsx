@@ -250,6 +250,24 @@ describe("picks that aren't saved yet are never lost", () => {
         expect(load).toHaveBeenCalledTimes(1);
         expect(pick()).toBeChecked();
     });
+
+    test("the connection coming back doesn't switch to another competition", async () => {
+        open(<LineupPage/>, "/", 0);
+        await waitFor(() => expect(saveButton()).toBeEnabled());
+        userEvent.click(screen.getByRole("button", {name: /Giro/}));
+        userEvent.click(await screen.findByText("Tour"));
+        await screen.findByText("Tour 2026");
+        await waitFor(() => expect(rider(12)).not.toBeChecked());
+        userEvent.click(rider(13));
+        const loads = mocked(getCompetitions).mock.calls.length;
+
+        await act(async () => { window.dispatchEvent(new Event("online")); });
+        await settle();
+
+        expect(mocked(getCompetitions).mock.calls.length).toBeGreaterThan(loads);
+        expect(screen.getByText("Tour 2026")).toBeInTheDocument();
+        expect(rider(13)).toBeChecked();
+    });
 });
 
 test("the questions page opens on the competition in the address", async () => {
