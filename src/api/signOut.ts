@@ -10,7 +10,7 @@ const signOut = async (token: string | undefined): Promise<void> => {
     return await apiClient.post<void>(`${API_URL}/auth/sign_out`, {}).then(response => {
         return response.data;
     }).catch((error: AxiosError) => {
-        console.log(`Error signing out for Token(${token})`, error);
+        console.log("Error signing out", error);
         if (!!error.response && error.response.status === 403) {
             throw new UnauthorizedError();
         }

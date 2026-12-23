@@ -13,7 +13,7 @@ const signUp = async (user: User | undefined, token: string | undefined): Promis
     }).then(response => {
         return response.data;
     }).catch((error: AxiosError) => {
-        console.log(`Error signing up for User(${user}) and Token(${token})`, error);
+        console.log(`Error signing up for User(${user?.uid})`, error);
         if (!!error.response && error.response.status === 403) {
             throw new UnauthorizedError();
         }
