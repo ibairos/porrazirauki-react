@@ -52,16 +52,28 @@ Notes:
 
 ## Deploy
 
-`deploy.sh` runs on the Pi: it installs dependencies, builds, empties
-`/var/www/pz/` and copies the new `build/` into it. The site is briefly
-empty between those two steps, and the previous build is not kept.
+On the Pi:
+
+```sh
+nvm use 20
+git pull
+./deploy.sh
+```
+
+It installs exactly what `package-lock.json` says and builds. If either
+fails, the live site is not touched. Then it copies the new files next to
+the old ones and replaces `index.html` last, so visitors always get a
+complete site. The last two builds are kept in `~/pz-builds`.
+
+If the API changes too, deploy the API first: a new page may ask for
+something that the old API doesn't have.
 
 ## nginx: cache headers and 404 for missing chunks
 
 Every `npm run build` produces new hashed chunk filenames
-(`2.<hash>.chunk.js`). If a browser keeps an old `index.html` cached after
-a deploy, it requests chunk filenames that no longer exist on disk. Two
-problems compound that:
+(`119.<hash>.chunk.js`). If a browser keeps an old `index.html` cached for
+more than one deploy, it requests chunk filenames that no longer exist on
+disk. Two problems compound that:
 
 1. The default SPA `try_files $uri /index.html;` block returns
    `index.html` for any unknown path — including the missing chunk URL —
@@ -72,28 +84,31 @@ problems compound that:
 
 The fix is two-fold. The static `<meta http-equiv="Cache-Control">` tags
 in `public/index.html` already cover most browsers, but the authoritative
-fix lives at the nginx layer:
+fix lives at the nginx layer. This is live since December 2026:
 
 ```
-# Long-cache the hashed assets — their filenames change on every deploy,
-# so we can safely tell browsers to keep them forever.
+# The build puts a hash in these names, so a name never changes its content.
+# (add_header in a location drops the server's own, hence the repeated HSTS.)
 location /static/ {
+    root /var/www/pz;
     try_files $uri =404;
-    add_header Cache-Control "public, max-age=31536000, immutable" always;
+    add_header Cache-Control "public, max-age=31536000, immutable";
+    add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
 }
 
-# Never cache the entry points; they get rewritten on every deploy.
-location = /index.html  { add_header Cache-Control "no-store, must-revalidate" always; }
-location = /             { add_header Cache-Control "no-store, must-revalidate" always; try_files $uri /index.html; }
-
-# Crawler files (see SEO section below).
-location = /robots.txt   { try_files $uri =404; add_header Content-Type text/plain; }
-location = /sitemap.xml  { try_files $uri =404; add_header Content-Type application/xml; }
-
-# Anything else falls back to index.html for the SPA router.
+# The page itself is checked every time, so a deploy is seen at once.
 location / {
-    try_files $uri /index.html;
+    root /var/www/pz;
+    index index.html index.htm;
+    try_files $uri $uri/ /index.html;
+    add_header Cache-Control "no-cache";
+    add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
 }
+
+gzip_types text/css application/javascript application/json application/xml image/svg+xml image/x-icon text/plain;
+gzip_comp_level 6;
+gzip_min_length 1000;
+gzip_vary on;
 ```
 
 The crucial change vs. the previous setup is the `=404` in
@@ -105,8 +120,14 @@ chunk hashes.
 
 ## Rollback
 
-`deploy.sh` doesn't keep the previous build, so roll back by rebuilding
-the last good commit:
+Back to the build that was live before the last deploy, in seconds:
+
+```sh
+./deploy.sh rollback
+```
+
+Running it again undoes the rollback. To go further back, rebuild the last
+good commit:
 
 ```sh
 git checkout <last-good-sha>

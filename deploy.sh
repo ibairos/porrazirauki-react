@@ -1,7 +1,45 @@
 #!/bin/sh
+# Puts the site live. Runs on the Raspberry Pi, see DEPLOY.md.
+#
+#   ./deploy.sh            build this checkout and deploy it
+#   ./deploy.sh rollback   go back to the build that was live before
+set -eu
 
-npm install
-npm run build
+cd "$(dirname "$0")"
+live=${PZ_LIVE:-/var/www/pz}
+builds=${PZ_BUILDS:-$HOME/pz-builds}  # the last two builds: current and previous
 
-sudo rm -rf /var/www/pz/*
-cp -r /home/pi/dev/porrazirauki-react/build/* /var/www/pz/
+publish() {
+    # The files of the previous build stay, because a page that was open before
+    # the deploy still asks for them. Older ones go. index.html is what points
+    # to all the others, so it changes last and in one step.
+    rsync -a --checksum --delete --exclude /index.html "$builds/current/" "$builds/previous/" "$live/"
+    rsync -a --checksum "$builds/current/index.html" "$live/index.html"
+}
+
+case "${1:-}" in
+    "")
+        npm ci --no-audit --no-fund
+        npm run build
+        test -s build/index.html
+        # The first time there are no kept builds: what is live becomes the previous one.
+        mkdir -p "$builds"
+        [ -d "$builds/current" ] || cp -r "$live" "$builds/current"
+        rm -rf "$builds/previous"
+        mv "$builds/current" "$builds/previous"
+        cp -r build "$builds/current"
+        ;;
+    rollback)
+        [ -d "$builds/previous" ] || { echo "There is no previous build in $builds." >&2; exit 1; }
+        mv "$builds/previous" "$builds/next"
+        mv "$builds/current" "$builds/previous"
+        mv "$builds/next" "$builds/current"
+        ;;
+    *)
+        echo "usage: ./deploy.sh [rollback]" >&2
+        exit 2
+        ;;
+esac
+
+publish
+echo "Live: $(grep -o 'static/js/main[^"]*' "$live/index.html")"
