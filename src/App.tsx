@@ -1,47 +1,52 @@
-import React from "react";
+import React, {lazy, Suspense} from "react";
 import {useTranslation} from "react-i18next";
 import {ErrorBoundary, FallbackProps} from "react-error-boundary";
 import {BrowserRouter as Router, Route, Routes} from "react-router-dom";
+import {QueryCache, QueryClient, QueryClientProvider} from "react-query";
 import Box from "@awsui/components-react/box";
 import Flashbar from "@awsui/components-react/flashbar";
 import SpaceBetween from "@awsui/components-react/space-between";
 import HomePage from "pages/home/HomePage";
-import NotFoundPage from "pages/notFound/NotFoundPage";
 import AboutPage from "pages/about/AboutPage";
-import AuthPage from "pages/auth/AuthPage";
-import {AuthProvider} from "hooks/useAuth";
-import SignOutPage from "pages/signOut/SignOutPage";
 import StandingsPage from "pages/standings/StandingsPage";
-import {QueryCache, QueryClient, QueryClientProvider} from "react-query";
 import StatsPage from "pages/stats/StatsPage";
 import LineupPage from "pages/lineup/LineupPage";
-import ProtectedRoute from "components/ProtectedRoute";
 import QuestionsPage from "pages/questions/QuestionsPage";
-import AdminRoute from "components/AdminRoute";
-import AdminPage from "pages/admin/AdminPage";
-import AddRidersPage from "pages/admin/pages/add_riders/AddRidersPage";
-import AddPointsPage from "pages/admin/pages/add_points/AddPointsPage";
-import RecalculatePointsPage from "pages/admin/pages/recalculate_points/RecalculatePointsPage";
-import AddCompetitionPage from "pages/admin/pages/add_competition/AddCompetitionPage";
-import EditCompetitionPage from "pages/admin/pages/edit_competition/EditCompetitionPage";
-import AddQuestionPage from "pages/admin/pages/add_question/AddQuestionPage";
-import SelectAnswersPage from "pages/admin/pages/select_answers/SelectAnswersPage";
+import PalmaresPage from "pages/palmares/PalmaresPage";
 import LeaguesPage from "pages/leagues/LeaguesPage";
-import LeagueRoute from "components/LeagueRoute";
-import AddRiderPage from "pages/admin/pages/add_rider/AddRiderPage";
-import AddRiderSynonymPage from "pages/admin/pages/add_rider_synonym/AddRiderSynonymPage";
-import AddRiderSynonymsPage from "pages/admin/pages/add_rider_synonyms/AddRiderSynonymsPage";
-import AddTeamSynonymsPage from "pages/admin/pages/add_team_synonyms/AddTeamSynonymsPage";
-import SetBasquenessPage from "pages/admin/pages/set_basqueness/SetBasquenessPage";
-import UnauthorizedError from "api/errors/UnauthorizedError";
-import UnauthorizedContainer from "components/UnauthorizedContainer";
-import DeletePointsPage from "pages/admin/pages/delete_points/DeletePointsPage";
-import {PrefsProvider} from "hooks/usePrefs";
-import DarkModeContainer from "components/DarkModeContainer";
 import PrefsPage from "pages/prefs/PrefsPage";
-import PalmaresPage from "./pages/palmares/PalmaresPage";
-import AddPenaltyPage from "pages/admin/pages/add_penalty/AddPenaltyPage";
-import RemovePenaltyPage from "pages/admin/pages/remove_penalty/RemovePenaltyPage";
+import NotFoundPage from "pages/notFound/NotFoundPage";
+import UnauthorizedError from "api/errors/UnauthorizedError";
+import AdminRoute from "components/AdminRoute";
+import DarkModeContainer from "components/DarkModeContainer";
+import LeagueRoute from "components/LeagueRoute";
+import ProtectedRoute from "components/ProtectedRoute";
+import UnauthorizedContainer from "components/UnauthorizedContainer";
+import {AuthProvider} from "hooks/useAuth";
+import {PrefsProvider} from "hooks/usePrefs";
+
+
+// Players rarely need these pages, and the sign-in library alone is a quarter of
+// the whole app. The other pages stay together: splitting them makes AWS UI's
+// styles load in a different order on each page, and the build fails.
+const AuthPage = lazy(() => import("pages/auth/AuthPage"));
+const SignOutPage = lazy(() => import("pages/signOut/SignOutPage"));
+const AdminPage = lazy(() => import("pages/admin/AdminPage"));
+const AddRidersPage = lazy(() => import("pages/admin/pages/add_riders/AddRidersPage"));
+const AddRiderPage = lazy(() => import("pages/admin/pages/add_rider/AddRiderPage"));
+const AddPointsPage = lazy(() => import("pages/admin/pages/add_points/AddPointsPage"));
+const AddPenaltyPage = lazy(() => import("pages/admin/pages/add_penalty/AddPenaltyPage"));
+const RemovePenaltyPage = lazy(() => import("pages/admin/pages/remove_penalty/RemovePenaltyPage"));
+const RecalculatePointsPage = lazy(() => import("pages/admin/pages/recalculate_points/RecalculatePointsPage"));
+const AddCompetitionPage = lazy(() => import("pages/admin/pages/add_competition/AddCompetitionPage"));
+const EditCompetitionPage = lazy(() => import("pages/admin/pages/edit_competition/EditCompetitionPage"));
+const AddQuestionPage = lazy(() => import("pages/admin/pages/add_question/AddQuestionPage"));
+const SelectAnswersPage = lazy(() => import("pages/admin/pages/select_answers/SelectAnswersPage"));
+const AddRiderSynonymsPage = lazy(() => import("pages/admin/pages/add_rider_synonyms/AddRiderSynonymsPage"));
+const AddRiderSynonymPage = lazy(() => import("pages/admin/pages/add_rider_synonym/AddRiderSynonymPage"));
+const AddTeamSynonymsPage = lazy(() => import("pages/admin/pages/add_team_synonyms/AddTeamSynonymsPage"));
+const SetBasquenessPage = lazy(() => import("pages/admin/pages/set_basqueness/SetBasquenessPage"));
+const DeletePointsPage = lazy(() => import("pages/admin/pages/delete_points/DeletePointsPage"));
 
 
 const GlobalErrorFallback: React.FC<FallbackProps> = ({resetErrorBoundary}) => {
@@ -79,7 +84,9 @@ const App: React.FC = () => {
                         */}
                         <ErrorBoundary FallbackComponent={GlobalErrorFallback}>
                             <Router>
-                                <AllRoutes/>
+                                <Suspense fallback={null}>
+                                    <AllRoutes/>
+                                </Suspense>
                             </Router>
                         </ErrorBoundary>
                     </QueryClientProvider>
