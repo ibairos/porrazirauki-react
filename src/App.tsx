@@ -1,5 +1,4 @@
 import React from "react";
-import "App.css";
 import {useTranslation} from "react-i18next";
 import {ErrorBoundary, FallbackProps} from "react-error-boundary";
 import {BrowserRouter as Router, Route, Routes} from "react-router-dom";

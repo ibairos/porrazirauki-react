@@ -62,7 +62,7 @@ const copyFromLagunak = async () => {
     userEvent.click(await screen.findByRole("button", {name: "Copiar de otra liga"}));
     userEvent.click(await screen.findByText("Lagunak"));
 };
-const settle = () => act(async () => { await new Promise(resolve => setImmediate(resolve)); });
+const settle = () => act(async () => { await new Promise(resolve => setTimeout(resolve)); });
 
 const location = window.location;
 
@@ -236,8 +236,8 @@ describe("picks that aren't saved yet are never lost", () => {
     });
 
     test.each([
-        ["riders", <LineupPage key="lineup"/>, getRiders, () => rider(13)],
-        ["answers", <QuestionsPage key="questions"/>, getQuestions, () => screen.getByLabelText("Option 12")]
+        ["riders", <LineupPage key="lineup"/>, getRiders, (): HTMLElement => rider(13)],
+        ["answers", <QuestionsPage key="questions"/>, getQuestions, (): HTMLElement => screen.getByLabelText("Option 12")]
     ])("%s stay when the connection comes back", async (_picks, page, load, pick) => {
         savedAnswers = {"1-giro": [1, 1]};
         open(page, "/", 0);
@@ -285,7 +285,7 @@ describe("the team panel", () => {
             ...item, name: names[index] || item.name, value: values[index] || 5
         })));
         open(<LineupPage/>);
-        await waitFor(() => expect(screen.getByText("(3/12)")).toBeInTheDocument());
+        await screen.findByText("(3/12)");
         expect(team()).toEqual(["T. POGAČAR12", "S. YATES10.5", "Felix GROß8"]);
 
         userEvent.type(screen.getByRole("searchbox"), "Mathieu");

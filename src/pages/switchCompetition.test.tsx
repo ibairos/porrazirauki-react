@@ -44,7 +44,7 @@ const ridersFrom = (firstId: number) => Array.from({length: 12}, (_, index) => (
     selected: true
 }));
 
-const renderFor = (page: (competition: Competition) => React.ReactElement) => {
+const openFor = (page: (competition: Competition) => React.ReactElement) => {
     // Same staleTime as App.tsx: data stays fresh while the user switches.
     const client = new QueryClient({defaultOptions: {queries: {retry: false, staleTime: 2 * 60 * 1000}}});
     const tree = (competition: Competition) => (
@@ -76,7 +76,7 @@ beforeEach(() => {
 });
 
 test("answers given for one competition are not counted or sent with another", async () => {
-    const switchTo = renderFor(competition => <QuestionsForm competition={competition}/>);
+    const switchTo = openFor(competition => <QuestionsForm competition={competition}/>);
     userEvent.click(await screen.findByLabelText("Giro A yes"));
     userEvent.click(screen.getByLabelText("Giro B yes"));
     await waitFor(() => expect(saveButton()).toBeEnabled());
@@ -104,7 +104,7 @@ test("coming back to a competition selects its own riders again", async () => {
                 setSubmitMessage={jest.fn()} onSaved={jest.fn()}/>
         );
     };
-    const switchTo = renderFor(competition => <Lineup competition={competition}/>);
+    const switchTo = openFor(competition => <Lineup competition={competition}/>);
     await screen.findByText("Rider 100");
     switchTo(tour);
     await screen.findByText("Rider 200");

@@ -1,6 +1,6 @@
-import React, {ReactNode, useEffect} from "react";
+import React, {ReactNode, useLayoutEffect} from "react";
+import {applyMode, Mode} from "@awsui/global-styles";
 import {usePrefs} from "hooks/usePrefs";
-import AwsuiDarkMode from "awsui-dark-mode";
 
 
 interface DarkModeContainerProps {
@@ -11,19 +11,12 @@ const DarkModeContainer: React.FC<DarkModeContainerProps> = ({children}) => {
 
     const [{darkModeEnabled}] = usePrefs();
 
-    useEffect(() => {
-        if (darkModeEnabled) {
-            document.body.setAttribute("data-theme", "dark");
-        } else {
-            document.body.setAttribute("data-theme", "light");
-        }
+    // Before the first paint, so a dark page never flashes white.
+    useLayoutEffect(() => {
+        applyMode(darkModeEnabled ? Mode.Dark : Mode.Light);
     }, [darkModeEnabled]);
 
-    return (
-        <AwsuiDarkMode disabled={!darkModeEnabled}>
-            {children}
-        </AwsuiDarkMode>
-    );
+    return <>{children}</>;
 };
 
 export default DarkModeContainer;

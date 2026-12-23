@@ -4,20 +4,6 @@ import type {TopNavigationProps} from "@awsui/components-react/top-navigation";
 import {SUPPORTED_LANGUAGES, SupportedLanguage} from "i18n";
 
 
-// Material Design "globe" / "language" icon, embedded as a data URL so the
-// trigger stays language-agnostic (no flag) and renders identically on every
-// browser. currentColor inherits the TopNavigation foreground color so it
-// adapts to dark mode automatically.
-const LANGUAGE_ICON_SVG: string =
-    "data:image/svg+xml;utf8," +
-    encodeURIComponent(
-        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='20' height='20' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>" +
-            "<circle cx='12' cy='12' r='10'/>" +
-            "<path d='M2 12h20'/>" +
-            "<path d='M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z'/>" +
-        "</svg>"
-    );
-
 // flagcdn.com only serves national flags, so we draw the Ikurriña (Basque) and
 // the Senyera (Catalan) as inline SVG data URLs. Keeping them inline avoids
 // any network dependency and renders identically across platforms.
@@ -65,8 +51,8 @@ export const resolveSupportedLanguage = (raw: string | undefined): SupportedLang
 
 /**
  * Build the "languages" menu-dropdown utility for the top navigation bar.
- * Renders as an icon-only trigger (the flag of the active language) so it
- * stays compact, with a dropdown listing all four languages.
+ * Renders as an icon-only trigger (a globe) so it stays compact, with a
+ * dropdown listing all four languages.
  *
  * The click handler is wired directly on the utility (TopNavigation does not
  * expose a top-level onUtilityClick).
@@ -78,7 +64,7 @@ export const buildLanguagePickerUtility = (
 ): TopNavigationProps.MenuDropdownUtility => ({
     type: "menu-dropdown",
     ariaLabel: t("prefs:language"),
-    iconUrl: LANGUAGE_ICON_SVG,
+    iconName: "globe",
     onItemClick: ({detail}) => {
         if (detail.id.startsWith("lang-")) {
             i18n.changeLanguage(detail.id.replace(/^lang-/, ""));

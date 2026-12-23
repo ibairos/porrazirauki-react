@@ -42,7 +42,7 @@ flowchart LR
 
 - **React 17 + TypeScript**, built with Create React App.
 - **UI:** AWS UI components (`@awsui/components-react`, now open-sourced as
-  Cloudscape) with a dark-mode wrapper.
+  Cloudscape), including its own dark mode.
 - **Data fetching:** React Query over a small Axios client
   (`src/common/fetchApiClient.ts`). Each endpoint has its own module under
   `src/api/`, and errors are mapped to typed classes (`src/api/errors/`).
@@ -58,17 +58,12 @@ flowchart LR
 
 ## Getting started
 
-Requirements:
-
-- Node 18. Newer versions break the PostCSS chain in `react-scripts` 4,
-  which is why CI pins Node 18.
-- On Node 17+, set `NODE_OPTIONS=--openssl-legacy-provider` for `npm start`
-  and `npm run build` (see `.github/workflows/ci.yml`).
+Requires Node 20 or newer. CI uses Node 20, like the Raspberry Pi.
 
 ```bash
 npm ci
 cp .env.example .env.local   # optional, see below
-NODE_OPTIONS=--openssl-legacy-provider npm start
+npm start
 ```
 
 Open <http://localhost:3000>.

@@ -32,7 +32,7 @@ add_header X-Content-Type-Options "nosniff" always;
 add_header Referrer-Policy "strict-origin-when-cross-origin" always;
 add_header Content-Security-Policy "
   default-src 'self';
-  script-src 'self' 'unsafe-inline';
+  script-src 'self';
   img-src 'self' https://flagcdn.com data:;
   connect-src 'self' https://porrazirauki.ddns.net:5000 https://*.firebaseio.com https://*.googleapis.com;
   frame-ancestors 'none';
@@ -41,10 +41,9 @@ add_header Content-Security-Policy "
 
 Notes:
 
-- `script-src 'unsafe-inline'`: CRA 4 inlines the webpack runtime into
-  `index.html`. Tightening this requires either migrating to Vite (which
-  emits no inline scripts by default) or adding a nonce per build. Leave
-  `'unsafe-inline'` until that migration happens.
+- **Not live yet**, except `Strict-Transport-Security`. Try the CSP with a
+  real Google sign-in first: Firebase opens a popup and loads scripts from
+  `apis.google.com`, which `script-src` below doesn't allow.
 - `connect-src`: include every backend the app actually talks to. The
   production domain, Firebase Realtime DB (`*.firebaseio.com`) and Google
   APIs (`*.googleapis.com`, for sign-in).
