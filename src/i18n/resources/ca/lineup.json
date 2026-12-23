@@ -15,5 +15,11 @@
   "budget": "{{used}}/150 mls. (et {{verb}} {{remaining}} mls.)",
   "budgetVerbLeft": "queden",
   "budgetVerbOver": "sobren",
-  "saveSuccess": "Alineació desada correctament"
+  "saveSuccess": "Alineació desada correctament",
+  "questionsReminder": {
+    "header": "Et falten les preguntes de {{competition}}",
+    "countdown": "T'hi portem en {{seconds}} s.",
+    "goNow": "Respon ara",
+    "stay": "Quedar-me aquí"
+  }
 }

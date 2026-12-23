@@ -97,7 +97,7 @@ test("answers given for one competition are not counted or sent with another", a
 
 test("coming back to a competition selects its own riders again", async () => {
     const switchTo = renderFor(competition => (
-        <LineupsTable competition={competition} setSubmitMessage={jest.fn()}/>
+        <LineupsTable competition={competition} setSubmitMessage={jest.fn()} onSaved={jest.fn()} onChange={jest.fn()}/>
     ));
     await screen.findByText("Rider 100");
     switchTo(tour);

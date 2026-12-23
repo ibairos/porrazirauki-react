@@ -21,6 +21,7 @@ interface SubmitLineupsButtonProps {
     buttonIconName: IconProps.Name | undefined;
     setButtonIconName: Dispatch<SetStateAction<IconProps.Name | undefined>>;
     setSubmitMessage: Dispatch<SetStateAction<FlashbarProps.MessageDefinition | undefined>>;
+    onSaved: (competition: Competition) => void;
 }
 
 const SubmitLineupsButton: React.FC<SubmitLineupsButtonProps> = (props) => {
@@ -49,6 +50,7 @@ const SubmitLineupsButton: React.FC<SubmitLineupsButtonProps> = (props) => {
             if (ridersOnScreen.current === savedRiders) {
                 props.setButtonIconName("status-positive");
                 props.setButtonEnabled(false);
+                props.onSaved(competition);
             }
         },
         onError: (error) => {

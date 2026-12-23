@@ -15,5 +15,11 @@
   "budget": "{{used}}/150 mls. (te {{verb}} {{remaining}} mls.)",
   "budgetVerbLeft": "quedan",
   "budgetVerbOver": "sobran",
-  "saveSuccess": "Alineación guardada correctamente"
+  "saveSuccess": "Alineación guardada correctamente",
+  "questionsReminder": {
+    "header": "Te faltan las preguntas de {{competition}}",
+    "countdown": "Te llevamos a ellas en {{seconds}} s.",
+    "goNow": "Responder ahora",
+    "stay": "Quedarme aquí"
+  }
 }

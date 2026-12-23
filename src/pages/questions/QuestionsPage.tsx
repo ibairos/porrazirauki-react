@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import {useTranslation} from "react-i18next";
+import {useSearchParams} from "react-router-dom";
 import SpaceBetween from "@awsui/components-react/space-between";
 import NavigationBar from "components/NavigationBar";
 import Container from "@awsui/components-react/container";
@@ -16,6 +17,7 @@ const QuestionsPage: React.FC = () => {
 
     const {t} = useTranslation("questions");
     const [selectedCompetition, setSelectedCompetition] = useState<Competition>();
+    const [searchParams] = useSearchParams();
 
     return (
         <SpaceBetween size={"l"}>
@@ -33,6 +35,7 @@ const QuestionsPage: React.FC = () => {
                         selectedCompetition={selectedCompetition}
                         setSelectedCompetition={setSelectedCompetition}
                         disabledStates={[CompetitionState.STARTED, CompetitionState.FINISHED]}
+                        initialCode={searchParams.get("competition") || undefined}
                     />
                     <Container
                         header={<CompetitionsHeader competition={selectedCompetition} />}

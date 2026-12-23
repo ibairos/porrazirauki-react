@@ -29,6 +29,9 @@ import RiderPopover from "components/RiderPopover";
 interface LineupsTableProps {
     competition: Competition;
     setSubmitMessage: Dispatch<SetStateAction<FlashbarProps.MessageDefinition | undefined>>;
+    onSaved: (competition: Competition) => void;
+    /** The riders on screen are no longer the ones that were saved. */
+    onChange: () => void;
 }
 
 const columnDefinitions = (t: TFunction, tCommon: TFunction): TableProps.ColumnDefinition<Rider>[] => [
@@ -110,6 +113,7 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
         actions.setSelectedItems(riders);
         setButtonEnabled(true);
         setButtonIconName(undefined);
+        props.onChange();
     };
 
     const loadRiderIds = async (source: League): Promise<(number | undefined)[]> => (
@@ -155,6 +159,7 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
                                 buttonIconName={buttonIconName}
                                 setButtonIconName={setButtonIconName}
                                 setSubmitMessage={props.setSubmitMessage}
+                                onSaved={props.onSaved}
                             />
                         </SpaceBetween>
                     }

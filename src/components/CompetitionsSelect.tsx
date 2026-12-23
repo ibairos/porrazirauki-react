@@ -16,6 +16,8 @@ interface CompetitionsSelectProps {
     selectedCompetition: Competition | undefined;
     setSelectedCompetition: Dispatch<SetStateAction<Competition | undefined>>;
     disabledStates: CompetitionState[];
+    /** Code of the competition to start with, if it can be selected. Defaults to the first one. */
+    initialCode?: string;
 }
 
 const arrangeCompetitions = (competitions: Competition[] | undefined): Map<number, Competition[]> => {
@@ -66,9 +68,11 @@ const CompetitionsSelect: React.FC<CompetitionsSelectProps> = (props) => {
         error: getCompetitionsError
     } = useQuery<Competition[], Error>("getCompetitions", () => getCompetitions(user?.token), {
         onSuccess: (comps) => {
-            const initialSelectedComp = comps?.filter(competition => (
+            const selectableComps = comps?.filter(competition => (
                 !props.disabledStates.includes(competition.state || CompetitionState.FINISHED)
-            )).find(element => element);
+            ));
+            const initialSelectedComp = selectableComps?.find(competition => competition.code === props.initialCode)
+                ?? selectableComps?.find(element => element);
             initialSelectedComp && changeCompetition({
                 label: initialSelectedComp.name,
                 value: initialSelectedComp.code

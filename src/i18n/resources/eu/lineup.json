@@ -15,5 +15,11 @@
   "budget": "{{used}}/150 mls. ({{remaining}} mls. {{verb}})",
   "budgetVerbLeft": "geratzen zaizkizu",
   "budgetVerbOver": "gainditu dituzu",
-  "saveSuccess": "Formazioa ondo gorde da"
+  "saveSuccess": "Formazioa ondo gorde da",
+  "questionsReminder": {
+    "header": "{{competition}}: galderak erantzutea falta zaizu",
+    "countdown": "{{seconds}} s barru eramango zaitugu galderetara.",
+    "goNow": "Erantzun orain",
+    "stay": "Hemen geratu"
+  }
 }
