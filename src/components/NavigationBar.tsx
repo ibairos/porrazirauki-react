@@ -128,7 +128,9 @@ const NavigationBar: React.FC = () => {
 
     // Hooks live at the top level so the call order is identical on every render.
     // Queries are gated via `enabled` so they only fire when the data is actually useful.
-    const notificationsEnabled = !!user?.token && !!league;
+    // isSignedIn matters: with a leftover token the API answers 403, and on a
+    // signed-out page that means reloading (see UnauthorizedContainer) forever.
+    const notificationsEnabled = isSignedIn && !!user?.token && !!league;
     const {data: notifications} = useQuery<Notification[]>(
         "getNotifications",
         () => getNotifications(league as League, (user as User).token),

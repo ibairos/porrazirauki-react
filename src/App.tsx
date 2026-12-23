@@ -93,7 +93,7 @@ const App: React.FC = () => {
 const AllRoutes = () => (
     <Routes>
         <Route path={"/"} element={<UnauthorizedContainer><HomePage/></UnauthorizedContainer>}/>
-        <Route path={"/about"} element={<AboutPage/>}/>
+        <Route path={"/about"} element={<UnauthorizedContainer><AboutPage/></UnauthorizedContainer>}/>
         <Route path={"/auth"} element={<AuthPage/>}/>
         <Route path={"/signout"} element={<SignOutPage/>}/>
         <Route path={"/standings"} element={<ProtectedRoute><LeagueRoute><StandingsPage/></LeagueRoute></ProtectedRoute>}/>
@@ -119,7 +119,7 @@ const AllRoutes = () => (
         <Route path={"/admin/set_basqueness"} element={<AdminRoute><SetBasquenessPage/></AdminRoute>}/>
         <Route path={"/admin/delete_points"} element={<AdminRoute><DeletePointsPage/></AdminRoute>}/>
         <Route path={"/prefs"} element={<ProtectedRoute><PrefsPage/></ProtectedRoute>}/>
-        <Route path={"*"} element={<NotFoundPage/>}/>
+        <Route path={"*"} element={<UnauthorizedContainer><NotFoundPage/></UnauthorizedContainer>}/>
     </Routes>
 );
 

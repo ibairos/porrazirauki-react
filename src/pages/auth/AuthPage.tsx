@@ -80,11 +80,14 @@ const AuthPage: React.FC = () => {
         })
     };
 
+    // useErrorBoundary is off in these two: a 403 here means the sign-in was
+    // refused, not that a session ended, and onError below explains it.
     const {
         mutate: signUpMutation,
         error: signUpError,
         isLoading: signUpLoading,
     } = useMutation<User, Error, User>((signedUpUser: User) => signUp(signedUpUser, signedUpUser?.token), {
+        useErrorBoundary: false,
         onSuccess: (signedUpUser: User) => {
             dispatch({
                 user: signedUpUser,
@@ -106,6 +109,7 @@ const AuthPage: React.FC = () => {
         error: signInError,
         isLoading: signInLoading,
     } = useMutation<User, Error, User>((signedInUser: User) => signIn(signedInUser, signedInUser?.token), {
+        useErrorBoundary: false,
         onSuccess: (signedInUser: User) => {
             dispatch({
                 user: signedInUser,

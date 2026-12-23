@@ -37,16 +37,26 @@ const AuthProvider: React.FC = ({ children }) => {
 };
 
 const authStateReducer = (state: AuthState, action: AuthState): AuthState => {
+    // Signing out forgets the user and the league. Kept, they'd be reused by the
+    // next person to sign in here, and the API answers 403 to a league that isn't
+    // theirs, which signs them straight out again.
+    if (!action.isSignedIn) {
+        return defaultValue;
+    }
+    // Same reason: older versions did keep them, so a saved signed-out state may
+    // still hold someone else's.
+    const previous = state.isSignedIn ? state : defaultValue;
+
     // Preserve the selected league across dispatches that don't explicitly touch it.
     // Previous behaviour overwrote state.league every time, so e.g. a notification-
     // triggered re-dispatch would reset the league picker back to the first entry.
     return {
-        user: action.user !== undefined ? action.user : state.user,
+        user: action.user !== undefined ? action.user : previous.user,
         isSignedIn: action.isSignedIn,
         isAdmin: action.isAdmin,
         league: action.league !== undefined
             ? action.league
-            : state.league ?? action.user?.leagues?.find(Boolean),
+            : previous.league ?? action.user?.leagues?.find(Boolean),
     };
 };
 

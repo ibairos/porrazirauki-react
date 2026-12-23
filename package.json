@@ -36,6 +36,11 @@
     "test": "react-scripts test --passWithNoTests",
     "eject": "react-scripts eject"
   },
+  "jest": {
+    "transformIgnorePatterns": [
+      "/node_modules/(?!@awsui/)"
+    ]
+  },
   "eslintConfig": {
     "extends": [
       "react-app",
