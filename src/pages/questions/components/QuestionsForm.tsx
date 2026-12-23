@@ -41,6 +41,9 @@ const QuestionsForm: React.FC<QuestionsFormProps> = (props) => {
         data: questions,
         error: getQuestionsError
     } = useQuery<Question[], Error>(`getQuestions-${competition.code}`, () => getQuestions(competition, leagueForApi, user?.token), {
+        // onSuccess fills in the saved answers. Fetching again, for example when
+        // a phone gets its connection back, would replace the ones not saved yet.
+        staleTime: Infinity,
         onSuccess: (returnedQuestions: Question[]) => {
             returnedQuestions.filter(question => {
                 return (question.answers.filter(answer => answer.selected).length === 1);

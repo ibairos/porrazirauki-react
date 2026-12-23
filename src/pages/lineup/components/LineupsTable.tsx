@@ -79,6 +79,9 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
         // Reusing cached data when the user switches back to a competition
         // would leave the other one's riders selected.
         cacheTime: 0,
+        // For the same reason, a phone getting its connection back must not
+        // fetch again: that would replace the riders not saved yet.
+        staleTime: Infinity,
         onSuccess: (returnedRiders: Rider[]) => {
             selectRiders(returnedRiders.filter(rider => rider.selected));
         }

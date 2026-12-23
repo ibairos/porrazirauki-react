@@ -9,5 +9,6 @@
   "signUp": "Errorea izena ematean",
   "signIn": "Errorea saioa hastean",
   "saveLineup": "Errorea formazioa gordetzean",
-  "saveAnswers": "Errorea galderak gordetzean"
+  "saveAnswers": "Errorea galderak gordetzean",
+  "competitionStarted": "Lehiaketa hasi da eta ezin da aldaketarik egin."
 }

@@ -1,9 +1,10 @@
-import React, {SetStateAction, Dispatch} from "react";
+import React, {SetStateAction, Dispatch, useRef} from "react";
 import {useTranslation} from "react-i18next";
 import Rider from "model/Rider";
 import Button from "@awsui/components-react/button";
 import {useMutation} from "react-query";
 import saveLineups from "api/saveLineups";
+import CompetitionStartedError from "api/errors/CompetitionStartedError";
 import Competition from "model/Competition";
 import {FlashbarProps, IconProps} from "@awsui/components-react";
 import League from "model/League";
@@ -31,33 +32,39 @@ const SubmitLineupsButton: React.FC<SubmitLineupsButtonProps> = (props) => {
 
     const [{user}] = useAuth();
 
+    // The riders on screen when a save ends can differ from the ones it sent.
+    const ridersOnScreen = useRef(selectedRiders);
+    ridersOnScreen.current = selectedRiders;
+
     const {
         isLoading: saveLineupsIsLoading,
         mutate: callSaveLineups
-    } = useMutation(() => saveLineups(competition, league, selectedRiders, user?.token), {
-        onSuccess: () => {
+    } = useMutation((riders: Rider[]) => saveLineups(competition, league, riders, user?.token), {
+        onSuccess: (_response, savedRiders) => {
             props.setSubmitMessage({
                 header: t("lineup:saveSuccess"),
                 type: "success",
                 content: "",
             });
-            props.setButtonIconName("status-positive");
+            if (ridersOnScreen.current === savedRiders) {
+                props.setButtonIconName("status-positive");
+                props.setButtonEnabled(false);
+            }
         },
-        onError: () => {
+        onError: (error) => {
+            const hasStarted = error instanceof CompetitionStartedError;
             props.setSubmitMessage({
                 header: t("errors:saveLineup"),
                 type: "error",
-                content: t("common:errors.tryAgain"),
+                content: hasStarted ? t("errors:competitionStarted") : t("common:errors.tryAgain"),
             });
             props.setButtonIconName("status-negative");
-        },
-        onSettled: () => {
-            props.setButtonEnabled(false);
+            props.setButtonEnabled(!hasStarted);
         }
     });
 
     const saveRiders = () => {
-        callSaveLineups();
+        callSaveLineups(selectedRiders);
     };
 
     const ridersValue: number = selectedRiders.length

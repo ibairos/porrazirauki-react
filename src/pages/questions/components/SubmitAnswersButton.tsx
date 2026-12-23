@@ -1,8 +1,9 @@
-import React, {SetStateAction, Dispatch} from "react";
+import React, {SetStateAction, Dispatch, useRef} from "react";
 import {useTranslation} from "react-i18next";
 import Button from "@awsui/components-react/button";
 import {useMutation} from "react-query";
 import saveAnswers from "api/saveAnswers";
+import CompetitionStartedError from "api/errors/CompetitionStartedError";
 import Competition from "model/Competition";
 import {FlashbarProps} from "@awsui/components-react/flashbar/interfaces";
 import {useAuth} from "hooks/useAuth";
@@ -30,28 +31,34 @@ const SubmitAnswersButton: React.FC<SubmitAnswersButtonProps> = (props) => {
 
     const [{league, user}] = useAuth();
 
+    // The answers on screen when a save ends can differ from the ones it sent.
+    const answersOnScreen = useRef(selectedAnswers);
+    answersOnScreen.current = selectedAnswers;
+
     const {
         mutate: callSaveAnswers,
         isLoading: saveAnswersIsLoading
     } = useMutation((answers: UserAnswer[]) => saveAnswers(competition, league, answers, user?.token), {
-        onSuccess: () => {
+        onSuccess: (_response, savedAnswers) => {
             props.setSubmitMessage({
                 header: t("questions:saveSuccess"),
                 type: "success",
                 content: "",
             });
-            props.setButtonIconName("status-positive");
+            if (savedAnswers.every(saved => answersOnScreen.current.get(saved.questionId) === saved.answerId)) {
+                props.setButtonIconName("status-positive");
+                props.setButtonEnabled(false);
+            }
         },
-        onError: () => {
+        onError: (error) => {
+            const hasStarted = error instanceof CompetitionStartedError;
             props.setSubmitMessage({
                 header: t("errors:saveAnswers"),
                 type: "error",
-                content: t("common:errors.tryAgain"),
+                content: hasStarted ? t("errors:competitionStarted") : t("common:errors.tryAgain"),
             });
             props.setButtonIconName("status-negative");
-        },
-        onSettled: () => {
-            props.setButtonEnabled(false);
+            props.setButtonEnabled(!hasStarted);
         }
     });
 

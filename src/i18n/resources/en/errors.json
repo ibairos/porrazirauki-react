@@ -9,5 +9,6 @@
   "signUp": "Failed to sign up",
   "signIn": "Failed to sign in",
   "saveLineup": "Failed to save the lineup",
-  "saveAnswers": "Failed to save the questions"
+  "saveAnswers": "Failed to save the questions",
+  "competitionStarted": "The competition has already started, so it can't be changed any more."
 }

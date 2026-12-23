@@ -1,5 +1,6 @@
 import axios, {AxiosError, AxiosInstance, AxiosRequestConfig, Method} from "axios";
 import {API_URL} from "common/const";
+import CompetitionStartedError from "api/errors/CompetitionStartedError";
 import UnauthorizedError from "api/errors/UnauthorizedError";
 
 
@@ -38,9 +39,12 @@ export const fetchApiClient = (token?: string): AxiosInstance => {
     // fire for non-403 responses.
     instance.interceptors.response.use(
         (response) => response,
-        (error: AxiosError) => {
+        (error: AxiosError<{code?: string} | undefined>) => {
             if (error.response?.status === 403) {
                 throw new UnauthorizedError();
+            }
+            if (error.response?.data?.code === "COMPETITION_STARTED") {
+                throw new CompetitionStartedError();
             }
             throw error;
         }

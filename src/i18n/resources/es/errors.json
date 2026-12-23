@@ -9,5 +9,6 @@
   "signUp": "Error al registrarte",
   "signIn": "Error al iniciar sesión",
   "saveLineup": "Error al guardar la alineación",
-  "saveAnswers": "Error al guardar las preguntas"
+  "saveAnswers": "Error al guardar las preguntas",
+  "competitionStarted": "La competición ya ha empezado y no se pueden hacer cambios."
 }
