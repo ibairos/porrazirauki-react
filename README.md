@@ -1,10 +1,11 @@
 # Porra Zirauki — web app
 
 Porra Zirauki is a fantasy-cycling prediction league. Before a stage race
-starts, each player picks a lineup of 12 riders within a 150-million budget
-and answers a few prediction questions. The lineup then earns points from
-every stage result, the general classification and the final jerseys, and
-players compete in public or password-protected leagues.
+starts, each player picks a lineup of 12 riders within a 150-million budget,
+makes one of them captain and answers a few prediction questions. The lineup
+then earns points from every stage result, the general classification and the
+final jerseys. The captain's points are multiplied, and the cheaper the
+captain, the more. Players compete in public or password-protected leagues.
 
 This repo is the React frontend. The backend lives in
 [API_Porrazirauki](https://github.com/ibairos/API_Porrazirauki).
@@ -19,7 +20,7 @@ This repo is the React frontend. The backend lives in
 
 | Area | Pages |
 |------|-------|
-| Playing | Lineup builder with a live budget check, prediction questions, copying both from another league, league standings with every player's lineup and answers, palmarès, all-time stats |
+| Playing | Lineup builder with a live budget check and a captain, prediction questions, copying both from another league, league standings with every player's lineup and answers, palmarès, all-time stats |
 | Leagues | Create a league, join one (password for private leagues) |
 | Admin console | Create competitions and questions, import riders and their aliases, trigger the points scrape for a stage, apply penalties, recalculate points |
 | General | Firebase sign-in (Google and email), dark mode, language picker |
@@ -53,8 +54,9 @@ flowchart LR
   admin menu.
 - **i18n:** i18next with one JSON namespace per page
   (`src/i18n/resources/<lang>/`).
-- **Game rules** shared with the backend (team size, budget) live in
-  `src/common/const.ts`.
+- **Game rules** shared with the backend live in `src/common/const.ts`: team
+  size, budget and the captain's multipliers (`app/common/captain.py` there).
+  Change both together.
 
 ## Getting started
 

@@ -18,7 +18,16 @@
   },
   "columns": {
     "position": "Posició",
-    "points": "Punts"
+    "points": "Punts",
+    "price": "Valor",
+    "multiplier": "Multiplicador"
+  },
+  "captain": {
+    "title": "Capità",
+    "rule": "Els punts del teu capità es multipliquen, i més com més barat és.",
+    "under": "Menys de {{under}} mls.",
+    "between": "De {{from}} a menys de {{under}} mls.",
+    "from": "{{from}} mls. o més"
   },
   "loading": "Carregant recursos",
   "empty": "No hi ha punts."

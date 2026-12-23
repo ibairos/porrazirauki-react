@@ -9,6 +9,9 @@ class Rider {
     img?: string;
     selected?: boolean;
     ideal?: boolean;
+    captain?: boolean;
+    /** What being the captain adds to `points`. */
+    captainBonus?: number;
 
     constructor(riderId: number, name: string, team: string, value: number, points: number, country: string,
         link: string, img: string, selected: boolean, ideal: boolean) {

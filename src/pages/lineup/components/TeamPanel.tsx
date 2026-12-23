@@ -2,8 +2,12 @@ import React, {useEffect} from "react";
 import {useTranslation} from "react-i18next";
 import {useContainerQuery} from "@awsui/component-toolkit";
 import Box from "@awsui/components-react/box";
+import FormField from "@awsui/components-react/form-field";
+import Select from "@awsui/components-react/select";
+import SpaceBetween from "@awsui/components-react/space-between";
 import SplitPanel from "@awsui/components-react/split-panel";
 import TokenGroup from "@awsui/components-react/token-group";
+import {captainMultiplier} from "common/captainMultiplier";
 import {TEAM_SIZE} from "common/const";
 import {formatNumber} from "common/formatNumber";
 import {shortRiderName} from "common/shortRiderName";
@@ -12,7 +16,9 @@ import Rider from "model/Rider";
 
 interface TeamPanelProps {
     riders: Rider[];
+    captain?: Rider;
     onRemove: (rider: Rider) => void;
+    onCaptainChange: (captain?: Rider) => void;
     /** Tells how tall the panel must be to show every rider. */
     onHeightChange: (height: number) => void;
 }
@@ -20,11 +26,19 @@ interface TeamPanelProps {
 // The title above the riders, and some air below them.
 const HEADER_HEIGHT = 78;
 
-/** The riders picked so far, most expensive first. For the splitPanel of an AppLayout, which keeps it in view. */
-const TeamPanel: React.FC<TeamPanelProps> = ({riders, onRemove, onHeightChange}) => {
+/**
+ * The riders picked so far, most expensive first, and which of them is the
+ * captain. For the splitPanel of an AppLayout, which keeps it in view.
+ */
+const TeamPanel: React.FC<TeamPanelProps> = ({riders, captain, onRemove, onCaptainChange, onHeightChange}) => {
 
     const {t} = useTranslation("lineup");
     const sortedRiders = [...riders].sort((a, b) => b.value - a.value);
+    const captainOptions = sortedRiders.map(rider => ({
+        value: `${rider.riderId}`,
+        label: rider.name,
+        labelTag: captainMultiplier(rider.value)
+    }));
     const [ridersHeight, ridersRef] = useContainerQuery(entry => entry.contentBoxHeight);
 
     useEffect(() => onHeightChange(HEADER_HEIGHT + (ridersHeight || 0)), [ridersHeight, onHeightChange]);
@@ -47,16 +61,33 @@ const TeamPanel: React.FC<TeamPanelProps> = ({riders, onRemove, onHeightChange})
             <div ref={ridersRef}>
                 <Box padding={{horizontal: "l"}} color="text-body-secondary">
                     {riders.length ? (
-                        <TokenGroup
-                            alignment="horizontal"
-                            disableOuterPadding
-                            items={sortedRiders.map(rider => ({
-                                label: shortRiderName(rider.name),
-                                labelTag: String(formatNumber(rider.value, 1)),
-                                dismissLabel: t("team.remove", {rider: rider.name})
-                            }))}
-                            onDismiss={({detail}) => onRemove(sortedRiders[detail.itemIndex])}
-                        />
+                        <SpaceBetween size="s">
+                            <FormField
+                                warningText={riders.length === TEAM_SIZE && !captain ? t("captain.missing") : undefined}
+                            >
+                                <Select
+                                    inlineLabelText={t("captain.label")}
+                                    placeholder={t("captain.placeholder")}
+                                    triggerVariant="option"
+                                    // Out of the panel, which is too low for the list.
+                                    expandToViewport
+                                    options={captainOptions}
+                                    selectedOption={captainOptions[captain ? sortedRiders.indexOf(captain) : -1] ?? null}
+                                    onChange={({detail}) => onCaptainChange(
+                                        riders.find(rider => `${rider.riderId}` === detail.selectedOption.value))}
+                                />
+                            </FormField>
+                            <TokenGroup
+                                alignment="horizontal"
+                                disableOuterPadding
+                                items={sortedRiders.map(rider => ({
+                                    label: shortRiderName(rider.name),
+                                    labelTag: String(formatNumber(rider.value, 1)),
+                                    dismissLabel: t("team.remove", {rider: rider.name})
+                                }))}
+                                onDismiss={({detail}) => onRemove(sortedRiders[detail.itemIndex])}
+                            />
+                        </SpaceBetween>
                     ) : t("team.empty")}
                 </Box>
             </div>

@@ -29,15 +29,18 @@ const LineupPage: React.FC = () => {
     const [savedCompetition, setSavedCompetition] = useState<Competition>();
     const forgetSaved = useCallback(() => setSavedCompetition(undefined), []);
     // Kept with their competition, so they are never shown or saved for another one.
-    const [picks, setPicks] = useState<{competition: Competition, riders: Rider[]}>();
-    const team = picks && picks.competition.code === selectedCompetition?.code ? picks.riders : NO_RIDERS;
+    const [picks, setPicks] = useState<{competition: Competition, riders: Rider[], captain?: Rider}>();
+    const {riders: team, captain} = picks && picks.competition.code === selectedCompetition?.code
+        ? picks
+        : {riders: NO_RIDERS, captain: undefined};
     const [teamIsOpen, setTeamIsOpen] = useState(true);
     // As tall as its riders need, until it's dragged to another height.
     const [teamHeight, setTeamHeight] = useState(0);
     const [draggedHeight, setDraggedHeight] = useState<number>();
 
-    const changeTeam = (competition: Competition, riders: Rider[]) => {
-        setPicks({competition, riders});
+    const changeTeam = (competition: Competition, riders: Rider[], newCaptain?: Rider) => {
+        // A captain who leaves the team isn't its captain any more.
+        setPicks({competition, riders, captain: riders.find(rider => rider === newCaptain)});
         forgetSaved();
     };
 
@@ -56,8 +59,10 @@ const LineupPage: React.FC = () => {
                 splitPanel={selectedCompetition && (
                     <TeamPanel
                         riders={team}
+                        captain={captain}
                         onHeightChange={setTeamHeight}
-                        onRemove={removed => changeTeam(selectedCompetition, team.filter(rider => rider !== removed))}
+                        onRemove={removed => changeTeam(selectedCompetition, team.filter(rider => rider !== removed), captain)}
+                        onCaptainChange={newCaptain => changeTeam(selectedCompetition, team, newCaptain)}
                     />
                 )}
                 content={
@@ -92,7 +97,8 @@ const LineupPage: React.FC = () => {
                                     <LineupsTable
                                         competition={selectedCompetition}
                                         team={team}
-                                        onTeamChange={riders => changeTeam(selectedCompetition, riders)}
+                                        captain={captain}
+                                        onTeamChange={(riders, newCaptain) => changeTeam(selectedCompetition, riders, newCaptain)}
                                         setSubmitMessage={setSubmitMessage}
                                         onSaved={setSavedCompetition}
                                     />

@@ -22,6 +22,11 @@
     "goNow": "Answer now",
     "stay": "Stay here"
   },
+  "captain": {
+    "label": "Captain",
+    "placeholder": "Choose one",
+    "missing": "Choose a captain before saving: their points are multiplied, and the cheaper they are, the more."
+  },
   "team": {
     "header": "Your team ({{picked}}/{{size}}) · {{used}}/150 mls.",
     "empty": "Tick riders in the table to add them.",

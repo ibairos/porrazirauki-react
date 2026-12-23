@@ -36,9 +36,11 @@ const tour = {code: "tour", name: "Tour", year: 2026, state: "NOT_STARTED"} as C
 const here = {leagueId: 1, name: "Zirauki"} as League;
 const other = {leagueId: 2, name: "Lagunak"} as League;
 
-// What the user has saved, by league and competition: rider ids, and an option
-// for each of the two questions (undefined if not answered).
+// What the user has saved, by league and competition: rider ids, the captain
+// (the first rider unless said otherwise), and an option for each of the two
+// questions (undefined if not answered).
 let savedRiders: Record<string, number[]>;
+let savedCaptain: Record<string, number | null>;
 let savedAnswers: Record<string, (number | undefined)[]>;
 
 const twelve = Array.from({length: 12}, (_, index) => index + 1);
@@ -58,6 +60,19 @@ const open = (page: React.ReactElement, url = "/", staleTime = 2 * 60 * 1000) =>
 const saveButton = () => screen.getByRole("button", {name: /^guardar$/i});
 const rider = (id: number) => screen.getAllByRole("checkbox")[id];  // 0 is "select all"
 const reminder = () => screen.queryByText("Te faltan las preguntas de Giro");
+const captainSelect = () => {
+    const panel = createWrapper().findSplitPanel();
+    const select = panel && createWrapper(panel.getElement()).findSelect();
+    if (!select) {
+        throw new Error("There is nowhere to choose the captain.");
+    }
+    return select;
+};
+const captain = () => captainSelect().findTrigger().getElement().textContent;
+const chooseCaptain = (id: number) => {
+    act(() => captainSelect().openDropdown());
+    act(() => captainSelect().selectOptionByValue(`${id}`, {expandToViewport: true}));
+};
 const copyFromLagunak = async () => {
     userEvent.click(await screen.findByRole("button", {name: "Copiar de otra liga"}));
     userEvent.click(await screen.findByText("Lagunak"));
@@ -69,15 +84,20 @@ const location = window.location;
 beforeEach(() => {
     signIn([here, other]);
     savedRiders = {"1-giro": twelve};
+    savedCaptain = {};
     savedAnswers = {};
     mocked(getCompetitions).mockResolvedValue([giro, tour]);
     mocked(getNotifications).mockResolvedValue([]);
-    mocked(getRiders).mockImplementation(async (competition: Competition, league: League) =>
-        Array.from({length: 20}, (_, index) => ({
+    mocked(getRiders).mockImplementation(async (competition: Competition, league: League) => {
+        const picks = `${league.leagueId}-${competition.code}`;
+        const riderIds = savedRiders[picks] || [];
+        const captain = savedCaptain[picks] === undefined ? riderIds[0] : savedCaptain[picks];
+        return Array.from({length: 20}, (_, index) => ({
             riderId: index + 1, name: `Rider ${index + 1}`, team: "Team", value: 10,
-            selected: (savedRiders[`${league.leagueId}-${competition.code}`] || []).includes(index + 1)
-        }))
-    );
+            selected: riderIds.includes(index + 1),
+            captain: captain === index + 1
+        }));
+    });
     mocked(getQuestions).mockImplementation(async (competition: Competition, league: League) =>
         [1, 2].map(questionId => ({
             questionId, text: `${competition.name} question ${questionId}`,
@@ -130,7 +150,8 @@ describe("the reminder after saving a lineup", () => {
 
     test.each([
         ["the user prefers to stay", () => userEvent.click(screen.getByRole("button", {name: "Quedarme aquí"}))],
-        ["the lineup is changed", () => userEvent.click(rider(1))]
+        ["the lineup is changed", () => userEvent.click(rider(1))],
+        ["the captain is changed", () => chooseCaptain(2)]
     ])("is cancelled if %s", async (_reason, cancel) => {
         open(<LineupPage/>);
         await waitFor(() => expect(saveButton()).toBeEnabled());
@@ -199,6 +220,18 @@ describe("picks that aren't saved yet are never lost", () => {
         const finishSaving = startSaving(saveLineups);
         userEvent.click(rider(12));
         userEvent.click(rider(13));
+        await finishSaving();
+
+        await screen.findByText("Alineación guardada correctamente");
+        expect(reminder()).not.toBeInTheDocument();
+        expect(saveButton()).toBeEnabled();
+    });
+
+    test("a captain changed while saving can be saved, and the reminder stays away", async () => {
+        open(<LineupPage/>);
+        await waitFor(() => expect(saveButton()).toBeEnabled());
+        const finishSaving = startSaving(saveLineups);
+        chooseCaptain(2);
         await finishSaving();
 
         await screen.findByText("Alineación guardada correctamente");
@@ -343,6 +376,96 @@ describe("the team panel", () => {
     });
 });
 
+describe("the captain", () => {
+
+    const missing = "Elige capitán antes de guardar: sus puntos se multiplican, y más cuanto más barato es.";
+    const sentCaptain = () => mocked(saveLineups).mock.calls.slice(-1)[0][3].riderId;
+
+    test("is needed to save, and the page says so until one is chosen", async () => {
+        savedCaptain = {"1-giro": null};
+        open(<LineupPage/>);
+        await screen.findByText("(12/12)");
+        expect(captain()).toBe("Elige uno");
+        expect(createWrapper().findSplitPanel()?.getElement()).toHaveTextContent(missing);
+        // Not `disabled`, so that the reason can be read with the keyboard too.
+        expect(saveButton()).toHaveAttribute("aria-disabled", "true");
+        expect(saveButton()).toHaveAccessibleDescription(missing);
+        userEvent.click(saveButton());
+        await settle();
+        expect(saveLineups).not.toHaveBeenCalled();
+
+        chooseCaptain(7);
+
+        expect(screen.queryByText(missing)).not.toBeInTheDocument();
+        expect(saveButton()).not.toHaveAttribute("aria-disabled");
+        expect(captain()).toContain("Rider 7");
+        await saveTheLineup();
+        expect(sentCaptain()).toBe(7);
+    });
+
+    test("isn't asked for while riders are still missing", async () => {
+        savedRiders = {"1-giro": [1, 2, 3]};
+        savedCaptain = {"1-giro": null};
+        open(<LineupPage/>);
+        await screen.findByText("(3/12)");
+        expect(screen.queryByText(missing)).not.toBeInTheDocument();
+        expect(saveButton()).toBeDisabled();
+    });
+
+    test("is chosen among the riders of the team, each with their multiplier", async () => {
+        savedRiders = {"1-giro": [1, 2, 3, 4, 5, 6]};
+        const values = [9.9, 10, 20, 30, 40, 60];
+        const riders = await getRiders(giro, here, "token");
+        mocked(getRiders).mockResolvedValue(riders.map((item, index) => ({...item, value: values[index] || 5})));
+        open(<LineupPage/>);
+        await screen.findByText("(6/12)");
+
+        act(() => captainSelect().openDropdown());
+
+        const options = captainSelect().findDropdown({expandToViewport: true}).findOptions();
+        expect(options.map(option => option.getElement().textContent)).toEqual([
+            "Rider 6x1.15", "Rider 5x1.15", "Rider 4x1.3", "Rider 3x1.5", "Rider 2x2", "Rider 1x3"
+        ]);
+    });
+
+    test("saved before is shown, and can be changed and saved again", async () => {
+        savedCaptain = {"1-giro": 4};
+        open(<LineupPage/>);
+        await saveTheLineup();
+        expect(captain()).toContain("Rider 4");
+        expect(sentCaptain()).toBe(4);
+        await waitFor(() => expect(saveButton()).toBeDisabled());
+
+        chooseCaptain(5);
+        await waitFor(() => expect(saveButton()).toBeEnabled());
+        userEvent.click(saveButton());
+
+        await waitFor(() => expect(saveLineups).toHaveBeenCalledTimes(2));
+        expect(sentCaptain()).toBe(5);
+    });
+
+    test.each([
+        ["in the table", (id: number) => userEvent.click(rider(id))],
+        ["in the panel", (id: number) => userEvent.click(screen.getByRole("button", {name: `Quitar a Rider ${id}`}))]
+    ])("who leaves the team %s is no longer captain, even if they come back", async (_where, remove) => {
+        open(<LineupPage/>);
+        await waitFor(() => expect(saveButton()).toBeEnabled());
+
+        remove(5);
+        expect(captain()).toContain("Rider 1");
+        remove(1);
+        expect(captain()).toBe("Elige uno");
+        userEvent.click(rider(1));
+        userEvent.click(rider(5));
+
+        expect(screen.getByText("(12/12)")).toBeInTheDocument();
+        expect(captain()).toBe("Elige uno");
+        userEvent.click(saveButton());
+        await settle();
+        expect(saveLineups).not.toHaveBeenCalled();
+    });
+});
+
 test("the questions page opens on the competition in the address", async () => {
     open(<QuestionsPage/>, "/questions?competition=tour");
     await screen.findByText("Tour question 1");
@@ -352,18 +475,33 @@ describe("copying from another league", () => {
 
     test("a lineup replaces the one on screen and is only saved by the user", async () => {
         savedRiders = {"1-giro": twelve, "2-giro": twelve.map(id => id + 8)};
+        savedCaptain = {"2-giro": 15};
         open(<LineupPage/>);
         await waitFor(() => expect(saveButton()).toBeEnabled());
 
         await copyFromLagunak();
         await screen.findByText("Copiado de Lagunak");
+        expect(captain()).toContain("Rider 15");
         expect(saveLineups).not.toHaveBeenCalled();
 
         userEvent.click(saveButton());
         await waitFor(() => expect(saveLineups).toHaveBeenCalled());
-        const [competition, league, riders] = mocked(saveLineups).mock.calls[0];
+        const [competition, league, riders, sentCaptain] = mocked(saveLineups).mock.calls[0];
         expect([competition.code, league.leagueId]).toEqual(["giro", 1]);
         expect(riders.map((picked: {riderId: number}) => picked.riderId)).toEqual(twelve.map(id => id + 8));
+        expect(sentCaptain.riderId).toBe(15);
+    });
+
+    test("a lineup without a captain leaves the captain to choose, even if the old one is in it", async () => {
+        savedRiders = {"1-giro": twelve, "2-giro": twelve};
+        savedCaptain = {"2-giro": null};
+        open(<LineupPage/>);
+        await waitFor(() => expect(saveButton()).toBeEnabled());
+
+        await copyFromLagunak();
+        await screen.findByText("Copiado de Lagunak");
+
+        expect(captain()).toBe("Elige uno");
     });
 
     test("answers fill in the form", async () => {

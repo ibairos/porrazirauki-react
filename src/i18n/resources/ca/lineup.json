@@ -22,6 +22,11 @@
     "goNow": "Respon ara",
     "stay": "Quedar-me aquí"
   },
+  "captain": {
+    "label": "Capità",
+    "placeholder": "Tria'n un",
+    "missing": "Tria capità abans de desar: els seus punts es multipliquen, i més com més barat és."
+  },
   "team": {
     "header": "El teu equip ({{picked}}/{{size}}) · {{used}}/150 mls.",
     "empty": "Marca ciclistes a la taula per afegir-los.",

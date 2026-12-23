@@ -18,7 +18,16 @@
   },
   "columns": {
     "position": "Postua",
-    "points": "Puntuak"
+    "points": "Puntuak",
+    "price": "Balioa",
+    "multiplier": "Biderkatzailea"
+  },
+  "captain": {
+    "title": "Kapitaina",
+    "rule": "Zure kapitainaren puntuak biderkatu egiten dira, eta zenbat eta merkeagoa izan, orduan eta gehiago.",
+    "under": "{{under}} mls. baino gutxiago",
+    "between": "{{from}} mls. edo gehiago, eta {{under}} baino gutxiago",
+    "from": "{{from}} mls. edo gehiago"
   },
   "loading": "Baliabideak kargatzen",
   "empty": "Ez dago punturik."

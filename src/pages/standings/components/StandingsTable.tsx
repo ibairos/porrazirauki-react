@@ -82,7 +82,11 @@ const buildColumnDefinitions = (
     {
         id: "lineup_points",
         header: t("columns.lineupPoints"),
-        cell: (item: StandingsItem) => item.lineupPoints || "-",
+        cell: (item: StandingsItem) => item.captainBonus ? (
+            <Box variant="span">
+                {item.lineupPoints} <Box variant="span" color="text-body-secondary">({t("captainBonus", {points: item.captainBonus})})</Box>
+            </Box>
+        ) : item.lineupPoints || "-",
         sortingField: "lineupPoints",
     },
     {

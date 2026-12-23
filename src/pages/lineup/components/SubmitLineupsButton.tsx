@@ -14,6 +14,7 @@ import {MAX_BUDGET, TEAM_SIZE} from "common/const";
 
 interface SubmitLineupsButtonProps {
     selectedRiders: Rider[];
+    captain?: Rider;
     competition: Competition;
     league: League;
     buttonEnabled: boolean;
@@ -27,27 +28,27 @@ interface SubmitLineupsButtonProps {
 const SubmitLineupsButton: React.FC<SubmitLineupsButtonProps> = (props) => {
 
     const {t} = useTranslation(["lineup", "common", "errors"]);
-    const selectedRiders = props.selectedRiders;
+    const {selectedRiders, captain} = props;
     const competition = props.competition;
     const league = props.league;
 
     const [{user}] = useAuth();
 
-    // The riders on screen when a save ends can differ from the ones it sent.
-    const ridersOnScreen = useRef(selectedRiders);
-    ridersOnScreen.current = selectedRiders;
+    // The team on screen when a save ends can differ from the one it sent.
+    const onScreen = useRef({selectedRiders, captain});
+    onScreen.current = {selectedRiders, captain};
 
     const {
         isLoading: saveLineupsIsLoading,
         mutate: callSaveLineups
-    } = useMutation((riders: Rider[]) => saveLineups(competition, league, riders, user?.token), {
-        onSuccess: (_response, savedRiders) => {
+    } = useMutation((saved: {riders: Rider[], captain: Rider}) => saveLineups(competition, league, saved.riders, saved.captain, user?.token), {
+        onSuccess: (_response, saved) => {
             props.setSubmitMessage({
                 header: t("lineup:saveSuccess"),
                 type: "success",
                 content: "",
             });
-            if (ridersOnScreen.current === savedRiders) {
+            if (onScreen.current.selectedRiders === saved.riders && onScreen.current.captain === saved.captain) {
                 props.setButtonIconName("status-positive");
                 props.setButtonEnabled(false);
                 props.onSaved(competition);
@@ -66,7 +67,7 @@ const SubmitLineupsButton: React.FC<SubmitLineupsButtonProps> = (props) => {
     });
 
     const saveRiders = () => {
-        callSaveLineups(selectedRiders);
+        captain && callSaveLineups({riders: selectedRiders, captain});
     };
 
     const ridersValue: number = selectedRiders.length
@@ -74,10 +75,12 @@ const SubmitLineupsButton: React.FC<SubmitLineupsButtonProps> = (props) => {
             .map((item: { value: number; }) => item.value)
             .reduce((previousValue: number, currentValue: number) => previousValue + currentValue)
         : 0;
+    const isTeamValid = ridersValue <= MAX_BUDGET && selectedRiders.length === TEAM_SIZE;
 
     return (
         <Button
-            disabled={!props.buttonEnabled || (ridersValue > MAX_BUDGET || selectedRiders.length !== TEAM_SIZE)}
+            disabled={!props.buttonEnabled || !isTeamValid || !captain}
+            disabledReason={isTeamValid && !captain ? t("lineup:captain.missing") : undefined}
             iconAlign="left"
             iconName={props.buttonIconName}
             loading={saveLineupsIsLoading}

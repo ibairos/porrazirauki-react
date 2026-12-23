@@ -10,6 +10,7 @@
     "questionsPoints": "Punts preguntes"
   },
   "missingRiders": "falten ciclistes",
+  "captainBonus": "{{points}} del capità",
   "empty": "No hi ha estadístiques.",
   "loading": "Carregant les estadístiques",
   "allResultsTitle": "Totes les porres",
@@ -27,6 +28,7 @@
     "loading": "Carregant preguntes"
   },
   "lineupsTable": {
+    "captain": "Capità {{multiplier}}",
     "columns": {
       "name": "Nom",
       "value": "Valor",

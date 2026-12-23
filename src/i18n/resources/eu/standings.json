@@ -10,6 +10,7 @@
     "questionsPoints": "Galderen puntuak"
   },
   "missingRiders": "txirrindulariak falta",
+  "captainBonus": "kapitainak {{points}}",
   "empty": "Ez dago sailkapenik.",
   "loading": "Sailkapena kargatzen",
   "allResultsTitle": "Porra guztiak",
@@ -27,6 +28,7 @@
     "loading": "Galderak kargatzen"
   },
   "lineupsTable": {
+    "captain": "Kapitaina {{multiplier}}",
     "columns": {
       "name": "Izena",
       "value": "Balioa",

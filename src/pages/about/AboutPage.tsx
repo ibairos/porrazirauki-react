@@ -5,6 +5,7 @@ import NavigationBar from "components/NavigationBar";
 import Container from "@awsui/components-react/container";
 import Header from "@awsui/components-react/header";
 import Tabs from "@awsui/components-react/tabs";
+import CaptainTable from "pages/about/components/CaptainTable";
 import PointsTable from "pages/about/components/PointsTable";
 
 
@@ -89,6 +90,11 @@ const AboutPage: React.FC = () => {
                                         points={questionsPoints}
                                     />
                                 </SpaceBetween>
+                        },
+                        {
+                            label: t("captain.title"),
+                            id: "captainTab",
+                            content: <CaptainTable />
                         }
                     ]}
                 />

@@ -29,7 +29,8 @@ import RiderPopover from "components/RiderPopover";
 interface LineupsTableProps {
     competition: Competition;
     team: Rider[];
-    onTeamChange: (riders: Rider[]) => void;
+    captain?: Rider;
+    onTeamChange: (riders: Rider[], captain?: Rider) => void;
     setSubmitMessage: Dispatch<SetStateAction<FlashbarProps.MessageDefinition | undefined>>;
     onSaved: (competition: Competition) => void;
 }
@@ -65,7 +66,7 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
 
     const {t} = useTranslation("lineup");
     const {t: tCommon} = useTranslation("common");
-    const {competition, team, onTeamChange} = props;
+    const {competition, team, captain, onTeamChange} = props;
 
     const [{ league, user }] = useAuth();
 
@@ -80,7 +81,7 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
     useEffect(() => {
         setButtonEnabled(true);
         setButtonIconName(undefined);
-    }, [team]);
+    }, [team, captain]);
 
     const {
         isLoading: ridersIsLoading,
@@ -95,7 +96,7 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
         // fetch again: that would replace the riders not saved yet.
         staleTime: Infinity,
         onSuccess: (returnedRiders: Rider[]) => {
-            onTeamChange(returnedRiders.filter(rider => rider.selected));
+            onTeamChange(returnedRiders.filter(rider => rider.selected), returnedRiders.find(rider => rider.captain));
         }
     });
 
@@ -113,11 +114,16 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
         pageSize: 50
     });
 
-    const loadRiderIds = async (source: League): Promise<(number | undefined)[]> => (
-        (await getRiders(competition, source, user?.token))
-            .filter(rider => rider.selected)
-            .map(rider => rider.riderId)
+    const loadTeam = async (source: League): Promise<Rider[]> => (
+        (await getRiders(competition, source, user?.token)).filter(rider => rider.selected)
     );
+
+    const applyTeam = (copied: Rider[]) => {
+        // The table tells rows apart by reference, so select its own objects.
+        const own = (riders || []).filter(rider => copied.some(({riderId}) => riderId === rider.riderId));
+        const copiedCaptain = copied.find(rider => rider.captain);
+        onTeamChange(own, own.find(rider => rider.riderId === copiedCaptain?.riderId));
+    };
 
     return (
         <Table
@@ -135,14 +141,14 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
                         <SpaceBetween direction="horizontal" size="xs">
                             <CopyFromLeagueButton
                                 key={competition.code}
-                                load={loadRiderIds}
-                                // The table tells rows apart by reference, so select its own objects.
-                                apply={ids => onTeamChange((riders || []).filter(rider => ids.includes(rider.riderId)))}
+                                load={loadTeam}
+                                apply={applyTeam}
                                 setSubmitMessage={props.setSubmitMessage}
                                 disabled={!riders}
                             />
                             <SubmitLineupsButton
                                 selectedRiders={team}
+                                captain={captain}
                                 competition={competition}
                                 league={leagueForApi}
                                 buttonEnabled={buttonEnabled}
@@ -159,7 +165,7 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
                 </Header>
             }
             selectionType="multi"
-            onSelectionChange={({ detail }) => onTeamChange(detail.selectedItems as Rider[])}
+            onSelectionChange={({ detail }) => onTeamChange(detail.selectedItems as Rider[], captain)}
             selectedItems={team}
             pagination={
                 <Pagination

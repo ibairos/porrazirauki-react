@@ -35,13 +35,14 @@ const question = (questionId: number, text: string) => ({
     ]
 });
 
-// 12 riders, all already in the user's saved lineup.
+// 12 riders, all already in the user's saved lineup. The first is the captain.
 const ridersFrom = (firstId: number) => Array.from({length: 12}, (_, index) => ({
     riderId: firstId + index,
     name: `Rider ${firstId + index}`,
     team: "Team",
     value: 10,
-    selected: true
+    selected: true,
+    captain: index === 0
 }));
 
 const openFor = (page: (competition: Competition) => React.ReactElement) => {
@@ -96,11 +97,12 @@ test("answers given for one competition are not counted or sent with another", a
     ]);
 });
 
-test("coming back to a competition selects its own riders again", async () => {
+test("coming back to a competition selects its own riders and captain again", async () => {
     const Lineup = ({competition}: {competition: Competition}) => {
-        const [team, setTeam] = useState<Rider[]>([]);
+        const [picks, setPicks] = useState<{team: Rider[], captain?: Rider}>({team: []});
         return (
-            <LineupsTable competition={competition} team={team} onTeamChange={setTeam}
+            <LineupsTable competition={competition} team={picks.team} captain={picks.captain}
+                onTeamChange={(team, captain) => setPicks({team, captain})}
                 setSubmitMessage={jest.fn()} onSaved={jest.fn()}/>
         );
     };
@@ -114,6 +116,7 @@ test("coming back to a competition selects its own riders again", async () => {
     userEvent.click(saveButton());
 
     await waitFor(() => expect(saveLineups).toHaveBeenCalled());
-    const riderIds = (saveLineups as jest.Mock).mock.calls[0][2].map((rider: {riderId: number}) => rider.riderId);
-    expect(riderIds.sort()).toEqual(ridersFrom(100).map(rider => rider.riderId));
+    const [, , riders, captain] = (saveLineups as jest.Mock).mock.calls[0];
+    expect(riders.map((rider: Rider) => rider.riderId).sort()).toEqual(ridersFrom(100).map(rider => rider.riderId));
+    expect(captain.riderId).toBe(100);
 });

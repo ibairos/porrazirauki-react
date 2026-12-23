@@ -22,6 +22,11 @@
     "goNow": "Responder ahora",
     "stay": "Quedarme aquí"
   },
+  "captain": {
+    "label": "Capitán",
+    "placeholder": "Elige uno",
+    "missing": "Elige capitán antes de guardar: sus puntos se multiplican, y más cuanto más barato es."
+  },
   "team": {
     "header": "Tu equipo ({{picked}}/{{size}}) · {{used}}/150 mls.",
     "empty": "Marca corredores en la tabla para añadirlos.",

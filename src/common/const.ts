@@ -7,6 +7,10 @@ export const API_URL = process.env.REACT_APP_API_URL ?? "https://porrazirauki.dd
 // will reject submissions, so they MUST change together.
 export const MAX_BUDGET = 150.05;
 export const TEAM_SIZE = 12;
+// [value the rider must be under, how much their points are multiplied by as
+// captain]. The backend does the maths; here they are only shown.
+export const CAPTAIN_MULTIPLIERS: [number, number][] = [[10, 3], [20, 2], [30, 1.5], [40, 1.3], [Infinity, 1.15]];
+
 export const COUNTRIES_MAP: Map<string, string> = new Map<string, string>([
     ["Andorra", "ad"],
     ["United Arab Emirates", "ae"],

@@ -10,6 +10,7 @@
     "questionsPoints": "Questions points"
   },
   "missingRiders": "missing riders",
+  "captainBonus": "{{points}} from the captain",
   "empty": "No standings.",
   "loading": "Loading standings",
   "allResultsTitle": "All results",
@@ -27,6 +28,7 @@
     "loading": "Loading questions"
   },
   "lineupsTable": {
+    "captain": "Captain {{multiplier}}",
     "columns": {
       "name": "Name",
       "value": "Value",

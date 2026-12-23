@@ -18,7 +18,16 @@
   },
   "columns": {
     "position": "Posición",
-    "points": "Puntos"
+    "points": "Puntos",
+    "price": "Valor",
+    "multiplier": "Multiplicador"
+  },
+  "captain": {
+    "title": "Capitán",
+    "rule": "Los puntos de tu capitán se multiplican, y más cuanto más barato es.",
+    "under": "Menos de {{under}} mls.",
+    "between": "De {{from}} a menos de {{under}} mls.",
+    "from": "{{from}} mls. o más"
   },
   "loading": "Cargando recursos",
   "empty": "No hay puntos."

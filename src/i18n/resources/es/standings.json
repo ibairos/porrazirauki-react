@@ -10,6 +10,7 @@
     "questionsPoints": "Puntos preguntas"
   },
   "missingRiders": "faltan ciclistas",
+  "captainBonus": "{{points}} del capitán",
   "empty": "No hay estadísticas.",
   "loading": "Cargando las estadísticas",
   "allResultsTitle": "Todas las porras",
@@ -27,6 +28,7 @@
     "loading": "Cargando preguntas"
   },
   "lineupsTable": {
+    "captain": "Capitán {{multiplier}}",
     "columns": {
       "name": "Nombre",
       "value": "Valor",

@@ -4,6 +4,8 @@ class StandingsItem {
     points: number;
     value: number;
     lineupPoints: number;
+    /** The part of `lineupPoints` that comes from having a captain. */
+    captainBonus?: number;
     penaltyPoints: number;
     questionsPoints: number;
     answeredQuestions: boolean;

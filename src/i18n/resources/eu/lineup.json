@@ -22,6 +22,11 @@
     "goNow": "Erantzun orain",
     "stay": "Hemen geratu"
   },
+  "captain": {
+    "label": "Kapitaina",
+    "placeholder": "Aukeratu bat",
+    "missing": "Aukeratu kapitaina gorde aurretik: haren puntuak biderkatu egiten dira, eta zenbat eta merkeagoa izan, orduan eta gehiago."
+  },
   "team": {
     "header": "Zure taldea ({{picked}}/{{size}}) · {{used}}/150 mls.",
     "empty": "Hautatu txirrindulariak taulan gehitzeko.",
