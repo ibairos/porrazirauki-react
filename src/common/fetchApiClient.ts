@@ -1,4 +1,4 @@
-import axios, {AxiosError, AxiosInstance, AxiosRequestConfig, Method} from "axios";
+import axios, {AxiosError, AxiosInstance, InternalAxiosRequestConfig, Method} from "axios";
 import {API_URL} from "common/const";
 import CompetitionStartedError from "api/errors/CompetitionStartedError";
 import UnauthorizedError from "api/errors/UnauthorizedError";
@@ -20,9 +20,9 @@ export const fetchApiClient = (token?: string): AxiosInstance => {
     // Set the AUTH token for any request, but only when one is available.
     // The previous code wrote the literal string "undefined" whenever token
     // was undefined, which the backend treats as a malformed auth header.
-    instance.interceptors.request.use((config: AxiosRequestConfig) => {
-        if (token && config.headers) {
-            config.headers["x-auth-token"] = token;
+    instance.interceptors.request.use((config: InternalAxiosRequestConfig) => {
+        if (token) {
+            config.headers.set("x-auth-token", token);
         }
         return config;
     });
