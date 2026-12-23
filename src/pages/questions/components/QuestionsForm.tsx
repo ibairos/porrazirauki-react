@@ -14,6 +14,8 @@ import { Flashbar, FlashbarProps, Header, IconProps } from "@awsui/components-re
 import SubmitAnswersButton from "pages/questions/components/SubmitAnswersButton";
 import { useAuth } from "hooks/useAuth";
 import SubmitFlashbar from "components/SubmitFlashbar";
+import CopyFromLeagueButton from "components/CopyFromLeagueButton";
+import League from "model/League";
 
 
 interface QuestionsFormProps {
@@ -44,29 +46,31 @@ const QuestionsForm: React.FC<QuestionsFormProps> = (props) => {
         // onSuccess fills in the saved answers. Fetching again, for example when
         // a phone gets its connection back, would replace the ones not saved yet.
         staleTime: Infinity,
-        onSuccess: (returnedQuestions: Question[]) => {
-            returnedQuestions.filter(question => {
-                return (question.answers.filter(answer => answer.selected).length === 1);
-            }).forEach(question => {
-                changeAnswers(
-                    question.questionId,
-                    question.answers.filter(answer => answer.selected).map(answer => answer.answerId)[0]
-                );
-            });
-        }
+        onSuccess: (returnedQuestions: Question[]) => changeAnswers(getSavedAnswers(returnedQuestions))
     });
 
-    const changeAnswers = (questionId: number, answerId: number): void => {
-        setAnswers(new Map(answers.set(questionId, answerId)));
+    const getSavedAnswers = (questions: Question[]): [number, number][] => (
+        questions.flatMap(question => question.answers
+            .filter(answer => answer.selected)
+            .map((answer): [number, number] => [question.questionId, answer.answerId])
+        )
+    );
+
+    const changeAnswers = (changes: [questionId: number, answerId: number][]): void => {
+        setAnswers(previous => new Map([...Array.from(previous), ...changes]));
         setButtonEnabled(true);
         setButtonIconName(undefined);
     };
+
+    const loadAnswers = async (source: League): Promise<[number, number][]> => (
+        getSavedAnswers(await getQuestions(competition, source, user?.token))
+    );
 
     const getQuestionsAsFormFields = (questions: Question[]): ReactNode[] => {
         return questions.map(question => (
             <FormField key={question.questionId} label={<Header variant="h2">{question.text}</Header>}>
                 <RadioGroup
-                    onChange={({ detail }) => changeAnswers(question.questionId, parseInt(detail.value, 10))}
+                    onChange={({ detail }) => changeAnswers([[question.questionId, parseInt(detail.value, 10)]])}
                     value={`${answers.get(question.questionId)}`}
                     items={question.answers.map(answer => ({
                         label: answer.text,
@@ -112,6 +116,12 @@ const QuestionsForm: React.FC<QuestionsFormProps> = (props) => {
                         <Button formAction="none" variant="link" href="/">
                             {t("common:buttons.cancel")}
                         </Button>
+                        <CopyFromLeagueButton
+                            key={competition.code}
+                            load={loadAnswers}
+                            apply={changeAnswers}
+                            setSubmitMessage={setSubmitMessage}
+                        />
                         <SubmitAnswersButton
                             selectedAnswers={competitionAnswers}
                             numberOfQuestions={questions.length}

@@ -51,5 +51,12 @@
     "all": "Totes les etapes",
     "overall": "Classificació final",
     "stageN": "Etapa {{n}}"
+  },
+  "copyFromLeague": {
+    "button": "Copia d'una altra lliga",
+    "copied": "Copiat de {{league}}",
+    "review": "Revisa-ho i prem Desa per desar-ho en aquesta lliga.",
+    "nothing": "No tens res desat a {{league}} per a aquesta competició",
+    "error": "Error en copiar de {{league}}"
   }
 }

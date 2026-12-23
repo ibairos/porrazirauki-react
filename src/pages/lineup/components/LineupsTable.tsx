@@ -8,14 +8,17 @@ import Competition from "model/Competition";
 import { useQuery } from "react-query";
 import useTable from "hooks/useTable";
 import Pagination from "@awsui/components-react/pagination";
+import SpaceBetween from "@awsui/components-react/space-between";
 import TextFilter from "@awsui/components-react/text-filter";
 import CollectionPreferences from "@awsui/components-react/collection-preferences";
+import League from "model/League";
 import Rider from "model/Rider";
 import getRiders from "api/getRiders";
 import LineupsValue from "pages/lineup/components/LineupsValue";
 import SubmitLineupsButton from "pages/lineup/components/SubmitLineupsButton";
 import { IconProps } from "@awsui/components-react/icon/interfaces";
 import CompetitionsHeader from "components/CompetitionsHeader";
+import CopyFromLeagueButton from "components/CopyFromLeagueButton";
 import { useAuth } from "hooks/useAuth";
 import FlagIcon from "components/icons/FlagIcon";
 import {formatNumber} from "common/formatNumber";
@@ -109,6 +112,12 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
         setButtonIconName(undefined);
     };
 
+    const loadRiderIds = async (source: League): Promise<(number | undefined)[]> => (
+        (await getRiders(competition, source, user?.token))
+            .filter(rider => rider.selected)
+            .map(rider => rider.riderId)
+    );
+
     return (
         <Table
             {...collectionProps}
@@ -128,16 +137,26 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
                         <LineupsValue selectedRiders={selectedItems} />
                     }
                     actions={
-                        <SubmitLineupsButton
-                            selectedRiders={selectedItems}
-                            competition={competition}
-                            league={leagueForApi}
-                            buttonEnabled={buttonEnabled}
-                            setButtonEnabled={setButtonEnabled}
-                            buttonIconName={buttonIconName}
-                            setButtonIconName={setButtonIconName}
-                            setSubmitMessage={props.setSubmitMessage}
-                        />
+                        <SpaceBetween direction="horizontal" size="xs">
+                            <CopyFromLeagueButton
+                                key={competition.code}
+                                load={loadRiderIds}
+                                // The table tells rows apart by reference, so select its own objects.
+                                apply={ids => selectRiders((riders || []).filter(rider => ids.includes(rider.riderId)))}
+                                setSubmitMessage={props.setSubmitMessage}
+                                disabled={!riders}
+                            />
+                            <SubmitLineupsButton
+                                selectedRiders={selectedItems}
+                                competition={competition}
+                                league={leagueForApi}
+                                buttonEnabled={buttonEnabled}
+                                setButtonEnabled={setButtonEnabled}
+                                buttonIconName={buttonIconName}
+                                setButtonIconName={setButtonIconName}
+                                setSubmitMessage={props.setSubmitMessage}
+                            />
+                        </SpaceBetween>
                     }
                 >
                     <CompetitionsHeader competition={competition} />

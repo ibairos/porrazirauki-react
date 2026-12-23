@@ -19,7 +19,7 @@ This repo is the React frontend. The backend lives in
 
 | Area | Pages |
 |------|-------|
-| Playing | Lineup builder with a live budget check, prediction questions, league standings with every player's lineup and answers, palmarès, all-time stats |
+| Playing | Lineup builder with a live budget check, prediction questions, copying both from another league, league standings with every player's lineup and answers, palmarès, all-time stats |
 | Leagues | Create a league, join one (password for private leagues) |
 | Admin console | Create competitions and questions, import riders and their aliases, trigger the points scrape for a stage, apply penalties, recalculate points |
 | General | Firebase sign-in (Google and email), dark mode, language picker |

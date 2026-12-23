@@ -51,5 +51,12 @@
     "all": "All stages",
     "overall": "Final GC",
     "stageN": "Stage {{n}}"
+  },
+  "copyFromLeague": {
+    "button": "Copy from another league",
+    "copied": "Copied from {{league}}",
+    "review": "Check it and press Save to keep it in this league.",
+    "nothing": "You have nothing saved in {{league}} for this competition",
+    "error": "Failed to copy from {{league}}"
   }
 }

@@ -51,5 +51,12 @@
     "all": "Etapa guztiak",
     "overall": "Azken sailkapena",
     "stageN": "{{n}}. etapa"
+  },
+  "copyFromLeague": {
+    "button": "Kopiatu beste liga batetik",
+    "copied": "{{league}} ligatik kopiatuta",
+    "review": "Berrikusi eta sakatu Gorde liga honetan gordetzeko.",
+    "nothing": "Ez duzu ezer gordeta {{league}} ligan lehiaketa honetarako",
+    "error": "Errorea {{league}} ligatik kopiatzean"
   }
 }

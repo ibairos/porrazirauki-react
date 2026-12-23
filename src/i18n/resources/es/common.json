@@ -51,5 +51,12 @@
     "all": "Todas las etapas",
     "overall": "General final",
     "stageN": "Etapa {{n}}"
+  },
+  "copyFromLeague": {
+    "button": "Copiar de otra liga",
+    "copied": "Copiado de {{league}}",
+    "review": "Revísalo y pulsa Guardar para guardarlo en esta liga.",
+    "nothing": "No tienes nada guardado en {{league}} para esta competición",
+    "error": "Error al copiar de {{league}}"
   }
 }
