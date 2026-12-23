@@ -75,6 +75,10 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
         data: riders,
         error: getRidersError
     } = useQuery<Rider[], Error>(`getRiders-${competition.code}`, () => getRiders(competition, leagueForApi, user?.token), {
+        // onSuccess selects the saved riders, and it only runs after a fetch.
+        // Reusing cached data when the user switches back to a competition
+        // would leave the other one's riders selected.
+        cacheTime: 0,
         onSuccess: (returnedRiders: Rider[]) => {
             selectRiders(returnedRiders.filter(rider => rider.selected));
         }

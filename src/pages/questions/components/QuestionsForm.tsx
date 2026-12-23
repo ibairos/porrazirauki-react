@@ -93,6 +93,14 @@ const QuestionsForm: React.FC<QuestionsFormProps> = (props) => {
         );
     }
 
+    // `answers` survives switching competition in the selector above, so it can
+    // hold picks for another one. Those must not count here nor be sent.
+    const competitionAnswers = new Map(
+        Array.from(answers).filter(([questionId]) => (
+            questions.some(question => question.questionId === questionId)
+        ))
+    );
+
     return (
         <form onSubmit={e => e.preventDefault()}>
             <Form
@@ -102,7 +110,7 @@ const QuestionsForm: React.FC<QuestionsFormProps> = (props) => {
                             {t("common:buttons.cancel")}
                         </Button>
                         <SubmitAnswersButton
-                            selectedAnswers={answers}
+                            selectedAnswers={competitionAnswers}
                             numberOfQuestions={questions.length}
                             competition={competition}
                             buttonEnabled={buttonEnabled}
