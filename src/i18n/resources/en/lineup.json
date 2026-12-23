@@ -21,5 +21,13 @@
     "countdown": "Taking you there in {{seconds}} s.",
     "goNow": "Answer now",
     "stay": "Stay here"
+  },
+  "team": {
+    "header": "Your team ({{picked}}/{{size}}) · {{used}}/150 mls.",
+    "empty": "Tick riders in the table to add them.",
+    "remove": "Remove {{rider}}",
+    "open": "Show your team",
+    "close": "Hide your team",
+    "resize": "Resize the panel"
   }
 }

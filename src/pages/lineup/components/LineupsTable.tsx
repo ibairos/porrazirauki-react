@@ -1,4 +1,4 @@
-import React, { Dispatch, SetStateAction, useState } from "react";
+import React, { Dispatch, SetStateAction, useEffect, useState } from "react";
 import {TFunction} from "i18next";
 import {useTranslation} from "react-i18next";
 import { TEAM_SIZE } from "common/const";
@@ -28,10 +28,10 @@ import RiderPopover from "components/RiderPopover";
 
 interface LineupsTableProps {
     competition: Competition;
+    team: Rider[];
+    onTeamChange: (riders: Rider[]) => void;
     setSubmitMessage: Dispatch<SetStateAction<FlashbarProps.MessageDefinition | undefined>>;
     onSaved: (competition: Competition) => void;
-    /** The riders on screen are no longer the ones that were saved. */
-    onChange: () => void;
 }
 
 const columnDefinitions = (t: TFunction, tCommon: TFunction): TableProps.ColumnDefinition<Rider>[] => [
@@ -65,7 +65,7 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
 
     const {t} = useTranslation("lineup");
     const {t: tCommon} = useTranslation("common");
-    const competition = props.competition;
+    const {competition, team, onTeamChange} = props;
 
     const [{ league, user }] = useAuth();
 
@@ -75,6 +75,12 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
 
     const [buttonEnabled, setButtonEnabled] = useState(true);
     const [buttonIconName, setButtonIconName] = useState<IconProps.Name | undefined>();
+
+    // The result of the last save says nothing about a team changed since.
+    useEffect(() => {
+        setButtonEnabled(true);
+        setButtonIconName(undefined);
+    }, [team]);
 
     const {
         isLoading: ridersIsLoading,
@@ -89,7 +95,7 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
         // fetch again: that would replace the riders not saved yet.
         staleTime: Infinity,
         onSuccess: (returnedRiders: Rider[]) => {
-            selectRiders(returnedRiders.filter(rider => rider.selected));
+            onTeamChange(returnedRiders.filter(rider => rider.selected));
         }
     });
 
@@ -97,24 +103,15 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
         preferences,
         setPreferences,
         items,
-        actions,
         collectionProps,
         filterProps,
         paginationProps,
-        selectedItems,
         collectionPreferencesProps
     } = useTable(riders || [], {
         emptyStateSubtitle: getRidersError as Error,
         emptyStateTitle: t("empty"),
         pageSize: 50
     });
-
-    const selectRiders = (riders: Rider[]) => {
-        actions.setSelectedItems(riders);
-        setButtonEnabled(true);
-        setButtonIconName(undefined);
-        props.onChange();
-    };
 
     const loadRiderIds = async (source: League): Promise<(number | undefined)[]> => (
         (await getRiders(competition, source, user?.token))
@@ -132,26 +129,20 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
             wrapLines={false}
             header={
                 <Header
-                    counter={
-                        selectedItems.length
-                            ? `(${selectedItems.length}/${TEAM_SIZE}) `
-                            : `(0/${TEAM_SIZE}) `
-                    }
-                    info={
-                        <LineupsValue selectedRiders={selectedItems} />
-                    }
+                    counter={`(${team.length}/${TEAM_SIZE}) `}
+                    info={<LineupsValue selectedRiders={team} />}
                     actions={
                         <SpaceBetween direction="horizontal" size="xs">
                             <CopyFromLeagueButton
                                 key={competition.code}
                                 load={loadRiderIds}
                                 // The table tells rows apart by reference, so select its own objects.
-                                apply={ids => selectRiders((riders || []).filter(rider => ids.includes(rider.riderId)))}
+                                apply={ids => onTeamChange((riders || []).filter(rider => ids.includes(rider.riderId)))}
                                 setSubmitMessage={props.setSubmitMessage}
                                 disabled={!riders}
                             />
                             <SubmitLineupsButton
-                                selectedRiders={selectedItems}
+                                selectedRiders={team}
                                 competition={competition}
                                 league={leagueForApi}
                                 buttonEnabled={buttonEnabled}
@@ -168,8 +159,8 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
                 </Header>
             }
             selectionType="multi"
-            onSelectionChange={({ detail }) => selectRiders(detail.selectedItems as Rider[])}
-            selectedItems={selectedItems}
+            onSelectionChange={({ detail }) => onTeamChange(detail.selectedItems as Rider[])}
+            selectedItems={team}
             pagination={
                 <Pagination
                     {...paginationProps}

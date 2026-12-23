@@ -3,12 +3,13 @@
  * that stays mounted. Picks made for one must not leak into the other: the API
  * rejects them, and they would score in the wrong race.
  */
-import React from "react";
+import React, {useState} from "react";
 import {render, screen, waitFor} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import {QueryClient, QueryClientProvider} from "react-query";
 import {AuthProvider} from "hooks/useAuth";
 import Competition from "model/Competition";
+import Rider from "model/Rider";
 import QuestionsForm from "pages/questions/components/QuestionsForm";
 import LineupsTable from "pages/lineup/components/LineupsTable";
 import getQuestions from "api/getQuestions";
@@ -96,9 +97,14 @@ test("answers given for one competition are not counted or sent with another", a
 });
 
 test("coming back to a competition selects its own riders again", async () => {
-    const switchTo = renderFor(competition => (
-        <LineupsTable competition={competition} setSubmitMessage={jest.fn()} onSaved={jest.fn()} onChange={jest.fn()}/>
-    ));
+    const Lineup = ({competition}: {competition: Competition}) => {
+        const [team, setTeam] = useState<Rider[]>([]);
+        return (
+            <LineupsTable competition={competition} team={team} onTeamChange={setTeam}
+                setSubmitMessage={jest.fn()} onSaved={jest.fn()}/>
+        );
+    };
+    const switchTo = renderFor(competition => <Lineup competition={competition}/>);
     await screen.findByText("Rider 100");
     switchTo(tour);
     await screen.findByText("Rider 200");

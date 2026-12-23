@@ -21,5 +21,13 @@
     "countdown": "{{seconds}} s barru eramango zaitugu galderetara.",
     "goNow": "Erantzun orain",
     "stay": "Hemen geratu"
+  },
+  "team": {
+    "header": "Zure taldea ({{picked}}/{{size}}) · {{used}}/150 mls.",
+    "empty": "Hautatu txirrindulariak taulan gehitzeko.",
+    "remove": "Kendu {{rider}}",
+    "open": "Ikusi zure taldea",
+    "close": "Ezkutatu zure taldea",
+    "resize": "Aldatu panelaren tamaina"
   }
 }

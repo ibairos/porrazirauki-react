@@ -1,18 +1,23 @@
 import React, { useCallback, useState } from "react";
 import {useTranslation} from "react-i18next";
+import AppLayout from "@awsui/components-react/app-layout";
 import SpaceBetween from "@awsui/components-react/space-between";
 import NavigationBar from "components/NavigationBar";
 import Container from "@awsui/components-react/container";
 import Header from "@awsui/components-react/header";
 import LineupsTable from "pages/lineup/components/LineupsTable";
 import QuestionsReminder from "pages/lineup/components/QuestionsReminder";
+import TeamPanel from "pages/lineup/components/TeamPanel";
 import Competition from "model/Competition";
+import Rider from "model/Rider";
 import CompetitionsSelect from "components/CompetitionsSelect";
 import NoOpenCompetitionsFlashbar from "components/NoOpenCompetitionsFlashbar";
 import { CompetitionState } from "model/CompetitionState";
 import SubmitFlashbar from "components/SubmitFlashbar";
 import { FlashbarProps } from "@awsui/components-react";
 
+
+const NO_RIDERS: Rider[] = [];
 
 const LineupPage: React.FC = () => {
 
@@ -23,50 +28,82 @@ const LineupPage: React.FC = () => {
     // leaving for the questions must never lose riders picked after saving.
     const [savedCompetition, setSavedCompetition] = useState<Competition>();
     const forgetSaved = useCallback(() => setSavedCompetition(undefined), []);
+    // Kept with their competition, so they are never shown or saved for another one.
+    const [picks, setPicks] = useState<{competition: Competition, riders: Rider[]}>();
+    const team = picks && picks.competition.code === selectedCompetition?.code ? picks.riders : NO_RIDERS;
+    const [teamIsOpen, setTeamIsOpen] = useState(true);
+    // As tall as its riders need, until it's dragged to another height.
+    const [teamHeight, setTeamHeight] = useState(0);
+    const [draggedHeight, setDraggedHeight] = useState<number>();
+
+    const changeTeam = (competition: Competition, riders: Rider[]) => {
+        setPicks({competition, riders});
+        forgetSaved();
+    };
 
     return (
         <SpaceBetween size={"l"}>
             <NavigationBar />
-            <Container
-                variant={"default"}
-                header={
-                    <Header variant={"h2"}>
-                        {t("title")}
-                    </Header>
-                }
-            >
-                <SpaceBetween size={"l"}>
-                    <CompetitionsSelect
-                        selectedCompetition={selectedCompetition}
-                        setSelectedCompetition={setSelectedCompetition}
-                        disabledStates={[CompetitionState.STARTED, CompetitionState.FINISHED]}
+            <AppLayout
+                navigationHide
+                toolsHide
+                disableContentPaddings
+                splitPanelOpen={teamIsOpen}
+                onSplitPanelToggle={({detail}) => setTeamIsOpen(detail.open)}
+                splitPanelPreferences={{position: "bottom"}}
+                splitPanelSize={draggedHeight ?? teamHeight}
+                onSplitPanelResize={({detail}) => setDraggedHeight(detail.size)}
+                splitPanel={selectedCompetition && (
+                    <TeamPanel
+                        riders={team}
+                        onHeightChange={setTeamHeight}
+                        onRemove={removed => changeTeam(selectedCompetition, team.filter(rider => rider !== removed))}
                     />
-                    {!!selectedCompetition ? (
-                        <SpaceBetween direction="vertical" size="l">
-                            {submitMessage && (
-                                <SubmitFlashbar
-                                    submitMessage={submitMessage}
-                                    setSubmitMessage={setSubmitMessage}
-                                />
-                            )}
-                            {savedCompetition && savedCompetition.code === selectedCompetition.code && (
-                                <QuestionsReminder
-                                    competition={savedCompetition}
-                                    onClose={forgetSaved}
-                                />
-                            )}
-                            <LineupsTable
-                                competition={selectedCompetition}
-                                setSubmitMessage={setSubmitMessage}
-                                onSaved={setSavedCompetition}
-                                onChange={forgetSaved}
+                )}
+                content={
+                    <Container
+                        variant={"default"}
+                        header={
+                            <Header variant={"h2"}>
+                                {t("title")}
+                            </Header>
+                        }
+                    >
+                        <SpaceBetween size={"l"}>
+                            <CompetitionsSelect
+                                selectedCompetition={selectedCompetition}
+                                setSelectedCompetition={setSelectedCompetition}
+                                disabledStates={[CompetitionState.STARTED, CompetitionState.FINISHED]}
                             />
+                            {!!selectedCompetition ? (
+                                <SpaceBetween direction="vertical" size="l">
+                                    {submitMessage && (
+                                        <SubmitFlashbar
+                                            submitMessage={submitMessage}
+                                            setSubmitMessage={setSubmitMessage}
+                                        />
+                                    )}
+                                    {savedCompetition && savedCompetition.code === selectedCompetition.code && (
+                                        <QuestionsReminder
+                                            competition={savedCompetition}
+                                            onClose={forgetSaved}
+                                        />
+                                    )}
+                                    <LineupsTable
+                                        competition={selectedCompetition}
+                                        team={team}
+                                        onTeamChange={riders => changeTeam(selectedCompetition, riders)}
+                                        setSubmitMessage={setSubmitMessage}
+                                        onSaved={setSavedCompetition}
+                                    />
+                                </SpaceBetween>
+                            ) : (
+                                <NoOpenCompetitionsFlashbar />
+                            )}
                         </SpaceBetween>
-                    ) : (
-                        <NoOpenCompetitionsFlashbar />
-                    )}
-                </SpaceBetween>
-            </Container>
+                    </Container>
+                }
+            />
         </SpaceBetween>
     );
 };

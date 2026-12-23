@@ -3,6 +3,7 @@
  * the lineup to the questions, and copying picks from another league.
  */
 import React from "react";
+import createWrapper from "@awsui/components-react/test-utils/dom";
 import {act, render, screen, waitFor} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import {QueryClient, QueryClientProvider} from "react-query";
@@ -267,6 +268,78 @@ describe("picks that aren't saved yet are never lost", () => {
         expect(mocked(getCompetitions).mock.calls.length).toBeGreaterThan(loads);
         expect(screen.getByText("Tour 2026")).toBeInTheDocument();
         expect(rider(13)).toBeChecked();
+    });
+});
+
+describe("the team panel", () => {
+
+    const team = () => createWrapper().findTokenGroup()?.findTokens()
+        .map(token => token.getElement().textContent);
+
+    test("lists the riders picked, most expensive first, even when the table doesn't show them", async () => {
+        savedRiders = {"1-giro": [1, 2, 3]};
+        const riders = await getRiders(giro, here, "token");
+        const names = ["Simon YATES", "Felix GROß", "Tadej POGAČAR", "Mathieu VAN DER POEL"];
+        const values = [10.5, 8, 12, 5];
+        mocked(getRiders).mockResolvedValue(riders.map((item, index) => ({
+            ...item, name: names[index] || item.name, value: values[index] || 5
+        })));
+        open(<LineupPage/>);
+        await waitFor(() => expect(screen.getByText("(3/12)")).toBeInTheDocument());
+        expect(team()).toEqual(["T. POGAČAR12", "S. YATES10.5", "Felix GROß8"]);
+
+        userEvent.type(screen.getByRole("searchbox"), "Mathieu");
+        await waitFor(() => expect(screen.getAllByRole("checkbox")).toHaveLength(2));
+        userEvent.click(rider(1));
+        expect(team()).toEqual(["T. POGAČAR12", "S. YATES10.5", "Felix GROß8", "M. VAN DER POEL5"]);
+        expect(screen.getByText("Tu equipo (4/12) · 35.5/150 mls.")).toBeInTheDocument();
+    });
+
+    test("removing a rider unticks it, and the lineup can't be saved until it's full again", async () => {
+        open(<LineupPage/>);
+        await waitFor(() => expect(saveButton()).toBeEnabled());
+
+        userEvent.click(screen.getByRole("button", {name: "Quitar a Rider 5"}));
+
+        expect(rider(5)).not.toBeChecked();
+        expect(screen.getByText("(11/12)")).toBeInTheDocument();
+        expect(saveButton()).toBeDisabled();
+    });
+
+    test("a saved lineup can be changed and saved again", async () => {
+        open(<LineupPage/>);
+        await saveTheLineup();
+        await waitFor(() => expect(saveButton()).toBeDisabled());
+
+        userEvent.click(screen.getByRole("button", {name: "Quitar a Rider 5"}));
+        userEvent.click(rider(13));
+        userEvent.click(saveButton());
+
+        await waitFor(() => expect(saveLineups).toHaveBeenCalledTimes(2));
+        const saved = mocked(saveLineups).mock.calls[1][2] as {riderId: number}[];
+        expect(saved.map(({riderId}) => riderId)).toEqual([1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13]);
+    });
+
+    test("removing a rider cancels the reminder, like any other change", async () => {
+        open(<LineupPage/>);
+        await saveTheLineup();
+        await waitFor(() => expect(reminder()).toBeInTheDocument());
+        userEvent.click(screen.getByRole("button", {name: "Quitar a Rider 5"}));
+        expect(reminder()).not.toBeInTheDocument();
+    });
+
+    test("never shows or saves riders of a competition that isn't on screen", async () => {
+        open(<LineupPage/>);
+        await waitFor(() => expect(saveButton()).toBeEnabled());
+        mocked(getRiders).mockRejectedValue(new Error("offline"));
+        userEvent.click(screen.getByRole("button", {name: /Giro/}));
+        userEvent.click(await screen.findByText("Tour"));
+        await screen.findByText("offline");
+
+        expect(screen.getByText("(0/12)")).toBeInTheDocument();
+        expect(team()).toBeUndefined();
+        expect(screen.queryByText("Rider 1")).not.toBeInTheDocument();
+        expect(saveButton()).toBeDisabled();
     });
 });
 

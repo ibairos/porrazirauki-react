@@ -21,5 +21,13 @@
     "countdown": "Te llevamos a ellas en {{seconds}} s.",
     "goNow": "Responder ahora",
     "stay": "Quedarme aquí"
+  },
+  "team": {
+    "header": "Tu equipo ({{picked}}/{{size}}) · {{used}}/150 mls.",
+    "empty": "Marca corredores en la tabla para añadirlos.",
+    "remove": "Quitar a {{rider}}",
+    "open": "Ver tu equipo",
+    "close": "Ocultar tu equipo",
+    "resize": "Cambiar el tamaño del panel"
   }
 }
