@@ -4,8 +4,15 @@
   "columns": {
     "position": "Postua",
     "user": "Erabiltzailea",
-    "points": "Puntuak"
+    "points": "Puntuak",
+    "wins": "Garaipenak",
+    "podiums": "Podiumak",
+    "bestPosition": "Postu onena",
+    "entries": "Parte-hartzeak",
+    "competition": "Lehiaketa",
+    "winner": "Irabazlea"
   },
   "empty": "Ez dago palmaresik.",
-  "loading": "Palmaresa kargatzen"
+  "loading": "Palmaresa kargatzen",
+  "winners": "Irabazleak"
 }

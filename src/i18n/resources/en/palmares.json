@@ -4,8 +4,15 @@
   "columns": {
     "position": "Position",
     "user": "User",
-    "points": "Points"
+    "points": "Points",
+    "wins": "Wins",
+    "podiums": "Podiums",
+    "bestPosition": "Best position",
+    "entries": "Entries",
+    "competition": "Competition",
+    "winner": "Winner"
   },
   "empty": "No palmares.",
-  "loading": "Loading palmares"
+  "loading": "Loading palmares",
+  "winners": "Winners"
 }

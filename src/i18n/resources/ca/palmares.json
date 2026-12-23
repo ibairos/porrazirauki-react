@@ -4,8 +4,15 @@
   "columns": {
     "position": "Lloc",
     "user": "Usuari",
-    "points": "Punts"
+    "points": "Punts",
+    "wins": "Victòries",
+    "podiums": "Podis",
+    "bestPosition": "Millor lloc",
+    "entries": "Participacions",
+    "competition": "Competició",
+    "winner": "Guanyador"
   },
   "empty": "No hi ha palmarès.",
-  "loading": "Carregant el palmarès"
+  "loading": "Carregant el palmarès",
+  "winners": "Guanyadors"
 }
