@@ -31,14 +31,16 @@ const AddPointsButton: React.FC<AddPointsButtonProps> = (props) => {
     const {
         mutate: addPointsMutation,
         isLoading: addPointsIsLoading
-    } = useMutation<void, AxiosError<{description?: string}>>(
+    } = useMutation<string[], AxiosError<{description?: string}>>(
         () => addPoints(competition, stage, isTTT, useAlternateSource, user?.token), {
         onMutate: () => props.setSubmitMessage(undefined),
-        onSuccess: () => {
+        onSuccess: (notInCompetition) => {
             props.setSubmitMessage({
                 header: "Points added correctly",
                 type: "success",
-                content: "",
+                content: notInCompetition.length > 0
+                    ? `Points for nobody, as they aren't in the competition: ${notInCompetition.join(", ")}.`
+                    : "",
             });
             props.setButtonEnabled(false);
         },

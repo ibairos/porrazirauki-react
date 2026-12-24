@@ -54,11 +54,18 @@ test("a refusal says why, and trying again can work", async () => {
     expect(await screen.findByText("150 of the 176 riders: it isn't over yet")).toBeInTheDocument();
     expect(button()).toBeEnabled();
 
-    (addPoints as jest.Mock).mockResolvedValueOnce(undefined);
+    (addPoints as jest.Mock).mockResolvedValueOnce([]);
     userEvent.click(button());
     expect(await screen.findByText("Points added correctly")).toBeInTheDocument();
-    expect(screen.queryByText(/isn't over yet/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/isn't over yet|Points for nobody/)).not.toBeInTheDocument();
     await waitFor(() => expect(button()).toBeDisabled());
+});
+
+test("it names the riders whose points are for nobody", async () => {
+    (addPoints as jest.Mock).mockResolvedValueOnce(["Tom VAN ASBROECK", "Late REPLACEMENT"]);
+    userEvent.click(button());
+    expect(await screen.findByText("Points added correctly")).toBeInTheDocument();
+    expect(screen.getByText(/aren't in the competition: Tom VAN ASBROECK, Late REPLACEMENT\./)).toBeInTheDocument();
 });
 
 test.each([

@@ -33,7 +33,7 @@ add_header Referrer-Policy "strict-origin-when-cross-origin" always;
 add_header Content-Security-Policy "
   default-src 'self';
   script-src 'self';
-  img-src 'self' https://flagcdn.com data:;
+  img-src 'self' https://flagcdn.com https://commons.wikimedia.org https://upload.wikimedia.org data:;
   connect-src 'self' https://porrazirauki.ddns.net:5000 https://*.firebaseio.com https://*.googleapis.com;
   frame-ancestors 'none';
 " always;
@@ -47,6 +47,8 @@ Notes:
 - `connect-src`: include every backend the app actually talks to. The
   production domain, Firebase Realtime DB (`*.firebaseio.com`) and Google
   APIs (`*.googleapis.com`, for sign-in).
+- `img-src`: the flags, and the photos of the riders (Wikimedia Commons
+  redirects to `upload.wikimedia.org`).
 - `frame-ancestors 'none'` is a clickjacking defence; strictly we could
   also send `X-Frame-Options: DENY` but CSP supersedes it.
 

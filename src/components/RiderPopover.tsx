@@ -1,4 +1,4 @@
-import React from "react";
+import React, {useState} from "react";
 import {useTranslation} from "react-i18next";
 import Box from "@awsui/components-react/box";
 import Popover from "@awsui/components-react/popover";
@@ -14,10 +14,28 @@ interface RiderPopoverProps {
     rider: Rider;
 }
 
+/** The page of a Wikimedia Commons photo, which names its author and license. */
+const creditsOf = (img: string) => {
+    const file = img.match(/^https:\/\/commons\.wikimedia\.org\/wiki\/Special:FilePath\/([^?]+)/);
+    return file ? `https://commons.wikimedia.org/wiki/File:${file[1]}` : undefined;
+};
+
 const RiderPopover: React.FC<RiderPopoverProps> = (props) => {
 
     const {t} = useTranslation("common");
     const rider = props.rider;
+    // The photos live in other sites, which can take them down.
+    const [brokenImg, setBrokenImg] = useState<string>();
+    const img = rider.img !== brokenImg ? rider.img : undefined;
+    const photo = img && (
+        <img
+            style={{ width: "60px", resize: "inline", flex: 1 }}
+            src={img}
+            alt={rider.name}
+            onError={() => setBrokenImg(img)}
+        />
+    );
+    const credits = img && creditsOf(img);
 
     return (
         <Popover
@@ -36,9 +54,7 @@ const RiderPopover: React.FC<RiderPopoverProps> = (props) => {
                     </SpaceBetween>
 
                     <SpaceBetween direction="horizontal" size="s">
-                        {rider.img && (
-                            <img style={{ width: "60px", resize: "inline", flex: 1 }} src={rider.img} alt={rider.name} />
-                        )}
+                        {credits ? <Link href={credits} target="_blank">{photo}</Link> : photo}
                         <SpaceBetween size={"xxs"} direction={"vertical"}>
                             <KeyValueItem keyItem={t("riderPopover.team")} valueItem={<Box>{rider.team}</Box>} />
                             {rider.country && (
