@@ -22,12 +22,12 @@ This repo is the React frontend. The backend lives in
 |------|-------|
 | Playing | Lineup builder with a live budget check and a captain, prediction questions, copying both from another league, league standings with every player's lineup and answers, palmarès, all-time stats |
 | Leagues | Create a league, join one (password for private leagues) |
-| Admin console | Create competitions and questions, import riders and their aliases, trigger the points scrape for a stage, apply penalties, recalculate points |
+| Admin console | Create competitions and questions, import riders and their aliases, score a stage, apply penalties, recalculate points |
 | General | Firebase sign-in (Google and email), dark mode, language picker |
 
 The admin console is how the league is actually run during a race: after
-each stage an admin triggers the scrape, and the backend pulls the results
-from procyclingstats.com, validates them and awards the points.
+each stage an admin asks for its points, and the backend reads the results
+from the race's own site, checks that the stage is over and awards them.
 
 ## Architecture
 
@@ -38,7 +38,7 @@ flowchart LR
     B -->|REST + x-auth-token| A[Flask API]
     A -->|verifies ID token at sign-in| F
     A --> M[(MySQL)]
-    A -->|scrapes results| P[procyclingstats.com]
+    A -->|reads results| P[Giro, Tour and Vuelta sites]
 ```
 
 - **React 17 + TypeScript**, built with Create React App.
@@ -91,6 +91,6 @@ API. [`DEPLOY.md`](DEPLOY.md) covers environment variables, nginx headers
 ## Related
 
 - [API_Porrazirauki](https://github.com/ibairos/API_Porrazirauki): Flask API,
-  scoring and results scraper.
+  scoring and race results.
 - [WorldCup-Poll](https://github.com/ibairos/WorldCup-Poll): a World Cup
   prediction game built later with Next.js.

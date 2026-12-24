@@ -1,4 +1,5 @@
 import React, { SetStateAction, Dispatch } from "react";
+import { AxiosError } from "axios";
 import Button from "@awsui/components-react/button";
 import { useMutation } from "react-query";
 import Competition from "model/Competition";
@@ -30,23 +31,25 @@ const AddPointsButton: React.FC<AddPointsButtonProps> = (props) => {
     const {
         mutate: addPointsMutation,
         isLoading: addPointsIsLoading
-    } = useMutation(() => addPoints(competition, stage, isTTT, useAlternateSource, user?.token), {
+    } = useMutation<void, AxiosError<{description?: string}>>(
+        () => addPoints(competition, stage, isTTT, useAlternateSource, user?.token), {
+        onMutate: () => props.setSubmitMessage(undefined),
         onSuccess: () => {
             props.setSubmitMessage({
                 header: "Points added correctly",
                 type: "success",
                 content: "",
-            })
+            });
+            props.setButtonEnabled(false);
         },
-        onError: () => {
+        // The button stays enabled: most of the time the stage isn't over yet
+        // or a rider needs a synonym, and the way out is to try again.
+        onError: (error) => {
             props.setSubmitMessage({
                 header: "Error when adding points",
                 type: "error",
-                content: "Try to refresh the page.",
+                content: error.response?.data?.description || "Try to refresh the page.",
             })
-        },
-        onSettled: () => {
-            props.setButtonEnabled(false);
         }
     }
     );
