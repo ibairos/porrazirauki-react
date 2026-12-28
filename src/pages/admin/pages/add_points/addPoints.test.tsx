@@ -37,7 +37,7 @@ const Page: React.FC = () => {
 
 const button = () => screen.getByRole("button", {name: "Submit"});
 
-beforeEach(() => {
+const open = () => {
     // react-query prints the errors of the mutations.
     jest.spyOn(console, "error").mockImplementation(() => undefined);
     render(
@@ -45,9 +45,10 @@ beforeEach(() => {
             <QueryClientProvider client={new QueryClient()}><Page/></QueryClientProvider>
         </AuthProvider>
     );
-});
+};
 
 test("a refusal says why, and trying again can work", async () => {
+    open();
     (addPoints as jest.Mock).mockRejectedValueOnce(
         {response: {status: 502, data: {description: "150 of the 176 riders: it isn't over yet"}}});
     userEvent.click(button());
@@ -62,6 +63,7 @@ test("a refusal says why, and trying again can work", async () => {
 });
 
 test("it names the riders whose points are for nobody", async () => {
+    open();
     (addPoints as jest.Mock).mockResolvedValueOnce(["Tom VAN ASBROECK", "Late REPLACEMENT"]);
     userEvent.click(button());
     expect(await screen.findByText("Points added correctly")).toBeInTheDocument();
@@ -72,6 +74,7 @@ test.each([
     ["the API is down", {response: {status: 502, data: "<html>Bad Gateway</html>"}}],
     ["there is no connection", new Error("Network Error")]
 ])("without a reason, as when %s, it says what to do", async (_, error) => {
+    open();
     (addPoints as jest.Mock).mockRejectedValueOnce(error);
     userEvent.click(button());
     expect(await screen.findByText("Try to refresh the page.")).toBeInTheDocument();
