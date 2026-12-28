@@ -7,13 +7,13 @@
   "tables": {
     "stagePosition": "Etapako sailkapena",
     "stageGc": "Sailkapen orokorra",
-    "stageTtt": "Taldekako erlojupekoa (txirrindulariko)",
+    "stageTtt": "Taldekako erlojupekoa (txirrindulari bakoitzeko)",
     "finalGc": "Azken sailkapen orokorra",
     "mountain": "Mendia",
     "regularity": "Erregulartasuna",
     "young": "Gazteak",
     "firstBasque": "Lehen euskalduna",
-    "teamClassification": "Taldeen sailkapena (txirrindulariko)",
+    "teamClassification": "Taldeen sailkapena (txirrindulari bakoitzeko)",
     "questions": "Galderak"
   },
   "columns": {
