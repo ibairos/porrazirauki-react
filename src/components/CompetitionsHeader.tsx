@@ -14,7 +14,10 @@ const CompetitionsHeader: React.FC<CompetitionsHeaderProps> = (props) => {
 
     const {t} = useTranslation("standings");
     const selectedCompetition = props.competition;
-    const competitionIcon: ReactNode = selectedCompetition?.logoUrl && (<Icon size={"big"} url={selectedCompetition.logoUrl} />);
+    // The key takes the previous logo away at once, instead of when the new one has loaded.
+    const competitionIcon: ReactNode = selectedCompetition?.logoUrl && (
+        <Icon key={selectedCompetition.logoUrl} size={"big"} url={selectedCompetition.logoUrl} />
+    );
 
     return (
         <SpaceBetween direction="horizontal" size="s" >
