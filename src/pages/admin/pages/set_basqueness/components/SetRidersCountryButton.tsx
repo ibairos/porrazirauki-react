@@ -8,9 +8,9 @@ import setRidersCountry from "api/setRidersCountry";
 
 
 interface SetRidersCountryButtonProps {
+    /** Only the riders to save. */
     editedRiders: EditedRider[];
-    buttonEnabled: boolean;
-    setButtonEnabled: Dispatch<SetStateAction<boolean>>;
+    onSaved: (riders: EditedRider[]) => void;
     setSubmitMessage: Dispatch<SetStateAction<FlashbarProps.MessageDefinition | undefined>>;
 }
 
@@ -22,7 +22,8 @@ const SetRidersCountryButton: React.FC<SetRidersCountryButtonProps> = (props) =>
         mutate: callSetRiderCountry,
         isLoading: setRidersCountryIsLoading
     } = useMutation((riders: EditedRider[]) => setRidersCountry(riders, user?.token), {
-        onSuccess: () => {
+        onSuccess: (_, riders) => {
+            props.onSaved(riders);
             props.setSubmitMessage({
                 header: "Rider countries selected correctly",
                 type: "success",
@@ -33,17 +34,14 @@ const SetRidersCountryButton: React.FC<SetRidersCountryButtonProps> = (props) =>
             props.setSubmitMessage({
                 header: "Error when setting riders' country",
                 type: "error",
-                content: "Try to refresh the page.",
+                content: "Your changes are still here. Try again.",
             })
-        },
-        onSettled: () => {
-            props.setButtonEnabled(false);
         }
     });
 
     return (
         <Button
-            disabled={!props.buttonEnabled || (props.editedRiders.length === 0)}
+            disabled={props.editedRiders.length === 0}
             iconAlign="left"
             loading={setRidersCountryIsLoading}
             variant="normal"

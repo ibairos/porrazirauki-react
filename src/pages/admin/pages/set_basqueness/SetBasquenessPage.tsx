@@ -1,129 +1,133 @@
-import SpaceBetween from "@awsui/components-react/space-between";
-import React, { ReactNode, useState } from "react";
-import NavigationBar from "components/NavigationBar";
-import Container from "@awsui/components-react/container";
-import Header from "@awsui/components-react/header";
-import { FlashbarProps } from "@awsui/components-react/flashbar/interfaces";
-import { useQuery } from "react-query";
-import Rider from "model/Rider";
-import getAllRiders from "api/getAllRiders";
-import { useAuth } from "hooks/useAuth";
-import Spinner from "@awsui/components-react/spinner";
-import Form from "@awsui/components-react/form";
+import React, { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useQuery, useQueryClient } from "react-query";
 import Button from "@awsui/components-react/button";
-import FormField from "@awsui/components-react/form-field";
+import { FlashbarProps } from "@awsui/components-react/flashbar/interfaces";
+import Header from "@awsui/components-react/header";
+import Pagination from "@awsui/components-react/pagination";
 import Select from "@awsui/components-react/select";
-import EditedRider from "model/admin/EditedRider";
-import SetRidersCountryButton from "pages/admin/pages/set_basqueness/components/SetRidersCountryButton";
-import Box from "@awsui/components-react/box";
-import Link from "@awsui/components-react/link";
+import SpaceBetween from "@awsui/components-react/space-between";
+import Table from "@awsui/components-react/table";
+import TextFilter from "@awsui/components-react/text-filter";
+import getAllRiders from "api/getAllRiders";
+import NavigationBar from "components/NavigationBar";
 import SubmitFlashbar from "components/SubmitFlashbar";
+import { useAuth } from "hooks/useAuth";
+import useTable from "hooks/useTable";
+import EditedRider from "model/admin/EditedRider";
+import Rider from "model/Rider";
+import SetRidersCountryButton from "pages/admin/pages/set_basqueness/components/SetRidersCountryButton";
 
+
+// Those who may turn out to be Basque come first.
+const COUNTRIES = ["Spain", "France", "Basque Country"];
 
 const SetBasquenessPage: React.FC = () => {
 
+    const { t: tCommon } = useTranslation("common");
     const [{ user }] = useAuth();
+    const queryClient = useQueryClient();
 
-    const [editedRiders, setEditedRiders] = useState<Map<number, EditedRider>>(new Map());
-    const [buttonEnabled, setButtonEnabled] = useState(true);
+    // The new country of the riders whose change isn't saved yet, by rider id.
+    const [changes, setChanges] = useState<Map<number, string>>(new Map());
     const [submitMessage, setSubmitMessage] = useState<FlashbarProps.MessageDefinition>();
 
-    const {
-        isLoading: allRidersIsLoading,
-        data: allRiders,
-        error: getAllRidersError
-    } = useQuery<Rider[], Error>(`getAllRiders`, () => getAllRiders(user?.token), {
-        onSuccess: (allRiders: Rider[]) => {
-            setEditedRiders(new Map(allRiders
-                .filter(rider => ["France", "Spain", "Basque Country"].includes(rider.country || ""))
-                .sort((a, b) => ((a.country || "") > (b.country || "")) ? -1 : 1)
-                .map(rider => [
-                    rider.riderId || 0,
-                    new EditedRider(rider.riderId || 0, rider.name, rider.country || "")
-                ])));
-        }
+    const { isLoading, data: allRiders, error } = useQuery<Rider[], Error>("getAllRiders", () => getAllRiders(user?.token));
+
+    // Sorted by the saved country, so that a rider doesn't move when it's changed.
+    // Within each country they stay as they come: the newest first.
+    const riders = useMemo(() => (allRiders || [])
+        .filter(rider => COUNTRIES.includes(rider.country || ""))
+        .sort((a, b) => COUNTRIES.indexOf(a.country || "") - COUNTRIES.indexOf(b.country || ""))
+        .map(rider => new EditedRider(rider.riderId || 0, rider.name, changes.get(rider.riderId || 0) ?? rider.country ?? "")),
+    [allRiders, changes]);
+
+    const { items, collectionProps, filterProps, paginationProps } = useTable(riders, {
+        emptyStateSubtitle: error as Error,
+        emptyStateTitle: "No riders"
     });
 
-    if (getAllRidersError) {
-        setSubmitMessage({
-            header: "Error when fetching all cyclists",
-            type: "error",
-            content: "Try reloading the page.",
-            dismissible: false,
-        });
-    }
-
-    const getAllRidersAsFormFields = (): ReactNode[] => {
-        if (allRidersIsLoading || !allRiders || !editedRiders) {
-            return [<Spinner />];
-        }
-
-        return [...editedRiders.values()].map(rider => (
-            <FormField key={rider.riderId} label={<Header variant="h2">{rider.name}</Header>}>
-                <Select
-                    selectedOption={{
-                        label: rider.country,
-                        value: rider.country
-                    }}
-                    onChange={({ detail }) => (
-                        setEditedRiders(new Map(editedRiders.set(rider.riderId, {
-                            ...rider,
-                            country: detail.selectedOption.value || ""
-                        })))
-                    )}
-                    options={["France", "Spain", "Basque Country"].map((countryName: string) => ({
-                        label: countryName,
-                        value: countryName
-                    }))}
-                    selectedAriaLabel="Selected"
-                />
-            </FormField>
-        ))
-    }
+    const onSaved = (saved: EditedRider[]) => {
+        const countries = new Map(saved.map(rider => [rider.riderId, rider.country]));
+        queryClient.setQueryData<Rider[]>("getAllRiders", (current = []) => current.map(rider => ({
+            ...rider,
+            country: countries.get(rider.riderId || 0) ?? rider.country
+        })));
+        // What was changed while saving is still to be saved.
+        setChanges(current => new Map(Array.from(current).filter(([riderId, country]) => countries.get(riderId) !== country)));
+    };
 
     return (
         <SpaceBetween size="l">
             <NavigationBar />
-            <Container
+            {submitMessage && (
+                <SubmitFlashbar
+                    submitMessage={submitMessage}
+                    setSubmitMessage={setSubmitMessage}
+                />
+            )}
+            <Table
+                {...collectionProps}
+                stickyHeader
+                loading={isLoading}
+                loadingText="Loading riders"
+                items={items}
+                columnDefinitions={[
+                    { id: "name", header: "Rider", cell: (rider: EditedRider) => rider.name },
+                    {
+                        id: "country",
+                        header: "Country",
+                        cell: (rider: EditedRider) => (
+                            <Select
+                                ariaLabel={`Country of ${rider.name}`}
+                                // Out of the table, which would cut the list in its last rows.
+                                expandToViewport
+                                selectedOption={{ label: rider.country, value: rider.country }}
+                                onChange={({ detail }) =>
+                                    setChanges(current => new Map(current).set(rider.riderId, detail.selectedOption.value || ""))}
+                                options={COUNTRIES.map(country => ({ label: country, value: country }))}
+                            />
+                        )
+                    }
+                ]}
                 header={
-                    <Box variant={"span"}>
-                        <Header variant="h1">Set basqueness</Header>
-                        <Link variant={"info"} href={"/admin"}>Back</Link>
-                    </Box>
-                }
-            >
-                <SpaceBetween size={"m"}>
-                    <form onSubmit={e => e.preventDefault()}>
-                        <Form
-                            actions={
-                                <SpaceBetween direction="horizontal" size="xs">
-                                    <Button formAction="none" variant="link" href="/admin">
-                                        Cancelar
-                                    </Button>
-                                    <SetRidersCountryButton
-                                        editedRiders={[...editedRiders.values()]}
-                                        buttonEnabled={buttonEnabled}
-                                        setButtonEnabled={setButtonEnabled}
-                                        setSubmitMessage={setSubmitMessage}
-                                    />
-                                </SpaceBetween>
-                            }
-                        >
-                            <SpaceBetween direction="vertical" size="l">
-                                {submitMessage && (
-                                    <SubmitFlashbar
-                                        submitMessage={submitMessage}
-                                        setSubmitMessage={setSubmitMessage}
-                                    />
-                                )}
-                                {getAllRidersAsFormFields()}
+                    <Header
+                        variant="h1"
+                        counter={`(${riders.length})`}
+                        description="Every saved rider from Spain, France or the Basque Country, the newest first."
+                        actions={
+                            <SpaceBetween direction="horizontal" size="xs">
+                                <Button variant="link" href="/admin">Back</Button>
+                                <SetRidersCountryButton
+                                    editedRiders={riders.filter(rider => changes.has(rider.riderId))}
+                                    onSaved={onSaved}
+                                    setSubmitMessage={setSubmitMessage}
+                                />
                             </SpaceBetween>
-                        </Form>
-                    </form>
-                </SpaceBetween>
-            </Container>
+                        }
+                    >
+                        Set basqueness
+                    </Header>
+                }
+                filter={
+                    <TextFilter
+                        {...filterProps}
+                        filteringPlaceholder={tCommon("table.filterPlaceholder")}
+                    />
+                }
+                pagination={
+                    <Pagination
+                        {...paginationProps}
+                        ariaLabels={{
+                            nextPageLabel: tCommon("table.nextPage"),
+                            previousPageLabel: tCommon("table.previousPage"),
+                            pageLabel: pageNumber => tCommon("table.page", { page: pageNumber })
+                        }}
+                    />
+                }
+            />
         </SpaceBetween>
-    )
+    );
 };
 
 export default SetBasquenessPage;
