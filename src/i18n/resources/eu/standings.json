@@ -9,6 +9,12 @@
     "lineupPoints": "Formazioaren puntuak",
     "questionsPoints": "Galderen puntuak"
   },
+  "you": "Zu",
+  "playerPanel": {
+    "open": "Ikusi taldea: {{user}}",
+    "close": "Itxi taldea",
+    "resize": "Aldatu panelaren tamaina"
+  },
   "missingRiders": "txirrindulariak falta",
   "captainBonus": "kapitainak {{points}}",
   "empty": "Ez dago sailkapenik.",

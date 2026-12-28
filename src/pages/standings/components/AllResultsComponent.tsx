@@ -1,8 +1,6 @@
-import React from "react";
+import React, {useState} from "react";
 import {useTranslation} from "react-i18next";
-import SpaceBetween from "@awsui/components-react/space-between";
-import Container from "@awsui/components-react/container";
-import Header from "@awsui/components-react/header";
+import ExpandableSection from "@awsui/components-react/expandable-section";
 import Competition from "model/Competition";
 import Tabs from "@awsui/components-react/tabs";
 import AllLineupsComponent from "pages/standings/components/AllLineupsComponent";
@@ -17,16 +15,17 @@ interface AllResultsProps {
 const AllResults: React.FC<AllResultsProps> = (props) => {
 
     const {t} = useTranslation("standings");
+    const [expanded, setExpanded] = useState(false);
+
     return props.competition.state !== CompetitionState.NOT_STARTED ? (
-        <SpaceBetween size={"l"}>
-            <Container
-                variant={"default"}
-                header={
-                    <Header variant={"h2"}>
-                        {t("allResultsTitle")}
-                    </Header>
-                }
-            >
+        <ExpandableSection
+            variant="container"
+            headerText={t("allResultsTitle")}
+            expanded={expanded}
+            onChange={({detail}) => setExpanded(detail.expanded)}
+        >
+            {/* A table per player: they are only worth loading for who opens them. */}
+            {expanded && (
                 <Tabs
                     tabs={[
                         {
@@ -43,8 +42,8 @@ const AllResults: React.FC<AllResultsProps> = (props) => {
                         }
                     ]}
                 />
-            </Container>
-        </SpaceBetween>
+            )}
+        </ExpandableSection>
     ) : null;
 };
 

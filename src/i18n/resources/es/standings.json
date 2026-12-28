@@ -9,6 +9,12 @@
     "lineupPoints": "Puntos alineación",
     "questionsPoints": "Puntos preguntas"
   },
+  "you": "Tú",
+  "playerPanel": {
+    "open": "Ver el equipo de {{user}}",
+    "close": "Cerrar el equipo",
+    "resize": "Cambiar el tamaño del panel"
+  },
   "missingRiders": "faltan ciclistas",
   "captainBonus": "{{points}} del capitán",
   "empty": "No hay estadísticas.",

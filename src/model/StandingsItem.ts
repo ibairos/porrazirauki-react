@@ -1,6 +1,10 @@
 class StandingsItem {
     position: number;
     user: string;
+    /** Tells players with the same name apart. The same as in AllLineupsItem. */
+    membershipId?: number;
+    /** Whether it's the row of who is looking. */
+    mine?: boolean;
     points: number;
     value: number;
     lineupPoints: number;

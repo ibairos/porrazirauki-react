@@ -9,6 +9,12 @@
     "lineupPoints": "Punts alineació",
     "questionsPoints": "Punts preguntes"
   },
+  "you": "Tu",
+  "playerPanel": {
+    "open": "Mostra l'equip: {{user}}",
+    "close": "Tanca l'equip",
+    "resize": "Canvia la mida del panell"
+  },
   "missingRiders": "falten ciclistes",
   "captainBonus": "{{points}} del capità",
   "empty": "No hi ha estadístiques.",

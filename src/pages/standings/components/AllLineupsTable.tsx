@@ -18,6 +18,10 @@ interface AllLineupsTableProps {
     username: string;
     riders: Rider[];
     points: number;
+    loading?: boolean;
+    error?: Error | null;
+    /** In a panel that already has the username as its title. */
+    embedded?: boolean;
 }
 
 const pointsWithBonus = (rider: Rider) => (rider.points ?? 0) + (rider.captainBonus ?? 0);
@@ -73,7 +77,7 @@ const AllLineupsTable: React.FC<AllLineupsTableProps> = (props) => {
         paginationProps,
         collectionPreferencesProps
     } = useTable(props.riders || [], {
-        emptyStateSubtitle: new Error(),
+        emptyStateSubtitle: props.error ?? new Error(),
         emptyStateTitle: t("standings:lineupsTable.empty"),
         pageSize: 12
     });
@@ -81,12 +85,13 @@ const AllLineupsTable: React.FC<AllLineupsTableProps> = (props) => {
     return (
         <Table
             {...collectionProps}
+            variant={props.embedded ? "embedded" : "container"}
             loadingText={t("standings:lineupsTable.loading")}
             columnDefinitions={columnDefinitions(t, tCommon)}
             items={items}
-            loading={false}
+            loading={props.loading}
             wrapLines={false}
-            pagination={
+            pagination={!props.embedded &&
                 <Pagination
                     {...paginationProps}
                     ariaLabels={{
@@ -96,14 +101,14 @@ const AllLineupsTable: React.FC<AllLineupsTableProps> = (props) => {
                     }}
                 />
             }
-            preferences={
+            preferences={!props.embedded &&
                 <CollectionPreferences
                     {...collectionPreferencesProps}
                     preferences={preferences}
                     onConfirm={({detail}) => setPreferences(detail)}
                 />
             }
-            header={<Header variant="h2">{props.username}</Header>}
+            header={!props.embedded && <Header variant="h2">{props.username}</Header>}
             footer={<Box variant="h4" textAlign="right" color="text-status-info">{props.points} {tCommon("common.points")}</Box>}
         />
     );

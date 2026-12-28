@@ -3,12 +3,9 @@ import {useTranslation} from "react-i18next";
 import SpaceBetween from "@awsui/components-react/space-between";
 import AllLineupsTable from "pages/standings/components/AllLineupsTable";
 import Competition from "model/Competition";
-import {useQuery} from "react-query";
-import getLineups from "api/getLineups";
 import {Flashbar, Spinner} from "@awsui/components-react";
 import StageSelect from "components/StageSelect";
-import {useAuth} from "hooks/useAuth";
-import AllLineupsItem from "model/AllLineupsItem";
+import useLineups from "hooks/useLineups";
 
 
 interface AllLineupsComponentProps {
@@ -20,16 +17,13 @@ const AllLineupsComponent: React.FC<AllLineupsComponentProps> = (props) => {
     const {t} = useTranslation(["common", "errors"]);
     const competition = props.competition;
 
-    const [{league, user}] = useAuth();
     const [stage, setStage] = useState(-1);
 
     const {
         isLoading: lineupsIsLoading,
         data: lineups,
         error: getLineupsError
-    } = useQuery<AllLineupsItem[], Error>(`getLineups-${competition.code}-${stage}`, () =>
-        getLineups(competition, stage, league, user?.token)
-    );
+    } = useLineups(competition, stage);
 
     const renderLineupTables = (): ReactNode => {
         if (lineupsIsLoading) {
@@ -52,7 +46,7 @@ const AllLineupsComponent: React.FC<AllLineupsComponentProps> = (props) => {
         return lineups?.map(lineup => {
             return (
                 <AllLineupsTable
-                    key={lineup.username || ""}
+                    key={lineup.membershipId ?? lineup.username}
                     username={lineup.username || ""}
                     riders={lineup.riders}
                     points={lineup.points}

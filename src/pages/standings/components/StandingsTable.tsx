@@ -2,6 +2,8 @@ import React from "react";
 import {TFunction} from "i18next";
 import {useTranslation} from "react-i18next";
 import Table, { TableProps } from "@awsui/components-react/table";
+import Badge from "@awsui/components-react/badge";
+import Link from "@awsui/components-react/link";
 import Header from "@awsui/components-react/header";
 import Competition from "model/Competition";
 import StandingsItem from "model/StandingsItem";
@@ -19,13 +21,16 @@ import PositionIcon from "../../../components/icons/PositionIcon";
 
 interface StandingsTableProps {
     competition: Competition;
+    /** Makes the names links. Without it, there's nothing to see behind them yet. */
+    onPlayerClick?: (player: StandingsItem) => void;
 }
 
 const buildColumnDefinitions = (
     t: TFunction,
     tCommon: TFunction,
     competition: Competition,
-    standings: StandingsItem[] | undefined
+    standings: StandingsItem[] | undefined,
+    onPlayerClick: StandingsTableProps["onPlayerClick"]
 ): TableProps.ColumnDefinition<StandingsItem>[] => [
     {
         id: "position",
@@ -39,7 +44,15 @@ const buildColumnDefinitions = (
         cell: (item: StandingsItem) =>
             <Box variant="span">
                 <PositionIcon competition={competition} length={standings?.length} position={item.position} />
-                {item.user || "-"}
+                {onPlayerClick ? (
+                    <Link
+                        ariaLabel={t("playerPanel.open", {user: item.user})}
+                        onFollow={() => onPlayerClick(item)}
+                    >
+                        {item.user || "-"}
+                    </Link>
+                ) : item.user || "-"}
+                {item.mine && <> <Badge color="green">{t("you")}</Badge></>}
             </Box>,
         sortingField: "user"
     },
@@ -128,14 +141,15 @@ const StandingsTable: React.FC<StandingsTableProps> = (props) => {
     } = useTable(standings || [], {
         emptyStateSubtitle: getStandingsError as Error,
         emptyStateTitle: t("empty"),
-        pageSize: 10
+        // Every player of a league, so that nobody has to look for their own page.
+        pageSize: 50
     });
 
     return (
         <Table
             {...collectionProps}
             loadingText={t("loading")}
-            columnDefinitions={buildColumnDefinitions(t, tCommon, competition, standings)}
+            columnDefinitions={buildColumnDefinitions(t, tCommon, competition, standings, props.onPlayerClick)}
             items={items}
             loading={standingsIsLoading}
             wrapLines={false}

@@ -1,6 +1,8 @@
 import Rider from "model/Rider";
 
 class AllLineupsItem {
+    /** Tells players with the same name apart. The same as in StandingsItem. */
+    membershipId?: number;
     username: string;
     riders: Rider[];
     points: number;

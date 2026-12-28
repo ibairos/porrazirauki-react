@@ -9,6 +9,12 @@
     "lineupPoints": "Lineup points",
     "questionsPoints": "Questions points"
   },
+  "you": "You",
+  "playerPanel": {
+    "open": "Show {{user}}'s team",
+    "close": "Close the team",
+    "resize": "Resize the panel"
+  },
   "missingRiders": "missing riders",
   "captainBonus": "{{points}} from the captain",
   "empty": "No standings.",
