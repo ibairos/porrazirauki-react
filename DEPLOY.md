@@ -123,7 +123,7 @@ chunk hashes.
 ## nginx: Brotli
 
 `deploy.sh` leaves a Brotli copy (`.br`) next to every script and style. On a
-first visit that is about 435 kB instead of 560. This nginx has no Brotli
+first visit that is about 455 kB instead of 585. This nginx has no Brotli
 module, so it's told by hand to send those copies to the browsers that accept
 them, which over HTTPS are all the current ones. Anyone else, or a build
 without copies, gets gzip as before.
