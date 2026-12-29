@@ -36,7 +36,7 @@ const UnauthorizedContainer: React.FC<UnauthorizedContainerProps> = ({children})
         }]}/>
     );
 
-    const handleError = (error: Error): void => {
+    const handleError = (error: unknown): void => {
         if (error instanceof UnauthorizedError) {
             setIsUnauthorized(true);
         }

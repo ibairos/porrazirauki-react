@@ -151,11 +151,11 @@ test("the home page has the countdown of each competition with a start time", as
 test("a lineup that closes while it's being filled in can't be saved, and nobody is sent to the questions", async () => {
     answer(giro(30), tour);
     await open(<LineupPage/>);
-    userEvent.click(saveButton() as HTMLElement);
+    await userEvent.click(saveButton() as HTMLElement, {delay: null});
     await settle();
     await wait(1);
     expect(screen.getByText("Te faltan las preguntas de Giro")).toBeInTheDocument();
-    userEvent.click(screen.getByRole("button", {name: "Quedarme aquí"}));
+    await userEvent.click(screen.getByRole("button", {name: "Quedarme aquí"}), {delay: null});
 
     answer(giro(null, "STARTED"), tour);
     await wait(29);

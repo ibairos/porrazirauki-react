@@ -75,9 +75,9 @@ test("the next person to sign in gets their own league, not the previous one's",
     saveAuth({user: ane, isSignedIn: false, isAdmin: false, league: zirauki});
     render(<AuthProvider><AuthButtons/></AuthProvider>);
 
-    userEvent.click(screen.getByText("sign in"));
+    await userEvent.click(screen.getByText("sign in"));
     await waitFor(() => expect(savedAuth()).toEqual({user: jon, isSignedIn: true, isAdmin: false}));
 
-    userEvent.click(screen.getByText("load leagues"));
+    await userEvent.click(screen.getByText("load leagues"));
     await waitFor(() => expect(savedAuth().league).toEqual(lagunak));
 });

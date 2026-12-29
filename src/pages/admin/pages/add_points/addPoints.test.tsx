@@ -52,12 +52,12 @@ test("a refusal says why, and trying again can work", async () => {
     open();
     (addPoints as Mock).mockRejectedValueOnce(
         {response: {status: 502, data: {description: "150 of the 176 riders: it isn't over yet"}}});
-    userEvent.click(button());
+    await userEvent.click(button());
     expect(await screen.findByText("150 of the 176 riders: it isn't over yet")).toBeInTheDocument();
     expect(button()).toBeEnabled();
 
     (addPoints as Mock).mockResolvedValueOnce([]);
-    userEvent.click(button());
+    await userEvent.click(button());
     expect(await screen.findByText("Points added correctly")).toBeInTheDocument();
     expect(screen.queryByText(/isn't over yet|Points for nobody/)).not.toBeInTheDocument();
     await waitFor(() => expect(button()).toBeDisabled());
@@ -66,7 +66,7 @@ test("a refusal says why, and trying again can work", async () => {
 test("it names the riders whose points are for nobody", async () => {
     open();
     (addPoints as Mock).mockResolvedValueOnce(["Tom VAN ASBROECK", "Late REPLACEMENT"]);
-    userEvent.click(button());
+    await userEvent.click(button());
     expect(await screen.findByText("Points added correctly")).toBeInTheDocument();
     expect(screen.getByText(/aren't in the competition: Tom VAN ASBROECK, Late REPLACEMENT\./)).toBeInTheDocument();
 });
@@ -77,6 +77,6 @@ test.each([
 ])("without a reason, as when %s, it says what to do", async (_, error) => {
     open();
     (addPoints as Mock).mockRejectedValueOnce(error);
-    userEvent.click(button());
+    await userEvent.click(button());
     expect(await screen.findByText("Try to refresh the page.")).toBeInTheDocument();
 });

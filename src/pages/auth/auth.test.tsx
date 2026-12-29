@@ -62,9 +62,9 @@ const open = () => render(
     </AuthProvider>
 );
 
-const type = (label: string, text: string) => {
-    userEvent.clear(screen.getByLabelText(label));
-    userEvent.type(screen.getByLabelText(label), text);
+const type = async (label: string, text: string) => {
+    await userEvent.clear(screen.getByLabelText(label));
+    await userEvent.type(screen.getByLabelText(label), text);
 };
 const press = (name: string) => userEvent.click(screen.getByRole("button", {name}));
 const formError = () => createWrapper().findForm()?.findError()?.getElement().textContent;
@@ -83,7 +83,7 @@ beforeEach(async () => {
 test("with Google", async () => {
     mocked(signInWithPopup).mockResolvedValue({user: firebaseUser()});
     open();
-    press("Continuar con Google");
+    await press("Continuar con Google");
 
     await screen.findByText("the home page");
     const user = {uid: "ane", name: "Ane", email: "ane@example.com", photoUrl: "", token: "ane-token", method: "google.com"};
@@ -103,8 +103,8 @@ test("someone who is already in goes home", async () => {
 test("with an email and a password", async () => {
     mocked(signInWithEmailAndPassword).mockResolvedValue({user: firebaseUser()});
     open();
-    type("Email", "ane@example.com");
-    type("Contraseña", "secret{enter}");
+    await type("Email", "ane@example.com");
+    await type("Contraseña", "secret{Enter}");
 
     await screen.findByText("the home page");
     expect(signInWithEmailAndPassword).toHaveBeenCalledWith(firebaseAuth, "ane@example.com", "secret");
@@ -115,11 +115,11 @@ test("creating an account, with the name that the rest will see", async () => {
     mocked(createUserWithEmailAndPassword).mockResolvedValue({user: firebaseUser(null)});
     mocked(getMemberships).mockResolvedValue([]);
     open();
-    userEvent.click(screen.getByText("Créala"));
-    type("Nombre", " Ane Zirauki ");
-    type("Email", "ane@example.com");
-    type("Contraseña", "secret");
-    press("Crear cuenta");
+    await userEvent.click(screen.getByText("Créala"));
+    await type("Nombre", " Ane Zirauki ");
+    await type("Email", "ane@example.com");
+    await type("Contraseña", "secret");
+    await press("Crear cuenta");
 
     await screen.findByText("the leagues page");
     expect(createUserWithEmailAndPassword).toHaveBeenCalledWith(firebaseAuth, "ane@example.com", "secret");
@@ -130,8 +130,8 @@ test("it's sent once, and by the page itself", async () => {
     let answer: (credential: object) => void = () => undefined;
     mocked(signInWithEmailAndPassword).mockReturnValue(new Promise(resolve => { answer = resolve; }));
     open();
-    type("Email", "ane@example.com");
-    type("Contraseña", "secret");
+    await type("Email", "ane@example.com");
+    await type("Contraseña", "secret");
     const form = screen.getByLabelText("Email").closest("form")!;
     const submit = createEvent.submit(form);
     fireEvent(form, submit);
@@ -143,40 +143,40 @@ test("it's sent once, and by the page itself", async () => {
     await screen.findByText("the home page");
 });
 
-test("password managers know when to fill in a password and when to create one", () => {
+test("password managers know when to fill in a password and when to create one", async () => {
     open();
     expect(screen.getByLabelText("Contraseña")).toHaveAttribute("autocomplete", "current-password");
-    userEvent.click(screen.getByText("Créala"));
+    await userEvent.click(screen.getByText("Créala"));
     expect(screen.getByLabelText("Contraseña")).toHaveAttribute("autocomplete", "new-password");
 });
 
 test("a forgotten password, with the email that was already typed", async () => {
     open();
-    type("Email", "ane@example.com");
-    userEvent.click(screen.getByText("He olvidado la contraseña"));
+    await type("Email", "ane@example.com");
+    await userEvent.click(screen.getByText("He olvidado la contraseña"));
     expect(screen.queryByLabelText("Contraseña")).not.toBeInTheDocument();
     expect(screen.queryByText("Continuar con Google")).not.toBeInTheDocument();
-    press("Enviar email");
+    await press("Enviar email");
 
     await screen.findByText(/Te hemos enviado un email a ane@example.com/);
     expect(sendPasswordResetEmail).toHaveBeenCalledWith(firebaseAuth, "ane@example.com");
     expect(signIn).not.toHaveBeenCalled();
 
-    userEvent.click(screen.getByText("Volver a iniciar sesión"));
+    await userEvent.click(screen.getByText("Volver a iniciar sesión"));
     expect(screen.getByLabelText("Contraseña")).toBeInTheDocument();
     expect(screen.queryByText(/Te hemos enviado/)).not.toBeInTheDocument();
 });
 
 test("what is missing is said before asking Firebase", async () => {
     open();
-    press("Entrar");
+    await press("Entrar");
     expect(fieldErrors()).toEqual([es.errors.invalidEmail, es.errors.missingPassword]);
 
-    userEvent.click(screen.getByText("Créala"));
+    await userEvent.click(screen.getByText("Créala"));
     expect(fieldErrors()).toEqual([null, null, null]);
-    type("Email", "ane@example");
-    type("Contraseña", "short");
-    press("Crear cuenta");
+    await type("Email", "ane@example");
+    await type("Contraseña", "short");
+    await press("Crear cuenta");
     expect(fieldErrors()).toEqual([es.errors.missingName, es.errors.invalidEmail, es.errors.weak]);
     expect(createUserWithEmailAndPassword).not.toHaveBeenCalled();
     expect(signInWithEmailAndPassword).not.toHaveBeenCalled();
@@ -192,28 +192,28 @@ test.each([
 ])("a refused password: %s", async (code, text) => {
     refuse(signInWithEmailAndPassword, code);
     open();
-    type("Email", "ane@example.com");
-    type("Contraseña", "secret");
-    press("Entrar");
+    await type("Email", "ane@example.com");
+    await type("Contraseña", "secret");
+    await press("Entrar");
     await waitFor(() => expect(formError()).toBe(text));
 
     // It can be tried again, with what was typed.
     mocked(signInWithEmailAndPassword).mockResolvedValue({user: firebaseUser()});
-    press("Entrar");
+    await press("Entrar");
     await screen.findByText("the home page");
 });
 
 test("an account that already exists", async () => {
     refuse(createUserWithEmailAndPassword, "auth/email-already-in-use");
     open();
-    userEvent.click(screen.getByText("Créala"));
-    type("Nombre", "Ane");
-    type("Email", "ane@example.com");
-    type("Contraseña", "secret");
-    press("Crear cuenta");
+    await userEvent.click(screen.getByText("Créala"));
+    await type("Nombre", "Ane");
+    await type("Email", "ane@example.com");
+    await type("Contraseña", "secret");
+    await press("Crear cuenta");
     await waitFor(() => expect(formError()).toBe(es.errors.inUse));
 
-    userEvent.click(screen.getByText("Inicia sesión"));
+    await userEvent.click(screen.getByText("Inicia sesión"));
     expect(formError()).toBeUndefined();
     expect(screen.getByLabelText("Email")).toHaveValue("ane@example.com");
 });
@@ -225,7 +225,7 @@ test.each([
 ])("Google's window: %s", async (code, text) => {
     refuse(signInWithPopup, code);
     open();
-    press("Continuar con Google");
+    await press("Continuar con Google");
     await waitFor(() => expect(signInWithPopup).toHaveBeenCalled());
     await waitFor(() => expect(formError()).toBe(text));
     expect(signIn).not.toHaveBeenCalled();
@@ -236,9 +236,9 @@ test("our API refuses it: it's said, and nobody is signed in", async () => {
     mocked(signInWithEmailAndPassword).mockResolvedValue({user: firebaseUser()});
     mocked(signIn).mockRejectedValue(new UnauthorizedError());
     open();
-    type("Email", "ane@example.com");
-    type("Contraseña", "secret");
-    press("Entrar");
+    await type("Email", "ane@example.com");
+    await type("Contraseña", "secret");
+    await press("Entrar");
 
     await screen.findByText("Error al iniciar sesión");
     expect(savedAuth().isSignedIn).toBeFalsy();
@@ -246,7 +246,7 @@ test("our API refuses it: it's said, and nobody is signed in", async () => {
 
     // The second time it's slow: the old error is gone in the meantime.
     mocked(signIn).mockReturnValue(new Promise(() => undefined));
-    press("Entrar");
+    await press("Entrar");
     await screen.findByText("Iniciando sesión...");
     expect(screen.queryByText("Error al iniciar sesión")).not.toBeInTheDocument();
 });
@@ -255,7 +255,7 @@ test("the leagues can't be loaded: it's said, and they aren't asked for again an
     mocked(signInWithPopup).mockResolvedValue({user: firebaseUser()});
     mocked(getMemberships).mockRejectedValue(new Error("offline"));
     open();
-    press("Continuar con Google");
+    await press("Continuar con Google");
 
     await screen.findByText("Error al cargar las ligas a las que perteneces");
     expect(getMemberships).toHaveBeenCalledTimes(1);
@@ -265,9 +265,9 @@ test("the leagues can't be loaded: it's said, and they aren't asked for again an
 test("Google's window and the emails are in the player's language", async () => {
     await i18n.changeLanguage("eu");
     open();
-    userEvent.click(screen.getByText("Pasahitza ahaztu dut"));
-    type("Emaila", "ane@example.com");
-    press("Bidali emaila");
+    await userEvent.click(screen.getByText("Pasahitza ahaztu dut"));
+    await type("Emaila", "ane@example.com");
+    await press("Bidali emaila");
     await screen.findByText(/ane@example.com helbidera/);
     expect(firebaseAuth.languageCode).toBe("eu");
 });

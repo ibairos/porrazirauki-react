@@ -51,7 +51,7 @@ const open = (...competitions: Competition[]) => {
 };
 const openByStage = async (...competitions: Competition[]) => {
     open(...competitions);
-    userEvent.click(await screen.findByRole("tab", {name: "Etapa a etapa"}));
+    await userEvent.click(await screen.findByRole("tab", {name: "Etapa a etapa"}));
     await waitFor(() => expect(getStageStandings).toHaveBeenCalled());
 };
 const chart = () => {

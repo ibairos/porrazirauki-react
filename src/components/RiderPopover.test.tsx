@@ -10,9 +10,9 @@ const COMMONS = "https://commons.wikimedia.org/wiki/";
 const riderWith = (img: string) => ({name: "Tadej POGAČAR", team: "UAE", value: 40, img}) as Rider;
 const open = () => userEvent.click(screen.getByRole("button", {name: /POGAČAR/}));
 
-test("a photo that doesn't load is left out, but the next one is tried", () => {
+test("a photo that doesn't load is left out, but the next one is tried", async () => {
     const {rerender} = render(<RiderPopover rider={riderWith("https://site/gone.jpg")}/>);
-    open();
+    await open();
     fireEvent.error(screen.getByRole("img", {name: "Tadej POGAČAR"}));
     expect(screen.queryByRole("img", {name: "Tadej POGAČAR"})).not.toBeInTheDocument();
     expect(screen.getByText("UAE")).toBeInTheDocument();
@@ -21,8 +21,8 @@ test("a photo that doesn't load is left out, but the next one is tried", () => {
     expect(screen.getByRole("img", {name: "Tadej POGAČAR"})).toHaveAttribute("src", "https://site/new.jpg");
 });
 
-test("a photo of Wikimedia Commons opens the page with its author", () => {
+test("a photo of Wikimedia Commons opens the page with its author", async () => {
     render(<RiderPopover rider={riderWith(`${COMMONS}Special:FilePath/Tadej%20P.jpg?width=120`)}/>);
-    open();
+    await open();
     expect(screen.getByRole("link", {name: "Tadej POGAČAR"})).toHaveAttribute("href", `${COMMONS}File:Tadej%20P.jpg`);
 });

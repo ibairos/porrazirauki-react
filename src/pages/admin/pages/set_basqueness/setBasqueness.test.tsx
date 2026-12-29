@@ -81,7 +81,7 @@ test("it saves only what has changed, as many times as needed", async () => {
     setCountry(1, "Basque Country");
     // Still where it was, to see what has been marked.
     expect(rows()[1]).toEqual(["Old Spaniard", "Basque Country"]);
-    userEvent.click(submit());
+    await userEvent.click(submit());
     expect(await screen.findByText("Rider countries selected correctly")).toBeInTheDocument();
     expect(mocked(setRidersCountry).mock.calls[0][0]).toEqual([{riderId: 2, name: "Old Spaniard", country: "Basque Country"}]);
     expect(rows().filter(([, country]) => country === "Basque Country").map(([rider]) => rider).sort())
@@ -89,7 +89,7 @@ test("it saves only what has changed, as many times as needed", async () => {
     expect(submit()).toBeDisabled();
 
     setCountry(0, "Basque Country");
-    userEvent.click(submit());
+    await userEvent.click(submit());
     await waitFor(() => expect(setRidersCountry).toHaveBeenCalledTimes(2));
     expect(mocked(setRidersCountry).mock.calls[1][0]).toEqual([{riderId: 6, name: "New Spaniard", country: "Basque Country"}]);
 });
@@ -99,7 +99,7 @@ test("what is changed while saving isn't lost", async () => {
     mocked(setRidersCountry).mockReturnValueOnce(new Promise<void>(resolve => { finish = resolve; }));
     await open();
     setCountry(0, "Basque Country");
-    userEvent.click(submit());
+    await userEvent.click(submit());
     await waitFor(() => expect(setRidersCountry).toHaveBeenCalled());
     setCountry(1, "Basque Country");
     setCountry(2, "Basque Country");
@@ -108,7 +108,7 @@ test("what is changed while saving isn't lost", async () => {
     expect(await screen.findByText("Rider countries selected correctly")).toBeInTheDocument();
 
     await waitFor(() => expect(submit()).toBeEnabled());
-    userEvent.click(submit());
+    await userEvent.click(submit());
     await waitFor(() => expect(setRidersCountry).toHaveBeenCalledTimes(2));
     const sent: {riderId: number, country: string}[] = mocked(setRidersCountry).mock.calls[1][0];
     expect(sent.map(({riderId, country}) => [riderId, country]).sort()).toEqual([
@@ -120,7 +120,7 @@ test("if saving fails the changes stay, to try again", async () => {
     mocked(setRidersCountry).mockRejectedValueOnce(new Error("Network Error"));
     await open();
     setCountry(0, "Basque Country");
-    userEvent.click(submit());
+    await userEvent.click(submit());
     expect(await screen.findByText("Error when setting riders' country")).toBeInTheDocument();
     expect(rows()[0]).toEqual(["New Spaniard", "Basque Country"]);
     await waitFor(() => expect(submit()).toBeEnabled());

@@ -69,7 +69,7 @@ test("shows the winner of every finished competition, or both if they tied", asy
 test("the search only looks at what is on screen", async () => {
     open();
     await screen.findByText("Unai");
-    userEvent.type(screen.getByRole("searchbox"), "je");  // as in [object Object]
+    await userEvent.type(screen.getByRole("searchbox"), "je");  // as in [object Object]
     await waitFor(() => expect(screen.queryByText("Unai")).not.toBeInTheDocument());
 });
 

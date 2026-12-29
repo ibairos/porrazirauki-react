@@ -36,9 +36,9 @@ const startField = () => {
 };
 const date = () => startField().findControl()?.findDatePicker()?.findNativeInput().getElement() as HTMLInputElement;
 const time = () => startField().findControl()?.findTimeInput()?.findNativeInput().getElement() as HTMLInputElement;
-const type = (input: HTMLInputElement, text: string) => {
-    userEvent.clear(input);
-    text && userEvent.paste(input, text);
+const type = async (input: HTMLInputElement, text: string) => {
+    await userEvent.clear(input);
+    text && await userEvent.paste(text);  // where the cursor is
 };
 const warning = () => startField().findWarning()?.getElement().textContent;
 const submit = () => screen.getByRole("button", {name: "Submit"});
@@ -65,7 +65,7 @@ const edit = async (...competitions: Competition[]) => {
 const sent = () => mocked(editCompetition).mock.calls.slice(-1)[0][0] as Competition;
 const save = async () => {
     const calls = mocked(editCompetition).mock.calls.length;
-    userEvent.click(submit());
+    await userEvent.click(submit());
     await waitFor(() => expect(editCompetition).toHaveBeenCalledTimes(calls + 1));
 };
 
@@ -97,15 +97,15 @@ test("shows the start time and saves a new one as it was typed", async () => {
     await edit(giro);
     expect([date().value, time().value]).toEqual(["2027/05/08", "13:00"]);
 
-    type(date(), "2028/05/09");
-    type(time(), "14:30");
+    await type(date(), "2028/05/09");
+    await type(time(), "14:30");
     await save();
     expect(sent()).toMatchObject({code: "giro", startsAt: "2028-05-09T14:30", state: "NOT_STARTED"});
 });
 
 test("changing only the date keeps the hour in Spain, in winter time too", async () => {
     await edit(giro);
-    type(date(), "2028/01/20");
+    await type(date(), "2028/01/20");
     await save();
     // Without the +02:00 it came with, which would make it 12:00.
     expect(sent().startsAt).toBe("2028-01-20T13:00");
@@ -113,11 +113,11 @@ test("changing only the date keeps the hour in Spain, in winter time too", async
 
 test("an empty start time leaves it to be started by hand", async () => {
     await edit(giro);
-    type(date(), "");
+    await type(date(), "");
     expect(submit()).toBeDisabled();
     expect(startField().findError()?.getElement()).toHaveTextContent("Set both the date and the time, or none of them.");
 
-    type(time(), "");
+    await type(time(), "");
     expect(startField().findError()).toBeNull();
     await save();
     expect(sent().startsAt).toBeNull();
@@ -125,7 +125,7 @@ test("an empty start time leaves it to be started by hand", async () => {
 
 test("saving anything else keeps the start time", async () => {
     await edit(giro);
-    userEvent.type(screen.getByDisplayValue("Giro"), "!");
+    await userEvent.type(screen.getByDisplayValue("Giro"), "!");
     await save();
     expect(sent()).toMatchObject({name: "Giro!", startsAt: "2027-05-08T13:00:00+02:00"});
 });
@@ -133,7 +133,7 @@ test("saving anything else keeps the start time", async () => {
 test("a time that has passed is warned about before saving", async () => {
     await edit({...giro, startsAt: "2099-05-08T13:00:00+02:00"} as Competition);
     expect(warning()).toBeUndefined();
-    type(date(), "2020/05/08");
+    await type(date(), "2020/05/08");
     expect(warning()).toContain("will close as soon as you save it");
     await save();
     expect(sent().state).toBe("NOT_STARTED");
@@ -141,10 +141,10 @@ test("a time that has passed is warned about before saving", async () => {
 
 test("putting back the start of one that has started opens it again, and the form says so", async () => {
     await edit({...giro, state: "STARTED", startsAt: "2020-05-08T13:00:00+02:00"} as Competition);
-    type(time(), "14:00");
+    await type(time(), "14:00");
     expect(state()).toBe("STARTED");
 
-    type(date(), "2099/05/08");
+    await type(date(), "2099/05/08");
     expect(state()).toBe("NOT_STARTED");
     await save();
     expect(sent()).toMatchObject({startsAt: "2099-05-08T14:00", state: "NOT_STARTED"});
@@ -159,13 +159,13 @@ test("closing it by hand before its time is respected", async () => {
 
 test("a finished one isn't opened again", async () => {
     await edit({...giro, state: "FINISHED"} as Competition);
-    type(date(), "2099/05/08");
+    await type(date(), "2099/05/08");
     expect(state()).toBe("FINISHED");
 });
 
 test("coming back to a competition shows what was saved, not what it had before", async () => {
     await edit(giro, tour);
-    type(date(), "2099/01/02");
+    await type(date(), "2099/01/02");
     mocked(getCompetitions).mockResolvedValue([{...giro, startsAt: "2099-01-02T13:00:00+01:00"}, tour]);
     await save();
     await waitFor(() => expect(getCompetitions).toHaveBeenCalledTimes(2));
@@ -178,11 +178,11 @@ test("coming back to a competition shows what was saved, not what it had before"
 
 test("a new competition can have it from the beginning", async () => {
     open(<AddCompetitionPage/>);
-    userEvent.type(screen.getAllByRole("textbox")[0], "Giro");
-    type(date(), "2099/05/08");
+    await userEvent.type(screen.getAllByRole("textbox")[0], "Giro");
+    await type(date(), "2099/05/08");
     expect(submit()).toBeDisabled();
-    type(time(), "13:00");
-    userEvent.click(submit());
+    await type(time(), "13:00");
+    await userEvent.click(submit());
     await waitFor(() => expect(addCompetition).toHaveBeenCalled());
     expect(mocked(addCompetition).mock.calls[0][0]).toEqual({name: "Giro", startsAt: "2099-05-08T13:00"});
 });

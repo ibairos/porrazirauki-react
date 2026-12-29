@@ -75,8 +75,8 @@ const chooseCaptain = (id: number) => {
     act(() => captainSelect().selectOptionByValue(`${id}`, {expandToViewport: true}));
 };
 const copyFromLagunak = async () => {
-    userEvent.click(await screen.findByRole("button", {name: "Copiar de otra liga"}));
-    userEvent.click(await screen.findByText("Lagunak"));
+    await userEvent.click(await screen.findByRole("button", {name: "Copiar de otra liga"}));
+    await userEvent.click(await screen.findByText("Lagunak"));
 };
 const settle = () => act(async () => { await new Promise(resolve => setTimeout(resolve)); });
 
@@ -120,7 +120,7 @@ afterEach(() => {
 
 const saveTheLineup = async () => {
     await waitFor(() => expect(saveButton()).toBeEnabled());
-    userEvent.click(saveButton());
+    await userEvent.click(saveButton());
     await screen.findByText("Alineación guardada correctamente");
 };
 
@@ -130,7 +130,7 @@ describe("the reminder after saving a lineup", () => {
         open(<LineupPage/>);
         await waitFor(() => expect(saveButton()).toBeEnabled());
         vi.useFakeTimers();
-        userEvent.click(saveButton());
+        await userEvent.click(saveButton(), {delay: null});
         await waitFor(() => expect(reminder()).toBeInTheDocument());
 
         for (let second = 1; second < 9; second++) {
@@ -146,17 +146,17 @@ describe("the reminder after saving a lineup", () => {
     });
 
     test.each([
-        ["the user prefers to stay", () => userEvent.click(screen.getByRole("button", {name: "Quedarme aquí"}))],
-        ["the lineup is changed", () => userEvent.click(rider(1))],
-        ["the captain is changed", () => chooseCaptain(2)]
+        ["the user prefers to stay", () => userEvent.click(screen.getByRole("button", {name: "Quedarme aquí"}), {delay: null})],
+        ["the lineup is changed", () => userEvent.click(rider(1), {delay: null})],
+        ["the captain is changed", async () => chooseCaptain(2)]
     ])("is cancelled if %s", async (_reason, cancel) => {
         open(<LineupPage/>);
         await waitFor(() => expect(saveButton()).toBeEnabled());
         vi.useFakeTimers();
-        userEvent.click(saveButton());
+        await userEvent.click(saveButton(), {delay: null});
         await waitFor(() => expect(reminder()).toBeInTheDocument());
 
-        cancel();
+        await cancel();
 
         expect(reminder()).not.toBeInTheDocument();
         for (let second = 0; second < 15; second++) {
@@ -189,7 +189,7 @@ describe("the reminder after saving a lineup", () => {
         mocked(saveLineups).mockRejectedValue(new CompetitionStartedError());
         open(<LineupPage/>);
         await waitFor(() => expect(saveButton()).toBeEnabled());
-        userEvent.click(saveButton());
+        await userEvent.click(saveButton());
 
         await screen.findByText("La competición ya ha empezado y no se pueden hacer cambios.");
         await settle();
@@ -200,10 +200,10 @@ describe("the reminder after saving a lineup", () => {
 
 describe("picks that aren't saved yet are never lost", () => {
 
-    const startSaving = (save: unknown) => {
+    const startSaving = async (save: unknown) => {
         let finish: () => void = () => undefined;
         mocked(save).mockImplementation(() => new Promise<void>(resolve => { finish = resolve; }));
-        userEvent.click(saveButton());
+        await userEvent.click(saveButton());
         return async () => {
             await waitFor(() => expect(save).toHaveBeenCalled());
             await act(async () => finish());
@@ -214,9 +214,9 @@ describe("picks that aren't saved yet are never lost", () => {
     test("riders changed while saving can be saved, and the reminder stays away", async () => {
         open(<LineupPage/>);
         await waitFor(() => expect(saveButton()).toBeEnabled());
-        const finishSaving = startSaving(saveLineups);
-        userEvent.click(rider(12));
-        userEvent.click(rider(13));
+        const finishSaving = await startSaving(saveLineups);
+        await userEvent.click(rider(12));
+        await userEvent.click(rider(13));
         await finishSaving();
 
         await screen.findByText("Alineación guardada correctamente");
@@ -227,7 +227,7 @@ describe("picks that aren't saved yet are never lost", () => {
     test("a captain changed while saving can be saved, and the reminder stays away", async () => {
         open(<LineupPage/>);
         await waitFor(() => expect(saveButton()).toBeEnabled());
-        const finishSaving = startSaving(saveLineups);
+        const finishSaving = await startSaving(saveLineups);
         chooseCaptain(2);
         await finishSaving();
 
@@ -240,8 +240,8 @@ describe("picks that aren't saved yet are never lost", () => {
         savedAnswers = {"1-giro": [1, 1]};
         open(<QuestionsPage/>);
         await screen.findByText("Giro question 1");
-        const finishSaving = startSaving(saveAnswers);
-        userEvent.click(screen.getByLabelText("Option 12"));
+        const finishSaving = await startSaving(saveAnswers);
+        await userEvent.click(screen.getByLabelText("Option 12"));
         await finishSaving();
 
         await screen.findByText("Preguntas guardadas correctamente");
@@ -256,11 +256,11 @@ describe("picks that aren't saved yet are never lost", () => {
         mocked(save).mockRejectedValueOnce(new Error("offline")).mockRejectedValueOnce(new CompetitionStartedError());
         open(page);
         await waitFor(() => expect(saveButton()).toBeEnabled());
-        userEvent.click(saveButton());
+        await userEvent.click(saveButton());
         await screen.findByText("Prueba a intentarlo de nuevo.");
         expect(saveButton()).toBeEnabled();
 
-        userEvent.click(saveButton());
+        await userEvent.click(saveButton());
         await screen.findByText("La competición ya ha empezado y no se pueden hacer cambios.");
         expect(saveButton()).toBeDisabled();
     });
@@ -272,7 +272,7 @@ describe("picks that aren't saved yet are never lost", () => {
         savedAnswers = {"1-giro": [1, 1]};
         open(page, "/", 0);
         await waitFor(() => expect(saveButton()).toBeEnabled());
-        userEvent.click(pick());
+        await userEvent.click(pick());
         expect(pick()).toBeChecked();
 
         await act(async () => { window.dispatchEvent(new Event("online")); });
@@ -285,11 +285,11 @@ describe("picks that aren't saved yet are never lost", () => {
     test("the connection coming back doesn't switch to another competition", async () => {
         open(<LineupPage/>, "/", 0);
         await waitFor(() => expect(saveButton()).toBeEnabled());
-        userEvent.click(screen.getByRole("button", {name: /Giro/}));
-        userEvent.click(await screen.findByText("Tour"));
+        await userEvent.click(screen.getByRole("button", {name: /Giro/}));
+        await userEvent.click(await screen.findByText("Tour"));
         await screen.findByText("Tour 2026");
         await waitFor(() => expect(rider(12)).not.toBeChecked());
-        userEvent.click(rider(13));
+        await userEvent.click(rider(13));
         const loads = mocked(getCompetitions).mock.calls.length;
 
         await act(async () => { window.dispatchEvent(new Event("online")); });
@@ -318,9 +318,9 @@ describe("the team panel", () => {
         await screen.findByText("(3/12)");
         expect(team()).toEqual(["T. POGAČAR12", "S. YATES10.5", "Felix GROß8"]);
 
-        userEvent.type(screen.getByRole("searchbox"), "Mathieu");
+        await userEvent.type(screen.getByRole("searchbox"), "Mathieu");
         await waitFor(() => expect(screen.getAllByRole("checkbox")).toHaveLength(2));
-        userEvent.click(rider(1));
+        await userEvent.click(rider(1));
         expect(team()).toEqual(["T. POGAČAR12", "S. YATES10.5", "Felix GROß8", "M. VAN DER POEL5"]);
         expect(screen.getByText("Tu equipo (4/12) · 35.5/150 mls.")).toBeInTheDocument();
     });
@@ -329,7 +329,7 @@ describe("the team panel", () => {
         open(<LineupPage/>);
         await waitFor(() => expect(saveButton()).toBeEnabled());
 
-        userEvent.click(screen.getByRole("button", {name: "Quitar a Rider 5"}));
+        await userEvent.click(screen.getByRole("button", {name: "Quitar a Rider 5"}));
 
         expect(rider(5)).not.toBeChecked();
         expect(screen.getByText("(11/12)")).toBeInTheDocument();
@@ -341,9 +341,9 @@ describe("the team panel", () => {
         await saveTheLineup();
         await waitFor(() => expect(saveButton()).toBeDisabled());
 
-        userEvent.click(screen.getByRole("button", {name: "Quitar a Rider 5"}));
-        userEvent.click(rider(13));
-        userEvent.click(saveButton());
+        await userEvent.click(screen.getByRole("button", {name: "Quitar a Rider 5"}));
+        await userEvent.click(rider(13));
+        await userEvent.click(saveButton());
 
         await waitFor(() => expect(saveLineups).toHaveBeenCalledTimes(2));
         const saved = mocked(saveLineups).mock.calls[1][2] as {riderId: number}[];
@@ -354,7 +354,7 @@ describe("the team panel", () => {
         open(<LineupPage/>);
         await saveTheLineup();
         await waitFor(() => expect(reminder()).toBeInTheDocument());
-        userEvent.click(screen.getByRole("button", {name: "Quitar a Rider 5"}));
+        await userEvent.click(screen.getByRole("button", {name: "Quitar a Rider 5"}));
         expect(reminder()).not.toBeInTheDocument();
     });
 
@@ -362,8 +362,8 @@ describe("the team panel", () => {
         open(<LineupPage/>);
         await waitFor(() => expect(saveButton()).toBeEnabled());
         mocked(getRiders).mockRejectedValue(new Error("offline"));
-        userEvent.click(screen.getByRole("button", {name: /Giro/}));
-        userEvent.click(await screen.findByText("Tour"));
+        await userEvent.click(screen.getByRole("button", {name: /Giro/}));
+        await userEvent.click(await screen.findByText("Tour"));
         await screen.findByText("offline");
 
         expect(screen.getByText("(0/12)")).toBeInTheDocument();
@@ -387,7 +387,7 @@ describe("the captain", () => {
         // Not `disabled`, so that the reason can be read with the keyboard too.
         expect(saveButton()).toHaveAttribute("aria-disabled", "true");
         expect(saveButton()).toHaveAccessibleDescription(missing);
-        userEvent.click(saveButton());
+        await userEvent.click(saveButton());
         await settle();
         expect(saveLineups).not.toHaveBeenCalled();
 
@@ -435,7 +435,7 @@ describe("the captain", () => {
 
         chooseCaptain(5);
         await waitFor(() => expect(saveButton()).toBeEnabled());
-        userEvent.click(saveButton());
+        await userEvent.click(saveButton());
 
         await waitFor(() => expect(saveLineups).toHaveBeenCalledTimes(2));
         expect(sentCaptain()).toBe(5);
@@ -448,16 +448,16 @@ describe("the captain", () => {
         open(<LineupPage/>);
         await waitFor(() => expect(saveButton()).toBeEnabled());
 
-        remove(5);
+        await remove(5);
         expect(captain()).toContain("Rider 1");
-        remove(1);
+        await remove(1);
         expect(captain()).toBe("Elige uno");
-        userEvent.click(rider(1));
-        userEvent.click(rider(5));
+        await userEvent.click(rider(1));
+        await userEvent.click(rider(5));
 
         expect(screen.getByText("(12/12)")).toBeInTheDocument();
         expect(captain()).toBe("Elige uno");
-        userEvent.click(saveButton());
+        await userEvent.click(saveButton());
         await settle();
         expect(saveLineups).not.toHaveBeenCalled();
     });
@@ -481,7 +481,7 @@ describe("copying from another league", () => {
         expect(captain()).toContain("Rider 15");
         expect(saveLineups).not.toHaveBeenCalled();
 
-        userEvent.click(saveButton());
+        await userEvent.click(saveButton());
         await waitFor(() => expect(saveLineups).toHaveBeenCalled());
         const [competition, league, riders, sentCaptain] = mocked(saveLineups).mock.calls[0];
         expect([competition.code, league.leagueId]).toEqual(["giro", 1]);
@@ -508,7 +508,7 @@ describe("copying from another league", () => {
 
         await copyFromLagunak();
         await screen.findByText("Copiado de Lagunak");
-        userEvent.click(saveButton());
+        await userEvent.click(saveButton());
 
         await waitFor(() => expect(saveAnswers).toHaveBeenCalled());
         const [competition, league, answers] = mocked(saveAnswers).mock.calls[0];
@@ -536,8 +536,8 @@ describe("copying from another league", () => {
         const answer = await getRiders(giro, other, "token");
         mocked(getRiders).mockImplementationOnce(() => new Promise(resolve => { arrive = resolve; }));
         await copyFromLagunak();
-        userEvent.click(screen.getByRole("button", {name: /Giro/}));
-        userEvent.click(await screen.findByText("Tour"));
+        await userEvent.click(screen.getByRole("button", {name: /Giro/}));
+        await userEvent.click(await screen.findByText("Tour"));
         await waitFor(() => expect(mocked(getRiders).mock.calls.some(([competition]) => competition.code === "tour")).toBe(true));
         await act(async () => arrive(answer));
         await settle();

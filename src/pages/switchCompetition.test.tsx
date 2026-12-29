@@ -79,17 +79,17 @@ beforeEach(() => {
 
 test("answers given for one competition are not counted or sent with another", async () => {
     const switchTo = openFor(competition => <QuestionsForm competition={competition}/>);
-    userEvent.click(await screen.findByLabelText("Giro A yes"));
-    userEvent.click(screen.getByLabelText("Giro B yes"));
+    await userEvent.click(await screen.findByLabelText("Giro A yes"));
+    await userEvent.click(screen.getByLabelText("Giro B yes"));
     await waitFor(() => expect(saveButton()).toBeEnabled());
 
     switchTo(tour);
-    userEvent.click(await screen.findByLabelText("Tour A yes"));
+    await userEvent.click(await screen.findByLabelText("Tour A yes"));
     expect(saveButton()).toBeDisabled();
 
-    userEvent.click(screen.getByLabelText("Tour B no"));
+    await userEvent.click(screen.getByLabelText("Tour B no"));
     await waitFor(() => expect(saveButton()).toBeEnabled());
-    userEvent.click(saveButton());
+    await userEvent.click(saveButton());
 
     await waitFor(() => expect(saveAnswers).toHaveBeenCalled());
     expect((saveAnswers as Mock).mock.calls[0][2]).toEqual([
@@ -114,7 +114,7 @@ test("coming back to a competition selects its own riders and captain again", as
     switchTo(giro);
     await screen.findByText("Rider 100");
     await waitFor(() => expect(saveButton()).toBeEnabled());
-    userEvent.click(saveButton());
+    await userEvent.click(saveButton());
 
     await waitFor(() => expect(saveLineups).toHaveBeenCalled());
     const [, , riders, captain] = (saveLineups as Mock).mock.calls[0];

@@ -33,7 +33,7 @@ test("the standings tell how many of the lineup's points come from the captain",
     expect(rows().map(row => row[4])).toEqual(["300 (80 del capitán)", "200"]);
 });
 
-test("a lineup marks its captain, and sorts by points with what being captain adds", () => {
+test("a lineup marks its captain, and sorts by points with what being captain adds", async () => {
     const rider = {team: "Team"};
     render(<AllLineupsTable username="Jon" points={190} riders={[
         {...rider, riderId: 1, name: "Star", value: 40, points: 60, captain: false, captainBonus: 0},
@@ -41,7 +41,7 @@ test("a lineup marks its captain, and sorts by points with what being captain ad
         {...rider, riderId: 3, name: "Unlucky", value: 5, points: 10, captain: false, captainBonus: 0}
     ]}/>);
     const byPoints = screen.getByRole("columnheader", {name: "Puntos"});
-    userEvent.click(within(byPoints).getByRole("button"));
+    await userEvent.click(within(byPoints).getByRole("button"));
     expect(byPoints).toHaveAttribute("aria-sort", "ascending");
     expect(rows().map(([name, , points]) => [name, points])).toEqual([
         ["Unlucky", "10"], ["Star", "60"], ["Bargain Capitán\u00a0x3", "40 +80"]

@@ -79,7 +79,7 @@ test("clicking a player opens their team, and clicking another one swaps it", as
     const [jon] = await name("Jon");
     expect(panel()).toBeUndefined();
 
-    userEvent.click(jon);
+    await userEvent.click(jon);
     await waitFor(() => expect(panel()).toHaveTextContent("Tour star Capitán x3"));
     expect(panel()).toHaveTextContent("40 +80");
     expect(panel()).toHaveTextContent("180 puntos");
@@ -87,10 +87,10 @@ test("clicking a player opens their team, and clicking another one swaps it", as
 
     // Two players with the same name are still two teams.
     const [first, second] = await name("Ane");
-    userEvent.click(second);
+    await userEvent.click(second);
     await waitFor(() => expect(panel()).toHaveTextContent("Rider of mine"));
     expect(panel()).not.toHaveTextContent("Tour star");
-    userEvent.click(first);
+    await userEvent.click(first);
     await waitFor(() => expect(panel()).toHaveTextContent("Rider of the other Ane"));
 
     act(() => createWrapper().findSplitPanel()?.findCloseButton()?.click());
@@ -106,14 +106,14 @@ test("only your own row is marked, even if somebody has the same name", async ()
 
 test("another competition doesn't keep the team of the previous one", async () => {
     open(giro, tour);
-    userEvent.click((await name("Jon"))[0]);
+    await userEvent.click((await name("Jon"))[0]);
     await waitFor(() => expect(panel()).toHaveTextContent("Giro star"));
 
     choose(tour);
     await settle();
     expect(panel()).toBeUndefined();
 
-    userEvent.click((await name("Jon"))[0]);
+    await userEvent.click((await name("Jon"))[0]);
     await waitFor(() => expect(panel()).toHaveTextContent("Tour star"));
 });
 
@@ -132,11 +132,11 @@ test("the table of every player waits closed, and loads when it's opened", async
     await settle();
     expect(getLineups).not.toHaveBeenCalled();
 
-    userEvent.click(screen.getByRole("button", {name: "Todas las porras"}));
+    await userEvent.click(screen.getByRole("button", {name: "Todas las porras"}));
     expect(await screen.findByText("Tour star")).toBeInTheDocument();
     expect(screen.getByText("Rider of mine")).toBeInTheDocument();
 
-    userEvent.click(screen.getByRole("button", {name: "Todas las porras"}));
+    await userEvent.click(screen.getByRole("button", {name: "Todas las porras"}));
     expect(screen.queryByText("Tour star")).not.toBeInTheDocument();
 });
 
@@ -144,6 +144,6 @@ test("a team that can't be loaded says so", async () => {
     vi.spyOn(console, "error").mockImplementation(() => undefined);
     mocked(getLineups).mockRejectedValue(new Error("Network Error"));
     open(tour);
-    userEvent.click((await name("Jon"))[0]);
+    await userEvent.click((await name("Jon"))[0]);
     await waitFor(() => expect(panel()).toHaveTextContent("Network Error"));
 });
