@@ -5,6 +5,8 @@ export interface PlayerProgress {
     /** Whether it's the player who is looking. */
     mine: boolean;
     positions: number[];
+    /** The total so far. What a stage added is the difference with the one before. */
+    points: number[];
 }
 
 interface StageStandings {

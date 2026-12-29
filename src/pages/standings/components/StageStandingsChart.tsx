@@ -31,6 +31,15 @@ const getName = (player: PlayerProgress, players: PlayerProgress[], t: TFunction
     return isUnique ? player.user : `${player.user} (${players.indexOf(player) + 1})`;
 };
 
+/**
+ * The total after a stage and what it added, like "452 puntos (+57)", in one line: a long name
+ * leaves it little room on a phone. Penalties can make the last one negative.
+ */
+const getPoints = ({points}: PlayerProgress, stage: number, unit: string): string => {
+    const added = points[stage] - (points[stage - 1] ?? 0);
+    return `${points[stage]}\u00a0${unit}\u00a0(${added < 0 ? "−" : "+"}${Math.abs(added)})`;
+};
+
 const StageStandingsChart: React.FC<StageStandingsChartProps> = ({competition}) => {
 
     const {t} = useTranslation("standings");
@@ -56,16 +65,15 @@ const StageStandingsChart: React.FC<StageStandingsChartProps> = ({competition}) 
             .map((player, index) => ({
                 id: options[index].value,
                 isShownFirst: player.mine || index < FIRST_ONES,
-                mine: player.mine,
+                player,
                 line: {
                     type: "line",
                     title: options[index].label,
                     // The chart grows upwards, and the first one goes at the top.
-                    data: player.positions.map((position, stage) => ({x: stages[stage], y: -position})),
-                    valueFormatter: position => `${-position}`
+                    data: player.positions.map((position, stage) => ({x: stages[stage], y: -position}))
                 } as LineChartProps<string>["series"][number]
             }))
-            .sort((a, b) => Number(b.mine) - Number(a.mine));
+            .sort((a, b) => Number(b.player.mine) - Number(a.player.mine));
         return {stages, options, series};
     }, [data, t]);
 
@@ -77,6 +85,10 @@ const StageStandingsChart: React.FC<StageStandingsChartProps> = ({competition}) 
             <LineChart
                 series={series.map(({line}) => line)}
                 visibleSeries={shown.map(({line}) => line)}
+                detailPopoverSeriesContent={({series: line, x, y}) => ({
+                    key: `${-y}. ${line.title}`,
+                    value: getPoints(series.find(item => item.line === line)!.player, stages.indexOf(x), tCommon("common.points"))
+                })}
                 hideFilter
                 additionalFilters={
                     <FormField label={t("byStage.players")}>

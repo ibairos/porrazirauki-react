@@ -35,7 +35,8 @@ const NAMES = ["Jon", "Ane", "Mikel", "Ane", "Iker", "Nerea", "Unai", "Me"];
 const progress = (stages: number[], names = NAMES) => ({
     stages,
     players: names.map((user, index) => ({
-        membershipId: index + 1, user, mine: user === "Me", positions: stages.map((_, stage) => stage ? index + 1 : names.length - index)
+        membershipId: index + 1, user, mine: user === "Me", positions: stages.map((_, stage) => stage ? index + 1 : names.length - index),
+        points: stages.map((_, stage) => stage ? 80 + (names.length - index) * 10 * stage : (index + 1) * 10)
     }))
 });
 
@@ -141,7 +142,10 @@ test("without anybody chosen, it says what to do", async () => {
     expect(chart().findStatusContainer()?.getElement()).toHaveTextContent("Elige al menos un jugador.");
 });
 
-test("the first one is at the top, stages without points are missing and the end is named", async () => {
+test("the box of a stage has its name, and the position, the total and the new points of each player", async () => {
+    const {stages, players: rows} = progress([1, 2, 4, 0]);
+    rows[2].points[3] = rows[2].points[2] - 20;  // Mikel, with a penalty
+    mocked(getStageStandings).mockResolvedValue({stages, players: rows});
     await openByStage(giro);
     await waitFor(() => expect(shown()).toHaveLength(6));
     const plot = chart().find("[role=\"application\"]")?.getElement() as HTMLElement;
@@ -156,9 +160,13 @@ test("the first one is at the top, stages without points are missing and the end
         points.push(read());
     }
     expect(points.map(([stage]) => stage)).toEqual(["1", "2", "4", "Final"]);
-    expect(points[0][1]).toContain("Me (Tú)1");
-    expect(points[3][1]).toContain("Me (Tú)8");
-    expect(points[3][1]).toContain("Jon1");
+    // "_" is a space where the line can't break.
+    const box = points.map(([, content]) => content?.replace(/\u00a0/g, "_"));
+    expect(box[0]).toMatch(/^1\. Me \(Tú\)80_puntos_\(\+80\)/);
+    expect(box[1]).toMatch(/^8\. Me \(Tú\)90_puntos_\(\+10\)/);
+    expect(box[3]).toMatch(/^8\. Me \(Tú\)110_puntos_\(\+10\)/);
+    expect(box[3]).toContain("1. Jon320_puntos_(+80)");
+    expect(box[3]).toContain("3. Mikel180_puntos_(−20)");
 });
 
 test("before the first results there is nothing to draw", async () => {
