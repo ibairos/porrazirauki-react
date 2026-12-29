@@ -2,19 +2,26 @@ import React from "react";
 import {Trans, useTranslation} from "react-i18next";
 import Flashbar from "@awsui/components-react/flashbar";
 import Link from "@awsui/components-react/link";
+import Competition from "model/Competition";
 
 
-const NoOpenCompetitionsFlashbar: React.FC = () => {
+interface NoOpenCompetitionsFlashbarProps {
+    /** The one that was being filled in, if it has closed while it was on screen. */
+    closed?: Competition;
+}
+
+const NoOpenCompetitionsFlashbar: React.FC<NoOpenCompetitionsFlashbarProps> = ({closed}) => {
     const {t} = useTranslation("lineup");
     return (
         <Flashbar items={[{
             type: "info",
-            header: t("noOpenCompetitions.header"),
+            header: closed ? t("closed.header", {competition: closed.name}) : t("noOpenCompetitions.header"),
             content: (
                 <Trans
                     t={t}
-                    i18nKey="noOpenCompetitions.content"
-                    components={[<Link href="/standings" variant="primary" color="inverted">standings</Link>]}
+                    i18nKey={closed ? "closed.content" : "noOpenCompetitions.content"}
+                    // Their place in the list is their number in the text, from 0.
+                    components={[<></>, <Link href="/standings" variant="primary" color="inverted">standings</Link>]}
                 />
             ),
             dismissible: false

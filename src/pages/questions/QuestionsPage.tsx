@@ -11,6 +11,7 @@ import { CompetitionState } from "model/CompetitionState";
 import QuestionsForm from "pages/questions/components/QuestionsForm";
 import CompetitionsHeader from "components/CompetitionsHeader";
 import NoOpenCompetitionsFlashbar from "components/NoOpenCompetitionsFlashbar";
+import TimeToClose from "components/TimeToClose";
 
 
 const QuestionsPage: React.FC = () => {
@@ -40,10 +41,16 @@ const QuestionsPage: React.FC = () => {
                     <Container
                         header={<CompetitionsHeader competition={selectedCompetition} />}
                     >
-                    {!!selectedCompetition ? (
-                        <QuestionsForm competition={selectedCompetition} />
+                    {/* It can close while it's on screen. */}
+                    {selectedCompetition?.state === CompetitionState.NOT_STARTED ? (
+                        <SpaceBetween size={"l"}>
+                            {selectedCompetition.closesAt !== undefined && (
+                                <TimeToClose closesAt={selectedCompetition.closesAt} />
+                            )}
+                            <QuestionsForm competition={selectedCompetition} />
+                        </SpaceBetween>
                     ) : (
-                        <NoOpenCompetitionsFlashbar />
+                        <NoOpenCompetitionsFlashbar closed={selectedCompetition} />
                     )}
                     </Container>
                 </SpaceBetween>

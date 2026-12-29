@@ -18,6 +18,8 @@ import Grid from "@awsui/components-react/grid";
 import Box from "@awsui/components-react/box";
 import Link from "@awsui/components-react/link";
 import SubmitFlashbar from "components/SubmitFlashbar";
+import StartTimeField from "pages/admin/components/StartTimeField";
+import { isToCome } from "pages/admin/util/startTime";
 
 
 const EditCompetitionPage: React.FC = () => {
@@ -30,6 +32,16 @@ const EditCompetitionPage: React.FC = () => {
         setCompetition(competition);
         setButtonEnabled(true);
     }
+
+    const changeStart = (startsAt: string | null): void => changeCompetition({
+        ...competition,
+        startsAt,
+        // Putting back a start that had already closed the competition opens it
+        // again. It's done here so that the form shows it before it's saved.
+        state: competition?.state === CompetitionState.STARTED && isToCome(startsAt)
+            ? CompetitionState.NOT_STARTED
+            : competition?.state
+    });
 
     return (
         <SpaceBetween size="l">
@@ -117,6 +129,11 @@ const EditCompetitionPage: React.FC = () => {
                                         <Icon url={competition?.logoUrl} />
                                     </Grid>
                                 </FormField>
+                                <StartTimeField
+                                    startsAt={competition?.startsAt}
+                                    onChange={changeStart}
+                                    isOpen={competition?.state === CompetitionState.NOT_STARTED}
+                                />
                                 <FormField key={"state"} label={<Header variant="h2">State</Header>}>
                                     <Select
                                         selectedOption={{

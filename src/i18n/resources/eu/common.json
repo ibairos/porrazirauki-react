@@ -52,6 +52,10 @@
     "overall": "Azken sailkapena",
     "stageN": "{{n}}. etapa"
   },
+  "closing": {
+    "in": "{{left}} barru itxiko da ({{date}})",
+    "over": "Epea amaitu da."
+  },
   "copyFromLeague": {
     "button": "Kopiatu beste liga batetik",
     "copied": "{{league}} ligatik kopiatuta",

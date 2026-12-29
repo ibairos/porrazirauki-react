@@ -4,6 +4,10 @@
     "header": "There are no open competitions.",
     "content": "Go to <1>standings</1> if you want to see the points from previous competitions."
   },
+  "closed": {
+    "header": "{{competition}} has started",
+    "content": "Time is up: what you last saved is what counts. You can now see everyone's team in <1>the standings</1>."
+  },
   "columns": {
     "name": "Name",
     "team": "Team",

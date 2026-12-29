@@ -1,11 +1,12 @@
 import React, { SetStateAction, Dispatch } from "react";
 import Button from "@awsui/components-react/button";
-import { useMutation } from "react-query";
+import { useMutation, useQueryClient } from "react-query";
 import Competition from "model/Competition";
 import { FlashbarProps } from "@awsui/components-react/flashbar/interfaces";
 import editCompetition from "api/editCompetition";
 import Box from "@awsui/components-react/box";
 import {useAuth} from "hooks/useAuth";
+import { isValidStart } from "pages/admin/util/startTime";
 
 
 interface EditCompetitionButtonProps {
@@ -21,6 +22,7 @@ const EditCompetitionButton: React.FC<EditCompetitionButtonProps> = (props) => {
     const competition = props.competition;
 
     const [{user}] = useAuth();
+    const queryClient = useQueryClient();
 
     const {
         mutate: editCompetitionMutation,
@@ -31,7 +33,10 @@ const EditCompetitionButton: React.FC<EditCompetitionButtonProps> = (props) => {
                 header: "Competition edited correctly",
                 type: "success",
                 content: "",
-            })
+            });
+            // Otherwise, coming back to this competition would bring back what
+            // it had before, and saving anything else would undo this.
+            queryClient.invalidateQueries("getCompetitions");
         },
         onError: () => {
             props.setSubmitMessage({
@@ -53,7 +58,8 @@ const EditCompetitionButton: React.FC<EditCompetitionButtonProps> = (props) => {
     return (
         <Box float="right">
             <Button
-                disabled={!props.buttonEnabled || (competition && Object.keys(competition).length === 0)}
+                disabled={!props.buttonEnabled || !isValidStart(competition?.startsAt)
+                    || (competition && Object.keys(competition).length === 0)}
                 iconAlign="left"
                 loading={editCompetitionIsLoading}
                 variant="primary"

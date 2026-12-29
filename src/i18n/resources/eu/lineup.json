@@ -4,6 +4,10 @@
     "header": "Ez dago lehiaketa irekirik.",
     "content": "Joan <1>sailkapenera</1> aurreko lehiaketen puntuak ikusteko."
   },
+  "closed": {
+    "header": "{{competition}} hasi da",
+    "content": "Epea amaitu da: gorde zenuen azkena da balio duena. Denen taldeak ikus ditzakezu <1>sailkapenean</1>."
+  },
   "columns": {
     "name": "Izena",
     "team": "Taldea",

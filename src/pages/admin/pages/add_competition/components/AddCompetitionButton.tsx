@@ -6,6 +6,7 @@ import addCompetition from "api/addCompetition";
 import Box from "@awsui/components-react/box";
 import {useAuth} from "hooks/useAuth";
 import NewCompetition from "model/admin/NewCompetition";
+import { isValidStart } from "pages/admin/util/startTime";
 
 
 interface AddCompetitionButtonProps {
@@ -53,7 +54,8 @@ const AddCompetitionButton: React.FC<AddCompetitionButtonProps> = (props) => {
     return (
         <Box float="right">
             <Button
-                disabled={!props.buttonEnabled || Object.keys(competition).length === 0}
+                disabled={!props.buttonEnabled || !isValidStart(competition.startsAt)
+                    || Object.keys(competition).length === 0}
                 iconAlign="left"
                 loading={addCompetitionIsLoading}
                 variant="primary"

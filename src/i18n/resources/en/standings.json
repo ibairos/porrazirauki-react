@@ -10,6 +10,21 @@
     "questionsPoints": "Questions points"
   },
   "you": "You",
+  "placesWon_one": "Up {{count}} place in the last stage",
+  "placesWon_other": "Up {{count}} places in the last stage",
+  "placesLost_one": "Down {{count}} place in the last stage",
+  "placesLost_other": "Down {{count}} places in the last stage",
+  "byStage": {
+    "title": "Stage by stage",
+    "description": "Everyone's position after each stage. The final classifications and the questions count in the last point, \"Final\".",
+    "chart": "line chart",
+    "stage": "Stage",
+    "final": "Final",
+    "players": "Players",
+    "choosePlayers": "Choose who to show",
+    "empty": "There are no stages with points yet.",
+    "noPlayers": "Choose at least one player."
+  },
   "playerPanel": {
     "open": "Show {{user}}'s team",
     "close": "Close the team",

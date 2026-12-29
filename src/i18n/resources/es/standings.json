@@ -10,6 +10,21 @@
     "questionsPoints": "Puntos preguntas"
   },
   "you": "Tú",
+  "placesWon_one": "Sube {{count}} puesto en la última etapa",
+  "placesWon_other": "Sube {{count}} puestos en la última etapa",
+  "placesLost_one": "Baja {{count}} puesto en la última etapa",
+  "placesLost_other": "Baja {{count}} puestos en la última etapa",
+  "byStage": {
+    "title": "Etapa a etapa",
+    "description": "El puesto de cada uno después de cada etapa. Las clasificaciones finales y las preguntas cuentan en el último punto, «Final».",
+    "chart": "gráfico de líneas",
+    "stage": "Etapa",
+    "final": "Final",
+    "players": "Jugadores",
+    "choosePlayers": "Elige a quién ver",
+    "empty": "Todavía no hay etapas con puntos.",
+    "noPlayers": "Elige al menos un jugador."
+  },
   "playerPanel": {
     "open": "Ver el equipo de {{user}}",
     "close": "Cerrar el equipo",

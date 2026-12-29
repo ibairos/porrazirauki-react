@@ -2,9 +2,11 @@ import React, {useState} from "react";
 import {Trans, useTranslation} from "react-i18next";
 import Container from "@awsui/components-react/container";
 import Header from "@awsui/components-react/header";
+import KeyValuePairs from "@awsui/components-react/key-value-pairs";
 import Link from "@awsui/components-react/link";
 import SpaceBetween from "@awsui/components-react/space-between";
 import NavigationBar from "components/NavigationBar";
+import TimeToClose from "components/TimeToClose";
 import {useAuth} from "hooks/useAuth";
 import {useQuery} from "react-query";
 import Competition from "model/Competition";
@@ -31,6 +33,11 @@ const HomePage: React.FC = () => {
         },
         refetchOnWindowFocus: true
     });
+    // The rest are started by hand.
+    const timesToClose = openCompetitions.flatMap(({name, closesAt}) => closesAt === undefined ? [] : [{
+        label: name,
+        value: <TimeToClose closesAt={closesAt}/>
+    }]);
 
     return (
         <SpaceBetween size="l">
@@ -54,7 +61,8 @@ const HomePage: React.FC = () => {
                 <Trans
                     t={t}
                     i18nKey="aboutIntro"
-                    components={[<Link variant={"primary"} href={"/about"}>about</Link>]}
+                    // Their place in the list is their number in the text, from 0.
+                    components={[<></>, <Link variant={"primary"} href={"/about"}>about</Link>]}
                 />
                 {isSignedIn && (
                     <>
@@ -63,6 +71,7 @@ const HomePage: React.FC = () => {
                             t={t}
                             i18nKey="aboutSignedIn"
                             components={[
+                                <></>,
                                 <Link variant={"primary"} href={"/standings"}>standings</Link>,
                                 <></>,
                                 <Link variant={"primary"} href={"/lineup"}>lineup</Link>,
@@ -88,10 +97,13 @@ const HomePage: React.FC = () => {
                         <Spinner size="big"/>
                     ) : (
                         (openCompetitions && openCompetitions.length > 0) ? (
-                            t("openCompetitions", {
-                                count: openCompetitions.length,
-                                names: openCompetitions.map(c => c.name).join(", ")
-                            })
+                            <SpaceBetween size="m">
+                                {t("openCompetitions", {
+                                    count: openCompetitions.length,
+                                    names: openCompetitions.map(c => c.name).join(", ")
+                                })}
+                                {timesToClose.length > 0 && <KeyValuePairs items={timesToClose}/>}
+                            </SpaceBetween>
                         ) : (
                             t("noOpenCompetitions")
                         )

@@ -52,6 +52,10 @@
     "overall": "Classificació final",
     "stageN": "Etapa {{n}}"
   },
+  "closing": {
+    "in": "Tanca d'aquí a {{left}} ({{date}})",
+    "over": "S'ha acabat el termini."
+  },
   "copyFromLeague": {
     "button": "Copia d'una altra lliga",
     "copied": "Copiat de {{league}}",

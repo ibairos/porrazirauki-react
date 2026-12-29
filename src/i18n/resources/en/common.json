@@ -52,6 +52,10 @@
     "overall": "Final GC",
     "stageN": "Stage {{n}}"
   },
+  "closing": {
+    "in": "Closes in {{left}} ({{date}})",
+    "over": "Time is up."
+  },
   "copyFromLeague": {
     "button": "Copy from another league",
     "copied": "Copied from {{league}}",

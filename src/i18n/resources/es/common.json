@@ -52,6 +52,10 @@
     "overall": "General final",
     "stageN": "Etapa {{n}}"
   },
+  "closing": {
+    "in": "Cierra en {{left}} ({{date}})",
+    "over": "El plazo ha terminado."
+  },
   "copyFromLeague": {
     "button": "Copiar de otra liga",
     "copied": "Copiado de {{league}}",

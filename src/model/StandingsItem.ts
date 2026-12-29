@@ -1,5 +1,7 @@
 class StandingsItem {
     position: number;
+    /** Before the last stage. Only while the race is on, from its second stage. */
+    previousPosition?: number | null;
     user: string;
     /** Tells players with the same name apart. The same as in AllLineupsItem. */
     membershipId?: number;

@@ -10,6 +10,21 @@
     "questionsPoints": "Punts preguntes"
   },
   "you": "Tu",
+  "placesWon_one": "Puja {{count}} lloc a l'última etapa",
+  "placesWon_other": "Puja {{count}} llocs a l'última etapa",
+  "placesLost_one": "Baixa {{count}} lloc a l'última etapa",
+  "placesLost_other": "Baixa {{count}} llocs a l'última etapa",
+  "byStage": {
+    "title": "Etapa a etapa",
+    "description": "El lloc de cadascú després de cada etapa. Les classificacions finals i les preguntes compten a l'últim punt, «Final».",
+    "chart": "gràfic de línies",
+    "stage": "Etapa",
+    "final": "Final",
+    "players": "Jugadors",
+    "choosePlayers": "Tria a qui vols veure",
+    "empty": "Encara no hi ha etapes amb punts.",
+    "noPlayers": "Tria almenys un jugador."
+  },
   "playerPanel": {
     "open": "Mostra l'equip: {{user}}",
     "close": "Tanca l'equip",

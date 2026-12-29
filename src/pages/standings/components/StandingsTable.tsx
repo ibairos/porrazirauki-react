@@ -17,6 +17,7 @@ import { useAuth } from "hooks/useAuth";
 import { formatNumber } from "common/formatNumber";
 import Box from "@awsui/components-react/box";
 import PositionIcon from "../../../components/icons/PositionIcon";
+import PositionChange from "pages/standings/components/PositionChange";
 
 
 interface StandingsTableProps {
@@ -35,7 +36,11 @@ const buildColumnDefinitions = (
     {
         id: "position",
         header: t("columns.position"),
-        cell: (item: StandingsItem) => item.position || "-",
+        cell: (item: StandingsItem) =>
+            <Box variant="span">
+                {item.position || "-"}
+                <PositionChange position={item.position} previousPosition={item.previousPosition} />
+            </Box>,
         sortingField: "position"
     },
     {

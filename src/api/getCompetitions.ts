@@ -10,7 +10,15 @@ const getCompetitions = async (token: string | undefined): Promise<Competition[]
 
     return await apiClient.get<Competition[]>(`${API_URL}/competitions`)
         .then(response => {
-            return response.data;
+            // The clock of a phone may be wrong, so the server says what is left
+            // instead of leaving it to compare the start time with its own.
+            const now = Date.now();
+            return response.data.map(competition => ({
+                ...competition,
+                closesAt: typeof competition.secondsToStart === "number"
+                    ? now + competition.secondsToStart * 1000
+                    : undefined
+            }));
         }).catch((error: AxiosError) => {
             console.log("Error fetching competitions", error);
             if (!!error.response && error.response.status === 403) {

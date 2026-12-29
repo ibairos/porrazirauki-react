@@ -14,6 +14,7 @@ import CompetitionsSelect from "components/CompetitionsSelect";
 import NoOpenCompetitionsFlashbar from "components/NoOpenCompetitionsFlashbar";
 import { CompetitionState } from "model/CompetitionState";
 import SubmitFlashbar from "components/SubmitFlashbar";
+import TimeToClose from "components/TimeToClose";
 import { FlashbarProps } from "@awsui/components-react";
 
 
@@ -23,6 +24,8 @@ const LineupPage: React.FC = () => {
 
     const {t} = useTranslation("lineup");
     const [selectedCompetition, setSelectedCompetition] = useState<Competition>();
+    // It can close while it's on screen.
+    const isOpen = selectedCompetition?.state === CompetitionState.NOT_STARTED;
     const [submitMessage, setSubmitMessage] = useState<FlashbarProps.MessageDefinition>();
     // The competition whose lineup has just been saved, until it's changed again:
     // leaving for the questions must never lose riders picked after saving.
@@ -56,7 +59,7 @@ const LineupPage: React.FC = () => {
                 splitPanelPreferences={{position: "bottom"}}
                 splitPanelSize={draggedHeight ?? teamHeight}
                 onSplitPanelResize={({detail}) => setDraggedHeight(detail.size)}
-                splitPanel={selectedCompetition && (
+                splitPanel={selectedCompetition && isOpen && (
                     <TeamPanel
                         riders={team}
                         captain={captain}
@@ -80,8 +83,11 @@ const LineupPage: React.FC = () => {
                                 setSelectedCompetition={setSelectedCompetition}
                                 disabledStates={[CompetitionState.STARTED, CompetitionState.FINISHED]}
                             />
-                            {!!selectedCompetition ? (
+                            {selectedCompetition && isOpen ? (
                                 <SpaceBetween direction="vertical" size="l">
+                                    {selectedCompetition.closesAt !== undefined && (
+                                        <TimeToClose closesAt={selectedCompetition.closesAt} />
+                                    )}
                                     {submitMessage && (
                                         <SubmitFlashbar
                                             submitMessage={submitMessage}
@@ -104,7 +110,7 @@ const LineupPage: React.FC = () => {
                                     />
                                 </SpaceBetween>
                             ) : (
-                                <NoOpenCompetitionsFlashbar />
+                                <NoOpenCompetitionsFlashbar closed={selectedCompetition} />
                             )}
                         </SpaceBetween>
                     </Container>

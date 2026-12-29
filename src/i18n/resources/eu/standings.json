@@ -10,6 +10,21 @@
     "questionsPoints": "Galderen puntuak"
   },
   "you": "Zu",
+  "placesWon_one": "Postu {{count}} irabazi du azken etapan",
+  "placesWon_other": "{{count}} postu irabazi ditu azken etapan",
+  "placesLost_one": "Postu {{count}} galdu du azken etapan",
+  "placesLost_other": "{{count}} postu galdu ditu azken etapan",
+  "byStage": {
+    "title": "Etapaz etapa",
+    "description": "Jokalari bakoitzaren postua etapa bakoitzaren ondoren. Azken sailkapenek eta galderek azken puntuan balio dute, «Amaiera» puntuan.",
+    "chart": "lerro-grafikoa",
+    "stage": "Etapa",
+    "final": "Amaiera",
+    "players": "Jokalariak",
+    "choosePlayers": "Aukeratu nor ikusi",
+    "empty": "Oraindik ez dago punturik duen etaparik.",
+    "noPlayers": "Aukeratu gutxienez jokalari bat."
+  },
   "playerPanel": {
     "open": "Ikusi taldea: {{user}}",
     "close": "Itxi taldea",

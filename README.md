@@ -20,14 +20,18 @@ This repo is the React frontend. The backend lives in
 
 | Area | Pages |
 |------|-------|
-| Playing | Lineup builder with a live budget check and a captain, prediction questions, copying both from another league, league standings with every player's lineup and answers, palmarès, all-time stats |
+| Playing | Lineup builder with a live budget check and a captain, prediction questions, a countdown to the start, copying both from another league, league standings with every player's lineup and answers and a chart of the positions stage by stage, palmarès, all-time stats |
 | Leagues | Create a league, join one (password for private leagues) |
-| Admin console | Create competitions and questions, import riders and their aliases, score a stage, apply penalties, recalculate points |
+| Admin console | Create competitions and questions, set when a competition starts, import riders and their aliases, score a stage, apply penalties, recalculate points |
 | General | Firebase sign-in (Google and email), dark mode, language picker |
 
 The admin console is how the league is actually run during a race: after
 each stage an admin asks for its points, and the backend reads the results
 from the race's own site, checks that the stage is over and awards them.
+
+A competition closes by itself at its start time, which is typed in Spanish
+time. The countdowns follow the server's clock, and the server is what refuses
+a late lineup.
 
 ## Architecture
 

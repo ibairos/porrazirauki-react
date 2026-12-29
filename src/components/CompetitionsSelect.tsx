@@ -71,10 +71,11 @@ const CompetitionsSelect: React.FC<CompetitionsSelectProps> = (props) => {
             const selectableComps = comps?.filter(competition => (
                 !props.disabledStates.includes(competition.state || CompetitionState.FINISHED)
             ));
-            // The list is loaded again when a phone gets its connection back:
-            // that must not take the user away from the competition they chose.
-            const code = props.selectedCompetition?.code ?? props.initialCode;
-            const compToSelect = selectableComps?.find(competition => competition.code === code)
+            // The list is loaded again when a phone gets its connection back, or
+            // when a competition closes: that must not take the user away from
+            // the one they chose, even if it can't be selected any more.
+            const compToSelect = comps?.find(competition => competition.code === props.selectedCompetition?.code)
+                ?? selectableComps?.find(competition => competition.code === props.initialCode)
                 ?? selectableComps?.find(element => element);
             compToSelect && changeCompetition({
                 label: compToSelect.name,

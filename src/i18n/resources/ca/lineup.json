@@ -4,6 +4,10 @@
     "header": "No hi ha competicions obertes.",
     "content": "Vés a <1>la classificació</1> si vols veure els punts de les competicions anteriors."
   },
+  "closed": {
+    "header": "{{competition}} ja ha començat",
+    "content": "S'ha acabat el termini: compta l'últim que vas desar. Ja pots veure els equips de tothom a <1>la classificació</1>."
+  },
   "columns": {
     "name": "Nom",
     "team": "Equip",

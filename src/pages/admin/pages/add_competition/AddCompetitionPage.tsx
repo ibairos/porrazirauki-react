@@ -13,6 +13,7 @@ import NewCompetition from "model/admin/NewCompetition";
 import Box from "@awsui/components-react/box";
 import Link from "@awsui/components-react/link";
 import SubmitFlashbar from "components/SubmitFlashbar";
+import StartTimeField from "pages/admin/components/StartTimeField";
 
 
 const AddCompetitionPage: React.FC = () => {
@@ -102,6 +103,11 @@ const AddCompetitionPage: React.FC = () => {
                                         value={competition?.logoUrl || ""}
                                     />
                                 </FormField>
+                                <StartTimeField
+                                    startsAt={competition.startsAt}
+                                    onChange={startsAt => changeCompetition({...competition, startsAt})}
+                                    isOpen
+                                />
                                 <FormField key={"numberOfStages"} label={<Header variant="h2">Number of stages</Header>}>
                                     <Input
                                         inputMode="numeric"
