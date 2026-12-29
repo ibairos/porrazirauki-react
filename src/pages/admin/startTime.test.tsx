@@ -1,5 +1,6 @@
 /** The start time of a competition, as the admin sets it. */
 import React from "react";
+import type {Mock} from "vitest";
 import createWrapper from "@awsui/components-react/test-utils/dom";
 import {act, render, screen, waitFor} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -16,12 +17,12 @@ import getNotifications from "api/getNotifications";
 import {hasPassed, isToCome} from "pages/admin/util/startTime";
 import "i18n";
 
-jest.mock("api/addCompetition");
-jest.mock("api/editCompetition");
-jest.mock("api/getCompetitions");
-jest.mock("api/getNotifications");
+vi.mock("api/addCompetition");
+vi.mock("api/editCompetition");
+vi.mock("api/getCompetitions");
+vi.mock("api/getNotifications");
 
-const mocked = (fn: unknown) => fn as jest.Mock;
+const mocked = (fn: unknown) => fn as Mock;
 
 const giro = {code: "giro", name: "Giro", year: 2027, state: "NOT_STARTED", startsAt: "2027-05-08T13:00:00+02:00"} as Competition;
 const tour = {code: "tour", name: "Tour", year: 2027, state: "NOT_STARTED", startsAt: null} as Competition;
@@ -86,10 +87,10 @@ test.each([
     ["2027-01-08T11:59:59Z", "2027-01-08T13:00", false],
     ["2027-01-08T12:00:00Z", "2027-01-08T13:00", true]
 ])("at %s, %s in Spain has passed: %s", (now, startsAt, expected) => {
-    jest.useFakeTimers();
-    jest.setSystemTime(new Date(now));
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date(now));
     expect([hasPassed(startsAt), isToCome(startsAt)]).toEqual([expected, !expected]);
-    jest.useRealTimers();
+    vi.useRealTimers();
 });
 
 test("shows the start time and saves a new one as it was typed", async () => {

@@ -5,7 +5,7 @@ import Header from "@awsui/components-react/header";
 import Box from "@awsui/components-react/box";
 import CreateNewLeagueButton from "pages/leagues/components/CreateNewLeagueButton";
 import NewLeague from "model/NewLeague";
-import {FlashbarProps} from "@awsui/components-react/flashbar/interfaces";
+import {FlashbarProps} from "@awsui/components-react/flashbar";
 import SubmitFlashbar from "components/SubmitFlashbar";
 import SpaceBetween from "@awsui/components-react/space-between";
 import Form from "@awsui/components-react/form";

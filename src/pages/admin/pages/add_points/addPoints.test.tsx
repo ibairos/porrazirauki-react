@@ -3,10 +3,11 @@
  * new spelling. The admin has to see which, and be able to try again.
  */
 import React, {useState} from "react";
+import type {Mock} from "vitest";
 import {render, screen, waitFor} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import {QueryClient, QueryClientProvider} from "react-query";
-import {FlashbarProps} from "@awsui/components-react/flashbar/interfaces";
+import {FlashbarProps} from "@awsui/components-react/flashbar";
 import {AuthProvider} from "hooks/useAuth";
 import Competition from "model/Competition";
 import SubmitFlashbar from "components/SubmitFlashbar";
@@ -14,7 +15,7 @@ import AddPointsButton from "pages/admin/pages/add_points/components/AddPointsBu
 import addPoints from "api/addPoints";
 import "i18n";
 
-jest.mock("api/addPoints");
+vi.mock("api/addPoints");
 
 const Page: React.FC = () => {
     const [enabled, setEnabled] = useState(true);
@@ -39,7 +40,7 @@ const button = () => screen.getByRole("button", {name: "Submit"});
 
 const open = () => {
     // react-query prints the errors of the mutations.
-    jest.spyOn(console, "error").mockImplementation(() => undefined);
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
     render(
         <AuthProvider>
             <QueryClientProvider client={new QueryClient()}><Page/></QueryClientProvider>
@@ -49,13 +50,13 @@ const open = () => {
 
 test("a refusal says why, and trying again can work", async () => {
     open();
-    (addPoints as jest.Mock).mockRejectedValueOnce(
+    (addPoints as Mock).mockRejectedValueOnce(
         {response: {status: 502, data: {description: "150 of the 176 riders: it isn't over yet"}}});
     userEvent.click(button());
     expect(await screen.findByText("150 of the 176 riders: it isn't over yet")).toBeInTheDocument();
     expect(button()).toBeEnabled();
 
-    (addPoints as jest.Mock).mockResolvedValueOnce([]);
+    (addPoints as Mock).mockResolvedValueOnce([]);
     userEvent.click(button());
     expect(await screen.findByText("Points added correctly")).toBeInTheDocument();
     expect(screen.queryByText(/isn't over yet|Points for nobody/)).not.toBeInTheDocument();
@@ -64,7 +65,7 @@ test("a refusal says why, and trying again can work", async () => {
 
 test("it names the riders whose points are for nobody", async () => {
     open();
-    (addPoints as jest.Mock).mockResolvedValueOnce(["Tom VAN ASBROECK", "Late REPLACEMENT"]);
+    (addPoints as Mock).mockResolvedValueOnce(["Tom VAN ASBROECK", "Late REPLACEMENT"]);
     userEvent.click(button());
     expect(await screen.findByText("Points added correctly")).toBeInTheDocument();
     expect(screen.getByText(/aren't in the competition: Tom VAN ASBROECK, Late REPLACEMENT\./)).toBeInTheDocument();
@@ -75,7 +76,7 @@ test.each([
     ["there is no connection", new Error("Network Error")]
 ])("without a reason, as when %s, it says what to do", async (_, error) => {
     open();
-    (addPoints as jest.Mock).mockRejectedValueOnce(error);
+    (addPoints as Mock).mockRejectedValueOnce(error);
     userEvent.click(button());
     expect(await screen.findByText("Try to refresh the page.")).toBeInTheDocument();
 });

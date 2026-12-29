@@ -3,6 +3,7 @@
  * the lineup to the questions, and copying picks from another league.
  */
 import React from "react";
+import type {Mock} from "vitest";
 import createWrapper from "@awsui/components-react/test-utils/dom";
 import {act, render, screen, waitFor} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -22,14 +23,14 @@ import saveAnswers from "api/saveAnswers";
 import saveLineups from "api/saveLineups";
 import "i18n";
 
-jest.mock("api/getCompetitions");
-jest.mock("api/getNotifications");
-jest.mock("api/getQuestions");
-jest.mock("api/getRiders");
-jest.mock("api/saveAnswers");
-jest.mock("api/saveLineups");
+vi.mock("api/getCompetitions");
+vi.mock("api/getNotifications");
+vi.mock("api/getQuestions");
+vi.mock("api/getRiders");
+vi.mock("api/saveAnswers");
+vi.mock("api/saveLineups");
 
-const mocked = (fn: unknown) => fn as jest.Mock;
+const mocked = (fn: unknown) => fn as Mock;
 
 const giro = {code: "giro", name: "Giro", year: 2026, state: "NOT_STARTED"} as Competition;
 const tour = {code: "tour", name: "Tour", year: 2026, state: "NOT_STARTED"} as Competition;
@@ -79,8 +80,6 @@ const copyFromLagunak = async () => {
 };
 const settle = () => act(async () => { await new Promise(resolve => setTimeout(resolve)); });
 
-const location = window.location;
-
 beforeEach(() => {
     signIn([here, other]);
     savedRiders = {"1-giro": twelve};
@@ -110,15 +109,13 @@ beforeEach(() => {
     mocked(saveLineups).mockResolvedValue(undefined);
     mocked(saveAnswers).mockResolvedValue(undefined);
 
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-ignore jsdom doesn't navigate, and its location can't be spied on.
-    delete window.location;
-    window.location = {...location, assign: jest.fn()};
+    // jsdom doesn't navigate, and its location can't be spied on.
+    vi.stubGlobal("location", {...window.location, assign: vi.fn()});
 });
 
 afterEach(() => {
-    jest.useRealTimers();
-    window.location = location;
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
 });
 
 const saveTheLineup = async () => {
@@ -132,18 +129,18 @@ describe("the reminder after saving a lineup", () => {
     test("counts down and goes to the questions of that competition", async () => {
         open(<LineupPage/>);
         await waitFor(() => expect(saveButton()).toBeEnabled());
-        jest.useFakeTimers();
+        vi.useFakeTimers();
         userEvent.click(saveButton());
         await waitFor(() => expect(reminder()).toBeInTheDocument());
 
         for (let second = 1; second < 9; second++) {
-            act(() => { jest.advanceTimersByTime(1000); });
+            act(() => { vi.advanceTimersByTime(1000); });
         }
         expect(reminder()).toBeInTheDocument();
         expect(window.location.assign).not.toHaveBeenCalled();
 
-        act(() => { jest.advanceTimersByTime(1000); });
-        act(() => { jest.advanceTimersByTime(1000); });
+        act(() => { vi.advanceTimersByTime(1000); });
+        act(() => { vi.advanceTimersByTime(1000); });
         expect(window.location.assign).toHaveBeenCalledTimes(1);
         expect(window.location.assign).toHaveBeenCalledWith("/questions?competition=giro");
     });
@@ -155,7 +152,7 @@ describe("the reminder after saving a lineup", () => {
     ])("is cancelled if %s", async (_reason, cancel) => {
         open(<LineupPage/>);
         await waitFor(() => expect(saveButton()).toBeEnabled());
-        jest.useFakeTimers();
+        vi.useFakeTimers();
         userEvent.click(saveButton());
         await waitFor(() => expect(reminder()).toBeInTheDocument());
 
@@ -163,7 +160,7 @@ describe("the reminder after saving a lineup", () => {
 
         expect(reminder()).not.toBeInTheDocument();
         for (let second = 0; second < 15; second++) {
-            act(() => { jest.advanceTimersByTime(1000); });
+            act(() => { vi.advanceTimersByTime(1000); });
         }
         expect(window.location.assign).not.toHaveBeenCalled();
     });

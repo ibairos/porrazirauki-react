@@ -5,7 +5,7 @@ import {useMutation} from "react-query";
 import saveAnswers from "api/saveAnswers";
 import CompetitionStartedError from "api/errors/CompetitionStartedError";
 import Competition from "model/Competition";
-import {FlashbarProps} from "@awsui/components-react/flashbar/interfaces";
+import {FlashbarProps} from "@awsui/components-react/flashbar";
 import {useAuth} from "hooks/useAuth";
 import UserAnswer from "model/UserAnswer";
 import parseUserAnswers from "pages/admin/util/parseUserAnswers";

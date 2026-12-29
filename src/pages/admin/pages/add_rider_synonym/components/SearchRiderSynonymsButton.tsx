@@ -1,7 +1,7 @@
 import React, {Dispatch, SetStateAction} from "react";
 import Button from "@awsui/components-react/button";
 import {useMutation} from "react-query";
-import {FlashbarProps} from "@awsui/components-react/flashbar/interfaces";
+import {FlashbarProps} from "@awsui/components-react/flashbar";
 import getRiderSynonyms from "api/getRiderSynonyms";
 import RiderAndSynonyms from "model/RiderAndSynonyms";
 import RiderSynonym from "model/RiderSynonym";

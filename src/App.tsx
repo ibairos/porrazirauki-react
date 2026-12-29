@@ -26,9 +26,8 @@ import {AuthProvider} from "hooks/useAuth";
 import {PrefsProvider} from "hooks/usePrefs";
 
 
-// Players rarely need these pages, and the sign-in library alone is a quarter of
-// the whole app. The other pages stay together: splitting them makes AWS UI's
-// styles load in a different order on each page, and the build fails.
+// Players rarely need these pages. The others stay together, so that moving
+// between them never waits for the network.
 const AuthPage = lazy(() => import("pages/auth/AuthPage"));
 const SignOutPage = lazy(() => import("pages/signOut/SignOutPage"));
 const AdminPage = lazy(() => import("pages/admin/AdminPage"));

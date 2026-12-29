@@ -1,7 +1,7 @@
 import React, {Dispatch, SetStateAction} from "react";
 import Button from "@awsui/components-react/button";
 import {useMutation} from "react-query";
-import {FlashbarProps} from "@awsui/components-react/flashbar/interfaces";
+import {FlashbarProps} from "@awsui/components-react/flashbar";
 import Box from "@awsui/components-react/box";
 import parseRiders from "pages/admin/util/parseRiders";
 import Rider from "model/Rider";

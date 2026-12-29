@@ -17,7 +17,6 @@ const PalmaresPage: React.FC = () => {
     const [{league, user}] = useAuth();
 
     // <LeagueRoute> wraps /palmares in App.tsx, so league is always defined here.
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     const leagueForApi = league!;
 
     const {isLoading, data: palmares, error} = useQuery<PalmaresItem[], Error>(

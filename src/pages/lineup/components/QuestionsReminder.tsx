@@ -28,7 +28,6 @@ const QuestionsReminder: React.FC<QuestionsReminderProps> = ({competition, onClo
     const [secondsLeft, setSecondsLeft] = useState(SECONDS_BEFORE_LEAVING);
 
     // <LeagueRoute> wraps /lineup in App.tsx, so league is always defined here.
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     const leagueForApi = league!;
 
     // A key of its own and no cache: QuestionsForm preselects the saved answers

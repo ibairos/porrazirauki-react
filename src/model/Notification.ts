@@ -1,5 +1,5 @@
 import {NotificationCode} from "./NotificationCode";
-import {ButtonDropdownProps} from "@awsui/components-react/button-dropdown/interfaces";
+import {ButtonDropdownProps} from "@awsui/components-react/button-dropdown";
 import Competition from "./Competition";
 import type {TFunction} from "i18next";
 

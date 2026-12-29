@@ -1,4 +1,4 @@
-import { Context, createContext, Dispatch, useContext } from "react";
+import React, { Context, createContext, Dispatch, PropsWithChildren, useContext } from "react";
 import useLocalStorageReducer from "hooks/useLocalStorageReducer";
 
 
@@ -14,7 +14,7 @@ const defaultValue: PrefsState = {
 const PrefsStateContext: Context<PrefsState> = createContext<PrefsState>(defaultValue);
 const PrefsDispatchContext: Context<Dispatch<PrefsState>> = createContext<Dispatch<PrefsState>>(undefined as unknown as Dispatch<PrefsState>);
 
-const PrefsProvider: React.FC = ({ children }) => {
+const PrefsProvider: React.FC<PropsWithChildren> = ({ children }) => {
     const [state, dispatch] = useLocalStorageReducer(
         "prefs",
         defaultValue,

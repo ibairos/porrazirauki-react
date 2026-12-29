@@ -22,7 +22,6 @@ const AllAnswersComponent: React.FC<AllAnswersComponentProps> = (props) => {
     const [{ league, user }] = useAuth();
 
     // <LeagueRoute> wraps /standings in App.tsx, so league is always defined here.
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     const leagueForApi = league!;
 
     const {

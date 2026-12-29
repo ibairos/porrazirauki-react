@@ -1,15 +1,17 @@
-// jest-dom adds custom jest matchers for asserting on DOM nodes.
+// jest-dom adds custom matchers for asserting on DOM nodes.
 // allows you to do things like:
 // expect(element).toHaveTextContent(/react/i)
 // learn more: https://github.com/testing-library/jest-dom
-import "@testing-library/jest-dom";
+import "@testing-library/jest-dom/vitest";
 import {configure} from "@testing-library/react";
 
 // Working out whether every element is hidden takes half of the time of the
 // tests that open a whole page, and none of them depends on it.
 configure({defaultHidden: true});
-// GitHub's machines are a few times slower than a laptop.
-jest.setTimeout(20000);
+
+// Testing Library only knows how to wait with Jest's fake timers. This is all it
+// asks of them.
+Object.assign(globalThis, {jest: {advanceTimersByTime: (ms: number) => vi.advanceTimersByTime(ms)}});
 
 // jsdom has no matchMedia, and usePrefs calls it on import.
 window.matchMedia = (query: string) => ({matches: false, media: query} as MediaQueryList);

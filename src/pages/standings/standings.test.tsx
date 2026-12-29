@@ -1,4 +1,5 @@
 /** From the standings to everyone's team. */
+import type {Mock} from "vitest";
 import createWrapper from "@awsui/components-react/test-utils/dom";
 import {act, render, screen, waitFor, within} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -14,13 +15,13 @@ import getNotifications from "api/getNotifications";
 import getStandings from "api/getStandings";
 import "i18n";
 
-jest.mock("api/getAnswers");
-jest.mock("api/getCompetitions");
-jest.mock("api/getLineups");
-jest.mock("api/getNotifications");
-jest.mock("api/getStandings");
+vi.mock("api/getAnswers");
+vi.mock("api/getCompetitions");
+vi.mock("api/getLineups");
+vi.mock("api/getNotifications");
+vi.mock("api/getStandings");
 
-const mocked = (fn: unknown) => fn as jest.Mock;
+const mocked = (fn: unknown) => fn as Mock;
 
 const giro = {code: "giro", name: "Giro", year: 2026, state: "FINISHED", numberOfStages: 21} as Competition;
 const tour = {code: "tour", name: "Tour", year: 2026, state: "STARTED", numberOfStages: 21} as Competition;
@@ -140,7 +141,7 @@ test("the table of every player waits closed, and loads when it's opened", async
 });
 
 test("a team that can't be loaded says so", async () => {
-    jest.spyOn(console, "error").mockImplementation(() => undefined);
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
     mocked(getLineups).mockRejectedValue(new Error("Network Error"));
     open(tour);
     userEvent.click((await name("Jon"))[0]);

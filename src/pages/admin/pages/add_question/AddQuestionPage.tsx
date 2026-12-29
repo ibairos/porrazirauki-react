@@ -3,7 +3,7 @@ import React, {ReactNode, useState} from "react";
 import NavigationBar from "components/NavigationBar";
 import Container from "@awsui/components-react/container";
 import Header from "@awsui/components-react/header";
-import {FlashbarProps} from "@awsui/components-react/flashbar/interfaces";
+import {FlashbarProps} from "@awsui/components-react/flashbar";
 import FormField from "@awsui/components-react/form-field";
 import Competition from "model/Competition";
 import Form from "@awsui/components-react/form";

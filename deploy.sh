@@ -19,6 +19,10 @@ publish() {
 
 case "${1:-}" in
     "")
+        node -e 'process.exit(parseInt(process.versions.node) < 24 ? 1 : 0)' || {
+            echo "This needs Node $(cat .nvmrc) or newer: run 'nvm use' first." >&2
+            exit 1
+        }
         npm ci --no-audit --no-fund
         npm run build
         test -s build/index.html
@@ -42,4 +46,4 @@ case "${1:-}" in
 esac
 
 publish
-echo "Live: $(grep -o 'static/js/main[^"]*' "$live/index.html")"
+echo "Live: $(grep -o 'static/[^"]*\.js' "$live/index.html" | head -n 1)"

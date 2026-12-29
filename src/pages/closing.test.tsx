@@ -1,5 +1,6 @@
 /** Competitions that close by themselves at their start time. */
 import React from "react";
+import type {Mock} from "vitest";
 import createWrapper from "@awsui/components-react/test-utils/dom";
 import {act, render, screen, waitFor} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -18,14 +19,14 @@ import getRiders from "api/getRiders";
 import saveLineups from "api/saveLineups";
 import i18n from "i18n";
 
-jest.mock("common/fetchApiClient");
-jest.mock("api/getNotifications");
-jest.mock("api/getQuestions");
-jest.mock("api/getRiders");
-jest.mock("api/saveLineups");
+vi.mock("common/fetchApiClient");
+vi.mock("api/getNotifications");
+vi.mock("api/getQuestions");
+vi.mock("api/getRiders");
+vi.mock("api/saveLineups");
 
-const mocked = (fn: unknown) => fn as jest.Mock;
-const getFromApi = jest.fn();
+const mocked = (fn: unknown) => fn as Mock;
+const getFromApi = vi.fn();
 
 const HOUR = 60 * 60;
 const giro = (secondsToStart: number | null, state = "NOT_STARTED") => ({
@@ -36,7 +37,7 @@ const tour = {code: "tour", name: "Tour", year: 2027, state: "NOT_STARTED", seco
 const answer = (...competitions: Competition[]) => getFromApi.mockResolvedValue({data: competitions});
 const settle = () => act(async () => { await Promise.resolve(); await Promise.resolve(); await Promise.resolve(); });
 const wait = async (seconds: number) => {
-    act(() => { jest.advanceTimersByTime(seconds * 1000); });
+    act(() => { vi.advanceTimersByTime(seconds * 1000); });
     await settle();
 };
 
@@ -56,9 +57,9 @@ const countdown = () => screen.getByRole("timer");
 const saveButton = () => screen.queryByRole("button", {name: /^guardar$/i});
 
 beforeEach(async () => {
-    jest.useFakeTimers();
+    vi.useFakeTimers();
     // A phone that is a year late.
-    jest.setSystemTime(new Date(2026, 4, 8, 10));
+    vi.setSystemTime(new Date(2026, 4, 8, 10));
     await i18n.changeLanguage("es");
     window.localStorage.setItem("auth", JSON.stringify({
         user: {token: "token", uid: "me", name: "Ane"}, isSignedIn: true, isAdmin: false, league: {leagueId: 1, name: "Zirauki"}
@@ -76,7 +77,7 @@ beforeEach(async () => {
 });
 
 afterEach(() => {
-    jest.useRealTimers();
+    vi.useRealTimers();
 });
 
 describe.each([
@@ -127,8 +128,8 @@ describe.each([
     test("keeps saying it's over if the server can't be asked", async () => {
         answer(giro(30));
         await open(page);
-        jest.spyOn(console, "error").mockImplementation(() => undefined);
-        jest.spyOn(console, "log").mockImplementation(() => undefined);
+        vi.spyOn(console, "error").mockImplementation(() => undefined);
+        vi.spyOn(console, "log").mockImplementation(() => undefined);
         getFromApi.mockRejectedValue(new Error("offline"));
         await wait(30);
         await wait(60);
@@ -224,9 +225,9 @@ describe("in every language", () => {
 
     test("the browser is never asked for Basque, because Chrome answers in another language", () => {
         const asked = [
-            jest.spyOn(Intl, "NumberFormat"),
-            jest.spyOn(Date.prototype, "toLocaleDateString"),
-            jest.spyOn(Date.prototype, "toLocaleTimeString")
+            vi.spyOn(Intl, "NumberFormat"),
+            vi.spyOn(Date.prototype, "toLocaleDateString"),
+            vi.spyOn(Date.prototype, "toLocaleTimeString")
         ];
         formatTimeLeft(90_000, "eu");
         formatDateTime(0, "eu");

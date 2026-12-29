@@ -2,7 +2,7 @@ import React, { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useQueryClient } from "react-query";
 import Button from "@awsui/components-react/button";
-import { FlashbarProps } from "@awsui/components-react/flashbar/interfaces";
+import { FlashbarProps } from "@awsui/components-react/flashbar";
 import Header from "@awsui/components-react/header";
 import Pagination from "@awsui/components-react/pagination";
 import Select from "@awsui/components-react/select";

@@ -4,6 +4,7 @@
  * signing out or reloading, so leftovers can lock people out of the site.
  */
 import React from "react";
+import type {Mock} from "vitest";
 import {render, screen, waitFor} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import App from "App";
@@ -16,18 +17,10 @@ import League from "model/League";
 import User from "model/User";
 import "i18n";
 
-jest.mock("api/getCompetitions");
-jest.mock("api/getNotifications");
-jest.mock("api/signOut");
-jest.mock("react-firebaseui/StyledFirebaseAuth", () => () => <div>firebase buttons</div>);
-jest.mock("firebase/compat/auth", () => ({}));
-jest.mock("firebase/compat/app", () => {
-    const auth = Object.assign(() => ({signOut: async () => undefined}), {
-        GoogleAuthProvider: {PROVIDER_ID: "google"},
-        EmailAuthProvider: {PROVIDER_ID: "email"}
-    });
-    return {__esModule: true, default: {initializeApp: () => undefined, auth}};
-});
+vi.mock("api/getCompetitions");
+vi.mock("api/getNotifications");
+vi.mock("api/signOut");
+vi.mock("repository/firebaseUtils", () => ({firebaseAuth: {signOut: async () => undefined}}));
 
 const zirauki = {leagueId: 1, name: "Zirauki"} as League;
 const lagunak = {leagueId: 2, name: "Lagunak"} as League;
@@ -38,9 +31,9 @@ const saveAuth = (auth: unknown) => window.localStorage.setItem("auth", JSON.str
 const savedAuth = () => JSON.parse(window.localStorage.getItem("auth") || "{}");
 
 beforeEach(() => {
-    (getCompetitions as jest.Mock).mockReset().mockRejectedValue(new UnauthorizedError());
-    (getNotifications as jest.Mock).mockReset().mockRejectedValue(new UnauthorizedError());
-    (signOut as jest.Mock).mockReset().mockResolvedValue(undefined);
+    (getCompetitions as Mock).mockReset().mockRejectedValue(new UnauthorizedError());
+    (getNotifications as Mock).mockReset().mockRejectedValue(new UnauthorizedError());
+    (signOut as Mock).mockReset().mockResolvedValue(undefined);
 });
 
 test.each(["/", "/auth", "/about"])("a signed-out browser asks the API for nothing on %s", async (path) => {

@@ -9,7 +9,7 @@ import CompetitionsHeader from "components/CompetitionsHeader";
 import { CompetitionState } from "model/CompetitionState";
 import Textarea from "@awsui/components-react/textarea";
 import AddRidersButton from "pages/admin/pages/add_riders/components/AddRidersButton";
-import { FlashbarProps } from "@awsui/components-react/flashbar/interfaces";
+import { FlashbarProps } from "@awsui/components-react/flashbar";
 import Box from "@awsui/components-react/box";
 import Link from "@awsui/components-react/link";
 import SubmitFlashbar from "components/SubmitFlashbar";

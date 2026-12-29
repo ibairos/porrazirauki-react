@@ -1,4 +1,5 @@
 /** Marking who is Basque, which decides the points of the first Basque rider. */
+import type {Mock} from "vitest";
 import createWrapper from "@awsui/components-react/test-utils/dom";
 import {act, render, screen, waitFor} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -11,11 +12,11 @@ import getAllRiders from "api/getAllRiders";
 import setRidersCountry from "api/setRidersCountry";
 import "i18n";
 
-jest.mock("api/getAllRiders");
-jest.mock("api/setRidersCountry");
-jest.mock("common/fetchApiClient");
+vi.mock("api/getAllRiders");
+vi.mock("api/setRidersCountry");
+vi.mock("common/fetchApiClient");
 
-const mocked = (fn: unknown) => fn as jest.Mock;
+const mocked = (fn: unknown) => fn as Mock;
 
 const table = () => {
     const found = createWrapper().findTable();
@@ -48,7 +49,7 @@ const open = async () => {
 };
 
 beforeEach(() => {
-    jest.spyOn(console, "error").mockImplementation(() => undefined);
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
     mocked(getAllRiders).mockResolvedValue([
         {riderId: 6, name: "New Spaniard", country: "Spain"},
         {riderId: 5, name: "Somebody Italian", country: "Italy"},
@@ -60,9 +61,10 @@ beforeEach(() => {
 });
 
 test("it asks for every rider, also those who haven't been in a race yet", async () => {
-    const get = jest.fn().mockResolvedValue({data: []});
+    const get = vi.fn().mockResolvedValue({data: []});
     mocked(fetchApiClient).mockReturnValue({get});
-    await jest.requireActual("api/getAllRiders").default("token");
+    const {default: realGetAllRiders} = await vi.importActual<{default: typeof getAllRiders}>("api/getAllRiders");
+    await realGetAllRiders("token");
     expect(get).toHaveBeenCalledWith(expect.stringMatching(/\/rider_entities$/));
 });
 

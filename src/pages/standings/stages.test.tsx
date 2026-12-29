@@ -1,4 +1,5 @@
 /** How the standings changed: the arrows of the table and the chart by stage. */
+import type {Mock} from "vitest";
 import createWrapper from "@awsui/components-react/test-utils/dom";
 import {act, fireEvent, render, screen, waitFor, within} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -13,12 +14,12 @@ import getStageStandings from "api/getStageStandings";
 import getStandings from "api/getStandings";
 import "i18n";
 
-jest.mock("api/getCompetitions");
-jest.mock("api/getNotifications");
-jest.mock("api/getStageStandings");
-jest.mock("api/getStandings");
+vi.mock("api/getCompetitions");
+vi.mock("api/getNotifications");
+vi.mock("api/getStageStandings");
+vi.mock("api/getStandings");
 
-const mocked = (fn: unknown) => fn as jest.Mock;
+const mocked = (fn: unknown) => fn as Mock;
 
 const giro = {code: "giro", name: "Giro", year: 2026, state: "FINISHED", numberOfStages: 21} as Competition;
 const tour = {code: "tour", name: "Tour", year: 2026, state: "STARTED", numberOfStages: 21} as Competition;
@@ -167,7 +168,7 @@ test("before the first results there is nothing to draw", async () => {
 });
 
 test("a chart that can't be loaded says so", async () => {
-    jest.spyOn(console, "error").mockImplementation(() => undefined);
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
     mocked(getStageStandings).mockRejectedValue(new Error("Network Error"));
     await openByStage(tour);
     expect(await screen.findByText("Network Error")).toBeInTheDocument();

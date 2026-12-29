@@ -1,5 +1,5 @@
 import React, {Suspense} from "react";
-import ReactDOM from "react-dom";
+import {createRoot} from "react-dom/client";
 import "index.css";
 import App from "App";
 import "@awsui/global-styles/index.css";
@@ -8,13 +8,12 @@ import "@awsui/global-styles/index.css";
 import "i18n";
 
 
-// Render Application
-ReactDOM.render(
+// Render Application. index.html always has a #root.
+createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <Suspense fallback={null}>
       <App />
     </Suspense>
-  </React.StrictMode>,
-  document.getElementById("root")
+  </React.StrictMode>
 );
 

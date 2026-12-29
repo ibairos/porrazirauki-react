@@ -2,7 +2,7 @@ import React, { SetStateAction, Dispatch } from "react";
 import {useTranslation} from "react-i18next";
 import Button from "@awsui/components-react/button";
 import { useMutation } from "react-query";
-import { FlashbarProps } from "@awsui/components-react/flashbar/interfaces";
+import { FlashbarProps } from "@awsui/components-react/flashbar";
 import { useAuth } from "hooks/useAuth";
 import NewLeague from "model/NewLeague";
 import League from "model/League";

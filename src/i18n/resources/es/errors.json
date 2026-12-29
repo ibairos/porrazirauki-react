@@ -6,7 +6,6 @@
   "answersLoad": "Error al cargar las preguntas",
   "questionsLoad": "Error al cargar las preguntas",
   "lineupsLoad": "Error al cargar las alineaciones",
-  "signUp": "Error al registrarte",
   "signIn": "Error al iniciar sesión",
   "saveLineup": "Error al guardar la alineación",
   "saveAnswers": "Error al guardar las preguntas",

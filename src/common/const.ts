@@ -1,7 +1,7 @@
-// REACT_APP_API_URL is injected at build time by CRA. The fallback keeps
+// REACT_APP_API_URL is injected at build time by Vite. The fallback keeps
 // existing dev flows working without a .env file; production deploys should
 // always set REACT_APP_API_URL explicitly. See .env.example and README.
-export const API_URL = process.env.REACT_APP_API_URL ?? "https://porrazirauki.ddns.net:5000";
+export const API_URL = import.meta.env.REACT_APP_API_URL ?? "https://porrazirauki.ddns.net:5000";
 
 // Game rules — mirrored on the backend. If either of these moves the backend
 // will reject submissions, so they MUST change together.

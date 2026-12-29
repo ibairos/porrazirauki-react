@@ -16,7 +16,7 @@ import Rider from "model/Rider";
 import getRiders from "api/getRiders";
 import LineupsValue from "pages/lineup/components/LineupsValue";
 import SubmitLineupsButton from "pages/lineup/components/SubmitLineupsButton";
-import { IconProps } from "@awsui/components-react/icon/interfaces";
+import { IconProps } from "@awsui/components-react/icon";
 import CompetitionsHeader from "components/CompetitionsHeader";
 import CopyFromLeagueButton from "components/CopyFromLeagueButton";
 import { useAuth } from "hooks/useAuth";
@@ -71,7 +71,6 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
     const [{ league, user }] = useAuth();
 
     // <LeagueRoute> wraps /lineup in App.tsx, so league is always defined here.
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     const leagueForApi = league!;
 
     const [buttonEnabled, setButtonEnabled] = useState(true);

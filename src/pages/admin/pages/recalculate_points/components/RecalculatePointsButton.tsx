@@ -2,7 +2,7 @@ import React, { SetStateAction, Dispatch } from "react";
 import Button from "@awsui/components-react/button";
 import { useMutation } from "react-query";
 import Competition from "model/Competition";
-import { FlashbarProps } from "@awsui/components-react/flashbar/interfaces";
+import { FlashbarProps } from "@awsui/components-react/flashbar";
 import recalculatePoints from "api/recalculatePoints";
 import Box from "@awsui/components-react/box";
 import {useAuth} from "hooks/useAuth";

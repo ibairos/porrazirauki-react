@@ -1,4 +1,5 @@
 /** What the captain adds, wherever points are shown, and the rule behind it. */
+import type {Mock} from "vitest";
 import {render, screen, within} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import {QueryClient, QueryClientProvider} from "react-query";
@@ -10,14 +11,14 @@ import StandingsTable from "pages/standings/components/StandingsTable";
 import getStandings from "api/getStandings";
 import "i18n";
 
-jest.mock("api/getStandings");
+vi.mock("api/getStandings");
 
 /** The text of every cell in the body of the table. */
 const rows = () => screen.getAllByRole("row").slice(1)
     .map(row => within(row).getAllByRole("cell").map(cell => cell.textContent?.trim()));
 
 test("the standings tell how many of the lineup's points come from the captain", async () => {
-    (getStandings as jest.Mock).mockResolvedValue([
+    (getStandings as Mock).mockResolvedValue([
         {position: 1, user: "Jon", points: 350, value: 140, lineupPoints: 300, captainBonus: 80, answeredQuestions: true, questionsPoints: 50},
         {position: 2, user: "Ane", points: 200, value: 150, lineupPoints: 200, captainBonus: 0, answeredQuestions: false, questionsPoints: 0}
     ]);

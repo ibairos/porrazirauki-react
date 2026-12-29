@@ -30,7 +30,6 @@ const QuestionsForm: React.FC<QuestionsFormProps> = (props) => {
     const [{ league, user }] = useAuth();
 
     // <LeagueRoute> wraps /questions in App.tsx, so league is always defined here.
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     const leagueForApi = league!;
 
     const [answers, setAnswers] = useState<Map<number, number>>(new Map());

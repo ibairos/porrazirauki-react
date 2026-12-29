@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useCollection } from "@awsui/collection-hooks";
 import Button from "@awsui/components-react/button";
 import EmptyState from "components/EmptyState";
-import { CollectionPreferencesProps } from "@awsui/components-react/collection-preferences/interfaces";
+import { CollectionPreferencesProps } from "@awsui/components-react/collection-preferences";
 
 
 interface UseTableOptions {

@@ -1,13 +1,11 @@
 import React, { Dispatch, SetStateAction, useState } from "react";
 import {useTranslation} from "react-i18next";
-import Select from "@awsui/components-react/select";
+import Select, {SelectProps} from "@awsui/components-react/select";
 import Competition from "model/Competition";
 import { useQuery } from "react-query";
 import getCompetitions from "api/getCompetitions";
 import Flashbar from "@awsui/components-react/flashbar";
 import Spinner from "@awsui/components-react/spinner";
-import { OptionDefinition } from "@awsui/components-react/internal/components/option/interfaces";
-import { OptionGroup } from "@awsui/components-react/internal/components/option/interfaces";
 import { CompetitionState } from "model/CompetitionState";
 import {useAuth} from "hooks/useAuth";
 
@@ -39,8 +37,8 @@ const arrangeCompetitions = (competitions: Competition[] | undefined): Map<numbe
     return arranged;
 };
 
-const arrangeCompetitionItemsByYear = (arrangedCompetitions: Map<number, Competition[]>, disabledStates: CompetitionState[]): OptionGroup[] => {
-    const items: OptionGroup[] = [];
+const arrangeCompetitionItemsByYear = (arrangedCompetitions: Map<number, Competition[]>, disabledStates: CompetitionState[]): SelectProps.OptionGroup[] => {
+    const items: SelectProps.OptionGroup[] = [];
     arrangedCompetitions.forEach((comps: Competition[], year: number) => {
         items.push({
             label: `${year}`,
@@ -84,7 +82,7 @@ const CompetitionsSelect: React.FC<CompetitionsSelectProps> = (props) => {
         }
     });
 
-    const changeCompetition = (selected: OptionDefinition, comps: Competition[]) => {
+    const changeCompetition = (selected: SelectProps.Option, comps: Competition[]) => {
         setSelectedOption(selected);
         const selectedComp: Competition = comps?.filter(competition => (
             competition.code === selected.value

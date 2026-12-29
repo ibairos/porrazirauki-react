@@ -3,7 +3,7 @@ import Button from "@awsui/components-react/button";
 import {useMutation} from "react-query";
 import selectAnswers from "api/selectAnswers";
 import Competition from "model/Competition";
-import {FlashbarProps} from "@awsui/components-react/flashbar/interfaces";
+import {FlashbarProps} from "@awsui/components-react/flashbar";
 import UserAnswer from "model/UserAnswer";
 import parseUserAnswers from "pages/admin/util/parseUserAnswers";
 import {useAuth} from "hooks/useAuth";

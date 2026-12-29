@@ -4,6 +4,7 @@
  * rejects them, and they would score in the wrong race.
  */
 import React, {useState} from "react";
+import type {Mock} from "vitest";
 import {render, screen, waitFor} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import {QueryClient, QueryClientProvider} from "react-query";
@@ -18,10 +19,10 @@ import saveAnswers from "api/saveAnswers";
 import saveLineups from "api/saveLineups";
 import "i18n";
 
-jest.mock("api/getQuestions");
-jest.mock("api/getRiders");
-jest.mock("api/saveAnswers");
-jest.mock("api/saveLineups");
+vi.mock("api/getQuestions");
+vi.mock("api/getRiders");
+vi.mock("api/saveAnswers");
+vi.mock("api/saveLineups");
 
 const giro = {code: "giro", name: "Giro"} as Competition;
 const tour = {code: "tour", name: "Tour"} as Competition;
@@ -66,14 +67,14 @@ beforeEach(() => {
         isAdmin: false,
         league: {leagueId: 7, name: "League"}
     }));
-    (getQuestions as jest.Mock).mockImplementation(async (competition: Competition) =>
+    (getQuestions as Mock).mockImplementation(async (competition: Competition) =>
         competition.code === "giro" ? [question(1, "Giro A"), question(2, "Giro B")] : [question(3, "Tour A"), question(4, "Tour B")]
     );
-    (getRiders as jest.Mock).mockImplementation(async (competition: Competition) =>
+    (getRiders as Mock).mockImplementation(async (competition: Competition) =>
         ridersFrom(competition.code === "giro" ? 100 : 200)
     );
-    (saveAnswers as jest.Mock).mockResolvedValue(undefined);
-    (saveLineups as jest.Mock).mockResolvedValue(undefined);
+    (saveAnswers as Mock).mockResolvedValue(undefined);
+    (saveLineups as Mock).mockResolvedValue(undefined);
 });
 
 test("answers given for one competition are not counted or sent with another", async () => {
@@ -91,7 +92,7 @@ test("answers given for one competition are not counted or sent with another", a
     userEvent.click(saveButton());
 
     await waitFor(() => expect(saveAnswers).toHaveBeenCalled());
-    expect((saveAnswers as jest.Mock).mock.calls[0][2]).toEqual([
+    expect((saveAnswers as Mock).mock.calls[0][2]).toEqual([
         {questionId: 3, answerId: 30},
         {questionId: 4, answerId: 41}
     ]);
@@ -103,7 +104,7 @@ test("coming back to a competition selects its own riders and captain again", as
         return (
             <LineupsTable competition={competition} team={picks.team} captain={picks.captain}
                 onTeamChange={(team, captain) => setPicks({team, captain})}
-                setSubmitMessage={jest.fn()} onSaved={jest.fn()}/>
+                setSubmitMessage={vi.fn()} onSaved={vi.fn()}/>
         );
     };
     const switchTo = openFor(competition => <Lineup competition={competition}/>);
@@ -116,7 +117,7 @@ test("coming back to a competition selects its own riders and captain again", as
     userEvent.click(saveButton());
 
     await waitFor(() => expect(saveLineups).toHaveBeenCalled());
-    const [, , riders, captain] = (saveLineups as jest.Mock).mock.calls[0];
+    const [, , riders, captain] = (saveLineups as Mock).mock.calls[0];
     expect(riders.map((rider: Rider) => rider.riderId).sort()).toEqual(ridersFrom(100).map(rider => rider.riderId));
     expect(captain.riderId).toBe(100);
 });

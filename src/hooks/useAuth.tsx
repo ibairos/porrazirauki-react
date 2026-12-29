@@ -1,4 +1,4 @@
-import { Context, createContext, Dispatch, useContext } from "react";
+import React, { Context, createContext, Dispatch, PropsWithChildren, useContext } from "react";
 import User from "model/User";
 import useLocalStorageReducer from "hooks/useLocalStorageReducer";
 import League from "model/League";
@@ -20,7 +20,7 @@ const defaultValue: AuthState = {
 const AuthStateContext: Context<AuthState> = createContext<AuthState>(defaultValue);
 const AuthDispatchContext: Context<Dispatch<AuthState>> = createContext<Dispatch<AuthState>>(undefined as unknown as Dispatch<AuthState>);
 
-const AuthProvider: React.FC = ({ children }) => {
+const AuthProvider: React.FC<PropsWithChildren> = ({ children }) => {
     const [state, dispatch] = useLocalStorageReducer(
         "auth",
         defaultValue,

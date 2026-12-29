@@ -9,7 +9,7 @@ import FormField from "@awsui/components-react/form-field";
 import Question from "model/Question";
 import Spinner from "@awsui/components-react/spinner";
 import SelectAnswersButton from "pages/admin/pages/select_answers/components/SelectAnswersButton";
-import { FlashbarProps } from "@awsui/components-react/flashbar/interfaces";
+import { FlashbarProps } from "@awsui/components-react/flashbar";
 import Header from "@awsui/components-react/header";
 import Select from "@awsui/components-react/select";
 import Flashbar from "@awsui/components-react/flashbar";
@@ -29,7 +29,6 @@ const SelectAnswersForm: React.FC<SelectAnswersFormProps> = (props) => {
     const [{ league, user }] = useAuth();
 
     // <LeagueRoute> wraps /admin/select_answers in App.tsx, so league is always defined here.
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     const leagueForApi = league!;
 
     const [answers, setAnswers] = useState<Map<number, number>>(new Map());

@@ -1,7 +1,6 @@
 import React, {Dispatch, SetStateAction, useEffect, useState} from "react";
 import {useTranslation} from "react-i18next";
 import Select, {SelectProps} from "@awsui/components-react/select";
-import {OptionDefinition} from "@awsui/components-react/internal/components/option/interfaces";
 
 
 interface StageSelectProps {
@@ -44,7 +43,7 @@ const StageSelect: React.FC<StageSelectProps> = (props) => {
         }
     }, [lastStage, setStage]);
 
-    const changeStage = (selected: OptionDefinition) => {
+    const changeStage = (selected: SelectProps.Option) => {
         setSelectedOption(selected);
         setStage(parseInt(selected.value || "0", 10));
     };

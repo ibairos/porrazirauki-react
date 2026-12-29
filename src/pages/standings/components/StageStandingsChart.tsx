@@ -39,7 +39,6 @@ const StageStandingsChart: React.FC<StageStandingsChartProps> = ({competition}) 
     const [chosen, setChosen] = useState<string[]>();
 
     // <LeagueRoute> wraps /standings in App.tsx, so league is always defined here.
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
     const leagueForApi = league!;
 
     const {isLoading, data, error} = useQuery<StageStandings, Error>(

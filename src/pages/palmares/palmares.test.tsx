@@ -1,3 +1,4 @@
+import type {Mock} from "vitest";
 import {render, screen, waitFor, within} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import {QueryClient, QueryClientProvider} from "react-query";
@@ -8,11 +9,11 @@ import getNotifications from "api/getNotifications";
 import getPalmares from "api/getPalmares";
 import "i18n";
 
-jest.mock("api/getCompetitions");
-jest.mock("api/getNotifications");
-jest.mock("api/getPalmares");
+vi.mock("api/getCompetitions");
+vi.mock("api/getNotifications");
+vi.mock("api/getPalmares");
 
-const mocked = (fn: unknown) => fn as jest.Mock;
+const mocked = (fn: unknown) => fn as Mock;
 const result = (competitionCode: string, position: number, points: number) => ({competitionCode, position, points});
 
 beforeEach(() => {

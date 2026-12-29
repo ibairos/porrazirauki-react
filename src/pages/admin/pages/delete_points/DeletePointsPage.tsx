@@ -7,7 +7,7 @@ import Competition from "model/Competition";
 import CompetitionsSelect from "components/CompetitionsSelect";
 import CompetitionsHeader from "components/CompetitionsHeader";
 import { CompetitionState } from "model/CompetitionState";
-import { FlashbarProps } from "@awsui/components-react/flashbar/interfaces";
+import { FlashbarProps } from "@awsui/components-react/flashbar";
 import DeletePointsButton from "pages/admin/pages/delete_points/components/DeletePointsButton";
 import Box from "@awsui/components-react/box";
 import Link from "@awsui/components-react/link";

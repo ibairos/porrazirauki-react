@@ -45,14 +45,15 @@ flowchart LR
     A -->|reads results| P[Giro, Tour and Vuelta sites]
 ```
 
-- **React 17 + TypeScript**, built with Create React App.
+- **React 18 + TypeScript**, built with Vite and tested with Vitest.
 - **UI:** AWS UI components (`@awsui/components-react`, now open-sourced as
   Cloudscape), including its own dark mode.
 - **Data fetching:** React Query over a small Axios client
   (`src/common/fetchApiClient.ts`). Each endpoint has its own module under
   `src/api/`, and errors are mapped to typed classes (`src/api/errors/`).
-- **Auth:** Firebase UI on the client. At sign-in the API verifies the
-  Firebase ID token and stores it, and later calls send it in an
+- **Auth:** Firebase holds the accounts, behind our own form
+  (`src/pages/auth/`): Google, or an email and a password. At sign-in the API
+  verifies the Firebase ID token and stores it, and later calls send it in an
   `x-auth-token` header that the API checks against that stored session.
   Admin rights are enforced by the backend. `src/common/adminEmails.ts` only decides whether to show the
   admin menu.
@@ -64,9 +65,10 @@ flowchart LR
 
 ## Getting started
 
-Requires Node 20 or newer. CI uses Node 20, like the Raspberry Pi.
+Requires Node 24 or newer. CI and the Raspberry Pi use the one in `.nvmrc`.
 
 ```bash
+nvm use
 npm ci
 cp .env.example .env.local   # optional, see below
 npm start
@@ -83,8 +85,9 @@ Firebase project, so the app runs against the live backend. Set
 | Command | What it does |
 |---------|--------------|
 | `npm start` | Dev server with hot reload |
-| `npm run build` | Production bundle in `build/` |
-| `npm test` | Jest runner (CI runs it with `--watchAll=false`) |
+| `npm run build` | Checks the types and leaves the production bundle in `build/` |
+| `npm test` | Runs the tests on every change (`npm test -- --run` for once) |
+| `npm run lint` | ESLint |
 
 ## Deployment
 

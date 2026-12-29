@@ -3,7 +3,7 @@ import React, {useState} from "react";
 import NavigationBar from "components/NavigationBar";
 import Container from "@awsui/components-react/container";
 import Header from "@awsui/components-react/header";
-import {FlashbarProps} from "@awsui/components-react/flashbar/interfaces";
+import {FlashbarProps} from "@awsui/components-react/flashbar";
 import Box from "@awsui/components-react/box";
 import Link from "@awsui/components-react/link";
 import League from "model/League";

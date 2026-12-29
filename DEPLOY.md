@@ -1,12 +1,12 @@
 # Deployment runbook
 
-The app is a plain CRA static bundle served by nginx on the Raspberry Pi.
+The app is a plain static bundle, built with Vite and served by nginx on the Raspberry Pi.
 There is nothing server-rendered — `npm run build` produces a `build/`
 directory that can be copied under `/var/www/pz/`.
 
 ## Environment variables (build-time)
 
-CRA inlines every `REACT_APP_*` variable at **build time**, so they must be
+Vite inlines every `REACT_APP_*` variable at **build time**, so they must be
 set before `npm run build` runs. See `.env.example` for the full list.
 
 Minimal set to set on the build host (or in `.env.production.local`, which
@@ -57,8 +57,8 @@ Notes:
 On the Pi:
 
 ```sh
-nvm use 20
 git pull
+nvm use        # the version in .nvmrc; "nvm install" the first time
 ./deploy.sh
 ```
 
@@ -73,7 +73,7 @@ something that the old API doesn't have.
 ## nginx: cache headers and 404 for missing chunks
 
 Every `npm run build` produces new hashed chunk filenames
-(`119.<hash>.chunk.js`). If a browser keeps an old `index.html` cached for
+(`static/AdminPage-<hash>.js`). If a browser keeps an old `index.html` cached for
 more than one deploy, it requests chunk filenames that no longer exist on
 disk. Two problems compound that:
 
@@ -85,7 +85,7 @@ disk. Two problems compound that:
    keep the stale `index.html` indefinitely.
 
 The fix is two-fold. The static `<meta http-equiv="Cache-Control">` tags
-in `public/index.html` already cover most browsers, but the authoritative
+in `index.html` already cover most browsers, but the authoritative
 fix lives at the nginx layer. This is live since December 2026:
 
 ```
@@ -137,11 +137,14 @@ git checkout <last-good-sha>
 git checkout main
 ```
 
+Commits up to `16d12ce` were built with Create React App: `nvm use 20` for
+those.
+
 ## SEO / Google Search discoverability
 
-The app is a client-side-rendered CRA bundle. Googlebot *does* execute
+The app is rendered in the browser. Googlebot *does* execute
 JavaScript, but it indexes the static HTML shell much more aggressively,
-so the important SEO signals live in `public/index.html`, `public/robots.txt`
+so the important SEO signals live in `index.html`, `public/robots.txt`
 and `public/sitemap.xml`. After every deploy, verify:
 
 - `https://porrazirauki.ddns.net/robots.txt` returns the committed file
@@ -149,11 +152,11 @@ and `public/sitemap.xml`. After every deploy, verify:
 - `https://porrazirauki.ddns.net/sitemap.xml` is served as `application/xml`.
 - `view-source:https://porrazirauki.ddns.net/` shows the `<title>`,
   `<meta name="description">`, canonical link and JSON-LD block from
-  `public/index.html`.
+  `index.html`.
 
 ### nginx: make sure crawlers can fetch robots.txt and sitemap.xml
 
-CRA's SPA fallback usually rewrites everything to `index.html`. Make sure
+The SPA fallback rewrites everything to `index.html`. Make sure
 the two crawler files are served as-is (not as HTML). A typical location
 block:
 

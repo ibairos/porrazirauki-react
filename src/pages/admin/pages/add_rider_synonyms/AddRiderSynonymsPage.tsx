@@ -4,7 +4,7 @@ import NavigationBar from "components/NavigationBar";
 import Container from "@awsui/components-react/container";
 import Header from "@awsui/components-react/header";
 import Textarea from "@awsui/components-react/textarea";
-import {FlashbarProps} from "@awsui/components-react/flashbar/interfaces";
+import {FlashbarProps} from "@awsui/components-react/flashbar";
 import Box from "@awsui/components-react/box";
 import RiderAndSynonyms from "model/RiderAndSynonyms";
 import Select, { SelectProps } from "@awsui/components-react/select";

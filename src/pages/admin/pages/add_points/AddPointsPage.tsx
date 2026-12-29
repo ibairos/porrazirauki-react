@@ -7,7 +7,7 @@ import Competition from "model/Competition";
 import CompetitionsSelect from "components/CompetitionsSelect";
 import CompetitionsHeader from "components/CompetitionsHeader";
 import { CompetitionState } from "model/CompetitionState";
-import { FlashbarProps } from "@awsui/components-react/flashbar/interfaces";
+import { FlashbarProps } from "@awsui/components-react/flashbar";
 import StageSelect from "components/StageSelect";
 import AddPointsButton from "pages/admin/pages/add_points/components/AddPointsButton";
 import Alert from "@awsui/components-react/alert";
