@@ -2,12 +2,13 @@ import React, { Dispatch, SetStateAction, useState } from "react";
 import {useTranslation} from "react-i18next";
 import Select, {SelectProps} from "@cloudscape-design/components/select";
 import Competition from "model/Competition";
-import { useQuery } from "react-query";
+import { useQuery } from "@tanstack/react-query";
 import getCompetitions from "api/getCompetitions";
 import Flashbar from "@cloudscape-design/components/flashbar";
 import Spinner from "@cloudscape-design/components/spinner";
 import { CompetitionState } from "model/CompetitionState";
 import {useAuth} from "hooks/useAuth";
+import useOnLoad from "hooks/useOnLoad";
 
 
 interface CompetitionsSelectProps {
@@ -64,22 +65,25 @@ const CompetitionsSelect: React.FC<CompetitionsSelectProps> = (props) => {
         isLoading: competitionsIsLoading,
         data: competitions,
         error: getCompetitionsError
-    } = useQuery<Competition[], Error>("getCompetitions", () => getCompetitions(user?.token), {
-        onSuccess: (comps) => {
-            const selectableComps = comps?.filter(competition => (
-                !props.disabledStates.includes(competition.state || CompetitionState.FINISHED)
-            ));
-            // The list is loaded again when a phone gets its connection back, or
-            // when a competition closes: that must not take the user away from
-            // the one they chose, even if it can't be selected any more.
-            const compToSelect = comps?.find(competition => competition.code === props.selectedCompetition?.code)
-                ?? selectableComps?.find(competition => competition.code === props.initialCode)
-                ?? selectableComps?.find(element => element);
-            compToSelect && changeCompetition({
-                label: compToSelect.name,
-                value: compToSelect.code
-            }, comps);
-        }
+    } = useQuery<Competition[], Error>({
+        queryKey: ["getCompetitions"],
+        queryFn: () => getCompetitions(user?.token)
+    });
+
+    useOnLoad(competitions, comps => {
+        const selectableComps = comps.filter(competition => (
+            !props.disabledStates.includes(competition.state || CompetitionState.FINISHED)
+        ));
+        // The list is loaded again when a phone gets its connection back, or
+        // when a competition closes: that must not take the user away from
+        // the one they chose, even if it can't be selected any more.
+        const compToSelect = comps.find(competition => competition.code === props.selectedCompetition?.code)
+            ?? selectableComps.find(competition => competition.code === props.initialCode)
+            ?? selectableComps[0];
+        compToSelect && changeCompetition({
+            label: compToSelect.name,
+            value: compToSelect.code
+        }, comps);
     });
 
     const changeCompetition = (selected: SelectProps.Option, comps: Competition[]) => {

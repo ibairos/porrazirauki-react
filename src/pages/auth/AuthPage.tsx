@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from "react";
 import {useTranslation} from "react-i18next";
-import {useMutation} from "react-query";
+import {useMutation} from "@tanstack/react-query";
 import {Navigate} from "react-router-dom";
 import Box from "@cloudscape-design/components/box";
 import {FlashbarProps} from "@cloudscape-design/components/flashbar";
@@ -34,11 +34,12 @@ const AuthPage: React.FC = () => {
     // player signs up.
     const {
         mutate: signInMutation,
-        isLoading: signInLoading,
-    } = useMutation<User, Error, User>(newUser => signIn(newUser, newUser.token), {
+        isPending: signInLoading,
+    } = useMutation<User, Error, User>({
+        mutationFn: newUser => signIn(newUser, newUser.token),
         // A 403 here means the sign-in was refused, not that a session ended,
         // and onError explains it.
-        useErrorBoundary: false,
+        throwOnError: false,
         onMutate: () => setSubmitMessage(undefined),
         onSuccess: signedInUser => {
             dispatch({
@@ -52,8 +53,9 @@ const AuthPage: React.FC = () => {
 
     const {
         mutate: getMembershipsMutation,
-        isLoading: fetchingLeagues,
-    } = useMutation<League[], Error>(() => getMemberships(user?.token), {
+        isPending: fetchingLeagues,
+    } = useMutation<League[], Error>({
+        mutationFn: () => getMemberships(user?.token),
         onSuccess: leagues => {
             dispatch({
                 user: {

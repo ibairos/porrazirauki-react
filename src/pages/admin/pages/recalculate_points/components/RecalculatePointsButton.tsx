@@ -1,6 +1,6 @@
 import React, { SetStateAction, Dispatch } from "react";
 import Button from "@cloudscape-design/components/button";
-import { useMutation } from "react-query";
+import { useMutation } from "@tanstack/react-query";
 import Competition from "model/Competition";
 import { FlashbarProps } from "@cloudscape-design/components/flashbar";
 import recalculatePoints from "api/recalculatePoints";
@@ -23,8 +23,9 @@ const RecalculatePointsButton: React.FC<RecalculatePointsButtonProps> = (props) 
 
     const {
         mutate: recalculatePointsMutation,
-        isLoading: recalculatePointsIsLoading
-    } = useMutation(() => recalculatePoints(competition, user?.token), {
+        isPending: recalculatePointsIsLoading
+    } = useMutation({
+        mutationFn: () => recalculatePoints(competition, user?.token),
         onSuccess: () => {
             props.setSubmitMessage({
                 header: "Points recalculated correctly",
@@ -42,8 +43,7 @@ const RecalculatePointsButton: React.FC<RecalculatePointsButtonProps> = (props) 
         onSettled: () => {
             props.setButtonEnabled(false);
         }
-    }
-    );
+    });
 
     const submitPoints = () => {
         recalculatePointsMutation();

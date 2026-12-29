@@ -1,6 +1,6 @@
 import React, { SetStateAction, Dispatch } from "react";
 import Button from "@cloudscape-design/components/button";
-import { useMutation, useQueryClient } from "react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import Competition from "model/Competition";
 import { FlashbarProps } from "@cloudscape-design/components/flashbar";
 import editCompetition from "api/editCompetition";
@@ -26,8 +26,9 @@ const EditCompetitionButton: React.FC<EditCompetitionButtonProps> = (props) => {
 
     const {
         mutate: editCompetitionMutation,
-        isLoading: editCompetitionIsLoading
-    } = useMutation((competition: Competition) => editCompetition(competition, user?.token), {
+        isPending: editCompetitionIsLoading
+    } = useMutation({
+        mutationFn: (competition: Competition) => editCompetition(competition, user?.token),
         onSuccess: () => {
             props.setSubmitMessage({
                 header: "Competition edited correctly",
@@ -36,7 +37,7 @@ const EditCompetitionButton: React.FC<EditCompetitionButtonProps> = (props) => {
             });
             // Otherwise, coming back to this competition would bring back what
             // it had before, and saving anything else would undo this.
-            queryClient.invalidateQueries("getCompetitions");
+            queryClient.invalidateQueries({queryKey: ["getCompetitions"]});
         },
         onError: () => {
             props.setSubmitMessage({
@@ -48,8 +49,7 @@ const EditCompetitionButton: React.FC<EditCompetitionButtonProps> = (props) => {
         onSettled: () => {
             props.setButtonEnabled(false);
         }
-    }
-    );
+    });
 
     const submitEditCompetition = () => {
         competition && editCompetitionMutation(competition);

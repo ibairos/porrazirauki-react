@@ -1,7 +1,7 @@
 import React, {useMemo, useState} from "react";
 import {TFunction} from "i18next";
 import {useTranslation} from "react-i18next";
-import {useQuery} from "react-query";
+import {useQuery} from "@tanstack/react-query";
 import Box from "@cloudscape-design/components/box";
 import FormField from "@cloudscape-design/components/form-field";
 import LineChart, {LineChartProps} from "@cloudscape-design/components/line-chart";
@@ -50,10 +50,10 @@ const StageStandingsChart: React.FC<StageStandingsChartProps> = ({competition}) 
     // <LeagueRoute> wraps /standings in App.tsx, so league is always defined here.
     const leagueForApi = league!;
 
-    const {isLoading, data, error} = useQuery<StageStandings, Error>(
-        `getStageStandings-${competition.code}`,
-        () => getStageStandings(competition, leagueForApi, user?.token)
-    );
+    const {isLoading, data, error} = useQuery<StageStandings, Error>({
+        queryKey: ["getStageStandings", competition.code],
+        queryFn: () => getStageStandings(competition, leagueForApi, user?.token)
+    });
 
     // Every player is in the chart, shown or not, so that they keep their
     // colour when others come and go. Whoever is looking always has the first.
@@ -83,6 +83,8 @@ const StageStandingsChart: React.FC<StageStandingsChartProps> = ({competition}) 
         <SpaceBetween size="m">
             <Box variant="p" color="text-body-secondary">{t("byStage.description")}</Box>
             <LineChart
+                // For the rule about its box in index.css.
+                data-chart="stages"
                 series={series.map(({line}) => line)}
                 visibleSeries={shown.map(({line}) => line)}
                 detailPopoverSeriesContent={({series: line, x, y}) => ({

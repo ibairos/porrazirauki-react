@@ -3,7 +3,7 @@ import {useTranslation} from "react-i18next";
 import SpaceBetween from "@cloudscape-design/components/space-between";
 import AllAnswersTable from "pages/standings/components/AllAnswersTable";
 import Competition from "model/Competition";
-import { useQuery } from "react-query";
+import { useQuery } from "@tanstack/react-query";
 import { Flashbar, Spinner } from "@cloudscape-design/components";
 import getAnswers from "api/getAnswers";
 import { useAuth } from "hooks/useAuth";
@@ -28,7 +28,10 @@ const AllAnswersComponent: React.FC<AllAnswersComponentProps> = (props) => {
         isLoading: answersIsLoading,
         data: answers,
         error: getAnswersError
-    } = useQuery<AllAnswers, Error>(`getAnswers-${competition.code}`, () => getAnswers(competition, leagueForApi, user?.token));
+    } = useQuery<AllAnswers, Error>({
+        queryKey: ["getAnswers", competition.code],
+        queryFn: () => getAnswers(competition, leagueForApi, user?.token)
+    });
 
     if (answersIsLoading) {
         return (

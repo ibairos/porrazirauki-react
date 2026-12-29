@@ -2,7 +2,7 @@ import React, {lazy, Suspense} from "react";
 import {useTranslation} from "react-i18next";
 import {ErrorBoundary, FallbackProps} from "react-error-boundary";
 import {BrowserRouter as Router, Route, Routes} from "react-router-dom";
-import {QueryCache, QueryClient, QueryClientProvider} from "react-query";
+import {QueryClientProvider} from "@tanstack/react-query";
 import Box from "@cloudscape-design/components/box";
 import Flashbar from "@cloudscape-design/components/flashbar";
 import SpaceBetween from "@cloudscape-design/components/space-between";
@@ -16,7 +16,7 @@ import PalmaresPage from "pages/palmares/PalmaresPage";
 import LeaguesPage from "pages/leagues/LeaguesPage";
 import PrefsPage from "pages/prefs/PrefsPage";
 import NotFoundPage from "pages/notFound/NotFoundPage";
-import UnauthorizedError from "api/errors/UnauthorizedError";
+import {createQueryClient} from "common/queryClient";
 import AdminRoute from "components/AdminRoute";
 import DarkModeContainer from "components/DarkModeContainer";
 import LeagueRoute from "components/LeagueRoute";
@@ -67,6 +67,8 @@ const GlobalErrorFallback: React.FC<FallbackProps> = ({resetErrorBoundary}) => {
     );
 };
 
+const queryClient = createQueryClient();
+
 const App: React.FC = () => {
     return (
         <AuthProvider>
@@ -77,8 +79,7 @@ const App: React.FC = () => {
                             Outer boundary catches everything that wasn't an auth error —
                             render crashes, unexpected sync throws, etc. Auth-specific
                             errors go through <UnauthorizedContainer> inside individual
-                            routes (they set `useErrorBoundary: error instanceof
-                            UnauthorizedError` on the react-query client below, so only
+                            routes (see `throwOnError` in common/queryClient.ts: only
                             UnauthorizedError bubbles up to a boundary in the first place).
                         */}
                         <ErrorBoundary FallbackComponent={GlobalErrorFallback}>
@@ -129,30 +130,3 @@ const AllRoutes = () => (
 );
 
 export default App;
-
-const queryCache = new QueryCache({
-    onError: (error) => {
-        console.log(error)
-    }
-})
-
-const queryClient = new QueryClient({
-    defaultOptions: {
-        queries: {
-            refetchOnReconnect: true,
-            refetchOnWindowFocus: false,
-            staleTime: 2*60*1000,
-            retry: false,
-            useErrorBoundary: (error) => {
-                return error instanceof UnauthorizedError;
-            }
-        },
-        mutations: {
-            retry: false,
-            useErrorBoundary: (error) => {
-                return error instanceof UnauthorizedError;
-            }
-        }
-    },
-    queryCache: queryCache
-});

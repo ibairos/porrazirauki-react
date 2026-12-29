@@ -3,7 +3,7 @@ import {firebaseAuth} from "repository/firebaseUtils";
 import {Navigate} from "react-router-dom";
 import {useAuth} from "hooks/useAuth";
 import Spinner from "@cloudscape-design/components/spinner";
-import { useMutation } from "react-query";
+import { useMutation } from "@tanstack/react-query";
 import User from "model/User";
 import signOut from "api/signOut";
 
@@ -13,7 +13,7 @@ const SignOutPage: React.FC = () => {
 
     const {
         mutateAsync: signOutMutation,
-    } = useMutation((signedInUser: User) => signOut(signedInUser?.token));
+    } = useMutation({mutationFn: (signedInUser: User) => signOut(signedInUser?.token)});
 
     useEffect(() => {
         let cancelled = false;

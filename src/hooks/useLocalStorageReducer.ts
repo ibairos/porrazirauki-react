@@ -1,19 +1,22 @@
-import { Dispatch, Reducer, ReducerAction, ReducerState, useReducer } from "react";
+import { Dispatch, useReducer } from "react";
 import { useLocalStorageState } from "hooks/useLocalStorageState";
 
 
-/* eslint-disable  @typescript-eslint/no-explicit-any */
-const useLocalStorageReducer = <R extends Reducer<any, any>>(key: string, defaultValue: unknown, reducer: Reducer<any, any>): [ReducerState<R>, Dispatch<ReducerAction<R>>] => {
+const useLocalStorageReducer = <State, Action>(
+    key: string,
+    defaultValue: State,
+    reducer: (state: State, action: Action) => State
+): [State, Dispatch<Action>] => {
     const [localStorageState, setLocalStorageState] = useLocalStorageState(
         key,
         defaultValue
     );
 
-    return useReducer((state: any, action: any) => {
+    return useReducer((state: State, action: Action): State => {
         const newState = reducer(state, action);
         setLocalStorageState(newState);
         return newState;
-    }, localStorageState);
+    }, localStorageState as State);
 }
 
 export default useLocalStorageReducer;

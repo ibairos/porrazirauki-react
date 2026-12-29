@@ -13,14 +13,11 @@ import Button from "@cloudscape-design/components/button";
 import FormField from "@cloudscape-design/components/form-field";
 import Input from "@cloudscape-design/components/input";
 import Select from "@cloudscape-design/components/select";
-import League from "model/League";
 
 
 interface NewLeaguesModalProps {
     showModal: boolean;
     setShowModal: Dispatch<SetStateAction<boolean>>;
-    leagues?: League[];
-    setLeagues: Dispatch<SetStateAction<League[] | undefined>>;
 }
 
 enum LeaguePrivacy {
@@ -73,8 +70,6 @@ const NewLeaguesModal: React.FC<NewLeaguesModalProps> = (props) => {
                                             buttonEnabled={buttonEnabled}
                                             setButtonEnabled={setButtonEnabled}
                                             setSubmitMessage={setSubmitMessage}
-                                            leagues={props.leagues}
-                                            setLeagues={props.setLeagues}
                                         />
                                     </SpaceBetween>
                                 </Box>

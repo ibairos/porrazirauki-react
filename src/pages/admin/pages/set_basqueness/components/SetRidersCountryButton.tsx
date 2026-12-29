@@ -1,6 +1,6 @@
 import React, {Dispatch, SetStateAction} from "react";
 import Button from "@cloudscape-design/components/button";
-import {useMutation} from "react-query";
+import {useMutation} from "@tanstack/react-query";
 import {FlashbarProps} from "@cloudscape-design/components/flashbar";
 import {useAuth} from "hooks/useAuth";
 import EditedRider from "model/admin/EditedRider";
@@ -20,8 +20,9 @@ const SetRidersCountryButton: React.FC<SetRidersCountryButtonProps> = (props) =>
 
     const {
         mutate: callSetRiderCountry,
-        isLoading: setRidersCountryIsLoading
-    } = useMutation((riders: EditedRider[]) => setRidersCountry(riders, user?.token), {
+        isPending: setRidersCountryIsLoading
+    } = useMutation({
+        mutationFn: (riders: EditedRider[]) => setRidersCountry(riders, user?.token),
         onSuccess: (_, riders) => {
             props.onSaved(riders);
             props.setSubmitMessage({

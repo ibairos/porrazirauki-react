@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from "react";
 import {useTranslation} from "react-i18next";
-import {useQuery} from "react-query";
+import {useQuery} from "@tanstack/react-query";
 import Button from "@cloudscape-design/components/button";
 import Flashbar from "@cloudscape-design/components/flashbar";
 import SpaceBetween from "@cloudscape-design/components/space-between";
@@ -30,14 +30,13 @@ const QuestionsReminder: React.FC<QuestionsReminderProps> = ({competition, onClo
     // <LeagueRoute> wraps /lineup in App.tsx, so league is always defined here.
     const leagueForApi = league!;
 
-    // A key of its own and no cache: QuestionsForm preselects the saved answers
-    // only after a fetch, so it must not find these already cached. If the
-    // request fails nothing is shown: the lineup is saved all the same.
-    const {data: questions} = useQuery<Question[], Error>(
-        `getQuestionsToRemind-${competition.code}`,
-        () => getQuestions(competition, leagueForApi, user?.token),
-        {cacheTime: 0}
-    );
+    // Asked for after every save: they may have been answered since the last
+    // one. If the request fails nothing is shown: the lineup is saved all the same.
+    const {data: questions} = useQuery<Question[], Error>({
+        queryKey: ["getQuestionsToRemind", competition.code],
+        queryFn: () => getQuestions(competition, leagueForApi, user?.token),
+        gcTime: 0
+    });
     const isPending = !!questions?.some(question => !question.answers.some(answer => answer.selected));
     const questionsUrl = `/questions?competition=${encodeURIComponent(competition.code || "")}`;
 

@@ -5,7 +5,7 @@ import Table, { TableProps } from "@cloudscape-design/components/table";
 import Competition from "model/Competition";
 import StatsItem from "model/StatsItem";
 import getStats from "api/getStats";
-import { useQuery } from "react-query";
+import { useQuery } from "@tanstack/react-query";
 import TextFilter from "@cloudscape-design/components/text-filter";
 import CollectionPreferences from "@cloudscape-design/components/collection-preferences";
 import useTable from "hooks/useTable";
@@ -85,7 +85,10 @@ const StatsTable: React.FC<StatsTableProps> = (props) => {
         isLoading: statsIsLoading,
         data: stats,
         error: getStatsError
-    } = useQuery<StatsItem[], Error>(`getStats-${competition.code}`, () => getStats(competition, user?.token));
+    } = useQuery<StatsItem[], Error>({
+        queryKey: ["getStats", competition.code],
+        queryFn: () => getStats(competition, user?.token)
+    });
 
     const {
         preferences,

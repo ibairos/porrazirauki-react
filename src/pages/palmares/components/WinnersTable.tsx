@@ -1,6 +1,6 @@
 import React from "react";
 import {useTranslation} from "react-i18next";
-import {useQuery} from "react-query";
+import {useQuery} from "@tanstack/react-query";
 import Header from "@cloudscape-design/components/header";
 import Table from "@cloudscape-design/components/table";
 import getCompetitions from "api/getCompetitions";
@@ -37,7 +37,10 @@ const WinnersTable: React.FC<WinnersTableProps> = ({palmares}) => {
 
     const {t} = useTranslation("palmares");
     const [{user}] = useAuth();
-    const {data: competitions} = useQuery<Competition[], Error>("getCompetitions", () => getCompetitions(user?.token));
+    const {data: competitions} = useQuery<Competition[], Error>({
+        queryKey: ["getCompetitions"],
+        queryFn: () => getCompetitions(user?.token)
+    });
 
     const winners = getWinners(competitions || [], palmares || []);
     if (!winners.length) {

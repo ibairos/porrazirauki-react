@@ -6,7 +6,8 @@ import React, {useState} from "react";
 import type {Mock} from "vitest";
 import {render, screen, waitFor} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import {QueryClient, QueryClientProvider} from "react-query";
+import {QueryClientProvider} from "@tanstack/react-query";
+import {createQueryClient} from "common/queryClient";
 import {FlashbarProps} from "@cloudscape-design/components/flashbar";
 import {AuthProvider} from "hooks/useAuth";
 import Competition from "model/Competition";
@@ -38,15 +39,11 @@ const Page: React.FC = () => {
 
 const button = () => screen.getByRole("button", {name: "Submit"});
 
-const open = () => {
-    // react-query prints the errors of the mutations.
-    vi.spyOn(console, "error").mockImplementation(() => undefined);
-    render(
-        <AuthProvider>
-            <QueryClientProvider client={new QueryClient()}><Page/></QueryClientProvider>
-        </AuthProvider>
-    );
-};
+const open = () => render(
+    <AuthProvider>
+        <QueryClientProvider client={createQueryClient()}><Page/></QueryClientProvider>
+    </AuthProvider>
+);
 
 test("a refusal says why, and trying again can work", async () => {
     open();

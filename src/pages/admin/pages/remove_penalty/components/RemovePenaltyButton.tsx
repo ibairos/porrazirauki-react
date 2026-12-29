@@ -1,6 +1,6 @@
 import React, {Dispatch, SetStateAction} from "react";
 import Button from "@cloudscape-design/components/button";
-import {useMutation} from "react-query";
+import {useMutation} from "@tanstack/react-query";
 import {FlashbarProps} from "@cloudscape-design/components/flashbar";
 import {useAuth} from "hooks/useAuth";
 import User from "model/User";
@@ -21,8 +21,9 @@ const RemovePenaltyButton: React.FC<RemovePenaltyButtonProps> = (props) => {
 
     const {
         mutate: callRemovePenalty,
-        isLoading: setRemovePenaltyIsLoading
-    } = useMutation((penaltyUser: User) => removePenalty(penaltyUser, competitionCode, leagueId, user?.token), {
+        isPending: setRemovePenaltyIsLoading
+    } = useMutation({
+        mutationFn: (penaltyUser: User) => removePenalty(penaltyUser, competitionCode, leagueId, user?.token),
         onSuccess: () => {
             props.setSubmitMessage({
                 header: "Penalty removed correctly",

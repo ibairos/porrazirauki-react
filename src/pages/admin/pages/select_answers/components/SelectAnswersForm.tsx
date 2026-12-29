@@ -1,6 +1,6 @@
-import React, { ReactNode, useState } from "react";
+import React, { ReactNode, useEffect, useState } from "react";
 import Competition from "model/Competition";
-import { useQuery } from "react-query";
+import { useQuery } from "@tanstack/react-query";
 import getQuestions from "api/getQuestions";
 import Form from "@cloudscape-design/components/form";
 import SpaceBetween from "@cloudscape-design/components/space-between";
@@ -31,7 +31,8 @@ const SelectAnswersForm: React.FC<SelectAnswersFormProps> = (props) => {
     // <LeagueRoute> wraps /admin/select_answers in App.tsx, so league is always defined here.
     const leagueForApi = league!;
 
-    const [answers, setAnswers] = useState<Map<number, number>>(new Map());
+    // On top of the saved ones, as in QuestionsForm.
+    const [picked, setPicked] = useState<Map<number, number>>(new Map());
     const [buttonEnabled, setButtonEnabled] = useState(true);
     const [submitMessage, setSubmitMessage] = useState<FlashbarProps.MessageDefinition>();
 
@@ -39,25 +40,26 @@ const SelectAnswersForm: React.FC<SelectAnswersFormProps> = (props) => {
         isLoading: questionsIsLoading,
         data: questions,
         error: getQuestionsError
-    } = useQuery<Question[], Error>(`getQuestions-${competition.code}`, () => getQuestions(competition, leagueForApi, user?.token), {
-        onSuccess: (returnedQuestions: Question[]) => {
-            returnedQuestions.filter(question => {
-                return question.state === QuestionState.ANSWERED && question.answerId !== undefined;
-            }).forEach(question => {
-                changeAnswers(
-                    question.questionId,
-                    question.answerId ? question.answerId : 0
-                );
-            });
-        }
+    } = useQuery<Question[], Error>({
+        queryKey: ["getQuestions", competition.code],
+        queryFn: () => getQuestions(competition, leagueForApi, user?.token)
     });
 
+    useEffect(() => setButtonEnabled(true), [competition.code]);
+
     const changeAnswers = (questionId: number, answerId: number): void => {
-        setAnswers(new Map(answers.set(questionId, answerId)));
+        setPicked(previous => new Map(previous).set(questionId, answerId));
         setButtonEnabled(true);
     }
 
-    const getQuestionsAsFormFields = (questions: Question[]): ReactNode[] => {
+    const getAnswers = (questions: Question[]): Map<number, number> => new Map(
+        questions.flatMap(({questionId, state, answerId}): [number, number][] => {
+            const answer = picked.get(questionId) ?? (state === QuestionState.ANSWERED ? answerId : undefined);
+            return answer ? [[questionId, answer]] : [];
+        })
+    );
+
+    const getQuestionsAsFormFields = (questions: Question[], answers: Map<number, number>): ReactNode[] => {
         return questions.map(question => {
             const labelText: string = question.answers.filter(answer => {
                 return answer.answerId === answers.get(question.questionId);
@@ -102,6 +104,8 @@ const SelectAnswersForm: React.FC<SelectAnswersFormProps> = (props) => {
         );
     }
 
+    const answers = getAnswers(questions);
+
     return (
         <form onSubmit={e => e.preventDefault()}>
             <Form
@@ -128,7 +132,7 @@ const SelectAnswersForm: React.FC<SelectAnswersFormProps> = (props) => {
                             setSubmitMessage={setSubmitMessage}
                         />
                     )}
-                    {questions && getQuestionsAsFormFields(questions)}
+                    {getQuestionsAsFormFields(questions, answers)}
                 </SpaceBetween>
             </Form>
         </form>

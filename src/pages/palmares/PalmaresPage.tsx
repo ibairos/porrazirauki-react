@@ -1,6 +1,6 @@
 import React from "react";
 import {useTranslation} from "react-i18next";
-import {useQuery} from "react-query";
+import {useQuery} from "@tanstack/react-query";
 import SpaceBetween from "@cloudscape-design/components/space-between";
 import NavigationBar from "components/NavigationBar";
 import PalmaresTable from "./components/PalmaresTable";
@@ -19,10 +19,10 @@ const PalmaresPage: React.FC = () => {
     // <LeagueRoute> wraps /palmares in App.tsx, so league is always defined here.
     const leagueForApi = league!;
 
-    const {isLoading, data: palmares, error} = useQuery<PalmaresItem[], Error>(
-        `getPalmares-${leagueForApi.leagueId}`,
-        () => getPalmares(leagueForApi, user?.token)
-    );
+    const {isLoading, data: palmares, error} = useQuery<PalmaresItem[], Error>({
+        queryKey: ["getPalmares", leagueForApi.leagueId],
+        queryFn: () => getPalmares(leagueForApi, user?.token)
+    });
 
     return (
         <SpaceBetween size={"l"}>

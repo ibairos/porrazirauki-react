@@ -1,7 +1,7 @@
 import React, { SetStateAction, Dispatch } from "react";
 import {useTranslation} from "react-i18next";
 import Button from "@cloudscape-design/components/button";
-import { useMutation } from "react-query";
+import { useMutation } from "@tanstack/react-query";
 import addMembership from "api/addMembership";
 import { FlashbarProps } from "@cloudscape-design/components/flashbar";
 import { useAuth } from "hooks/useAuth";
@@ -25,9 +25,10 @@ const JoinLeagueButton: React.FC<JoinLeagueButtonProps> = (props) => {
     const [{ user, isSignedIn, isAdmin }, dispatch] = useAuth();
 
     const {
-        isLoading: addMembershipIsLoading,
+        isPending: addMembershipIsLoading,
         mutate: callAddMembership
-    } = useMutation((league: League) => addMembership(league, user?.token), {
+    } = useMutation({
+        mutationFn: (league: League) => addMembership(league, user?.token),
         onSuccess: () => {
             props.setSubmitMessage({
                 header: t("leagues:joinedSuccessHeader", {name: leagueToJoin.name}),

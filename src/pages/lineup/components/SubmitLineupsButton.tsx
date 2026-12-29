@@ -2,7 +2,7 @@ import React, {SetStateAction, Dispatch, useRef} from "react";
 import {useTranslation} from "react-i18next";
 import Rider from "model/Rider";
 import Button from "@cloudscape-design/components/button";
-import {useMutation} from "react-query";
+import {useMutation} from "@tanstack/react-query";
 import saveLineups from "api/saveLineups";
 import CompetitionStartedError from "api/errors/CompetitionStartedError";
 import Competition from "model/Competition";
@@ -39,9 +39,10 @@ const SubmitLineupsButton: React.FC<SubmitLineupsButtonProps> = (props) => {
     onScreen.current = {selectedRiders, captain};
 
     const {
-        isLoading: saveLineupsIsLoading,
+        isPending: saveLineupsIsLoading,
         mutate: callSaveLineups
-    } = useMutation((saved: {riders: Rider[], captain: Rider}) => saveLineups(competition, league, saved.riders, saved.captain, user?.token), {
+    } = useMutation({
+        mutationFn: (saved: {riders: Rider[], captain: Rider}) => saveLineups(competition, league, saved.riders, saved.captain, user?.token),
         onSuccess: (_response, saved) => {
             props.setSubmitMessage({
                 header: t("lineup:saveSuccess"),

@@ -1,6 +1,6 @@
 import React, {Dispatch, SetStateAction} from "react";
 import Button from "@cloudscape-design/components/button";
-import {useMutation} from "react-query";
+import {useMutation} from "@tanstack/react-query";
 import Competition from "model/Competition";
 import {FlashbarProps} from "@cloudscape-design/components/flashbar";
 import addRiders from "api/addRiders";
@@ -30,38 +30,38 @@ const AddRidersButton: React.FC<AddRidersButtonProps> = (props) => {
 
     const {
         mutate: addRidersMutation,
-        isLoading: addRidersIsLoading
-    } = useMutation((riders: Rider[]) => addRiders(competition, riders, user?.token), {
-            onSuccess: () => {
+        isPending: addRidersIsLoading
+    } = useMutation({
+        mutationFn: (riders: Rider[]) => addRiders(competition, riders, user?.token),
+        onSuccess: () => {
+            props.setSubmitMessage({
+                header: "Riders added correctly",
+                type: "success",
+                content: "",
+            })
+        },
+        onError: (error: Error) => {
+            if (error instanceof MissingSynonymsError) {
                 props.setSubmitMessage({
-                    header: "Riders added correctly",
-                    type: "success",
-                    content: "",
+                    header: "Missing synonyms",
+                    type: "error",
+                    content: <>Go to either the <Link variant="info" href="/admin/add_rider_synonyms">rider
+                        synonyms</Link> or <Link variant="info" href="/admin/add_team_synonyms">team
+                        synonyms</Link> page.</>,
                 })
-            },
-            onError: (error: Error) => {
-                if (error instanceof MissingSynonymsError) {
-                    props.setSubmitMessage({
-                        header: "Missing synonyms",
-                        type: "error",
-                        content: <>Go to either the <Link variant="info" href="/admin/add_rider_synonyms">rider
-                            synonyms</Link> or <Link variant="info" href="/admin/add_team_synonyms">team
-                            synonyms</Link> page.</>,
-                    })
-                } else {
-                    props.setSubmitMessage({
-                        header: "Error when adding riders",
-                        type: "error",
-                        content: "Try to refresh the page.",
-                    })
-                }
-            },
-            onSettled: () => {
-                props.setButtonEnabled(false);
-                props.setRidersText("");
+            } else {
+                props.setSubmitMessage({
+                    header: "Error when adding riders",
+                    type: "error",
+                    content: "Try to refresh the page.",
+                })
             }
+        },
+        onSettled: () => {
+            props.setButtonEnabled(false);
+            props.setRidersText("");
         }
-    );
+    });
 
     const submitRiders = () => {
         addRidersMutation(parseRiders(ridersText));

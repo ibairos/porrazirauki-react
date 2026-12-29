@@ -2,7 +2,7 @@ import React, { Dispatch, SetStateAction, useState } from "react";
 import {useTranslation} from "react-i18next";
 import Select, {SelectProps} from "@cloudscape-design/components/select";
 import User from "model/User";
-import { useQuery } from "react-query";
+import { useQuery } from "@tanstack/react-query";
 import getUsers from "api/getUsers";
 import Flashbar from "@cloudscape-design/components/flashbar";
 import Spinner from "@cloudscape-design/components/spinner";
@@ -25,7 +25,10 @@ const UsersSelect: React.FC<UsersSelectProps> = (props) => {
         isLoading: usersIsLoading,
         data: users,
         error: getUsersError
-    } = useQuery<User[], Error>("getUsers", () => getUsers(props.leagueId, user?.token));
+    } = useQuery<User[], Error>({
+        queryKey: ["getUsers"],
+        queryFn: () => getUsers(props.leagueId, user?.token)
+    });
 
     const changeUser = (selected: SelectProps.Option, users: User[]) => {
         setSelectedOption(selected);

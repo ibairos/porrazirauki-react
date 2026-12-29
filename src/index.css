@@ -15,3 +15,14 @@ body {
     -moz-osx-font-smoothing: grayscale;
     background-color: var(--background-color);
 }
+
+/*
+ * On a phone the box of the chart by stage opens before the tap ends, sometimes right under it.
+ * The tap would then land on the box instead of on the chart, which closes it without being seen.
+ * It is a tooltip only until the tap ends: then it stays open, and its cross can be touched.
+ */
+@media (pointer: coarse) {
+    [data-chart="stages"] [role="tooltip"] {
+        pointer-events: none;
+    }
+}

@@ -10,11 +10,12 @@ import {
     signInWithPopup,
     updateProfile
 } from "firebase/auth";
-import {QueryClient, QueryClientProvider} from "react-query";
+import {QueryClientProvider} from "@tanstack/react-query";
 import {MemoryRouter, Route, Routes} from "react-router-dom";
 import getMemberships from "api/getMemberships";
 import signIn from "api/signIn";
 import UnauthorizedError from "api/errors/UnauthorizedError";
+import {createQueryClient} from "common/queryClient";
 import {AuthProvider} from "hooks/useAuth";
 import AuthPage from "pages/auth/AuthPage";
 import {firebaseAuth} from "repository/firebaseUtils";
@@ -43,14 +44,9 @@ const firebaseUser = (displayName: string | null = "Ane") => ({
 const refuse = (fn: unknown, code: string) => mocked(fn).mockRejectedValue(Object.assign(new Error(code), {code}));
 const savedAuth = () => JSON.parse(window.localStorage.getItem("auth") || "{}");
 
-// As in App.tsx: an ended session is explained by a boundary, except here.
-const newClient = () => new QueryClient({
-    defaultOptions: {mutations: {useErrorBoundary: error => error instanceof UnauthorizedError}}
-});
-
 const open = () => render(
     <AuthProvider>
-        <QueryClientProvider client={newClient()}>
+        <QueryClientProvider client={createQueryClient()}>
             <MemoryRouter initialEntries={["/auth"]}>
                 <Routes>
                     <Route path="/auth" element={<AuthPage/>}/>

@@ -1,6 +1,6 @@
 import React, {Dispatch, SetStateAction} from "react";
 import Button from "@cloudscape-design/components/button";
-import {useMutation} from "react-query";
+import {useMutation} from "@tanstack/react-query";
 import {FlashbarProps} from "@cloudscape-design/components/flashbar";
 import {useAuth} from "hooks/useAuth";
 import User from "model/User";
@@ -22,8 +22,9 @@ const AddPenaltyButton: React.FC<AddPenaltyButtonProps> = (props) => {
 
     const {
         mutate: callAddPenalty,
-        isLoading: setAddPenaltyIsLoading
-    } = useMutation((penaltyUser: User) => addPenalty(penaltyUser, competitionCode, leagueId, points, user?.token), {
+        isPending: setAddPenaltyIsLoading
+    } = useMutation({
+        mutationFn: (penaltyUser: User) => addPenalty(penaltyUser, competitionCode, leagueId, points, user?.token),
         onSuccess: () => {
             props.setSubmitMessage({
                 header: "Penalty added correctly",

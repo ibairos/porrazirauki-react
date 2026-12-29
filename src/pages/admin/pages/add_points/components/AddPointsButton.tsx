@@ -1,7 +1,7 @@
 import React, { SetStateAction, Dispatch } from "react";
 import { AxiosError } from "axios";
 import Button from "@cloudscape-design/components/button";
-import { useMutation } from "react-query";
+import { useMutation } from "@tanstack/react-query";
 import Competition from "model/Competition";
 import { FlashbarProps } from "@cloudscape-design/components/flashbar";
 import addPoints from "api/addPoints";
@@ -30,9 +30,9 @@ const AddPointsButton: React.FC<AddPointsButtonProps> = (props) => {
 
     const {
         mutate: addPointsMutation,
-        isLoading: addPointsIsLoading
-    } = useMutation<string[], AxiosError<{description?: string}>>(
-        () => addPoints(competition, stage, isTTT, useAlternateSource, user?.token), {
+        isPending: addPointsIsLoading
+    } = useMutation<string[], AxiosError<{description?: string}>>({
+        mutationFn: () => addPoints(competition, stage, isTTT, useAlternateSource, user?.token),
         onMutate: () => props.setSubmitMessage(undefined),
         onSuccess: (notInCompetition) => {
             props.setSubmitMessage({
@@ -53,8 +53,7 @@ const AddPointsButton: React.FC<AddPointsButtonProps> = (props) => {
                 content: error.response?.data?.description || "Try to refresh the page.",
             })
         }
-    }
-    );
+    });
 
     const submitPoints = () => {
         addPointsMutation();

@@ -1,5 +1,6 @@
-import React, {useState} from "react";
+import React from "react";
 import {Trans, useTranslation} from "react-i18next";
+import Box from "@cloudscape-design/components/box";
 import Container from "@cloudscape-design/components/container";
 import Header from "@cloudscape-design/components/header";
 import KeyValuePairs from "@cloudscape-design/components/key-value-pairs";
@@ -8,7 +9,7 @@ import SpaceBetween from "@cloudscape-design/components/space-between";
 import NavigationBar from "components/NavigationBar";
 import TimeToClose from "components/TimeToClose";
 import {useAuth} from "hooks/useAuth";
-import {useQuery} from "react-query";
+import {useQuery} from "@tanstack/react-query";
 import Competition from "model/Competition";
 import getCompetitions from "api/getCompetitions";
 import Spinner from "@cloudscape-design/components/spinner";
@@ -19,20 +20,17 @@ const HomePage: React.FC = () => {
 
     const {t} = useTranslation("home");
     const [{isSignedIn, user}] = useAuth();
-    const [openCompetitions, setOpenCompetitions] = useState<Competition[]>([]);
 
     const {
-        isLoading: competitionsIsLoading
-    } = useQuery<Competition[], Error>("getCompetitions", () => getCompetitions(user?.token), {
+        isLoading: competitionsIsLoading,
+        data: competitions = []
+    } = useQuery<Competition[], Error>({
+        queryKey: ["getCompetitions"],
+        queryFn: () => getCompetitions(user?.token),
         enabled: isSignedIn,
-        onSuccess: (comps) => {
-            const openCompetitions = comps.filter(competition => (
-                competition.state === CompetitionState.NOT_STARTED
-            ));
-            setOpenCompetitions(openCompetitions);
-        },
         refetchOnWindowFocus: true
     });
+    const openCompetitions = competitions.filter(({state}) => state === CompetitionState.NOT_STARTED);
     // The rest are started by hand.
     const timesToClose = openCompetitions.flatMap(({name, closesAt}) => closesAt === undefined ? [] : [{
         label: name,
@@ -96,12 +94,14 @@ const HomePage: React.FC = () => {
                     {competitionsIsLoading ? (
                         <Spinner size="big"/>
                     ) : (
-                        (openCompetitions && openCompetitions.length > 0) ? (
+                        openCompetitions.length > 0 ? (
                             <SpaceBetween size="m">
-                                {t("openCompetitions", {
-                                    count: openCompetitions.length,
-                                    names: openCompetitions.map(c => c.name).join(", ")
-                                })}
+                                <Box>
+                                    {t("openCompetitions", {
+                                        count: openCompetitions.length,
+                                        names: openCompetitions.map(c => c.name).join(", ")
+                                    })}
+                                </Box>
                                 {timesToClose.length > 0 && <KeyValuePairs items={timesToClose}/>}
                             </SpaceBetween>
                         ) : (

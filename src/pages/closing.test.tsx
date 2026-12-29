@@ -4,9 +4,10 @@ import type {Mock} from "vitest";
 import createWrapper from "@cloudscape-design/components/test-utils/dom";
 import {act, render, screen, waitFor} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import {QueryClient, QueryClientProvider} from "react-query";
+import {QueryClientProvider} from "@tanstack/react-query";
 import {MemoryRouter} from "react-router-dom";
 import {fetchApiClient} from "common/fetchApiClient";
+import {createQueryClient} from "common/queryClient";
 import {formatDateTime, formatTimeLeft} from "common/formatTime";
 import {AuthProvider} from "hooks/useAuth";
 import Competition from "model/Competition";
@@ -35,7 +36,15 @@ const giro = (secondsToStart: number | null, state = "NOT_STARTED") => ({
 const tour = {code: "tour", name: "Tour", year: 2027, state: "NOT_STARTED", secondsToStart: null} as Competition;
 
 const answer = (...competitions: Competition[]) => getFromApi.mockResolvedValue({data: competitions});
-const settle = () => act(async () => { await Promise.resolve(); await Promise.resolve(); await Promise.resolve(); });
+/**
+ * Only what is due right now: TanStack Query tells the page of an answer in a timer of 0 ms, and the page may ask for
+ * more. The fake clock makes that 1 ms if another timer starts it.
+ */
+const settle = async () => {
+    for (let round = 0; round < 3; round++) {
+        await act(async () => { await vi.advanceTimersByTimeAsync(1); });
+    }
+};
 const wait = async (seconds: number) => {
     act(() => { vi.advanceTimersByTime(seconds * 1000); });
     await settle();
@@ -44,7 +53,7 @@ const wait = async (seconds: number) => {
 const open = async (page: React.ReactElement) => {
     render(
         <AuthProvider>
-            <QueryClientProvider client={new QueryClient({defaultOptions: {queries: {retry: false, staleTime: 120000}}})}>
+            <QueryClientProvider client={createQueryClient()}>
                 <MemoryRouter>{page}</MemoryRouter>
             </QueryClientProvider>
         </AuthProvider>

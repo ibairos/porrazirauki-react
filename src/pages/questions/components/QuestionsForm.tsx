@@ -1,7 +1,7 @@
-import React, { ReactNode, useState } from "react";
+import React, { ReactNode, useEffect, useState } from "react";
 import {useTranslation} from "react-i18next";
 import Competition from "model/Competition";
-import { useQuery } from "react-query";
+import { useQuery } from "@tanstack/react-query";
 import getQuestions from "api/getQuestions";
 import Form from "@cloudscape-design/components/form";
 import SpaceBetween from "@cloudscape-design/components/space-between";
@@ -32,7 +32,9 @@ const QuestionsForm: React.FC<QuestionsFormProps> = (props) => {
     // <LeagueRoute> wraps /questions in App.tsx, so league is always defined here.
     const leagueForApi = league!;
 
-    const [answers, setAnswers] = useState<Map<number, number>>(new Map());
+    // What the user has picked, in this competition and in any other they have
+    // switched to. The saved answers go below it, so loading never undoes a pick.
+    const [picked, setPicked] = useState<Map<number, number>>(new Map());
     const [buttonEnabled, setButtonEnabled] = useState(true);
     const [submitMessage, setSubmitMessage] = useState<FlashbarProps.MessageDefinition>();
     const [buttonIconName, setButtonIconName] = useState<IconProps.Name | undefined>();
@@ -41,12 +43,19 @@ const QuestionsForm: React.FC<QuestionsFormProps> = (props) => {
         isLoading: questionsIsLoading,
         data: questions,
         error: getQuestionsError
-    } = useQuery<Question[], Error>(`getQuestions-${competition.code}`, () => getQuestions(competition, leagueForApi, user?.token), {
-        // onSuccess fills in the saved answers. Fetching again, for example when
-        // a phone gets its connection back, would replace the ones not saved yet.
-        staleTime: Infinity,
-        onSuccess: (returnedQuestions: Question[]) => changeAnswers(getSavedAnswers(returnedQuestions))
+    } = useQuery<Question[], Error>({
+        queryKey: ["getQuestions", competition.code],
+        queryFn: () => getQuestions(competition, leagueForApi, user?.token),
+        // A phone getting its connection back doesn't ask again: if that failed,
+        // the error would take the place of a form that isn't saved yet.
+        staleTime: Infinity
     });
+
+    // The result of the last save says nothing about another competition.
+    useEffect(() => {
+        setButtonEnabled(true);
+        setButtonIconName(undefined);
+    }, [competition.code]);
 
     const getSavedAnswers = (questions: Question[]): [number, number][] => (
         questions.flatMap(question => question.answers
@@ -56,7 +65,7 @@ const QuestionsForm: React.FC<QuestionsFormProps> = (props) => {
     );
 
     const changeAnswers = (changes: [questionId: number, answerId: number][]): void => {
-        setAnswers(previous => new Map([...Array.from(previous), ...changes]));
+        setPicked(previous => new Map([...previous, ...changes]));
         setButtonEnabled(true);
         setButtonIconName(undefined);
     };
@@ -65,7 +74,7 @@ const QuestionsForm: React.FC<QuestionsFormProps> = (props) => {
         getSavedAnswers(await getQuestions(competition, source, user?.token))
     );
 
-    const getQuestionsAsFormFields = (questions: Question[]): ReactNode[] => {
+    const getQuestionsAsFormFields = (questions: Question[], answers: Map<number, number>): ReactNode[] => {
         return questions.map(question => (
             <FormField key={question.questionId} label={<Header variant="h3">{question.text}</Header>}>
                 <RadioGroup
@@ -99,13 +108,10 @@ const QuestionsForm: React.FC<QuestionsFormProps> = (props) => {
         );
     }
 
-    // `answers` survives switching competition in the selector above, so it can
-    // hold picks for another one. Those must not count here nor be sent.
-    const competitionAnswers = new Map(
-        Array.from(answers).filter(([questionId]) => (
-            questions.some(question => question.questionId === questionId)
-        ))
-    );
+    // Picks for another competition must not count here nor be sent.
+    const answers = new Map([...getSavedAnswers(questions), ...picked].filter(([questionId]) => (
+        questions.some(question => question.questionId === questionId)
+    )));
 
     return (
         <form onSubmit={e => e.preventDefault()}>
@@ -122,7 +128,7 @@ const QuestionsForm: React.FC<QuestionsFormProps> = (props) => {
                             setSubmitMessage={setSubmitMessage}
                         />
                         <SubmitAnswersButton
-                            selectedAnswers={competitionAnswers}
+                            selectedAnswers={answers}
                             numberOfQuestions={questions.length}
                             competition={competition}
                             buttonEnabled={buttonEnabled}
@@ -141,7 +147,7 @@ const QuestionsForm: React.FC<QuestionsFormProps> = (props) => {
                             setSubmitMessage={setSubmitMessage}
                         />
                     )}
-                    {getQuestionsAsFormFields(questions)}
+                    {getQuestionsAsFormFields(questions, answers)}
                 </SpaceBetween>
             </Form>
         </form>

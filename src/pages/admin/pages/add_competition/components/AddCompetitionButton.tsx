@@ -1,6 +1,6 @@
 import React, { SetStateAction, Dispatch } from "react";
 import Button from "@cloudscape-design/components/button";
-import { useMutation } from "react-query";
+import { useMutation } from "@tanstack/react-query";
 import { FlashbarProps } from "@cloudscape-design/components/flashbar";
 import addCompetition from "api/addCompetition";
 import Box from "@cloudscape-design/components/box";
@@ -24,8 +24,9 @@ const AddCompetitionButton: React.FC<AddCompetitionButtonProps> = (props) => {
 
     const {
         mutate: addCompetitionMutation,
-        isLoading: addCompetitionIsLoading
-    } = useMutation((competition: NewCompetition) => addCompetition(competition, user?.token), {
+        isPending: addCompetitionIsLoading
+    } = useMutation({
+        mutationFn: (competition: NewCompetition) => addCompetition(competition, user?.token),
         onSuccess: () => {
             props.setSubmitMessage({
                 header: "Competition added correctly",
@@ -44,8 +45,7 @@ const AddCompetitionButton: React.FC<AddCompetitionButtonProps> = (props) => {
             props.setButtonEnabled(false);
             props.setCompetition({});
         }
-    }
-    );
+    });
 
     const submitCompetition = () => {
         addCompetitionMutation(competition);

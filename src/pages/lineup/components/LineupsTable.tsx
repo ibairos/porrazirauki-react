@@ -5,7 +5,8 @@ import { TEAM_SIZE } from "common/const";
 import Table, { TableProps } from "@cloudscape-design/components/table";
 import Header from "@cloudscape-design/components/header";
 import Competition from "model/Competition";
-import { useQuery } from "react-query";
+import { useQuery } from "@tanstack/react-query";
+import useOnLoad from "hooks/useOnLoad";
 import useTable from "hooks/useTable";
 import Pagination from "@cloudscape-design/components/pagination";
 import SpaceBetween from "@cloudscape-design/components/space-between";
@@ -86,18 +87,21 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
         isLoading: ridersIsLoading,
         data: riders,
         error: getRidersError
-    } = useQuery<Rider[], Error>(`getRiders-${competition.code}`, () => getRiders(competition, leagueForApi, user?.token), {
-        // onSuccess selects the saved riders, and it only runs after a fetch.
-        // Reusing cached data when the user switches back to a competition
-        // would leave the other one's riders selected.
-        cacheTime: 0,
-        // For the same reason, a phone getting its connection back must not
-        // fetch again: that would replace the riders not saved yet.
-        staleTime: Infinity,
-        onSuccess: (returnedRiders: Rider[]) => {
-            onTeamChange(returnedRiders.filter(rider => rider.selected), returnedRiders.find(rider => rider.captain));
-        }
+    } = useQuery<Rider[], Error>({
+        queryKey: ["getRiders", competition.code],
+        queryFn: () => getRiders(competition, leagueForApi, user?.token),
+        // The saved riders are selected when they load. Switching back to a
+        // competition must ask for them again: those kept from the first time
+        // may be older than the last save.
+        gcTime: 0,
+        // But a phone getting its connection back must not: that would replace
+        // the riders not saved yet.
+        staleTime: Infinity
     });
+
+    useOnLoad(riders, loaded => (
+        onTeamChange(loaded.filter(rider => rider.selected), loaded.find(rider => rider.captain))
+    ));
 
     const {
         preferences,

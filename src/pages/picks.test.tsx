@@ -7,8 +7,9 @@ import type {Mock} from "vitest";
 import createWrapper from "@cloudscape-design/components/test-utils/dom";
 import {act, render, screen, waitFor} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import {QueryClient, QueryClientProvider} from "react-query";
+import {onlineManager, QueryClientProvider} from "@tanstack/react-query";
 import {MemoryRouter} from "react-router-dom";
+import {createQueryClient} from "common/queryClient";
 import {AuthProvider} from "hooks/useAuth";
 import Competition from "model/Competition";
 import League from "model/League";
@@ -50,13 +51,21 @@ const signIn = (leagues: League[]) => window.localStorage.setItem("auth", JSON.s
     user: {token: "token", uid: "me", leagues}, isSignedIn: true, isAdmin: false, league: here
 }));
 
-const open = (page: React.ReactElement, url = "/", staleTime = 2 * 60 * 1000) => render(
+const open = (page: React.ReactElement, url = "/", client = createQueryClient()) => render(
     <AuthProvider>
-        <QueryClientProvider client={new QueryClient({defaultOptions: {queries: {retry: false, staleTime}}})}>
+        <QueryClientProvider client={client}>
             <MemoryRouter initialEntries={[url]}>{page}</MemoryRouter>
         </QueryClientProvider>
     </AuthProvider>
 );
+
+/** As if the page had been open for long enough to load again whatever can be loaded again. */
+const openLongAgo = (page: React.ReactElement) => {
+    const client = createQueryClient();
+    const {queries, ...others} = client.getDefaultOptions();
+    client.setDefaultOptions({...others, queries: {...queries, staleTime: 0}});
+    return open(page, "/", client);
+};
 
 const saveButton = () => screen.getByRole("button", {name: /^guardar$/i});
 const rider = (id: number) => screen.getAllByRole("checkbox")[id];  // 0 is "select all"
@@ -79,6 +88,8 @@ const copyFromLagunak = async () => {
     await userEvent.click(await screen.findByText("Lagunak"));
 };
 const settle = () => act(async () => { await new Promise(resolve => setTimeout(resolve)); });
+const loseConnection = () => act(async () => { window.dispatchEvent(new Event("offline")); });
+const getConnectionBack = () => act(async () => { window.dispatchEvent(new Event("online")); });
 
 beforeEach(() => {
     signIn([here, other]);
@@ -116,6 +127,7 @@ beforeEach(() => {
 afterEach(() => {
     vi.useRealTimers();
     vi.unstubAllGlobals();
+    onlineManager.setOnline(true);
 });
 
 const saveTheLineup = async () => {
@@ -170,6 +182,19 @@ describe("the reminder after saving a lineup", () => {
         open(<LineupPage/>);
         await saveTheLineup();
         await waitFor(() => expect(reminder()).toBeInTheDocument());
+    });
+
+    test("doesn't show after saving again if they have been answered meanwhile, in another tab", async () => {
+        open(<LineupPage/>);
+        await saveTheLineup();
+        await waitFor(() => expect(reminder()).toBeInTheDocument());
+
+        savedAnswers = {"1-giro": [1, 2]};
+        chooseCaptain(2);
+        await userEvent.click(saveButton());
+        await waitFor(() => expect(getQuestions).toHaveBeenCalledTimes(2));
+        await settle();
+        expect(reminder()).not.toBeInTheDocument();
     });
 
     test.each([
@@ -270,12 +295,15 @@ describe("picks that aren't saved yet are never lost", () => {
         ["answers", <QuestionsPage key="questions"/>, getQuestions, (): HTMLElement => screen.getByLabelText("Option 12")]
     ])("%s stay when the connection comes back", async (_picks, page, load, pick) => {
         savedAnswers = {"1-giro": [1, 1]};
-        open(page, "/", 0);
+        openLongAgo(page);
         await waitFor(() => expect(saveButton()).toBeEnabled());
         await userEvent.click(pick());
         expect(pick()).toBeChecked();
+        const loads = mocked(getCompetitions).mock.calls.length;
 
-        await act(async () => { window.dispatchEvent(new Event("online")); });
+        await loseConnection();
+        await getConnectionBack();
+        await waitFor(() => expect(mocked(getCompetitions).mock.calls.length).toBeGreaterThan(loads));
         await settle();
 
         expect(load).toHaveBeenCalledTimes(1);
@@ -283,7 +311,7 @@ describe("picks that aren't saved yet are never lost", () => {
     });
 
     test("the connection coming back doesn't switch to another competition", async () => {
-        open(<LineupPage/>, "/", 0);
+        openLongAgo(<LineupPage/>);
         await waitFor(() => expect(saveButton()).toBeEnabled());
         await userEvent.click(screen.getByRole("button", {name: /Giro/}));
         await userEvent.click(await screen.findByText("Tour"));
@@ -292,12 +320,47 @@ describe("picks that aren't saved yet are never lost", () => {
         await userEvent.click(rider(13));
         const loads = mocked(getCompetitions).mock.calls.length;
 
-        await act(async () => { window.dispatchEvent(new Event("online")); });
+        await loseConnection();
+        await getConnectionBack();
+        await waitFor(() => expect(mocked(getCompetitions).mock.calls.length).toBeGreaterThan(loads));
         await settle();
 
-        expect(mocked(getCompetitions).mock.calls.length).toBeGreaterThan(loads);
         expect(screen.getByText("Tour 2026")).toBeInTheDocument();
         expect(rider(13)).toBeChecked();
+    });
+});
+
+describe("without a connection", () => {
+
+    test.each([
+        ["a lineup", <LineupPage key="lineup"/>, saveLineups],
+        ["the answers", <QuestionsPage key="questions"/>, saveAnswers]
+    ])("saving %s fails at once, and isn't sent later by itself", async (_picks, page, save) => {
+        savedAnswers = {"1-giro": [1, 1]};
+        open(page);
+        await waitFor(() => expect(saveButton()).toBeEnabled());
+        mocked(save).mockRejectedValue(new Error("Network Error"));
+        await loseConnection();
+
+        await userEvent.click(saveButton());
+        await screen.findByText("Prueba a intentarlo de nuevo.");
+        expect(save).toHaveBeenCalledTimes(1);
+        expect(saveButton()).toBeEnabled();
+
+        mocked(save).mockResolvedValue(undefined);
+        await getConnectionBack();
+        await settle();
+        expect(save).toHaveBeenCalledTimes(1);
+        await userEvent.click(saveButton());
+        await screen.findByText(/guardadas? correctamente/);
+    });
+
+    test("the page says that it couldn't load, instead of waiting", async () => {
+        mocked(getCompetitions).mockRejectedValue(new Error("Network Error"));
+        vi.spyOn(console, "log").mockImplementation(() => undefined);
+        onlineManager.setOnline(false);
+        open(<LineupPage/>);
+        await screen.findByText("Prueba a recargar la página.");
     });
 });
 
@@ -348,6 +411,28 @@ describe("the team panel", () => {
         await waitFor(() => expect(saveLineups).toHaveBeenCalledTimes(2));
         const saved = mocked(saveLineups).mock.calls[1][2] as {riderId: number}[];
         expect(saved.map(({riderId}) => riderId)).toEqual([1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13]);
+    });
+
+    test("coming back to a competition brings the lineup just saved, not the one it had when the page opened", async () => {
+        const switchTo = async (from: RegExp, to: string) => {
+            await userEvent.click(screen.getByRole("button", {name: from}));
+            await userEvent.click(await screen.findByText(to));
+        };
+        mocked(saveLineups).mockImplementation(async (competition: Competition, league: League, riders: {riderId: number}[]) => {
+            savedRiders[`${league.leagueId}-${competition.code}`] = riders.map(({riderId}) => riderId);
+        });
+        open(<LineupPage/>);
+        await waitFor(() => expect(saveButton()).toBeEnabled());
+        await userEvent.click(rider(12));
+        await userEvent.click(rider(13));
+        await saveTheLineup();
+
+        await switchTo(/Giro/, "Tour");
+        await waitFor(() => expect(rider(13)).not.toBeChecked());
+        await switchTo(/Tour/, "Giro");
+
+        await waitFor(() => expect(rider(13)).toBeChecked());
+        expect(rider(12)).not.toBeChecked();
     });
 
     test("removing a rider cancels the reminder, like any other change", async () => {

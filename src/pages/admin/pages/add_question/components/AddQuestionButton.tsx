@@ -1,6 +1,6 @@
 import React, { SetStateAction, Dispatch } from "react";
 import Button from "@cloudscape-design/components/button";
-import { useMutation } from "react-query";
+import { useMutation } from "@tanstack/react-query";
 import Competition from "model/Competition";
 import { FlashbarProps } from "@cloudscape-design/components/flashbar";
 import addQuestion from "api/addQuestion";
@@ -27,8 +27,9 @@ const AddQuestionButton: React.FC<AddQuestionButtonProps> = (props) => {
 
     const {
         mutate: addQuestionMutation,
-        isLoading: addQuestionIsLoading
-    } = useMutation((question: NewQuestion) => addQuestion(competition || {}, question, user?.token), {
+        isPending: addQuestionIsLoading
+    } = useMutation({
+        mutationFn: (question: NewQuestion) => addQuestion(competition || {}, question, user?.token),
         onSuccess: () => {
             props.setSubmitMessage({
                 header: "Question added correctly",

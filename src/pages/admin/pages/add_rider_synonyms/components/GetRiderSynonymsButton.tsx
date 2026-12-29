@@ -1,6 +1,6 @@
 import React, {Dispatch, SetStateAction} from "react";
 import Button from "@cloudscape-design/components/button";
-import {useMutation} from "react-query";
+import {useMutation} from "@tanstack/react-query";
 import {FlashbarProps} from "@cloudscape-design/components/flashbar";
 import getRiderSynonyms from "api/getRiderSynonyms";
 import Box from "@cloudscape-design/components/box";
@@ -27,24 +27,24 @@ const GetRiderSynonymsButton: React.FC<GetRiderSynonymsButtonProps> = (props) =>
 
     const {
         mutate: getRiderSynonymsMutation,
-        isLoading: getRiderSynonymsIsLoading
-    } = useMutation<RiderAndSynonyms[], Error, Rider[]>((riders: Rider[]) => getRiderSynonyms(riders, user?.token), {
-            onSuccess: (riderSynonyms: RiderAndSynonyms[]) => {
-                props.setRiderSynonyms(riderSynonyms);
-            },
-            onError: () => {
-                props.setSubmitMessage({
-                    header: "Error when getting rider synonyms",
-                    type: "error",
-                    content: "Try to refresh the page.",
-                })
-            },
-            onSettled: () => {
-                props.setButtonEnabled(false);
-                props.setRidersText("");
-            }
+        isPending: getRiderSynonymsIsLoading
+    } = useMutation<RiderAndSynonyms[], Error, Rider[]>({
+        mutationFn: (riders: Rider[]) => getRiderSynonyms(riders, user?.token),
+        onSuccess: (riderSynonyms: RiderAndSynonyms[]) => {
+            props.setRiderSynonyms(riderSynonyms);
+        },
+        onError: () => {
+            props.setSubmitMessage({
+                header: "Error when getting rider synonyms",
+                type: "error",
+                content: "Try to refresh the page.",
+            })
+        },
+        onSettled: () => {
+            props.setButtonEnabled(false);
+            props.setRidersText("");
         }
-    );
+    });
 
     const submitRiders = () => {
         getRiderSynonymsMutation(parseRiders(ridersText));

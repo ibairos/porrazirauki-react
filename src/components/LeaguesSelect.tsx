@@ -2,7 +2,7 @@ import React, { Dispatch, SetStateAction, useState } from "react";
 import {useTranslation} from "react-i18next";
 import Select, {SelectProps} from "@cloudscape-design/components/select";
 import League from "model/League";
-import { useQuery } from "react-query";
+import { useQuery } from "@tanstack/react-query";
 import getLeagues from "api/getLeagues";
 import Flashbar from "@cloudscape-design/components/flashbar";
 import Spinner from "@cloudscape-design/components/spinner";
@@ -24,7 +24,10 @@ const LeaguesSelect: React.FC<LeaguesSelectProps> = (props) => {
         isLoading: leaguesIsLoading,
         data: leagues,
         error: getLeaguesError
-    } = useQuery<League[], Error>("getLeagues", () => getLeagues(user?.token));
+    } = useQuery<League[], Error>({
+        queryKey: ["getLeagues"],
+        queryFn: () => getLeagues(user?.token)
+    });
 
     const changeLeague = (selected: SelectProps.Option, leagues: League[]) => {
         setSelectedOption(selected);

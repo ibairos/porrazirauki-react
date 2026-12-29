@@ -1,7 +1,7 @@
 import React, { SetStateAction, Dispatch } from "react";
 import {useTranslation} from "react-i18next";
 import Button from "@cloudscape-design/components/button";
-import { useMutation } from "react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { FlashbarProps } from "@cloudscape-design/components/flashbar";
 import { useAuth } from "hooks/useAuth";
 import NewLeague from "model/NewLeague";
@@ -16,28 +16,28 @@ interface CreateNewLeagueButtonProps {
     buttonEnabled: boolean;
     setButtonEnabled: Dispatch<SetStateAction<boolean>>;
     setShowModal: Dispatch<SetStateAction<boolean>>;
-    leagues?: League[];
-    setLeagues: Dispatch<SetStateAction<League[] | undefined>>;
 }
 
 const CreateNewLeagueButton: React.FC<CreateNewLeagueButtonProps> = (props) => {
 
     const {t} = useTranslation(["leagues", "common"]);
     const newLeague = props.newLeague;
+    const queryClient = useQueryClient();
 
     const [{ user, isSignedIn, isAdmin }, dispatch] = useAuth();
 
     const {
-        isLoading: createLeagueIsLoading,
+        isPending: createLeagueIsLoading,
         mutate: callCreateLeague
-    } = useMutation<League, Error, NewLeague>((newLeague: NewLeague) => createNewLeague(newLeague, user?.token), {
+    } = useMutation<League, Error, NewLeague>({
+        mutationFn: (newLeague: NewLeague) => createNewLeague(newLeague, user?.token),
         onSuccess: (league: League) => {
             props.setSubmitMessage({
                 header: t("leagues:createdSuccessHeader", {name: newLeague.name}),
                 type: "success",
                 content: "",
             });
-            props.setLeagues([...props.leagues || [], league]);
+            queryClient.setQueryData<League[]>(["getLeagues"], (current = []) => [...current, league]);
             dispatch({
                 isSignedIn: isSignedIn,
                 isAdmin: isAdmin,

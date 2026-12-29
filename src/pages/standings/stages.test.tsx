@@ -3,8 +3,9 @@ import type {Mock} from "vitest";
 import createWrapper from "@cloudscape-design/components/test-utils/dom";
 import {act, fireEvent, render, screen, waitFor, within} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import {QueryClient, QueryClientProvider} from "react-query";
+import {QueryClientProvider} from "@tanstack/react-query";
 import {MemoryRouter} from "react-router-dom";
+import {createQueryClient} from "common/queryClient";
 import {AuthProvider} from "hooks/useAuth";
 import Competition from "model/Competition";
 import StandingsPage from "pages/standings/StandingsPage";
@@ -44,7 +45,7 @@ const open = (...competitions: Competition[]) => {
     mocked(getCompetitions).mockResolvedValue(competitions);
     render(
         <AuthProvider>
-            <QueryClientProvider client={new QueryClient({defaultOptions: {queries: {retry: false, staleTime: 120000}}})}>
+            <QueryClientProvider client={createQueryClient()}>
                 <MemoryRouter><StandingsPage/></MemoryRouter>
             </QueryClientProvider>
         </AuthProvider>

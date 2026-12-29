@@ -8,7 +8,7 @@ import Header from "@cloudscape-design/components/header";
 import Competition from "model/Competition";
 import StandingsItem from "model/StandingsItem";
 import getStandings from "api/getStandings";
-import { useQuery } from "react-query";
+import { useQuery } from "@tanstack/react-query";
 import useTable from "hooks/useTable";
 import Pagination from "@cloudscape-design/components/pagination";
 import TextFilter from "@cloudscape-design/components/text-filter";
@@ -130,9 +130,10 @@ const StandingsTable: React.FC<StandingsTableProps> = (props) => {
         isLoading: standingsIsLoading,
         data: standings,
         error: getStandingsError
-    } = useQuery<StandingsItem[], Error>(`getStandings-${competition.code}`, () =>
-        getStandings(competition, leagueForApi, user?.token)
-    );
+    } = useQuery<StandingsItem[], Error>({
+        queryKey: ["getStandings", competition.code],
+        queryFn: () => getStandings(competition, leagueForApi, user?.token)
+    });
 
     const {
         preferences,

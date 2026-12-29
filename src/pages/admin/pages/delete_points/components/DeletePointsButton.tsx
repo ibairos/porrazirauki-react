@@ -1,6 +1,6 @@
 import React, { SetStateAction, Dispatch } from "react";
 import Button from "@cloudscape-design/components/button";
-import { useMutation } from "react-query";
+import { useMutation } from "@tanstack/react-query";
 import Competition from "model/Competition";
 import { FlashbarProps } from "@cloudscape-design/components/flashbar";
 import deletePoints from "api/deletePoints";
@@ -25,8 +25,9 @@ const DeletePointsButton: React.FC<DeletePointsButtonProps> = (props) => {
 
     const {
         mutate: deletePointsMutation,
-        isLoading: deletePointsIsLoading
-    } = useMutation(() => deletePoints(competition, stage, user?.token), {
+        isPending: deletePointsIsLoading
+    } = useMutation({
+        mutationFn: () => deletePoints(competition, stage, user?.token),
         onSuccess: () => {
             props.setSubmitMessage({
                 header: "Points deleted correctly",
@@ -44,8 +45,7 @@ const DeletePointsButton: React.FC<DeletePointsButtonProps> = (props) => {
         onSettled: () => {
             props.setButtonEnabled(false);
         }
-    }
-    );
+    });
 
     const submitPoints = () => {
         deletePointsMutation();

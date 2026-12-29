@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from "react";
 import {useTranslation} from "react-i18next";
-import {useQueryClient} from "react-query";
+import {useQueryClient} from "@tanstack/react-query";
 import StatusIndicator from "@cloudscape-design/components/status-indicator";
 import {formatDateTime, formatTimeLeft} from "common/formatTime";
 import {resolveSupportedLanguage} from "i18n/languagePicker";
@@ -24,7 +24,7 @@ const TimeToClose: React.FC<TimeToCloseProps> = ({closesAt}) => {
     useEffect(() => {
         if (isOver) {
             // The server decides: the start may have been put back in the meantime.
-            queryClient.invalidateQueries("getCompetitions");
+            queryClient.invalidateQueries({queryKey: ["getCompetitions"]});
             return;
         }
         const timer = setInterval(() => setNow(Date.now()), 1000);

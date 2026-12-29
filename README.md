@@ -45,11 +45,12 @@ flowchart LR
     A -->|reads results| P[Giro, Tour and Vuelta sites]
 ```
 
-- **React 18 + TypeScript**, built with Vite and tested with Vitest.
+- **React 19 + TypeScript**, built with Vite and tested with Vitest.
 - **UI:** [Cloudscape](https://cloudscape.design) components
   (`@cloudscape-design/components`), including its own dark mode.
-- **Data fetching:** React Query over a small Axios client
-  (`src/common/fetchApiClient.ts`). Each endpoint has its own module under
+- **Data fetching:** [TanStack Query](https://tanstack.com/query) (React Query)
+  over a small Axios client (`src/common/fetchApiClient.ts`). Its settings are
+  in `src/common/queryClient.ts`. Each endpoint has its own module under
   `src/api/`, and errors are mapped to typed classes (`src/api/errors/`).
 - **Auth:** Firebase holds the accounts, behind our own form
   (`src/pages/auth/`): Google, or an email and a password. At sign-in the API

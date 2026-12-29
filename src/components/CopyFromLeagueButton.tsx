@@ -1,6 +1,6 @@
 import React, {Dispatch, SetStateAction} from "react";
 import {useTranslation} from "react-i18next";
-import {useMutation} from "react-query";
+import {useMutation} from "@tanstack/react-query";
 import ButtonDropdown from "@cloudscape-design/components/button-dropdown";
 import {FlashbarProps} from "@cloudscape-design/components/flashbar";
 import {useAuth} from "hooks/useAuth";
@@ -26,9 +26,9 @@ const CopyFromLeagueButton = <Pick, >(props: CopyFromLeagueButtonProps<Pick>): R
     const [{user, league}] = useAuth();
     const otherLeagues = (user?.leagues || []).filter(other => other.leagueId !== league?.leagueId);
 
-    // useErrorBoundary is off because a 403 can also mean the user isn't in that
+    // throwOnError is off because a 403 can also mean the user isn't in that
     // league any more, which is no reason to sign them out.
-    const {mutate, isLoading} = useMutation<Pick[], Error, League>(props.load, {useErrorBoundary: false});
+    const {mutate, isPending} = useMutation<Pick[], Error, League>({mutationFn: props.load, throwOnError: false});
 
     const copyFrom = (source: League) => mutate(source, {
         onSuccess: (picks) => {
@@ -56,7 +56,7 @@ const CopyFromLeagueButton = <Pick, >(props: CopyFromLeagueButtonProps<Pick>): R
     return otherLeagues.length > 0 ? (
         <ButtonDropdown
             disabled={props.disabled}
-            loading={isLoading}
+            loading={isPending}
             items={otherLeagues.map(other => ({id: `${other.leagueId}`, text: other.name}))}
             onItemClick={({detail}) => {
                 const source = otherLeagues.find(other => `${other.leagueId}` === detail.id);

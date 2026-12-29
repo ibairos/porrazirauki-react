@@ -1,6 +1,6 @@
 import React, {Dispatch, SetStateAction} from "react";
 import Button from "@cloudscape-design/components/button";
-import {useMutation} from "react-query";
+import {useMutation} from "@tanstack/react-query";
 import {FlashbarProps} from "@cloudscape-design/components/flashbar";
 import Box from "@cloudscape-design/components/box";
 import parseRiders from "pages/admin/util/parseRiders";
@@ -30,24 +30,24 @@ const GetTeamSynonymsButton: React.FC<GetTeamSynonymsButtonProps> = (props) => {
 
     const {
         mutate: getTeamSynonymsMutation,
-        isLoading: getTeamSynonymsIsLoading
-    } = useMutation((riders: Rider[]) => getTeamSynonyms(riders, competition, user?.token), {
-            onSuccess: (riderSynonyms: TeamAndSynonyms[]) => {
-                props.setTeamSynonyms(riderSynonyms);
-            },
-            onError: () => {
-                props.setSubmitMessage({
-                    header: "Error when getting rider synonyms",
-                    type: "error",
-                    content: "Try to refresh the page.",
-                })
-            },
-            onSettled: () => {
-                props.setButtonEnabled(false);
-                props.setRidersText("");
-            }
+        isPending: getTeamSynonymsIsLoading
+    } = useMutation({
+        mutationFn: (riders: Rider[]) => getTeamSynonyms(riders, competition, user?.token),
+        onSuccess: (riderSynonyms: TeamAndSynonyms[]) => {
+            props.setTeamSynonyms(riderSynonyms);
+        },
+        onError: () => {
+            props.setSubmitMessage({
+                header: "Error when getting rider synonyms",
+                type: "error",
+                content: "Try to refresh the page.",
+            })
+        },
+        onSettled: () => {
+            props.setButtonEnabled(false);
+            props.setRidersText("");
         }
-    );
+    });
 
     const submitRiders = () => {
         getTeamSynonymsMutation(parseRiders(ridersText));

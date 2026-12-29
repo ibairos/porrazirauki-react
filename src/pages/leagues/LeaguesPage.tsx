@@ -11,7 +11,6 @@ import LeaguesTable from "pages/leagues/components/LeaguesTable";
 import {FlashbarProps} from "@cloudscape-design/components/flashbar";
 import SubmitFlashbar from "components/SubmitFlashbar";
 import NewLeaguesModal from "pages/leagues/components/NewLeagueModal";
-import League from "model/League";
 
 
 const LeaguesPage: React.FC = () => {
@@ -20,7 +19,6 @@ const LeaguesPage: React.FC = () => {
     const [{league}] = useAuth();
     const [submitMessage, setSubmitMessage] = useState<FlashbarProps.MessageDefinition>();
     const [showNewLeagueModal, setShowNewLeagueModal] = useState(false);
-    const [leagues, setLeagues] = useState<League[]>();
 
     return (
         <SpaceBetween size="l">
@@ -56,14 +54,10 @@ const LeaguesPage: React.FC = () => {
                 setSubmitMessage={setSubmitMessage}
                 showNewLeagueModal={showNewLeagueModal}
                 setShowNewLeagueModal={setShowNewLeagueModal}
-                leagues={leagues}
-                setLeagues={setLeagues}
             />
             <NewLeaguesModal
                 showModal={showNewLeagueModal}
                 setShowModal={setShowNewLeagueModal}
-                leagues={leagues}
-                setLeagues={setLeagues}
             />
         </SpaceBetween>
     );

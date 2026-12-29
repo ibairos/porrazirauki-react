@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useQuery, useQueryClient } from "react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import Button from "@cloudscape-design/components/button";
 import { FlashbarProps } from "@cloudscape-design/components/flashbar";
 import Header from "@cloudscape-design/components/header";
@@ -32,7 +32,10 @@ const SetBasquenessPage: React.FC = () => {
     const [changes, setChanges] = useState<Map<number, string>>(new Map());
     const [submitMessage, setSubmitMessage] = useState<FlashbarProps.MessageDefinition>();
 
-    const { isLoading, data: allRiders, error } = useQuery<Rider[], Error>("getAllRiders", () => getAllRiders(user?.token));
+    const { isLoading, data: allRiders, error } = useQuery<Rider[], Error>({
+        queryKey: ["getAllRiders"],
+        queryFn: () => getAllRiders(user?.token)
+    });
 
     // Sorted by the saved country, so that a rider doesn't move when it's changed.
     // Within each country they stay as they come: the newest first.
@@ -49,7 +52,7 @@ const SetBasquenessPage: React.FC = () => {
 
     const onSaved = (saved: EditedRider[]) => {
         const countries = new Map(saved.map(rider => [rider.riderId, rider.country]));
-        queryClient.setQueryData<Rider[]>("getAllRiders", (current = []) => current.map(rider => ({
+        queryClient.setQueryData<Rider[]>(["getAllRiders"], (current = []) => current.map(rider => ({
             ...rider,
             country: countries.get(rider.riderId || 0) ?? rider.country
         })));

@@ -8,7 +8,7 @@ import {ButtonDropdownProps} from "@cloudscape-design/components/button-dropdown
 import League from "model/League";
 import getCompetitions from "../api/getCompetitions";
 import Competition from "../model/Competition";
-import {useQuery} from "react-query";
+import {useQuery} from "@tanstack/react-query";
 import logo from "assets/logo.png";
 import {CompetitionState} from "../model/CompetitionState";
 import getNotifications from "../api/getNotifications";
@@ -132,17 +132,17 @@ const NavigationBar: React.FC = () => {
     // isSignedIn matters: with a leftover token the API answers 403, and on a
     // signed-out page that means reloading (see UnauthorizedContainer) forever.
     const notificationsEnabled = isSignedIn && !!user?.token && !!league;
-    const {data: notifications} = useQuery<Notification[]>(
-        "getNotifications",
-        () => getNotifications(league as League, (user as User).token),
-        {enabled: notificationsEnabled}
-    );
+    const {data: notifications} = useQuery<Notification[]>({
+        queryKey: ["getNotifications"],
+        queryFn: () => getNotifications(league as League, (user as User).token),
+        enabled: notificationsEnabled
+    });
 
-    const {data: competitions} = useQuery<Competition[], Error>(
-        "getCompetitions",
-        () => getCompetitions((user as User).token),
-        {enabled: notificationsEnabled}
-    );
+    const {data: competitions} = useQuery<Competition[], Error>({
+        queryKey: ["getCompetitions"],
+        queryFn: () => getCompetitions((user as User).token),
+        enabled: notificationsEnabled
+    });
 
     const isOpenForPolls = computeIsOpenForPolls(competitions);
 

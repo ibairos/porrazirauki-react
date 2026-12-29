@@ -1,7 +1,7 @@
 import React, {SetStateAction, Dispatch, useRef} from "react";
 import {useTranslation} from "react-i18next";
 import Button from "@cloudscape-design/components/button";
-import {useMutation} from "react-query";
+import {useMutation} from "@tanstack/react-query";
 import saveAnswers from "api/saveAnswers";
 import CompetitionStartedError from "api/errors/CompetitionStartedError";
 import Competition from "model/Competition";
@@ -37,8 +37,9 @@ const SubmitAnswersButton: React.FC<SubmitAnswersButtonProps> = (props) => {
 
     const {
         mutate: callSaveAnswers,
-        isLoading: saveAnswersIsLoading
-    } = useMutation((answers: UserAnswer[]) => saveAnswers(competition, league, answers, user?.token), {
+        isPending: saveAnswersIsLoading
+    } = useMutation({
+        mutationFn: (answers: UserAnswer[]) => saveAnswers(competition, league, answers, user?.token),
         onSuccess: (_response, savedAnswers) => {
             props.setSubmitMessage({
                 header: t("questions:saveSuccess"),

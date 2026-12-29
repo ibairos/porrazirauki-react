@@ -1,6 +1,6 @@
 import React, {Dispatch, SetStateAction} from "react";
 import Button from "@cloudscape-design/components/button";
-import {useMutation} from "react-query";
+import {useMutation} from "@tanstack/react-query";
 import {FlashbarProps} from "@cloudscape-design/components/flashbar";
 import addTeamSynonyms from "api/addTeamSynonyms";
 import Box from "@cloudscape-design/components/box";
@@ -21,24 +21,24 @@ const AddTeamSynonymsButton: React.FC<AddTeamSynonymsButtonProps> = (props) => {
 
     const {
         mutate: addTeamSynonymsMutation,
-        isLoading: addTeamSynonymsIsLoading
-    } = useMutation((synonyms: TeamSynonym[]) => addTeamSynonyms(synonyms, user?.token), {
-            onSuccess: () => {
-                props.setSubmitMessage({
-                    header: "Team synonyms added correctly",
-                    type: "success",
-                    content: "",
-                })
-            },
-            onError: () => {
-                props.setSubmitMessage({
-                    header: "Error when adding rider synonyms",
-                    type: "error",
-                    content: "Try to refresh the page.",
-                })
-            }
+        isPending: addTeamSynonymsIsLoading
+    } = useMutation({
+        mutationFn: (synonyms: TeamSynonym[]) => addTeamSynonyms(synonyms, user?.token),
+        onSuccess: () => {
+            props.setSubmitMessage({
+                header: "Team synonyms added correctly",
+                type: "success",
+                content: "",
+            })
+        },
+        onError: () => {
+            props.setSubmitMessage({
+                header: "Error when adding rider synonyms",
+                type: "error",
+                content: "Try to refresh the page.",
+            })
         }
-    );
+    });
 
     const submitTeamSynonyms = () => {
         const selectedSynonyms: TeamSynonym[] = [];

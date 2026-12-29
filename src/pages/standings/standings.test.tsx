@@ -3,8 +3,9 @@ import type {Mock} from "vitest";
 import createWrapper from "@cloudscape-design/components/test-utils/dom";
 import {act, render, screen, waitFor, within} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import {QueryClient, QueryClientProvider} from "react-query";
+import {QueryClientProvider} from "@tanstack/react-query";
 import {MemoryRouter} from "react-router-dom";
+import {createQueryClient} from "common/queryClient";
 import {AuthProvider} from "hooks/useAuth";
 import Competition from "model/Competition";
 import StandingsPage from "pages/standings/StandingsPage";
@@ -53,7 +54,7 @@ const open = (...competitions: Competition[]) => {
     mocked(getCompetitions).mockResolvedValue(competitions);
     render(
         <AuthProvider>
-            <QueryClientProvider client={new QueryClient({defaultOptions: {queries: {retry: false, staleTime: 120000}}})}>
+            <QueryClientProvider client={createQueryClient()}>
                 <MemoryRouter><StandingsPage/></MemoryRouter>
             </QueryClientProvider>
         </AuthProvider>
@@ -117,6 +118,17 @@ test("another competition doesn't keep the team of the previous one", async () =
     await waitFor(() => expect(panel()).toHaveTextContent("Tour star"));
 });
 
+test("each competition has its own standings", async () => {
+    mocked(getStandings).mockImplementation(async (competition: Competition) => [
+        standing(1, 11, `Winner of the ${competition.name}`)
+    ]);
+    open(giro, tour);
+    await name("Winner of the Giro");
+    choose(tour);
+    await name("Winner of the Tour");
+    expect(screen.queryByText("Winner of the Giro")).not.toBeInTheDocument();
+});
+
 test("before the start there are no teams to open", async () => {
     open(vuelta);
     await screen.findByText("Jon");
@@ -138,6 +150,23 @@ test("the table of every player waits closed, and loads when it's opened", async
 
     await userEvent.click(screen.getByRole("button", {name: "Todas las porras"}));
     expect(screen.queryByText("Tour star")).not.toBeInTheDocument();
+});
+
+test("choosing a stage shows the points of that stage", async () => {
+    mocked(getLineups).mockImplementation(async (_competition: Competition, stage: number) => [
+        lineup(11, "Jon", stage === -1 ? "Star of the race" : `Star of stage ${stage}`, 180)
+    ]);
+    open(tour);
+    await name("Jon");
+    await userEvent.click(screen.getByRole("button", {name: "Todas las porras"}));
+    await screen.findByText("Star of the race");
+
+    const [, stages] = createWrapper().findAllSelects();
+    act(() => stages.openDropdown());
+    act(() => stages.selectOptionByValue("3"));
+
+    expect(await screen.findByText("Star of stage 3")).toBeInTheDocument();
+    expect(screen.queryByText("Star of the race")).not.toBeInTheDocument();
 });
 
 test("a team that can't be loaded says so", async () => {
