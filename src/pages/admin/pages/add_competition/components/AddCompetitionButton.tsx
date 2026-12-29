@@ -1,9 +1,9 @@
 import React, { SetStateAction, Dispatch } from "react";
-import Button from "@awsui/components-react/button";
+import Button from "@cloudscape-design/components/button";
 import { useMutation } from "react-query";
-import { FlashbarProps } from "@awsui/components-react/flashbar";
+import { FlashbarProps } from "@cloudscape-design/components/flashbar";
 import addCompetition from "api/addCompetition";
-import Box from "@awsui/components-react/box";
+import Box from "@cloudscape-design/components/box";
 import {useAuth} from "hooks/useAuth";
 import NewCompetition from "model/admin/NewCompetition";
 import { isValidStart } from "pages/admin/util/startTime";

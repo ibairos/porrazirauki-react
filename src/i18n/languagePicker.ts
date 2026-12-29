@@ -1,6 +1,6 @@
 import type {TFunction, i18n as I18n} from "i18next";
-import type {ButtonDropdownProps} from "@awsui/components-react/button-dropdown";
-import type {TopNavigationProps} from "@awsui/components-react/top-navigation";
+import type {ButtonDropdownProps} from "@cloudscape-design/components/button-dropdown";
+import type {TopNavigationProps} from "@cloudscape-design/components/top-navigation";
 import {SUPPORTED_LANGUAGES, SupportedLanguage} from "i18n";
 
 

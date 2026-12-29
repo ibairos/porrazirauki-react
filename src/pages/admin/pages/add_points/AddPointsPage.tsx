@@ -1,19 +1,19 @@
-import SpaceBetween from "@awsui/components-react/space-between";
+import SpaceBetween from "@cloudscape-design/components/space-between";
 import React, { useState } from "react";
 import NavigationBar from "components/NavigationBar";
-import Container from "@awsui/components-react/container";
-import Header from "@awsui/components-react/header";
+import Container from "@cloudscape-design/components/container";
+import Header from "@cloudscape-design/components/header";
 import Competition from "model/Competition";
 import CompetitionsSelect from "components/CompetitionsSelect";
 import CompetitionsHeader from "components/CompetitionsHeader";
 import { CompetitionState } from "model/CompetitionState";
-import { FlashbarProps } from "@awsui/components-react/flashbar";
+import { FlashbarProps } from "@cloudscape-design/components/flashbar";
 import StageSelect from "components/StageSelect";
 import AddPointsButton from "pages/admin/pages/add_points/components/AddPointsButton";
-import Alert from "@awsui/components-react/alert";
-import Box from "@awsui/components-react/box";
-import Checkbox from "@awsui/components-react/checkbox";
-import Link from "@awsui/components-react/link";
+import Alert from "@cloudscape-design/components/alert";
+import Box from "@cloudscape-design/components/box";
+import Checkbox from "@cloudscape-design/components/checkbox";
+import Link from "@cloudscape-design/components/link";
 import SubmitFlashbar from "components/SubmitFlashbar";
 
 

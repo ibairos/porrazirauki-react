@@ -1,10 +1,10 @@
 import React from "react";
 import {useTranslation} from "react-i18next";
-import SpaceBetween from "@awsui/components-react/space-between";
+import SpaceBetween from "@cloudscape-design/components/space-between";
 import AllAnswersTable from "pages/standings/components/AllAnswersTable";
 import Competition from "model/Competition";
 import { useQuery } from "react-query";
-import { Flashbar, Spinner } from "@awsui/components-react";
+import { Flashbar, Spinner } from "@cloudscape-design/components";
 import getAnswers from "api/getAnswers";
 import { useAuth } from "hooks/useAuth";
 import AllAnswers from "model/AllAnswers";

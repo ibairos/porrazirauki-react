@@ -2,7 +2,7 @@ import React, {ReactNode, useEffect, useState} from "react";
 import {useTranslation} from "react-i18next";
 import {Navigate} from "react-router-dom";
 import {ErrorBoundary, FallbackProps} from "react-error-boundary";
-import Flashbar from "@awsui/components-react/flashbar";
+import Flashbar from "@cloudscape-design/components/flashbar";
 import UnauthorizedError from "api/errors/UnauthorizedError";
 import {useAuth} from "hooks/useAuth";
 

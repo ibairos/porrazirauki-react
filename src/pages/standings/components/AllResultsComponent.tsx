@@ -1,8 +1,8 @@
 import React, {useState} from "react";
 import {useTranslation} from "react-i18next";
-import ExpandableSection from "@awsui/components-react/expandable-section";
+import ExpandableSection from "@cloudscape-design/components/expandable-section";
 import Competition from "model/Competition";
-import Tabs from "@awsui/components-react/tabs";
+import Tabs from "@cloudscape-design/components/tabs";
 import AllLineupsComponent from "pages/standings/components/AllLineupsComponent";
 import AllAnswersComponent from "pages/standings/components/AllAnswersComponent";
 import {CompetitionState} from "model/CompetitionState";

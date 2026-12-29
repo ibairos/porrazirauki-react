@@ -1,9 +1,9 @@
 import React from "react";
-import DatePicker from "@awsui/components-react/date-picker";
-import FormField from "@awsui/components-react/form-field";
-import Header from "@awsui/components-react/header";
-import SpaceBetween from "@awsui/components-react/space-between";
-import TimeInput from "@awsui/components-react/time-input";
+import DatePicker from "@cloudscape-design/components/date-picker";
+import FormField from "@cloudscape-design/components/form-field";
+import Header from "@cloudscape-design/components/header";
+import SpaceBetween from "@cloudscape-design/components/space-between";
+import TimeInput from "@cloudscape-design/components/time-input";
 import {hasPassed, isValidStart} from "pages/admin/util/startTime";
 
 

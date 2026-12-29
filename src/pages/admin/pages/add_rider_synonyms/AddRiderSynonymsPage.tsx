@@ -1,17 +1,17 @@
-import SpaceBetween from "@awsui/components-react/space-between";
+import SpaceBetween from "@cloudscape-design/components/space-between";
 import React, {useState} from "react";
 import NavigationBar from "components/NavigationBar";
-import Container from "@awsui/components-react/container";
-import Header from "@awsui/components-react/header";
-import Textarea from "@awsui/components-react/textarea";
-import {FlashbarProps} from "@awsui/components-react/flashbar";
-import Box from "@awsui/components-react/box";
+import Container from "@cloudscape-design/components/container";
+import Header from "@cloudscape-design/components/header";
+import Textarea from "@cloudscape-design/components/textarea";
+import {FlashbarProps} from "@cloudscape-design/components/flashbar";
+import Box from "@cloudscape-design/components/box";
 import RiderAndSynonyms from "model/RiderAndSynonyms";
-import Select, { SelectProps } from "@awsui/components-react/select";
+import Select, { SelectProps } from "@cloudscape-design/components/select";
 import RiderSynonym from "model/RiderSynonym";
 import GetRiderSynonymsButton from "pages/admin/pages/add_rider_synonyms/components/GetRiderSynonymsButton";
 import AddRiderSynonymsButton from "pages/admin/pages/add_rider_synonyms/components/AddRiderSynonymsButton";
-import Link from "@awsui/components-react/link";
+import Link from "@cloudscape-design/components/link";
 import SubmitFlashbar from "components/SubmitFlashbar";
 
 

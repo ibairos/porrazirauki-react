@@ -3,14 +3,14 @@ import {useTranslation} from "react-i18next";
 import Competition from "model/Competition";
 import { useQuery } from "react-query";
 import getQuestions from "api/getQuestions";
-import Form from "@awsui/components-react/form";
-import SpaceBetween from "@awsui/components-react/space-between";
-import Button from "@awsui/components-react/button";
-import FormField from "@awsui/components-react/form-field";
-import RadioGroup from "@awsui/components-react/radio-group";
+import Form from "@cloudscape-design/components/form";
+import SpaceBetween from "@cloudscape-design/components/space-between";
+import Button from "@cloudscape-design/components/button";
+import FormField from "@cloudscape-design/components/form-field";
+import RadioGroup from "@cloudscape-design/components/radio-group";
 import Question from "model/Question";
-import Spinner from "@awsui/components-react/spinner";
-import { Flashbar, FlashbarProps, Header, IconProps } from "@awsui/components-react";
+import Spinner from "@cloudscape-design/components/spinner";
+import { Flashbar, FlashbarProps, Header, IconProps } from "@cloudscape-design/components";
 import SubmitAnswersButton from "pages/questions/components/SubmitAnswersButton";
 import { useAuth } from "hooks/useAuth";
 import SubmitFlashbar from "components/SubmitFlashbar";
@@ -67,7 +67,7 @@ const QuestionsForm: React.FC<QuestionsFormProps> = (props) => {
 
     const getQuestionsAsFormFields = (questions: Question[]): ReactNode[] => {
         return questions.map(question => (
-            <FormField key={question.questionId} label={<Header variant="h2">{question.text}</Header>}>
+            <FormField key={question.questionId} label={<Header variant="h3">{question.text}</Header>}>
                 <RadioGroup
                     onChange={({ detail }) => changeAnswers([[question.questionId, parseInt(detail.value, 10)]])}
                     value={`${answers.get(question.questionId)}`}

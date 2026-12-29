@@ -1,9 +1,10 @@
+/* The same as Cloudscape's AppLayout, which not every page has. */
 :root {
-    --background-color: #eee;
+    --background-color: #fff;
 }
 
 body.awsui-dark-mode {
-    --background-color: #16191f;
+    --background-color: #161d26;
 }
 
 body {

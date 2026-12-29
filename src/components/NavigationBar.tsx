@@ -1,10 +1,10 @@
-import TopNavigation, {TopNavigationProps} from "@awsui/components-react/top-navigation";
+import TopNavigation, {TopNavigationProps} from "@cloudscape-design/components/top-navigation";
 import React from "react";
 import {useTranslation} from "react-i18next";
 import type {TFunction} from "i18next";
 import {useAuth} from "hooks/useAuth";
 import User from "model/User";
-import {ButtonDropdownProps} from "@awsui/components-react/button-dropdown";
+import {ButtonDropdownProps} from "@cloudscape-design/components/button-dropdown";
 import League from "model/League";
 import getCompetitions from "../api/getCompetitions";
 import Competition from "../model/Competition";

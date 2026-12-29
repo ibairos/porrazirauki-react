@@ -1,9 +1,9 @@
 import React, { SetStateAction, Dispatch } from "react";
 import {useTranslation} from "react-i18next";
-import Button from "@awsui/components-react/button";
+import Button from "@cloudscape-design/components/button";
 import { useMutation } from "react-query";
 import addMembership from "api/addMembership";
-import { FlashbarProps } from "@awsui/components-react/flashbar";
+import { FlashbarProps } from "@cloudscape-design/components/flashbar";
 import { useAuth } from "hooks/useAuth";
 import League from "model/League";
 import WrongPasswordError from "api/errors/WrongPasswordError";

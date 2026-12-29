@@ -1,5 +1,5 @@
 import React, {ReactNode, useLayoutEffect} from "react";
-import {applyMode, Mode} from "@awsui/global-styles";
+import {applyMode, Mode} from "@cloudscape-design/global-styles";
 import {usePrefs} from "hooks/usePrefs";
 
 

@@ -1,6 +1,6 @@
 /** Signing in, creating an account and changing a forgotten password. */
 import type {Mock} from "vitest";
-import createWrapper from "@awsui/components-react/test-utils/dom";
+import createWrapper from "@cloudscape-design/components/test-utils/dom";
 import {act, createEvent, fireEvent, render, screen, waitFor} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import {

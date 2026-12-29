@@ -1,7 +1,7 @@
 import React from "react";
 import {useTranslation} from "react-i18next";
-import Box from "@awsui/components-react/box";
-import Icon from "@awsui/components-react/icon";
+import Box from "@cloudscape-design/components/box";
+import Icon from "@cloudscape-design/components/icon";
 
 
 interface PositionChangeProps {

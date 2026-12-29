@@ -7,7 +7,7 @@ import type {Mock} from "vitest";
 import {render, screen, waitFor} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import {QueryClient, QueryClientProvider} from "react-query";
-import {FlashbarProps} from "@awsui/components-react/flashbar";
+import {FlashbarProps} from "@cloudscape-design/components/flashbar";
 import {AuthProvider} from "hooks/useAuth";
 import Competition from "model/Competition";
 import SubmitFlashbar from "components/SubmitFlashbar";

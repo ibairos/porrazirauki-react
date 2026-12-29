@@ -1,6 +1,6 @@
 import React, {Dispatch, SetStateAction, useEffect, useState} from "react";
 import {useTranslation} from "react-i18next";
-import Select, {SelectProps} from "@awsui/components-react/select";
+import Select, {SelectProps} from "@cloudscape-design/components/select";
 
 
 interface StageSelectProps {

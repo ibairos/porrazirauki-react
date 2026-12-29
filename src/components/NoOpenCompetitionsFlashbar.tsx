@@ -1,7 +1,7 @@
 import React from "react";
 import {Trans, useTranslation} from "react-i18next";
-import Flashbar from "@awsui/components-react/flashbar";
-import Link from "@awsui/components-react/link";
+import Flashbar from "@cloudscape-design/components/flashbar";
+import Link from "@cloudscape-design/components/link";
 import Competition from "model/Competition";
 
 

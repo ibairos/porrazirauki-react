@@ -10,16 +10,16 @@ import {
     User as FirebaseUser
 } from "firebase/auth";
 import {useTranslation} from "react-i18next";
-import Alert from "@awsui/components-react/alert";
-import Box from "@awsui/components-react/box";
-import Button from "@awsui/components-react/button";
-import Container from "@awsui/components-react/container";
-import Form from "@awsui/components-react/form";
-import FormField from "@awsui/components-react/form-field";
-import Header from "@awsui/components-react/header";
-import Input from "@awsui/components-react/input";
-import Link from "@awsui/components-react/link";
-import SpaceBetween from "@awsui/components-react/space-between";
+import Alert from "@cloudscape-design/components/alert";
+import Box from "@cloudscape-design/components/box";
+import Button from "@cloudscape-design/components/button";
+import Container from "@cloudscape-design/components/container";
+import Form from "@cloudscape-design/components/form";
+import FormField from "@cloudscape-design/components/form-field";
+import Header from "@cloudscape-design/components/header";
+import Input from "@cloudscape-design/components/input";
+import Link from "@cloudscape-design/components/link";
+import SpaceBetween from "@cloudscape-design/components/space-between";
 import googleLogo from "assets/google.svg";
 import {resolveSupportedLanguage} from "i18n/languagePicker";
 import User from "model/User";

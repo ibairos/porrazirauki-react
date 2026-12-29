@@ -1,7 +1,7 @@
 /** The start time of a competition, as the admin sets it. */
 import React from "react";
 import type {Mock} from "vitest";
-import createWrapper from "@awsui/components-react/test-utils/dom";
+import createWrapper from "@cloudscape-design/components/test-utils/dom";
 import {act, render, screen, waitFor} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import {QueryClient, QueryClientProvider} from "react-query";

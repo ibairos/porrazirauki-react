@@ -1,10 +1,10 @@
 import React, { useState } from "react";
 import {useTranslation} from "react-i18next";
 import {useSearchParams} from "react-router-dom";
-import SpaceBetween from "@awsui/components-react/space-between";
+import SpaceBetween from "@cloudscape-design/components/space-between";
 import NavigationBar from "components/NavigationBar";
-import Container from "@awsui/components-react/container";
-import Header from "@awsui/components-react/header";
+import Container from "@cloudscape-design/components/container";
+import Header from "@cloudscape-design/components/header";
 import Competition from "model/Competition";
 import CompetitionsSelect from "components/CompetitionsSelect";
 import { CompetitionState } from "model/CompetitionState";

@@ -1,6 +1,6 @@
 import React from "react";
-import Icon from "@awsui/components-react/icon";
-import {Box, SpaceBetween} from "@awsui/components-react";
+import Icon from "@cloudscape-design/components/icon";
+import {Box, SpaceBetween} from "@cloudscape-design/components";
 import {COUNTRIES_MAP} from "common/const";
 
 

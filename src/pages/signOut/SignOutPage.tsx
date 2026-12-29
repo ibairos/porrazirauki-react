@@ -2,7 +2,7 @@ import React, {useEffect} from "react";
 import {firebaseAuth} from "repository/firebaseUtils";
 import {Navigate} from "react-router-dom";
 import {useAuth} from "hooks/useAuth";
-import Spinner from "@awsui/components-react/spinner";
+import Spinner from "@cloudscape-design/components/spinner";
 import { useMutation } from "react-query";
 import User from "model/User";
 import signOut from "api/signOut";

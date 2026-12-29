@@ -1,6 +1,6 @@
 import React from "react";
 import {useTranslation} from "react-i18next";
-import SplitPanel from "@awsui/components-react/split-panel";
+import SplitPanel from "@cloudscape-design/components/split-panel";
 import useLineups from "hooks/useLineups";
 import Competition from "model/Competition";
 import StandingsItem from "model/StandingsItem";

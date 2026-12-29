@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from "react";
 import {useTranslation} from "react-i18next";
 import {useQueryClient} from "react-query";
-import StatusIndicator from "@awsui/components-react/status-indicator";
+import StatusIndicator from "@cloudscape-design/components/status-indicator";
 import {formatDateTime, formatTimeLeft} from "common/formatTime";
 import {resolveSupportedLanguage} from "i18n/languagePicker";
 

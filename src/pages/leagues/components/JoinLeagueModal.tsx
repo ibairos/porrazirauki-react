@@ -1,15 +1,15 @@
 import React, {Dispatch, SetStateAction, useState} from "react";
 import {useTranslation} from "react-i18next";
-import {Modal} from "@awsui/components-react";
-import Header from "@awsui/components-react/header";
-import Box from "@awsui/components-react/box";
-import {FlashbarProps} from "@awsui/components-react/flashbar";
+import {Modal} from "@cloudscape-design/components";
+import Header from "@cloudscape-design/components/header";
+import Box from "@cloudscape-design/components/box";
+import {FlashbarProps} from "@cloudscape-design/components/flashbar";
 import SubmitFlashbar from "components/SubmitFlashbar";
-import SpaceBetween from "@awsui/components-react/space-between";
-import Form from "@awsui/components-react/form";
-import Button from "@awsui/components-react/button";
-import FormField from "@awsui/components-react/form-field";
-import Input from "@awsui/components-react/input";
+import SpaceBetween from "@cloudscape-design/components/space-between";
+import Form from "@cloudscape-design/components/form";
+import Button from "@cloudscape-design/components/button";
+import FormField from "@cloudscape-design/components/form-field";
+import Input from "@cloudscape-design/components/input";
 import League from "model/League";
 import JoinLeagueButton from "./JoinLeagueButton";
 

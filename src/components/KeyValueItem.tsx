@@ -1,4 +1,4 @@
-import Box from "@awsui/components-react/box";
+import Box from "@cloudscape-design/components/box";
 import { ReactNode } from "react";
 
 interface KeyValueItemProps {

@@ -46,8 +46,8 @@ flowchart LR
 ```
 
 - **React 18 + TypeScript**, built with Vite and tested with Vitest.
-- **UI:** AWS UI components (`@awsui/components-react`, now open-sourced as
-  Cloudscape), including its own dark mode.
+- **UI:** [Cloudscape](https://cloudscape.design) components
+  (`@cloudscape-design/components`), including its own dark mode.
 - **Data fetching:** React Query over a small Axios client
   (`src/common/fetchApiClient.ts`). Each endpoint has its own module under
   `src/api/`, and errors are mapped to typed classes (`src/api/errors/`).

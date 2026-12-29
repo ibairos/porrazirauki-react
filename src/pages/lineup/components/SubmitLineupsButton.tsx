@@ -1,12 +1,12 @@
 import React, {SetStateAction, Dispatch, useRef} from "react";
 import {useTranslation} from "react-i18next";
 import Rider from "model/Rider";
-import Button from "@awsui/components-react/button";
+import Button from "@cloudscape-design/components/button";
 import {useMutation} from "react-query";
 import saveLineups from "api/saveLineups";
 import CompetitionStartedError from "api/errors/CompetitionStartedError";
 import Competition from "model/Competition";
-import {FlashbarProps, IconProps} from "@awsui/components-react";
+import {FlashbarProps, IconProps} from "@cloudscape-design/components";
 import League from "model/League";
 import {useAuth} from "hooks/useAuth";
 import {MAX_BUDGET, TEAM_SIZE} from "common/const";

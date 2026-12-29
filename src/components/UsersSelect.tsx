@@ -1,11 +1,11 @@
 import React, { Dispatch, SetStateAction, useState } from "react";
 import {useTranslation} from "react-i18next";
-import Select, {SelectProps} from "@awsui/components-react/select";
+import Select, {SelectProps} from "@cloudscape-design/components/select";
 import User from "model/User";
 import { useQuery } from "react-query";
 import getUsers from "api/getUsers";
-import Flashbar from "@awsui/components-react/flashbar";
-import Spinner from "@awsui/components-react/spinner";
+import Flashbar from "@cloudscape-design/components/flashbar";
+import Spinner from "@cloudscape-design/components/spinner";
 import {useAuth} from "hooks/useAuth";
 
 

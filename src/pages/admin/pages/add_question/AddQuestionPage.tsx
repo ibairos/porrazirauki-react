@@ -1,21 +1,21 @@
-import SpaceBetween from "@awsui/components-react/space-between";
+import SpaceBetween from "@cloudscape-design/components/space-between";
 import React, {ReactNode, useState} from "react";
 import NavigationBar from "components/NavigationBar";
-import Container from "@awsui/components-react/container";
-import Header from "@awsui/components-react/header";
-import {FlashbarProps} from "@awsui/components-react/flashbar";
-import FormField from "@awsui/components-react/form-field";
+import Container from "@cloudscape-design/components/container";
+import Header from "@cloudscape-design/components/header";
+import {FlashbarProps} from "@cloudscape-design/components/flashbar";
+import FormField from "@cloudscape-design/components/form-field";
 import Competition from "model/Competition";
-import Form from "@awsui/components-react/form";
-import Input from "@awsui/components-react/input";
-import Button from "@awsui/components-react/button";
+import Form from "@cloudscape-design/components/form";
+import Input from "@cloudscape-design/components/input";
+import Button from "@cloudscape-design/components/button";
 import AddQuestionButton from "pages/admin/pages/add_question/components/AddQuestionButton";
 import CompetitionsSelect from "components/CompetitionsSelect";
 import {CompetitionState} from "model/CompetitionState";
 import NewQuestion from "model/admin/NewQuestion";
 import {QuestionState} from "model/QuestionState";
-import Box from "@awsui/components-react/box";
-import Link from "@awsui/components-react/link";
+import Box from "@cloudscape-design/components/box";
+import Link from "@cloudscape-design/components/link";
 import SubmitFlashbar from "components/SubmitFlashbar";
 
 

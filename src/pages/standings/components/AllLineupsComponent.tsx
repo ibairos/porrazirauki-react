@@ -1,9 +1,9 @@
 import React, {ReactNode, useState} from "react";
 import {useTranslation} from "react-i18next";
-import SpaceBetween from "@awsui/components-react/space-between";
+import SpaceBetween from "@cloudscape-design/components/space-between";
 import AllLineupsTable from "pages/standings/components/AllLineupsTable";
 import Competition from "model/Competition";
-import {Flashbar, Spinner} from "@awsui/components-react";
+import {Flashbar, Spinner} from "@cloudscape-design/components";
 import StageSelect from "components/StageSelect";
 import useLineups from "hooks/useLineups";
 

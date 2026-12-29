@@ -1,12 +1,12 @@
 import React, {ReactNode} from "react";
 import {useTranslation} from "react-i18next";
-import Table from "@awsui/components-react/table";
-import Box from "@awsui/components-react/box";
-import Header from "@awsui/components-react/header";
+import Table from "@cloudscape-design/components/table";
+import Box from "@cloudscape-design/components/box";
+import Header from "@cloudscape-design/components/header";
 import UserAnswer from "model/UserAnswer";
 import Question from "model/Question";
 import Answer from "model/Answer";
-import Icon from "@awsui/components-react/icon";
+import Icon from "@cloudscape-design/components/icon";
 import {QuestionState} from "model/QuestionState";
 import PossibleAnswersPopover from "components/PossibleAnswersPopover";
 
@@ -69,7 +69,6 @@ const AllAnswersTable: React.FC<AllAnswersTableProps> = (props) => {
             items={props.answers}
             loadingText={t("standings:answersTable.loading")}
             sortingDisabled
-            variant="full-page"
             empty={
                 <Box textAlign="center" color="inherit">
                     <Box

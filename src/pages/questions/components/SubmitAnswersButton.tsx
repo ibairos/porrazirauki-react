@@ -1,15 +1,15 @@
 import React, {SetStateAction, Dispatch, useRef} from "react";
 import {useTranslation} from "react-i18next";
-import Button from "@awsui/components-react/button";
+import Button from "@cloudscape-design/components/button";
 import {useMutation} from "react-query";
 import saveAnswers from "api/saveAnswers";
 import CompetitionStartedError from "api/errors/CompetitionStartedError";
 import Competition from "model/Competition";
-import {FlashbarProps} from "@awsui/components-react/flashbar";
+import {FlashbarProps} from "@cloudscape-design/components/flashbar";
 import {useAuth} from "hooks/useAuth";
 import UserAnswer from "model/UserAnswer";
 import parseUserAnswers from "pages/admin/util/parseUserAnswers";
-import { IconProps } from "@awsui/components-react";
+import { IconProps } from "@cloudscape-design/components";
 
 
 interface SubmitAnswersButtonProps {

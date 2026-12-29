@@ -1,11 +1,11 @@
-import SpaceBetween from "@awsui/components-react/space-between";
+import SpaceBetween from "@cloudscape-design/components/space-between";
 import React, {useState} from "react";
 import NavigationBar from "components/NavigationBar";
-import Container from "@awsui/components-react/container";
-import Header from "@awsui/components-react/header";
-import {FlashbarProps} from "@awsui/components-react/flashbar";
-import Box from "@awsui/components-react/box";
-import Link from "@awsui/components-react/link";
+import Container from "@cloudscape-design/components/container";
+import Header from "@cloudscape-design/components/header";
+import {FlashbarProps} from "@cloudscape-design/components/flashbar";
+import Box from "@cloudscape-design/components/box";
+import Link from "@cloudscape-design/components/link";
 import League from "model/League";
 import LeaguesSelect from "components/LeaguesSelect";
 import UsersSelect from "components/UsersSelect";

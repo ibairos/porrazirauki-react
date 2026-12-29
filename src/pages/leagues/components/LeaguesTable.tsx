@@ -1,22 +1,22 @@
 import React, { Dispatch, SetStateAction, useState } from "react";
 import {TFunction} from "i18next";
 import {useTranslation} from "react-i18next";
-import Table, { TableProps } from "@awsui/components-react/table";
-import Header from "@awsui/components-react/header";
+import Table, { TableProps } from "@cloudscape-design/components/table";
+import Header from "@cloudscape-design/components/header";
 import getLeagues from "api/getLeagues";
 import { useQuery } from "react-query";
 import useTable from "hooks/useTable";
-import Pagination from "@awsui/components-react/pagination";
-import TextFilter from "@awsui/components-react/text-filter";
-import CollectionPreferences from "@awsui/components-react/collection-preferences";
+import Pagination from "@cloudscape-design/components/pagination";
+import TextFilter from "@cloudscape-design/components/text-filter";
+import CollectionPreferences from "@cloudscape-design/components/collection-preferences";
 import League from "model/League";
 import JoinLeagueButton from "pages/leagues/components/JoinLeagueButton";
-import { FlashbarProps } from "@awsui/components-react/flashbar";
+import { FlashbarProps } from "@cloudscape-design/components/flashbar";
 import { useAuth } from "hooks/useAuth";
-import Button from "@awsui/components-react/button";
+import Button from "@cloudscape-design/components/button";
 import JoinLeagueModal from "pages/leagues/components/JoinLeagueModal";
 import User from "model/User";
-import Box from "@awsui/components-react/box";
+import Box from "@cloudscape-design/components/box";
 
 
 const belongsToLeague = (user: User | undefined, league: League) => {

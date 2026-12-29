@@ -5,6 +5,9 @@
     <link rel="icon" href="/favicon.ico" />
     <!-- Opens the connection to the API while the code is still loading. -->
     <link rel="preconnect" href="https://porrazirauki.ddns.net:5000" crossorigin />
+    <!-- The two fonts of every page, see src/index.tsx. The browser would only ask for them once there is text. -->
+    <link rel="preload" href="/node_modules/@fontsource/open-sans/files/open-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/node_modules/@fontsource/open-sans/files/open-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#000000" />
 

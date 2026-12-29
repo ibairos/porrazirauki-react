@@ -1,12 +1,12 @@
 import React, {useState} from "react";
 import {useTranslation} from "react-i18next";
-import Box from "@awsui/components-react/box";
-import Popover from "@awsui/components-react/popover";
+import Box from "@cloudscape-design/components/box";
+import Popover from "@cloudscape-design/components/popover";
 import Rider from "model/Rider";
 import FlagIcon from "components/icons/FlagIcon";
 import KeyValueItem from "components/KeyValueItem";
-import SpaceBetween from "@awsui/components-react/space-between";
-import { Link } from "@awsui/components-react";
+import SpaceBetween from "@cloudscape-design/components/space-between";
+import { Link } from "@cloudscape-design/components";
 import StarIcon from "./icons/StarIcon";
 
 

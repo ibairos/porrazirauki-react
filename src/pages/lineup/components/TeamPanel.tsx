@@ -1,12 +1,12 @@
 import React, {useEffect} from "react";
 import {useTranslation} from "react-i18next";
-import {useContainerQuery} from "@awsui/component-toolkit";
-import Box from "@awsui/components-react/box";
-import FormField from "@awsui/components-react/form-field";
-import Select from "@awsui/components-react/select";
-import SpaceBetween from "@awsui/components-react/space-between";
-import SplitPanel from "@awsui/components-react/split-panel";
-import TokenGroup from "@awsui/components-react/token-group";
+import {useContainerQuery} from "@cloudscape-design/component-toolkit";
+import Box from "@cloudscape-design/components/box";
+import FormField from "@cloudscape-design/components/form-field";
+import Select from "@cloudscape-design/components/select";
+import SpaceBetween from "@cloudscape-design/components/space-between";
+import SplitPanel from "@cloudscape-design/components/split-panel";
+import TokenGroup from "@cloudscape-design/components/token-group";
 import {captainMultiplier} from "common/captainMultiplier";
 import {TEAM_SIZE} from "common/const";
 import {formatNumber} from "common/formatNumber";
@@ -24,7 +24,7 @@ interface TeamPanelProps {
 }
 
 // The title above the riders, and some air below them.
-const HEADER_HEIGHT = 78;
+const HEADER_HEIGHT = 100;
 
 /**
  * The riders picked so far, most expensive first, and which of them is the
@@ -59,7 +59,7 @@ const TeamPanel: React.FC<TeamPanelProps> = ({riders, captain, onRemove, onCapta
             }}
         >
             <div ref={ridersRef}>
-                <Box padding={{horizontal: "l"}} color="text-body-secondary">
+                <Box color="text-body-secondary">
                     {riders.length ? (
                         <SpaceBetween size="s">
                             <FormField
@@ -81,8 +81,8 @@ const TeamPanel: React.FC<TeamPanelProps> = ({riders, captain, onRemove, onCapta
                                 alignment="horizontal"
                                 disableOuterPadding
                                 items={sortedRiders.map(rider => ({
-                                    label: shortRiderName(rider.name),
-                                    labelTag: String(formatNumber(rider.value, 1)),
+                                    // One text: as a labelTag, the gap doesn't leave room for two on a phone.
+                                    label: `${shortRiderName(rider.name)} ${formatNumber(rider.value, 1)}`,
                                     dismissLabel: t("team.remove", {rider: rider.name})
                                 }))}
                                 onDismiss={({detail}) => onRemove(sortedRiders[detail.itemIndex])}

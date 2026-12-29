@@ -1,9 +1,9 @@
-import Box from "@awsui/components-react/box";
-import Popover from "@awsui/components-react/popover";
+import Box from "@cloudscape-design/components/box";
+import Popover from "@cloudscape-design/components/popover";
 import React from "react";
-import SpaceBetween from "@awsui/components-react/space-between";
+import SpaceBetween from "@cloudscape-design/components/space-between";
 import Answer from "model/Answer";
-import {StatusIndicator} from "@awsui/components-react";
+import {StatusIndicator} from "@cloudscape-design/components";
 
 
 interface PossibleAnswersPopoverProps {

@@ -4,7 +4,7 @@
  */
 import React from "react";
 import type {Mock} from "vitest";
-import createWrapper from "@awsui/components-react/test-utils/dom";
+import createWrapper from "@cloudscape-design/components/test-utils/dom";
 import {act, render, screen, waitFor} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import {QueryClient, QueryClientProvider} from "react-query";
@@ -316,12 +316,12 @@ describe("the team panel", () => {
         })));
         open(<LineupPage/>);
         await screen.findByText("(3/12)");
-        expect(team()).toEqual(["T. POGAČAR12", "S. YATES10.5", "Felix GROß8"]);
+        expect(team()).toEqual(["T. POGAČAR 12", "S. YATES 10.5", "Felix GROß 8"]);
 
         await userEvent.type(screen.getByRole("searchbox"), "Mathieu");
         await waitFor(() => expect(screen.getAllByRole("checkbox")).toHaveLength(2));
         await userEvent.click(rider(1));
-        expect(team()).toEqual(["T. POGAČAR12", "S. YATES10.5", "Felix GROß8", "M. VAN DER POEL5"]);
+        expect(team()).toEqual(["T. POGAČAR 12", "S. YATES 10.5", "Felix GROß 8", "M. VAN DER POEL 5"]);
         expect(screen.getByText("Tu equipo (4/12) · 35.5/150 mls.")).toBeInTheDocument();
     });
 

@@ -1,8 +1,8 @@
 import React from "react";
 import {useTranslation} from "react-i18next";
-import Table from "@awsui/components-react/table";
-import Box from "@awsui/components-react/box";
-import Header from "@awsui/components-react/header";
+import Table from "@cloudscape-design/components/table";
+import Box from "@cloudscape-design/components/box";
+import Header from "@cloudscape-design/components/header";
 
 
 interface PointsItem {
@@ -41,7 +41,6 @@ const PointsTable: React.FC<PointsTableProps> = (props) => {
             })}
             loadingText={t("loading")}
             sortingDisabled
-            variant="full-page"
             empty={
                 <Box textAlign="center" color="inherit">
                     <Box

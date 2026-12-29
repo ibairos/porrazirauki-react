@@ -1,7 +1,7 @@
 import React, {Dispatch, SetStateAction} from "react";
-import Button from "@awsui/components-react/button";
+import Button from "@cloudscape-design/components/button";
 import {useMutation} from "react-query";
-import {FlashbarProps} from "@awsui/components-react/flashbar";
+import {FlashbarProps} from "@cloudscape-design/components/flashbar";
 import {useAuth} from "hooks/useAuth";
 import EditedRider from "model/admin/EditedRider";
 import setRidersCountry from "api/setRidersCountry";

@@ -120,6 +120,58 @@ instead of the HTML shell, which is what produces the
 just re-request `index.html`, get the fresh one, and pick up the new
 chunk hashes.
 
+## nginx: Brotli
+
+`deploy.sh` leaves a Brotli copy (`.br`) next to every script and style. On a
+first visit that is about 435 kB instead of 560. This nginx has no Brotli
+module, so it's told by hand to send those copies to the browsers that accept
+them, which over HTTPS are all the current ones. Anyone else, or a build
+without copies, gets gzip as before.
+
+```
+# At the top of the file, outside server { }.
+# ".no" is a name that doesn't exist, so try_files goes on to @static.
+map $http_accept_encoding $brotli_copy {
+    default ".no";
+    "~(^|[ ,])br($|[ ,;])" ".br";
+}
+
+# Before location /static/, which still serves fonts and pictures.
+location ~ ^/static/.+\.js$ {
+    root /var/www/pz;
+    try_files $uri$brotli_copy @static;
+    gzip off;
+    types { }
+    default_type application/javascript;
+    add_header Content-Encoding br;
+    add_header Vary Accept-Encoding;
+    add_header Cache-Control "public, max-age=31536000, immutable";
+    add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
+}
+
+location ~ ^/static/.+\.css$ {
+    root /var/www/pz;
+    try_files $uri$brotli_copy @static;
+    gzip off;
+    types { }
+    default_type text/css;
+    add_header Content-Encoding br;
+    add_header Vary Accept-Encoding;
+    add_header Cache-Control "public, max-age=31536000, immutable";
+    add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
+}
+
+location @static {
+    root /var/www/pz;
+    try_files $uri =404;
+    add_header Cache-Control "public, max-age=31536000, immutable";
+    add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
+}
+```
+
+A newer Raspberry Pi OS has the module (`libnginx-mod-http-brotli-static`):
+with it, all of this is `brotli_static on;` in `location /static/`.
+
 ## Rollback
 
 Back to the build that was live before the last deploy, in seconds:

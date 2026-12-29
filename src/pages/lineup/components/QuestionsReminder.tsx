@@ -1,9 +1,9 @@
 import React, {useEffect, useState} from "react";
 import {useTranslation} from "react-i18next";
 import {useQuery} from "react-query";
-import Button from "@awsui/components-react/button";
-import Flashbar from "@awsui/components-react/flashbar";
-import SpaceBetween from "@awsui/components-react/space-between";
+import Button from "@cloudscape-design/components/button";
+import Flashbar from "@cloudscape-design/components/flashbar";
+import SpaceBetween from "@cloudscape-design/components/space-between";
 import getQuestions from "api/getQuestions";
 import {useAuth} from "hooks/useAuth";
 import Competition from "model/Competition";

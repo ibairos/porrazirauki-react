@@ -1,6 +1,6 @@
 /** How the standings changed: the arrows of the table and the chart by stage. */
 import type {Mock} from "vitest";
-import createWrapper from "@awsui/components-react/test-utils/dom";
+import createWrapper from "@cloudscape-design/components/test-utils/dom";
 import {act, fireEvent, render, screen, waitFor, within} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import {QueryClient, QueryClientProvider} from "react-query";

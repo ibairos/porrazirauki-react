@@ -1,9 +1,9 @@
 import React, { ReactNode } from "react";
 import {useTranslation} from "react-i18next";
 import Competition from "model/Competition";
-import Icon from "@awsui/components-react/icon";
-import SpaceBetween from "@awsui/components-react/space-between";
-import Header from "@awsui/components-react/header";
+import Icon from "@cloudscape-design/components/icon";
+import SpaceBetween from "@cloudscape-design/components/space-between";
+import Header from "@cloudscape-design/components/header";
 
 
 interface CompetitionsHeaderProps {

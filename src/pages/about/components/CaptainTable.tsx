@@ -1,7 +1,7 @@
 import React from "react";
 import {useTranslation} from "react-i18next";
-import Table from "@awsui/components-react/table";
-import Header from "@awsui/components-react/header";
+import Table from "@cloudscape-design/components/table";
+import Header from "@cloudscape-design/components/header";
 import {CAPTAIN_MULTIPLIERS} from "common/const";
 
 
@@ -36,7 +36,6 @@ const CaptainTable: React.FC = () => {
             })}
             sortingDisabled
             wrapLines
-            variant="full-page"
             header={<Header description={t("captain.rule")}>{t("captain.title")}</Header>}
         />
     );

@@ -1,17 +1,17 @@
 import React, {useState} from "react";
 import {Trans, useTranslation} from "react-i18next";
-import Container from "@awsui/components-react/container";
-import Header from "@awsui/components-react/header";
-import KeyValuePairs from "@awsui/components-react/key-value-pairs";
-import Link from "@awsui/components-react/link";
-import SpaceBetween from "@awsui/components-react/space-between";
+import Container from "@cloudscape-design/components/container";
+import Header from "@cloudscape-design/components/header";
+import KeyValuePairs from "@cloudscape-design/components/key-value-pairs";
+import Link from "@cloudscape-design/components/link";
+import SpaceBetween from "@cloudscape-design/components/space-between";
 import NavigationBar from "components/NavigationBar";
 import TimeToClose from "components/TimeToClose";
 import {useAuth} from "hooks/useAuth";
 import {useQuery} from "react-query";
 import Competition from "model/Competition";
 import getCompetitions from "api/getCompetitions";
-import Spinner from "@awsui/components-react/spinner";
+import Spinner from "@cloudscape-design/components/spinner";
 import {CompetitionState} from "model/CompetitionState";
 
 

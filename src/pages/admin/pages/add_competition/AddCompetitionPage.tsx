@@ -1,17 +1,17 @@
-import SpaceBetween from "@awsui/components-react/space-between";
+import SpaceBetween from "@cloudscape-design/components/space-between";
 import React, { useState } from "react";
 import NavigationBar from "components/NavigationBar";
-import Container from "@awsui/components-react/container";
-import Header from "@awsui/components-react/header";
-import { FlashbarProps } from "@awsui/components-react/flashbar";
-import FormField from "@awsui/components-react/form-field";
-import Form from "@awsui/components-react/form";
-import Input from "@awsui/components-react/input";
-import Button from "@awsui/components-react/button";
+import Container from "@cloudscape-design/components/container";
+import Header from "@cloudscape-design/components/header";
+import { FlashbarProps } from "@cloudscape-design/components/flashbar";
+import FormField from "@cloudscape-design/components/form-field";
+import Form from "@cloudscape-design/components/form";
+import Input from "@cloudscape-design/components/input";
+import Button from "@cloudscape-design/components/button";
 import AddCompetitionButton from "pages/admin/pages/add_competition/components/AddCompetitionButton";
 import NewCompetition from "model/admin/NewCompetition";
-import Box from "@awsui/components-react/box";
-import Link from "@awsui/components-react/link";
+import Box from "@cloudscape-design/components/box";
+import Link from "@cloudscape-design/components/link";
 import SubmitFlashbar from "components/SubmitFlashbar";
 import StartTimeField from "pages/admin/components/StartTimeField";
 

@@ -1,10 +1,10 @@
 import React, { useState } from "react";
 import {useTranslation} from "react-i18next";
-import AppLayout from "@awsui/components-react/app-layout";
-import SpaceBetween from "@awsui/components-react/space-between";
-import Tabs from "@awsui/components-react/tabs";
+import AppLayout from "@cloudscape-design/components/app-layout";
+import SpaceBetween from "@cloudscape-design/components/space-between";
+import Tabs from "@cloudscape-design/components/tabs";
 import NavigationBar from "components/NavigationBar";
-import Container from "@awsui/components-react/container";
+import Container from "@cloudscape-design/components/container";
 import StandingsTable from "pages/standings/components/StandingsTable";
 import StageStandingsChart from "pages/standings/components/StageStandingsChart";
 import Competition from "model/Competition";
@@ -38,7 +38,7 @@ const StandingsPage: React.FC = () => {
                 disableContentPaddings
                 splitPanelOpen={!!player}
                 onSplitPanelToggle={() => setOpened(undefined)}
-                // On a phone AWS UI moves it to the bottom by itself.
+                // On a phone Cloudscape moves it to the bottom by itself.
                 splitPanelPreferences={{position: "side"}}
                 splitPanelSize={panelSize}
                 onSplitPanelResize={({detail}) => setPanelSize(detail.size)}

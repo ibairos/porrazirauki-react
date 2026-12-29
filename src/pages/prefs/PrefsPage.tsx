@@ -1,12 +1,12 @@
 import React from "react";
 import {useTranslation} from "react-i18next";
-import SpaceBetween from "@awsui/components-react/space-between";
+import SpaceBetween from "@cloudscape-design/components/space-between";
 import NavigationBar from "components/NavigationBar";
-import Container from "@awsui/components-react/container";
-import Header from "@awsui/components-react/header";
-import FormField from "@awsui/components-react/form-field";
-import Select from "@awsui/components-react/select";
-import {Toggle} from "@awsui/components-react";
+import Container from "@cloudscape-design/components/container";
+import Header from "@cloudscape-design/components/header";
+import FormField from "@cloudscape-design/components/form-field";
+import Select from "@cloudscape-design/components/select";
+import {Toggle} from "@cloudscape-design/components";
 import {usePrefs} from "hooks/usePrefs";
 import {SUPPORTED_LANGUAGES, SupportedLanguage} from "i18n";
 

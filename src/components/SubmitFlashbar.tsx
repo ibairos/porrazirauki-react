@@ -1,6 +1,6 @@
 import React from "react";
 import {useTranslation} from "react-i18next";
-import Flashbar, { FlashbarProps } from "@awsui/components-react/flashbar";
+import Flashbar, { FlashbarProps } from "@cloudscape-design/components/flashbar";
 
 
 interface SubmitFlashbarProps {

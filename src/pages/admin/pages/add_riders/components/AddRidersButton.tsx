@@ -1,15 +1,15 @@
 import React, {Dispatch, SetStateAction} from "react";
-import Button from "@awsui/components-react/button";
+import Button from "@cloudscape-design/components/button";
 import {useMutation} from "react-query";
 import Competition from "model/Competition";
-import {FlashbarProps} from "@awsui/components-react/flashbar";
+import {FlashbarProps} from "@cloudscape-design/components/flashbar";
 import addRiders from "api/addRiders";
-import Box from "@awsui/components-react/box";
+import Box from "@cloudscape-design/components/box";
 import parseRiders from "pages/admin/util/parseRiders";
 import Rider from "model/Rider";
 import {useAuth} from "hooks/useAuth";
 import MissingSynonymsError from "api/errors/MissingSynonymsError";
-import Link from "@awsui/components-react/link";
+import Link from "@cloudscape-design/components/link";
 
 
 interface AddRidersButtonProps {

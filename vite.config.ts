@@ -17,8 +17,10 @@ export default defineConfig({
         target: ["es2020", "chrome87", "edge88", "firefox78", "safari14"],
         // The styles are twice as big if they are written for older ones.
         cssTarget: ["chrome89", "edge89", "firefox89", "safari15"],
-        // One file, always in the same order: AWS UI's styles depend on it.
+        // One file, always in the same order: Cloudscape's styles depend on it.
         cssCodeSplit: false,
+        // Inside the styles, everybody would download the small fonts of alphabets that nobody uses here.
+        assetsInlineLimit: file => file.endsWith(".woff2") || file.endsWith(".woff") ? false : undefined,
         // What players use is in one file on purpose, see App.tsx.
         chunkSizeWarningLimit: 1500
     },
@@ -30,6 +32,6 @@ export default defineConfig({
         // GitHub's machines are a few times slower than a laptop.
         testTimeout: 20000,
         // It imports CSS, which only Vite knows how to read.
-        server: {deps: {inline: [/@awsui/]}}
+        server: {deps: {inline: [/@cloudscape-design/]}}
     }
 });

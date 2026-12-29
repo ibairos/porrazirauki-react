@@ -1,8 +1,8 @@
 import React, {Dispatch, SetStateAction} from "react";
 import {useTranslation} from "react-i18next";
 import {useMutation} from "react-query";
-import ButtonDropdown from "@awsui/components-react/button-dropdown";
-import {FlashbarProps} from "@awsui/components-react/flashbar";
+import ButtonDropdown from "@cloudscape-design/components/button-dropdown";
+import {FlashbarProps} from "@cloudscape-design/components/flashbar";
 import {useAuth} from "hooks/useAuth";
 import League from "model/League";
 

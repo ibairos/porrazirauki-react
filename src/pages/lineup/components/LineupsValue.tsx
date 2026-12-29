@@ -1,6 +1,6 @@
 import React from "react";
 import {useTranslation} from "react-i18next";
-import Box from "@awsui/components-react/box";
+import Box from "@cloudscape-design/components/box";
 import Rider from "model/Rider";
 import {formatNumber} from "common/formatNumber";
 import {MAX_BUDGET} from "common/const";

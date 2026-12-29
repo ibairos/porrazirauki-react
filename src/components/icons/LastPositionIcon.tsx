@@ -1,5 +1,5 @@
 import React from "react";
-import Icon from "@awsui/components-react/icon";
+import Icon from "@cloudscape-design/components/icon";
 
 const LastPositionIcon: React.FC = () => {
     return (

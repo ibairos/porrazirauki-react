@@ -1,10 +1,10 @@
 import React, { useCallback, useState } from "react";
 import {useTranslation} from "react-i18next";
-import AppLayout from "@awsui/components-react/app-layout";
-import SpaceBetween from "@awsui/components-react/space-between";
+import AppLayout from "@cloudscape-design/components/app-layout";
+import SpaceBetween from "@cloudscape-design/components/space-between";
 import NavigationBar from "components/NavigationBar";
-import Container from "@awsui/components-react/container";
-import Header from "@awsui/components-react/header";
+import Container from "@cloudscape-design/components/container";
+import Header from "@cloudscape-design/components/header";
 import LineupsTable from "pages/lineup/components/LineupsTable";
 import QuestionsReminder from "pages/lineup/components/QuestionsReminder";
 import TeamPanel from "pages/lineup/components/TeamPanel";
@@ -15,7 +15,7 @@ import NoOpenCompetitionsFlashbar from "components/NoOpenCompetitionsFlashbar";
 import { CompetitionState } from "model/CompetitionState";
 import SubmitFlashbar from "components/SubmitFlashbar";
 import TimeToClose from "components/TimeToClose";
-import { FlashbarProps } from "@awsui/components-react";
+import { FlashbarProps } from "@cloudscape-design/components";
 
 
 const NO_RIDERS: Rider[] = [];

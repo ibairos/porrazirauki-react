@@ -1,10 +1,10 @@
 import React from "react";
 import {useTranslation} from "react-i18next";
-import SpaceBetween from "@awsui/components-react/space-between";
-import Button from "@awsui/components-react/button";
+import SpaceBetween from "@cloudscape-design/components/space-between";
+import Button from "@cloudscape-design/components/button";
 import NavigationBar from "components/NavigationBar";
-import Container from "@awsui/components-react/container";
-import Header from "@awsui/components-react/header";
+import Container from "@cloudscape-design/components/container";
+import Header from "@cloudscape-design/components/header";
 
 const NotFoundPage: React.FC = () => {
     const {t} = useTranslation("notFound");

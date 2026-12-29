@@ -1,6 +1,6 @@
 import React from "react";
 import {useTranslation} from "react-i18next";
-import SegmentedControl from "@awsui/components-react/segmented-control";
+import SegmentedControl from "@cloudscape-design/components/segmented-control";
 import { useAuth } from "hooks/useAuth";
 import { isAdminEmail } from "common/adminEmails";
 
