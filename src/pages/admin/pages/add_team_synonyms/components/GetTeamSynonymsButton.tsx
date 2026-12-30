@@ -3,7 +3,7 @@ import Button from "@cloudscape-design/components/button";
 import {useMutation} from "@tanstack/react-query";
 import {FlashbarProps} from "@cloudscape-design/components/flashbar";
 import Box from "@cloudscape-design/components/box";
-import parseRiders from "pages/admin/util/parseRiders";
+import parseRiderList from "pages/admin/util/parseRiderList";
 import Rider from "model/Rider";
 import {useAuth} from "hooks/useAuth";
 import TeamAndSynonyms from "model/TeamAndSynonyms";
@@ -50,7 +50,7 @@ const GetTeamSynonymsButton: React.FC<GetTeamSynonymsButtonProps> = (props) => {
     });
 
     const submitRiders = () => {
-        getTeamSynonymsMutation(parseRiders(ridersText));
+        getTeamSynonymsMutation(parseRiderList(ridersText).riders);
     }
 
     return (

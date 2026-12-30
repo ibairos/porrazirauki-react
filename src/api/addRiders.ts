@@ -3,7 +3,6 @@ import Rider from "model/Rider";
 import {fetchApiClient} from "common/fetchApiClient";
 import {API_URL} from "common/const";
 import {AxiosError} from "axios";
-import MissingSynonymsError from "api/errors/MissingSynonymsError";
 import UnauthorizedError from "api/errors/UnauthorizedError";
 
 
@@ -14,9 +13,6 @@ const addRiders = async (competition: Competition, riders: Rider[], token: strin
         riders: riders
     }).catch((error: AxiosError) => {
         console.log(`Error adding riders for Competition(${competition.code})`, riders, error);
-        if (!!error.response && error.response.status === 428) {
-            throw new MissingSynonymsError("Missing synonyms");
-        }
         if (!!error.response && error.response.status === 403) {
             throw new UnauthorizedError();
         }

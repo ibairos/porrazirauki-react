@@ -4,7 +4,7 @@ import {useMutation} from "@tanstack/react-query";
 import {FlashbarProps} from "@cloudscape-design/components/flashbar";
 import getRiderSynonyms from "api/getRiderSynonyms";
 import Box from "@cloudscape-design/components/box";
-import parseRiders from "pages/admin/util/parseRiders";
+import parseRiderList from "pages/admin/util/parseRiderList";
 import Rider from "model/Rider";
 import {useAuth} from "hooks/useAuth";
 import RiderAndSynonyms from "model/RiderAndSynonyms";
@@ -47,7 +47,7 @@ const GetRiderSynonymsButton: React.FC<GetRiderSynonymsButtonProps> = (props) =>
     });
 
     const submitRiders = () => {
-        getRiderSynonymsMutation(parseRiders(ridersText));
+        getRiderSynonymsMutation(parseRiderList(ridersText).riders);
     }
 
     return (

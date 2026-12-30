@@ -1,82 +1,72 @@
-import SpaceBetween from "@cloudscape-design/components/space-between";
-import React, { useState } from "react";
-import NavigationBar from "components/NavigationBar";
-import Container from "@cloudscape-design/components/container";
-import Header from "@cloudscape-design/components/header";
-import Competition from "model/Competition";
-import CompetitionsSelect from "components/CompetitionsSelect";
-import CompetitionsHeader from "components/CompetitionsHeader";
-import { CompetitionState } from "model/CompetitionState";
-import Textarea from "@cloudscape-design/components/textarea";
-import AddRidersButton from "pages/admin/pages/add_riders/components/AddRidersButton";
-import { FlashbarProps } from "@cloudscape-design/components/flashbar";
+import React, {useState} from "react";
+import {useTranslation} from "react-i18next";
+import Alert from "@cloudscape-design/components/alert";
 import Box from "@cloudscape-design/components/box";
-import Link from "@cloudscape-design/components/link";
-import SubmitFlashbar from "components/SubmitFlashbar";
+import {FlashbarProps} from "@cloudscape-design/components/flashbar";
+import FormField from "@cloudscape-design/components/form-field";
+import SpaceBetween from "@cloudscape-design/components/space-between";
+import Textarea from "@cloudscape-design/components/textarea";
+import CompetitionsSelect from "components/CompetitionsSelect";
+import Competition from "model/Competition";
+import {CompetitionState} from "model/CompetitionState";
+import AdminLayout from "pages/admin/components/AdminLayout";
+import ReviewRiders from "pages/admin/pages/add_riders/components/ReviewRiders";
+import parseRiderList from "pages/admin/util/parseRiderList";
 
 
 const AddRidersPage: React.FC = () => {
 
-    const [selectedCompetition, setSelectedCompetition] = useState<Competition>();
-    const [pointsText, setRidersText] = useState("");
-    const [buttonEnabled, setButtonEnabled] = useState(true);
+    const {t} = useTranslation("admin");
+    const [competition, setCompetition] = useState<Competition>();
+    const [text, setText] = useState("");
     const [submitMessage, setSubmitMessage] = useState<FlashbarProps.MessageDefinition>();
+    const {riders, unreadable} = parseRiderList(text);
 
     return (
-        <SpaceBetween size="l">
-            <NavigationBar />
-            <Container
-                header={
-                    <Box variant={"span"}>
-                        <Header variant="h1">Add riders</Header>
-                        <Link variant={"info"} href={"/admin"}>Back</Link>
-                    </Box>
-                }
-            >
-                <SpaceBetween size={"m"}>
-                    <CompetitionsSelect
-                        selectedCompetition={selectedCompetition}
-                        setSelectedCompetition={setSelectedCompetition}
-                        disabledStates={[CompetitionState.STARTED, CompetitionState.FINISHED]}
-                    />
-                    {selectedCompetition &&
-                        <Container
-                            variant={"default"}
-                            header={<CompetitionsHeader competition={selectedCompetition} />}
-                        >
-                            <SpaceBetween size={"m"}>
-                                {submitMessage && (
-                                    <SubmitFlashbar
-                                        submitMessage={submitMessage}
-                                        setSubmitMessage={setSubmitMessage}
-                                    />
-                                )}
-                                <Textarea
-                                    onChange={({ detail }) => {
-                                        setRidersText(detail.value);
-                                        setButtonEnabled(true);
-                                    }}
-                                    value={pointsText}
-                                    disableBrowserAutocorrect
-                                    disableBrowserSpellcheck
-                                    rows={15}
-                                    placeholder="Add riders"
-                                />
-                                <AddRidersButton
-                                    competition={selectedCompetition}
-                                    ridersText={pointsText}
-                                    setRidersText={setRidersText}
-                                    buttonEnabled={buttonEnabled}
-                                    setButtonEnabled={setButtonEnabled}
-                                    setSubmitMessage={setSubmitMessage}
-                                />
+        <AdminLayout title={t("pages.addRiders.title")} message={submitMessage} setMessage={setSubmitMessage}>
+            <CompetitionsSelect
+                selectedCompetition={competition}
+                setSelectedCompetition={setCompetition}
+                disabledStates={[CompetitionState.STARTED, CompetitionState.FINISHED]}
+                empty={<Alert>{t("noneOpen")}</Alert>}
+            />
+            {competition && (
+                <SpaceBetween size="m">
+                    <FormField
+                        label={t("pages.addRiders.list")}
+                        description={t("pages.addRiders.listHint")}
+                        constraintText={riders.length > 0 && t("pages.addRiders.read", {count: riders.length})}
+                        errorText={text.trim() && !riders.length && t("pages.addRiders.noneRead")}
+                        stretch
+                    >
+                        <Textarea
+                            value={text}
+                            onChange={({detail}) => setText(detail.value)}
+                            disableBrowserAutocorrect
+                            disableBrowserSpellcheck
+                            rows={12}
+                        />
+                    </FormField>
+                    {riders.length > 0 && unreadable.length > 0 && (
+                        <Alert type="warning" header={t("pages.addRiders.unreadable", {count: unreadable.length})}>
+                            <SpaceBetween size="xs">
+                                <span>{t("pages.addRiders.unreadableHint")}</span>
+                                {unreadable.map((row, index) => <Box key={index} variant="code" display="block">{row}</Box>)}
                             </SpaceBetween>
-                        </Container>
-                    }
+                        </Alert>
+                    )}
+                    <ReviewRiders
+                        // What was reviewed was this list, in this race.
+                        key={`${competition.code}\n${text}`}
+                        competition={competition}
+                        riders={riders}
+                        setSubmitMessage={setSubmitMessage}
+                        onSaved={() => setText("")}
+                    />
                 </SpaceBetween>
-            </Container>
-        </SpaceBetween>
-    )
+            )}
+        </AdminLayout>
+    );
 };
 
 export default AddRidersPage;
