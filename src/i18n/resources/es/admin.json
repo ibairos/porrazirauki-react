@@ -1,6 +1,7 @@
 {
   "adminPage": "Página de administración",
   "back": "Atrás",
+  "noneUnderWay": "Ahora mismo no hay ninguna carrera en marcha.",
   "sections": {
     "riders": "Ciclistas",
     "points": "Puntos",
@@ -69,8 +70,13 @@
     },
     "deletePoints": {
       "title": "Borrar puntos",
-      "success": "Puntos borrados correctamente",
-      "error": "Error al borrar los puntos"
+      "success": "Puntos borrados",
+      "error": "Error al borrar los puntos",
+      "onlyWithPoints": "Solo salen las que tienen puntos.",
+      "choose": "Elige una etapa",
+      "nothing": "Esta carrera no tiene puntos que borrar.",
+      "confirm": "¿Borrar estos puntos?",
+      "consequence": "Los perderán todos los equipos de todas las ligas, también los del más combativo que se haya puesto a mano. Para recuperarlos hay que volver a añadirlos."
     },
     "addQuestion": {
       "title": "Añadir preguntas",
@@ -107,5 +113,8 @@
       "success": "Penalización eliminada correctamente",
       "error": "Error al eliminar la penalización"
     }
+  },
+  "fields": {
+    "stage": "Etapa"
   }
 }

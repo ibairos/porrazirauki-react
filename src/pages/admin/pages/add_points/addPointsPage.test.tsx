@@ -92,6 +92,14 @@ test("another race has another next stage, and that is the one scored", async ()
     expect(scored()).toEqual([["tour", 5, true], ["itzulia", 1, false], ["itzulia", 3, false]]);
 });
 
+test("stages are scored one by one: there is no way to choose them all", async () => {
+    await open(itzulia);
+    act(() => select(STAGE).openDropdown());
+    expect(select(STAGE).findDropdown().findOptions().map(option => option.getElement().textContent)).toEqual([
+        "Etapa 1", "Etapa 2", "Etapa 3", "Etapa 4", "Etapa 5", "Etapa 6", "General final"
+    ]);
+});
+
 test("a race of one day has nothing to choose, only to score", async () => {
     await open(sanRemo);
     expect(createWrapper().findAllSelects()).toHaveLength(1);

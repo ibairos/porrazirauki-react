@@ -1,6 +1,7 @@
 {
   "adminPage": "Administrazio orria",
   "back": "Atzera",
+  "noneUnderWay": "Une honetan ez dago lasterketarik martxan.",
   "sections": {
     "riders": "Txirrindulariak",
     "points": "Puntuak",
@@ -42,18 +43,78 @@
     "addPenaltyPoints": "Gehitu zigor-puntuak"
   },
   "pages": {
-    "addCompetition": {"title": "Gehitu lehiaketa", "success": "Lehiaketa ondo gehitu da", "error": "Errorea lehiaketa gehitzean"},
-    "editCompetition": {"title": "Editatu lehiaketa", "success": "Lehiaketa ondo editatu da", "error": "Errorea lehiaketa editatzean"},
-    "addRiders": {"title": "Gehitu txirrindulariak", "success": "Txirrindulariak ondo gehitu dira", "error": "Errorea txirrindulariak gehitzean"},
-    "addPoints": {"title": "Gehitu puntuak", "success": "Puntuak ondo gehitu dira", "error": "Errorea puntuak gehitzean"},
-    "recalculatePoints": {"title": "Birkalkulatu puntuak", "success": "Puntuak ondo birkalkulatu dira", "error": "Errorea puntuak birkalkulatzean"},
-    "deletePoints": {"title": "Ezabatu puntuak", "success": "Puntuak ondo ezabatu dira", "error": "Errorea puntuak ezabatzean"},
-    "addQuestion": {"title": "Gehitu galderak", "success": "Galdera ondo gehitu da", "error": "Errorea galdera gehitzean"},
-    "selectAnswers": {"title": "Aukeratu erantzunak", "success": "Erantzunak ondo aukeratu dira", "error": "Errorea erantzunak aukeratzean"},
-    "addRiderSynonyms": {"title": "Gehitu txirrindulari-sinonimoak", "success": "Sinonimoak ondo gehitu dira", "error": "Errorea sinonimoak gehitzean"},
-    "addTeamSynonyms": {"title": "Gehitu talde-sinonimoak", "success": "Sinonimoak ondo gehitu dira", "error": "Errorea sinonimoak gehitzean"},
-    "setBasqueness": {"title": "Markatu txirrindularien euskalduntasuna", "success": "Euskalduntasuna ondo eguneratu da", "error": "Errorea euskalduntasuna eguneratzean"},
-    "addPenalty": {"title": "Gehitu zigorra", "success": "Zigorra ondo gehitu da", "error": "Errorea zigorra gehitzean"},
-    "removePenalty": {"title": "Kendu zigorra", "success": "Zigorra ondo kendu da", "error": "Errorea zigorra kentzean"}
+    "addCompetition": {
+      "title": "Gehitu lehiaketa",
+      "success": "Lehiaketa ondo gehitu da",
+      "error": "Errorea lehiaketa gehitzean"
+    },
+    "editCompetition": {
+      "title": "Editatu lehiaketa",
+      "success": "Lehiaketa ondo editatu da",
+      "error": "Errorea lehiaketa editatzean"
+    },
+    "addRiders": {
+      "title": "Gehitu txirrindulariak",
+      "success": "Txirrindulariak ondo gehitu dira",
+      "error": "Errorea txirrindulariak gehitzean"
+    },
+    "addPoints": {
+      "title": "Gehitu puntuak",
+      "success": "Puntuak ondo gehitu dira",
+      "error": "Errorea puntuak gehitzean"
+    },
+    "recalculatePoints": {
+      "title": "Birkalkulatu puntuak",
+      "success": "Puntuak ondo birkalkulatu dira",
+      "error": "Errorea puntuak birkalkulatzean"
+    },
+    "deletePoints": {
+      "title": "Ezabatu puntuak",
+      "success": "Puntuak ezabatu dira",
+      "error": "Errorea puntuak ezabatzean",
+      "onlyWithPoints": "Puntuak dituztenak bakarrik agertzen dira.",
+      "choose": "Aukeratu etapa bat",
+      "nothing": "Lasterketa honek ez du ezabatzeko punturik.",
+      "confirm": "Puntu hauek ezabatu?",
+      "consequence": "Liga guztietako talde guztiek galduko dituzte, baita eskuz jarritako borrokalarienaren puntuak ere. Berreskuratzeko, berriro gehitu behar dira."
+    },
+    "addQuestion": {
+      "title": "Gehitu galderak",
+      "success": "Galdera ondo gehitu da",
+      "error": "Errorea galdera gehitzean"
+    },
+    "selectAnswers": {
+      "title": "Aukeratu erantzunak",
+      "success": "Erantzunak ondo aukeratu dira",
+      "error": "Errorea erantzunak aukeratzean"
+    },
+    "addRiderSynonyms": {
+      "title": "Gehitu txirrindulari-sinonimoak",
+      "success": "Sinonimoak ondo gehitu dira",
+      "error": "Errorea sinonimoak gehitzean"
+    },
+    "addTeamSynonyms": {
+      "title": "Gehitu talde-sinonimoak",
+      "success": "Sinonimoak ondo gehitu dira",
+      "error": "Errorea sinonimoak gehitzean"
+    },
+    "setBasqueness": {
+      "title": "Markatu txirrindularien euskalduntasuna",
+      "success": "Euskalduntasuna ondo eguneratu da",
+      "error": "Errorea euskalduntasuna eguneratzean"
+    },
+    "addPenalty": {
+      "title": "Gehitu zigorra",
+      "success": "Zigorra ondo gehitu da",
+      "error": "Errorea zigorra gehitzean"
+    },
+    "removePenalty": {
+      "title": "Kendu zigorra",
+      "success": "Zigorra ondo kendu da",
+      "error": "Errorea zigorra kentzean"
+    }
+  },
+  "fields": {
+    "stage": "Etapa"
   }
 }

@@ -1,6 +1,7 @@
 {
   "adminPage": "Admin page",
   "back": "Back",
+  "noneUnderWay": "No race is under way right now.",
   "sections": {
     "riders": "Riders",
     "points": "Points",
@@ -69,8 +70,13 @@
     },
     "deletePoints": {
       "title": "Delete points",
-      "success": "Points deleted correctly",
-      "error": "Error when deleting points"
+      "success": "Points deleted",
+      "error": "Error when deleting points",
+      "onlyWithPoints": "Only the ones with points are listed.",
+      "choose": "Choose a stage",
+      "nothing": "This race has no points to delete.",
+      "confirm": "Delete these points?",
+      "consequence": "Every team in every league will lose them, including those of a most combative rider set by hand. To get them back they have to be added again."
     },
     "addQuestion": {
       "title": "Add questions",
@@ -107,5 +113,8 @@
       "success": "Penalty removed correctly",
       "error": "Error when removing penalty"
     }
+  },
+  "fields": {
+    "stage": "Stage"
   }
 }

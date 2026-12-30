@@ -1,76 +1,34 @@
-import SpaceBetween from "@cloudscape-design/components/space-between";
-import React, { useState } from "react";
-import NavigationBar from "components/NavigationBar";
-import Container from "@cloudscape-design/components/container";
-import Header from "@cloudscape-design/components/header";
-import Competition from "model/Competition";
+import React, {useState} from "react";
+import {useTranslation} from "react-i18next";
+import Alert from "@cloudscape-design/components/alert";
+import {FlashbarProps} from "@cloudscape-design/components/flashbar";
 import CompetitionsSelect from "components/CompetitionsSelect";
-import CompetitionsHeader from "components/CompetitionsHeader";
-import { CompetitionState } from "model/CompetitionState";
-import { FlashbarProps } from "@cloudscape-design/components/flashbar";
-import DeletePointsButton from "pages/admin/pages/delete_points/components/DeletePointsButton";
-import Box from "@cloudscape-design/components/box";
-import Link from "@cloudscape-design/components/link";
-import SubmitFlashbar from "components/SubmitFlashbar";
-import StageSelect from "components/StageSelect";
+import Competition from "model/Competition";
+import {CompetitionState} from "model/CompetitionState";
+import AdminLayout from "pages/admin/components/AdminLayout";
+import DeletePointsForm from "pages/admin/pages/delete_points/components/DeletePointsForm";
 
 
 const DeletePointsPage: React.FC = () => {
 
-    const [selectedCompetition, setSelectedCompetition] = useState<Competition>();
-    const [buttonEnabled, setButtonEnabled] = useState(true);
-    const [stage, setStage] = useState(-1);
+    const {t} = useTranslation("admin");
+    const [competition, setCompetition] = useState<Competition>();
     const [submitMessage, setSubmitMessage] = useState<FlashbarProps.MessageDefinition>();
 
     return (
-        <SpaceBetween size="l">
-            <NavigationBar />
-            <Container
-                header={
-                    <Box variant={"span"}>
-                        <Header variant="h1">Delete points</Header>
-                        <Link variant={"info"} href={"/admin"}>Back</Link>
-                    </Box>
-                }
-            >
-                <SpaceBetween size={"m"}>
-                    <CompetitionsSelect
-                        selectedCompetition={selectedCompetition}
-                        setSelectedCompetition={setSelectedCompetition}
-                        disabledStates={[CompetitionState.NOT_STARTED, CompetitionState.FINISHED]}
-                    />
-                    {selectedCompetition &&
-                        <Container
-                            variant={"default"}
-                            header={<CompetitionsHeader competition={selectedCompetition} />}
-                        >
-                            <SpaceBetween size={"m"}>
-                                {submitMessage && (
-                                    <SubmitFlashbar
-                                        submitMessage={submitMessage}
-                                        setSubmitMessage={setSubmitMessage}
-                                    />
-                                )}
-                                <StageSelect
-                                    competition={selectedCompetition}
-                                    stage={stage}
-                                    setStage={setStage}
-                                    startsWithNext
-                                />
-                                <DeletePointsButton
-                                    competition={selectedCompetition}
-                                    stage={stage}
-                                    buttonEnabled={buttonEnabled}
-                                    setButtonEnabled={setButtonEnabled}
-                                    setSubmitMessage={setSubmitMessage}
-                                />
-                            </SpaceBetween>
-                        </Container>
-                    }
-                </SpaceBetween>
-            </Container>
-        </SpaceBetween>
-    )
+        <AdminLayout title={t("pages.deletePoints.title")} message={submitMessage} setMessage={setSubmitMessage}>
+            <CompetitionsSelect
+                selectedCompetition={competition}
+                setSelectedCompetition={setCompetition}
+                disabledStates={[CompetitionState.NOT_STARTED, CompetitionState.FINISHED]}
+                empty={<Alert>{t("noneUnderWay")}</Alert>}
+            />
+            {competition && (
+                // Another race has other stages, and none of them is chosen.
+                <DeletePointsForm key={competition.code} competition={competition} setSubmitMessage={setSubmitMessage}/>
+            )}
+        </AdminLayout>
+    );
 };
 
 export default DeletePointsPage;

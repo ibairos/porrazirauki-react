@@ -1,6 +1,7 @@
 {
   "adminPage": "Pàgina d'administració",
   "back": "Enrere",
+  "noneUnderWay": "Ara mateix no hi ha cap cursa en marxa.",
   "sections": {
     "riders": "Ciclistes",
     "points": "Punts",
@@ -42,18 +43,78 @@
     "addPenaltyPoints": "Afegir punts de penalització"
   },
   "pages": {
-    "addCompetition": {"title": "Afegir competició", "success": "Competició afegida correctament", "error": "Error en afegir la competició"},
-    "editCompetition": {"title": "Editar competició", "success": "Competició editada correctament", "error": "Error en editar la competició"},
-    "addRiders": {"title": "Afegir ciclistes", "success": "Ciclistes afegits correctament", "error": "Error en afegir els ciclistes"},
-    "addPoints": {"title": "Afegir punts", "success": "Punts afegits correctament", "error": "Error en afegir els punts"},
-    "recalculatePoints": {"title": "Recalcular punts", "success": "Punts recalculats correctament", "error": "Error en recalcular els punts"},
-    "deletePoints": {"title": "Esborrar punts", "success": "Punts esborrats correctament", "error": "Error en esborrar els punts"},
-    "addQuestion": {"title": "Afegir preguntes", "success": "Pregunta afegida correctament", "error": "Error en afegir la pregunta"},
-    "selectAnswers": {"title": "Seleccionar respostes", "success": "Respostes seleccionades correctament", "error": "Error en seleccionar les respostes"},
-    "addRiderSynonyms": {"title": "Afegir sinònims de ciclistes", "success": "Sinònims afegits correctament", "error": "Error en afegir els sinònims"},
-    "addTeamSynonyms": {"title": "Afegir sinònims d'equips", "success": "Sinònims afegits correctament", "error": "Error en afegir els sinònims"},
-    "setBasqueness": {"title": "Marcar basquitat dels ciclistes", "success": "Basquitat actualitzada correctament", "error": "Error en actualitzar la basquitat"},
-    "addPenalty": {"title": "Afegir penalització", "success": "Penalització afegida correctament", "error": "Error en afegir la penalització"},
-    "removePenalty": {"title": "Eliminar penalització", "success": "Penalització eliminada correctament", "error": "Error en eliminar la penalització"}
+    "addCompetition": {
+      "title": "Afegir competició",
+      "success": "Competició afegida correctament",
+      "error": "Error en afegir la competició"
+    },
+    "editCompetition": {
+      "title": "Editar competició",
+      "success": "Competició editada correctament",
+      "error": "Error en editar la competició"
+    },
+    "addRiders": {
+      "title": "Afegir ciclistes",
+      "success": "Ciclistes afegits correctament",
+      "error": "Error en afegir els ciclistes"
+    },
+    "addPoints": {
+      "title": "Afegir punts",
+      "success": "Punts afegits correctament",
+      "error": "Error en afegir els punts"
+    },
+    "recalculatePoints": {
+      "title": "Recalcular punts",
+      "success": "Punts recalculats correctament",
+      "error": "Error en recalcular els punts"
+    },
+    "deletePoints": {
+      "title": "Esborrar punts",
+      "success": "Punts esborrats",
+      "error": "Error en esborrar els punts",
+      "onlyWithPoints": "Només surten les que tenen punts.",
+      "choose": "Tria una etapa",
+      "nothing": "Aquesta cursa no té punts per esborrar.",
+      "confirm": "Vols esborrar aquests punts?",
+      "consequence": "Els perdran tots els equips de totes les lligues, també els del més combatiu que s'hagi posat a mà. Per recuperar-los cal tornar-los a afegir."
+    },
+    "addQuestion": {
+      "title": "Afegir preguntes",
+      "success": "Pregunta afegida correctament",
+      "error": "Error en afegir la pregunta"
+    },
+    "selectAnswers": {
+      "title": "Seleccionar respostes",
+      "success": "Respostes seleccionades correctament",
+      "error": "Error en seleccionar les respostes"
+    },
+    "addRiderSynonyms": {
+      "title": "Afegir sinònims de ciclistes",
+      "success": "Sinònims afegits correctament",
+      "error": "Error en afegir els sinònims"
+    },
+    "addTeamSynonyms": {
+      "title": "Afegir sinònims d'equips",
+      "success": "Sinònims afegits correctament",
+      "error": "Error en afegir els sinònims"
+    },
+    "setBasqueness": {
+      "title": "Marcar basquitat dels ciclistes",
+      "success": "Basquitat actualitzada correctament",
+      "error": "Error en actualitzar la basquitat"
+    },
+    "addPenalty": {
+      "title": "Afegir penalització",
+      "success": "Penalització afegida correctament",
+      "error": "Error en afegir la penalització"
+    },
+    "removePenalty": {
+      "title": "Eliminar penalització",
+      "success": "Penalització eliminada correctament",
+      "error": "Error en eliminar la penalització"
+    }
+  },
+  "fields": {
+    "stage": "Etapa"
   }
 }
