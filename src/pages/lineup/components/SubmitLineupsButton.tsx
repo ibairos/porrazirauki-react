@@ -6,6 +6,7 @@ import {useMutation} from "@tanstack/react-query";
 import saveLineups from "api/saveLineups";
 import CompetitionStartedError from "api/errors/CompetitionStartedError";
 import Competition from "model/Competition";
+import {Feature, hasFeature} from "model/Feature";
 import {FlashbarProps, IconProps} from "@cloudscape-design/components";
 import League from "model/League";
 import {useAuth} from "hooks/useAuth";
@@ -42,7 +43,7 @@ const SubmitLineupsButton: React.FC<SubmitLineupsButtonProps> = (props) => {
         isPending: saveLineupsIsLoading,
         mutate: callSaveLineups
     } = useMutation({
-        mutationFn: (saved: {riders: Rider[], captain: Rider}) => saveLineups(competition, league, saved.riders, saved.captain, user?.token),
+        mutationFn: (saved: {riders: Rider[], captain?: Rider}) => saveLineups(competition, league, saved.riders, saved.captain, user?.token),
         onSuccess: (_response, saved) => {
             props.setSubmitMessage({
                 header: t("lineup:saveSuccess"),
@@ -67,10 +68,6 @@ const SubmitLineupsButton: React.FC<SubmitLineupsButtonProps> = (props) => {
         }
     });
 
-    const saveRiders = () => {
-        captain && callSaveLineups({riders: selectedRiders, captain});
-    };
-
     const ridersValue: number = selectedRiders.length
         ? selectedRiders
             .map((item: { value: number; }) => item.value)
@@ -78,16 +75,17 @@ const SubmitLineupsButton: React.FC<SubmitLineupsButtonProps> = (props) => {
         : 0;
     const {teamSize, budget = 0} = competition;
     const isTeamValid = ridersValue <= budget + BUDGET_ROUNDING && selectedRiders.length === teamSize;
+    const isCaptainMissing = hasFeature(competition, Feature.CAPTAIN) && !captain;
 
     return (
         <Button
-            disabled={!props.buttonEnabled || !isTeamValid || !captain}
-            disabledReason={isTeamValid && !captain ? t("lineup:captain.missing") : undefined}
+            disabled={!props.buttonEnabled || !isTeamValid || isCaptainMissing}
+            disabledReason={isTeamValid && isCaptainMissing ? t("lineup:captain.missing") : undefined}
             iconAlign="left"
             iconName={props.buttonIconName}
             loading={saveLineupsIsLoading}
             variant="primary"
-            onClick={saveRiders}
+            onClick={() => callSaveLineups({riders: selectedRiders, captain})}
         >
             {t("common:buttons.save")}
         </Button>

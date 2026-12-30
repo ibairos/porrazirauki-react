@@ -6,7 +6,6 @@ import Tabs from "@cloudscape-design/components/tabs";
 import AllLineupsComponent from "pages/standings/components/AllLineupsComponent";
 import AllAnswersComponent from "pages/standings/components/AllAnswersComponent";
 import {CompetitionState} from "model/CompetitionState";
-import {RaceKind} from "model/RaceKind";
 
 
 interface AllResultsProps {
@@ -28,7 +27,7 @@ const AllResults: React.FC<AllResultsProps> = (props) => {
             onChange={({detail}) => setExpanded(detail.expanded)}
         >
             {/* A table per player: they are only worth loading for who opens them. */}
-            {expanded && (props.competition.kind === RaceKind.ONE_DAY ? lineups : (
+            {expanded && (props.competition.hasQuestions ? (
                 <Tabs
                     tabs={[
                         {
@@ -44,7 +43,7 @@ const AllResults: React.FC<AllResultsProps> = (props) => {
                         }
                     ]}
                 />
-            ))}
+            ) : lineups)}
         </ExpandableSection>
     ) : null;
 };

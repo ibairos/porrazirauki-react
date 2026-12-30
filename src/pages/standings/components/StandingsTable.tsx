@@ -6,7 +6,6 @@ import Badge from "@cloudscape-design/components/badge";
 import Link from "@cloudscape-design/components/link";
 import Header from "@cloudscape-design/components/header";
 import Competition from "model/Competition";
-import { RaceKind } from "model/RaceKind";
 import { Jerseys } from "model/StageStandings";
 import StandingsItem from "model/StandingsItem";
 import getStandings from "api/getStandings";
@@ -122,12 +121,12 @@ const buildColumnDefinitions = (
         ) : item.lineupPoints || "-",
         sortingField: "lineupPoints",
     },
-    ...(competition.kind === RaceKind.ONE_DAY ? [] : [{
+    ...(competition.hasQuestions ? [{
         id: "questions_points",
         header: t("columns.questionsPoints"),
         cell: (item: StandingsItem) => (item.answeredQuestions) ? item.questionsPoints || "-" : tCommon("common.notAnswered"),
         sortingField: "questionsPoints",
-    }])
+    }] : [])
 ];
 
 const StandingsTable: React.FC<StandingsTableProps> = (props) => {

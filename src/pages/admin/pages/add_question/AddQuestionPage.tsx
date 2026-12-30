@@ -1,3 +1,4 @@
+import Alert from "@cloudscape-design/components/alert";
 import SpaceBetween from "@cloudscape-design/components/space-between";
 import React, {ReactNode, useState} from "react";
 import NavigationBar from "components/NavigationBar";
@@ -12,6 +13,7 @@ import Button from "@cloudscape-design/components/button";
 import AddQuestionButton from "pages/admin/pages/add_question/components/AddQuestionButton";
 import CompetitionsSelect from "components/CompetitionsSelect";
 import {CompetitionState} from "model/CompetitionState";
+import {Feature, hasFeature} from "model/Feature";
 import NewQuestion from "model/admin/NewQuestion";
 import {QuestionState} from "model/QuestionState";
 import Box from "@cloudscape-design/components/box";
@@ -94,6 +96,13 @@ const AddQuestionPage: React.FC = () => {
                         selectedCompetition={competition}
                         setSelectedCompetition={setCompetition}
                         disabledStates={[CompetitionState.STARTED, CompetitionState.FINISHED]}
+                        isListed={listed => hasFeature(listed, Feature.QUESTIONS)}
+                        empty={
+                            <Alert>
+                                No race that can have questions is open. Which races can have them is chosen
+                                in <Link href="/admin/edit_competition">Edit competition</Link>.
+                            </Alert>
+                        }
                     />
                     {submitMessage && (
                         <SubmitFlashbar

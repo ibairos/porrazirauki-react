@@ -2,7 +2,7 @@
 import React from "react";
 import type {Mock} from "vitest";
 import createWrapper from "@cloudscape-design/components/test-utils/dom";
-import {act, render, screen, waitFor} from "@testing-library/react";
+import {act, render, screen, waitFor, within} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import {QueryClientProvider} from "@tanstack/react-query";
 import {MemoryRouter} from "react-router-dom";
@@ -30,7 +30,7 @@ const mocked = (fn: unknown) => fn as Mock;
 const getFromApi = vi.fn();
 
 const HOUR = 60 * 60;
-const grandTour = {year: 2027, kind: "GRAND_TOUR", teamSize: 12, budget: 150};
+const grandTour = {year: 2027, kind: "GRAND_TOUR", teamSize: 12, budget: 150, features: ["QUESTIONS", "CAPTAIN"], hasQuestions: true};
 const giro = (secondsToStart: number | null, state = "NOT_STARTED") => ({
     ...grandTour, code: "giro", name: "Giro", state, secondsToStart
 }) as Competition;
@@ -194,15 +194,20 @@ test("the questions close too", async () => {
     await wait(30);
     expect(screen.getByText("Giro ya ha empezado")).toBeInTheDocument();
     expect(screen.queryByText("Giro question")).not.toBeInTheDocument();
+    // It says why, instead of only that there is no other one.
+    expect(screen.queryByText("Ahora mismo no hay ninguna carrera abierta con preguntas.")).not.toBeInTheDocument();
     expect(saveButton()).not.toBeInTheDocument();
 });
 
-test("the pages named on the home page are links to them", async () => {
-    answer();
+test.each([
+    ["with", true, ["/about", "/standings", "/lineup", "/questions", "/stats", "/leagues"]],
+    ["without", false, ["/about", "/standings", "/lineup", "/stats", "/leagues"]]
+])("the pages named on the home page are links to them, %s questions", async (_, hasQuestions, hrefs) => {
+    answer({...tour, hasQuestions});
     await open(<HomePage/>);
-    const links = ["Sobre la porra", "Clasificación", "Alineación", "Preguntas", "Estadísticas", "Ligas"]
-        .map(name => screen.getAllByRole("link", {name}).slice(-1)[0].getAttribute("href"));
-    expect(links).toEqual(["/about", "/standings", "/lineup", "/questions", "/stats", "/leagues"]);
+    const text = screen.getByText(/Para ver resultados/).parentElement as HTMLElement;
+    expect(within(text).getAllByRole("link").map(link => link.getAttribute("href"))).toEqual(hrefs);
+    expect(/preguntas/i.test(text.textContent)).toBe(hasQuestions);
 });
 
 describe("in every language", () => {

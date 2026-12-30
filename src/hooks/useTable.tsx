@@ -6,13 +6,15 @@ import EmptyState from "components/EmptyState";
 import { CollectionPreferencesProps } from "@cloudscape-design/components/collection-preferences";
 
 
+/* oxlint-disable typescript/no-explicit-any */
 interface UseTableOptions {
     emptyStateSubtitle: Error;
     emptyStateTitle: string;
     pageSize?: number;
+    /** Whether what is written in the filter finds an item. By default, if it's in any of its fields as it is. */
+    filteringFunction?: (item: any, text: string) => boolean;
 }
 
-/* oxlint-disable typescript/no-explicit-any */
 const useTable = (allItems: Array<any>, options: UseTableOptions): any => {
     const { t } = useTranslation("common");
 
@@ -26,7 +28,7 @@ const useTable = (allItems: Array<any>, options: UseTableOptions): any => {
         ]
     };
 
-    const { emptyStateTitle, emptyStateSubtitle, pageSize } = options;
+    const { emptyStateTitle, emptyStateSubtitle, pageSize, filteringFunction } = options;
 
     const collectionPreferencesProps = {
         pageSizePreference,
@@ -47,6 +49,7 @@ const useTable = (allItems: Array<any>, options: UseTableOptions): any => {
         paginationProps
     } = useCollection(allItems, {
         filtering: {
+            filteringFunction,
             empty: (
                 <EmptyState
                     title={emptyStateTitle}

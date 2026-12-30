@@ -23,6 +23,7 @@
   "byStage": {
     "title": "Etapa a etapa",
     "description": "El lloc de cadascú després de cada etapa. Les classificacions finals i les preguntes compten a l'últim punt, «Final».",
+    "descriptionWithoutQuestions": "El lloc de cadascú després de cada etapa. Les classificacions finals compten a l'últim punt, «Final».",
     "chart": "gràfic de línies",
     "stage": "Etapa",
     "final": "Final",
@@ -48,9 +49,11 @@
   "answersTable": {
     "columns": {
       "question": "Pregunta",
-      "answer": "Resposta",
-      "correct": "Correcta"
+      "answer": "Resposta"
     },
+    "right": "Encertada",
+    "wrong": "Fallada",
+    "pending": "Sense resoldre",
     "empty": "No hi ha respostes.",
     "loading": "Carregant preguntes"
   },

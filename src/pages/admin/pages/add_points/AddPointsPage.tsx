@@ -11,7 +11,6 @@ import { RaceKind } from "model/RaceKind";
 import { FlashbarProps } from "@cloudscape-design/components/flashbar";
 import StageSelect from "components/StageSelect";
 import AddPointsButton from "pages/admin/pages/add_points/components/AddPointsButton";
-import CombativeForm from "pages/admin/pages/add_points/components/CombativeForm";
 import Alert from "@cloudscape-design/components/alert";
 import Box from "@cloudscape-design/components/box";
 import Checkbox from "@cloudscape-design/components/checkbox";
@@ -101,13 +100,6 @@ const AddPointsPage: React.FC = () => {
                                     setButtonEnabled={setButtonEnabled}
                                     setSubmitMessage={setSubmitMessage}
                                 />
-                                {!isOneDay && (
-                                    <CombativeForm
-                                        key={selectedCompetition.code}
-                                        competition={selectedCompetition}
-                                        setSubmitMessage={setSubmitMessage}
-                                    />
-                                )}
                             </SpaceBetween>
                         </Container>
                     }

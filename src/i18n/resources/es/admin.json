@@ -14,6 +14,7 @@
     "addRider": "Añadir ciclista (manual)",
     "setBasqueness": "Marcar vasquismo de ciclistas",
     "addPoints": "Añadir puntos",
+    "setCombative": "Marcar el más combativo (manual)",
     "recalculatePoints": "Recalcular puntos",
     "deletePoints": "Borrar puntos",
     "addCompetition": "Añadir competición",

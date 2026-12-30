@@ -1,7 +1,7 @@
 import React, { SetStateAction, Dispatch } from "react";
 import { AxiosError } from "axios";
 import Button from "@cloudscape-design/components/button";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
 import Competition from "model/Competition";
 import PointsReport from "model/admin/PointsReport";
 import { FlashbarProps } from "@cloudscape-design/components/flashbar";
@@ -29,7 +29,6 @@ const AddPointsButton: React.FC<AddPointsButtonProps> = (props) => {
     const useAlternateSource = props.useAlternateSource;
 
     const [{user}] = useAuth();
-    const queryClient = useQueryClient();
 
     const {
         mutate: addPointsMutation,
@@ -42,9 +41,13 @@ const AddPointsButton: React.FC<AddPointsButtonProps> = (props) => {
                 header: "Points added correctly",
                 type: "success",
                 content: describeReport(report).map(sentence => <div key={sentence}>{sentence}</div>),
+                action: report.withoutCombative.length > 0 && (
+                    <Button href={`/admin/set_combative?competition=${encodeURIComponent(competition.code || "")}`}>
+                        Set by hand
+                    </Button>
+                )
             });
             props.setButtonEnabled(false);
-            return queryClient.invalidateQueries({queryKey: ["getCombative", competition.code]});
         },
         // The button stays enabled: most of the time the stage isn't over yet
         // or a rider needs a synonym, and the way out is to try again.

@@ -2,6 +2,16 @@
   "title": "About",
   "team": "Your team is {{size}} riders who, together, can't cost more than {{budget}} mls.",
   "noQuestions": "These races have no questions.",
+  "raceWithout": "{{race}} doesn't have: {{features}}.",
+  "raceWith": "{{race}} also has: {{features}}.",
+  "features": {
+    "QUESTIONS": "questions",
+    "CAPTAIN": "captain",
+    "COMBATIVE": "most combative rider",
+    "LAST_RIDER": "last of the overall GC",
+    "FIRST_BASQUE": "first Basque",
+    "JERSEYS": "jerseys"
+  },
   "tabs": {
     "pointsPerStage": "Points per stage",
     "pointsPerGc": "Points per overall GC",

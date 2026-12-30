@@ -2,6 +2,16 @@
   "title": "Porrari buruz",
   "team": "Zure taldeak {{size}} txirrindulari ditu, eta guztien artean ezin dute {{budget}} mls. baino gehiago balio.",
   "noQuestions": "Lasterketa hauetan ez dago galderarik.",
+  "raceWithout": "{{race}} lasterketak ez du hau: {{features}}.",
+  "raceWith": "{{race}} lasterketak hau ere badu: {{features}}.",
+  "features": {
+    "QUESTIONS": "galderak",
+    "CAPTAIN": "kapitaina",
+    "COMBATIVE": "borrokalariena",
+    "LAST_RIDER": "sailkapen orokorreko azkena",
+    "FIRST_BASQUE": "lehen euskalduna",
+    "JERSEYS": "maillotak"
+  },
   "tabs": {
     "pointsPerStage": "Etapako puntuak",
     "pointsPerGc": "Sailkapen orokorreko puntuak",

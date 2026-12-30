@@ -7,8 +7,6 @@ import Box from "@cloudscape-design/components/box";
 import Header from "@cloudscape-design/components/header";
 import Rider from "model/Rider";
 import useTable from "hooks/useTable";
-import Pagination from "@cloudscape-design/components/pagination";
-import CollectionPreferences from "@cloudscape-design/components/collection-preferences";
 import {captainMultiplier} from "common/captainMultiplier";
 import {formatNumber} from "common/formatNumber";
 import RiderPopover from "components/RiderPopover";
@@ -69,17 +67,10 @@ const AllLineupsTable: React.FC<AllLineupsTableProps> = (props) => {
     const {t} = useTranslation(["standings", "common"]);
     const {t: tCommon} = useTranslation("common");
 
-    const {
-        preferences,
-        setPreferences,
-        items,
-        collectionProps,
-        paginationProps,
-        collectionPreferencesProps
-    } = useTable(props.riders || [], {
+    // No pages to choose from: a whole lineup fits in the first one.
+    const {items, collectionProps} = useTable(props.riders || [], {
         emptyStateSubtitle: props.error ?? new Error(),
-        emptyStateTitle: t("standings:lineupsTable.empty"),
-        pageSize: 12
+        emptyStateTitle: t("standings:lineupsTable.empty")
     });
 
     return (
@@ -91,23 +82,6 @@ const AllLineupsTable: React.FC<AllLineupsTableProps> = (props) => {
             items={items}
             loading={props.loading}
             wrapLines={false}
-            pagination={!props.embedded &&
-                <Pagination
-                    {...paginationProps}
-                    ariaLabels={{
-                        nextPageLabel: tCommon("table.nextPage"),
-                        previousPageLabel: tCommon("table.previousPage"),
-                        pageLabel: pageNumber => tCommon("table.page", {page: pageNumber})
-                    }}
-                />
-            }
-            preferences={!props.embedded &&
-                <CollectionPreferences
-                    {...collectionPreferencesProps}
-                    preferences={preferences}
-                    onConfirm={({detail}) => setPreferences(detail)}
-                />
-            }
             header={!props.embedded && <Header variant="h2">{props.username}</Header>}
             footer={<Box variant="h4" textAlign="right" color="text-status-info">{props.points} {tCommon("common.points")}</Box>}
         />

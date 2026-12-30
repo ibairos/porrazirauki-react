@@ -23,6 +23,7 @@
   "byStage": {
     "title": "Etapaz etapa",
     "description": "Jokalari bakoitzaren postua etapa bakoitzaren ondoren. Azken sailkapenek eta galderek azken puntuan balio dute, «Amaiera» puntuan.",
+    "descriptionWithoutQuestions": "Jokalari bakoitzaren postua etapa bakoitzaren ondoren. Azken sailkapenek azken puntuan balio dute, «Amaiera» puntuan.",
     "chart": "lerro-grafikoa",
     "stage": "Etapa",
     "final": "Amaiera",
@@ -48,9 +49,11 @@
   "answersTable": {
     "columns": {
       "question": "Galdera",
-      "answer": "Erantzuna",
-      "correct": "Zuzena"
+      "answer": "Erantzuna"
     },
+    "right": "Zuzena",
+    "wrong": "Okerra",
+    "pending": "Erabaki gabe",
     "empty": "Ez dago erantzunik.",
     "loading": "Galderak kargatzen"
   },

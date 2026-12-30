@@ -1,4 +1,4 @@
-/** Scoring a race: which stage comes next, and the most combative rider set by hand. */
+/** Scoring a race: which stage comes next. */
 import type {Mock} from "vitest";
 import createWrapper from "@cloudscape-design/components/test-utils/dom";
 import {act, render, screen, waitFor} from "@testing-library/react";
@@ -10,19 +10,13 @@ import {AuthProvider} from "hooks/useAuth";
 import Competition from "model/Competition";
 import AddPointsPage from "pages/admin/pages/add_points/AddPointsPage";
 import addPoints from "api/addPoints";
-import getCombative from "api/getCombative";
 import getCompetitions from "api/getCompetitions";
 import getNotifications from "api/getNotifications";
-import getRiders from "api/getRiders";
-import setCombative from "api/setCombative";
 import "i18n";
 
 vi.mock("api/addPoints");
-vi.mock("api/getCombative");
 vi.mock("api/getCompetitions");
 vi.mock("api/getNotifications");
-vi.mock("api/getRiders");
-vi.mock("api/setCombative");
 
 const mocked = (fn: unknown) => fn as Mock;
 
@@ -39,12 +33,8 @@ const choose = (position: number, value: string) => {
 };
 const COMPETITION = 0;
 const STAGE = 1;
-const COMBATIVE_STAGE = 2;
-const COMBATIVE_RIDER = 3;
 const submit = () => screen.getByRole("button", {name: "Submit"});
-const save = () => screen.getByRole("button", {name: "Save"});
 const ttt = () => screen.queryByRole("checkbox", {name: "TTT"});
-const byHand = () => screen.queryByText("Most combative rider, by hand");
 
 const open = async (...competitions: Competition[]) => {
     mocked(getCompetitions).mockResolvedValue(competitions);
@@ -72,9 +62,6 @@ beforeEach(() => {
     }));
     mocked(getNotifications).mockResolvedValue([]);
     mocked(addPoints).mockReset().mockResolvedValue({notInCompetition: [], combative: [], withoutCombative: []});
-    mocked(getCombative).mockReset().mockResolvedValue([]);
-    mocked(setCombative).mockReset().mockResolvedValue(undefined);
-    mocked(getRiders).mockResolvedValue([{riderId: 7, name: "Joan BOU"}, {riderId: 8, name: "Ben HEALY"}]);
 });
 
 test.each([
@@ -106,47 +93,9 @@ test("another race has another next stage, and that is the one scored", async ()
 });
 
 test("a race of one day has nothing to choose, only to score", async () => {
-    mocked(getCombative).mockResolvedValue([{stage: 1, riderId: null}]);
     await open(sanRemo);
     expect(createWrapper().findAllSelects()).toHaveLength(1);
     expect(ttt()).not.toBeInTheDocument();
-    expect(byHand()).not.toBeInTheDocument();
     await score();
     expect(scored()).toEqual([["sanremo", 1, false]]);
-});
-
-test("the most combative rider can be set by hand", async () => {
-    mocked(getCombative).mockResolvedValue([{stage: 1, riderId: null}, {stage: 2, riderId: 7}]);
-    await open(tour);
-    await userEvent.click(await screen.findByText("Most combative rider, by hand"));
-    // The last one with points, which is the one that may be missing.
-    expect(text(COMBATIVE_STAGE)).toContain("Stage 2");
-    expect(text(COMBATIVE_RIDER)).toBe("Joan BOU");
-    expect(save()).toBeDisabled();
-
-    choose(COMBATIVE_RIDER, "8");
-    choose(COMBATIVE_STAGE, "1");
-    expect(text(COMBATIVE_RIDER)).toBe("Nobody");
-    choose(COMBATIVE_RIDER, "8");
-    mocked(getCombative).mockResolvedValue([{stage: 1, riderId: 8}, {stage: 2, riderId: 7}]);
-    await userEvent.click(save());
-    await screen.findByText("Most combative of stage 1: Ben HEALY");
-    expect(setCombative).toHaveBeenLastCalledWith(tour, 1, 8, "token");
-    await waitFor(() => expect(save()).toBeDisabled());
-
-    choose(COMBATIVE_STAGE, "2");
-    choose(COMBATIVE_RIDER, "");
-    await userEvent.click(save());
-    await screen.findByText("Most combative of stage 2: Nobody");
-    expect(setCombative).toHaveBeenLastCalledWith(tour, 2, null, "token");
-});
-
-test("there is no most combative rider to set before the first stage has points", async () => {
-    await open(tour);
-    await waitFor(() => expect(getCombative).toHaveBeenCalledTimes(1));
-    expect(byHand()).not.toBeInTheDocument();
-
-    mocked(getCombative).mockResolvedValue([{stage: 5, riderId: 7}]);
-    await score();
-    await waitFor(() => expect(byHand()).toBeInTheDocument());
 });

@@ -26,20 +26,24 @@ const commonUtilities = (t: TFunction): TopNavigationProps.Utility[] => [{
     text: t("navigation:about")
 }];
 
-const lineupAndQuestions = (t: TFunction, isOpenForPolls: boolean): TopNavigationProps.Utility[] => isOpenForPolls ?
-    [{
-        type: "button",
-        text: t("navigation:lineup"),
-        href: "/lineup",
-        externalIconAriaLabel: t("navigation:externalLabels.lineup")
-    },
-        {
-            type: "button",
+/** Only what can be filled in now: some competitions have no questions. */
+const lineupAndQuestions = (t: TFunction, competitions: Competition[] = []): TopNavigationProps.Utility[] => {
+    const open = competitions.filter(({state}) => state === CompetitionState.NOT_STARTED);
+    return [
+        ...open.length ? [{
+            type: "button" as const,
+            text: t("navigation:lineup"),
+            href: "/lineup",
+            externalIconAriaLabel: t("navigation:externalLabels.lineup")
+        }] : [],
+        ...open.some(({hasQuestions}) => hasQuestions) ? [{
+            type: "button" as const,
             text: t("navigation:questions"),
             href: "/questions",
             externalIconAriaLabel: t("navigation:externalLabels.questions")
-        }
-    ] : [];
+        }] : []
+    ];
+};
 
 const notificationsComponent = (t: TFunction, notifications: Notification[] | undefined): TopNavigationProps.MenuDropdownUtility[] =>
     notifications?.length ? [{
@@ -65,7 +69,7 @@ const signedInUtilities = (
     t: TFunction,
     user: User,
     isAdmin: boolean,
-    isOpenForPolls: boolean,
+    competitions: Competition[] | undefined,
     league: League | undefined,
     notifications: Notification[] | undefined
 ): TopNavigationProps.Utility[] => [
@@ -75,7 +79,7 @@ const signedInUtilities = (
         href: "/standings",
         externalIconAriaLabel: t("navigation:externalLabels.standings")
     },
-    ...lineupAndQuestions(t, isOpenForPolls),
+    ...lineupAndQuestions(t, competitions),
     {
         type: "button",
         text: t("navigation:stats"),
@@ -116,9 +120,6 @@ const notSignedInUtilities = (t: TFunction): TopNavigationProps.Utility[] => [
         iconName: "user-profile"
     }];
 
-const computeIsOpenForPolls = (competitions: Competition[] | undefined): boolean =>
-    competitions?.some(comp => comp.state == CompetitionState.NOT_STARTED) || false;
-
 const NavigationBar: React.FC = () => {
 
     const {t, i18n} = useTranslation(["navigation", "notifications", "prefs"]);
@@ -144,10 +145,8 @@ const NavigationBar: React.FC = () => {
         enabled: notificationsEnabled
     });
 
-    const isOpenForPolls = computeIsOpenForPolls(competitions);
-
     const baseUtilities: TopNavigationProps.Utility[] = (isSignedIn && !!user)
-        ? signedInUtilities(t, user, isAdmin, isOpenForPolls, league, notifications)
+        ? signedInUtilities(t, user, isAdmin, competitions, league, notifications)
         : notSignedInUtilities(t);
 
     // Insert the language picker right after the "About" link so it's reachable

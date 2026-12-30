@@ -23,7 +23,7 @@ vi.mock("api/getStandings");
 const mocked = (fn: unknown) => fn as Mock;
 
 const giro = {code: "giro", name: "Giro", year: 2026, state: "FINISHED", numberOfStages: 21} as Competition;
-const tour = {code: "tour", name: "Tour", year: 2026, state: "STARTED", numberOfStages: 21} as Competition;
+const tour = {code: "tour", name: "Tour", year: 2026, state: "STARTED", numberOfStages: 21, hasQuestions: true} as Competition;
 const vuelta = {code: "vuelta", name: "Vuelta", year: 2026, state: "NOT_STARTED", numberOfStages: 21} as Competition;
 
 const standing = (position: number, user: string, previousPosition: number | null = null) => ({
@@ -107,6 +107,13 @@ test("the chart starts with whoever is looking and the first five", async () => 
     await waitFor(() => expect(shown()).toEqual(["Me (Tú)", "Jon", "Ane (2)", "Mikel", "Ane (4)", "Iker"]));
     expect(getStageStandings).toHaveBeenCalledTimes(1);
     expect(mocked(getStageStandings).mock.calls[0].slice(0, 2)).toEqual([tour, {leagueId: 7, name: "Zirauki"}]);
+});
+
+test("the text above the chart only talks about questions if there are any", async () => {
+    await openByStage(giro, tour);
+    expect(screen.getByText(/^El puesto de cada uno .* y las preguntas cuentan en el último punto, «Final»\.$/)).toBeInTheDocument();
+    choose(giro);
+    expect(await screen.findByText(/^El puesto de cada uno .* finales cuentan en el último punto, «Final»\.$/)).toBeInTheDocument();
 });
 
 test("among the first five, nobody is there twice", async () => {

@@ -40,6 +40,9 @@ const AdminPage: React.FC = () => {
                                 <Link variant="primary" href="/admin/add_points">{t("links.addPoints")}</Link>
                             </Box>
                             <Box>
+                                <Link variant="primary" href="/admin/set_combative">{t("links.setCombative")}</Link>
+                            </Box>
+                            <Box>
                                 <Link variant="primary" href="/admin/recalculate_points">{t("links.recalculatePoints")}</Link>
                             </Box>
                             <Box>

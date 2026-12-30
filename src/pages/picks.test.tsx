@@ -10,6 +10,7 @@ import userEvent from "@testing-library/user-event";
 import {onlineManager, QueryClientProvider} from "@tanstack/react-query";
 import {MemoryRouter} from "react-router-dom";
 import {createQueryClient} from "common/queryClient";
+import NavigationBar from "components/NavigationBar";
 import {AuthProvider} from "hooks/useAuth";
 import Competition from "model/Competition";
 import League from "model/League";
@@ -33,10 +34,15 @@ vi.mock("api/saveLineups");
 
 const mocked = (fn: unknown) => fn as Mock;
 
-const grandTour = {year: 2026, state: "NOT_STARTED", kind: "GRAND_TOUR", teamSize: 12, budget: 150};
+const grandTour = {
+    year: 2026, state: "NOT_STARTED", kind: "GRAND_TOUR", teamSize: 12, budget: 150, features: ["QUESTIONS", "CAPTAIN"], hasQuestions: true
+};
 const giro = {...grandTour, code: "giro", name: "Giro"} as Competition;
 const tour = {...grandTour, code: "tour", name: "Tour"} as Competition;
-const sanRemo = {code: "sanremo", name: "San Remo", year: 2026, state: "NOT_STARTED", kind: "ONE_DAY", teamSize: 8, budget: 100} as Competition;
+const sanRemo = {
+    code: "sanremo", name: "San Remo", year: 2026, state: "NOT_STARTED", kind: "ONE_DAY", teamSize: 8, budget: 100,
+    features: ["CAPTAIN"], hasQuestions: false
+} as Competition;
 const here = {leagueId: 1, name: "Zirauki"} as League;
 const other = {leagueId: 2, name: "Lagunak"} as League;
 
@@ -341,23 +347,59 @@ describe("a race without questions", () => {
         expect(getQuestions).toHaveBeenCalledTimes(1);
     });
 
-    test("says so when it's chosen", async () => {
-        mocked(getCompetitions).mockResolvedValue([sanRemo]);
-        open(<QuestionsPage/>);
-        await screen.findByText("Esta carrera no tiene preguntas: con la alineación basta.");
+    test.each([
+        ["by itself", "/questions"],
+        ["by its address", "/questions?competition=sanremo"]
+    ])("can't be opened in the questions page %s, which says why it's empty", async (_, url) => {
+        mocked(getCompetitions).mockResolvedValue([sanRemo, {...tour, state: "FINISHED"}]);
+        open(<QuestionsPage/>, url);
+        await screen.findByText("Ahora mismo no hay ninguna carrera abierta con preguntas.");
         await settle();
         expect(getQuestions).not.toHaveBeenCalled();
+        expect(screen.queryByText(/San Remo/)).not.toBeInTheDocument();
         expect(screen.queryByRole("button", {name: /^guardar$/i})).not.toBeInTheDocument();
     });
 
     test("doesn't remind of them after saving the lineup", async () => {
         mocked(getCompetitions).mockResolvedValue([sanRemo]);
-        mocked(getQuestions).mockResolvedValue([]);
         savedRiders = {"1-sanremo": [1, 2, 3, 4, 5, 6, 7, 8]};
         open(<LineupPage/>);
         await saveTheLineup();
         await settle();
+        expect(getQuestions).not.toHaveBeenCalled();
         expect(screen.queryByText(/Te faltan las preguntas/)).not.toBeInTheDocument();
+    });
+
+    test.each([
+        ["isn't in the menu if no other open one has them", [sanRemo, {...giro, state: "FINISHED"}], ["/lineup"]],
+        ["doesn't take them from the menu if another open one has them", [sanRemo, giro], ["/lineup", "/questions"]],
+        ["has nothing to fill in once it has started", [{...sanRemo, state: "STARTED"}], []]
+    ])("%s", async (_, competitions, hrefs) => {
+        mocked(getCompetitions).mockResolvedValue(competitions);
+        open(<NavigationBar/>);
+        await waitFor(() => expect(getCompetitions).toHaveBeenCalled());
+        await settle();
+        // The menu has them twice: the others are to measure if they fit.
+        const links = new Set(screen.getAllByRole("link").map(link => link.getAttribute("href")));
+        expect(["/lineup", "/questions"].filter(href => links.has(href))).toEqual(hrefs);
+    });
+});
+
+describe("a race without a captain", () => {
+
+    test("doesn't ask for one, and saves the lineup without it", async () => {
+        mocked(getCompetitions).mockResolvedValue([{...giro, features: ["QUESTIONS"]}]);
+        savedCaptain = {"1-giro": null};
+        open(<LineupPage/>);
+        await saveTheLineup();
+        const panel = createWrapper().findSplitPanel()?.getElement() as HTMLElement;
+        expect(createWrapper(panel).findSelect()).toBeNull();
+        expect(screen.queryByText(/capitán/i)).not.toBeInTheDocument();
+        const [, , riders, sentCaptain] = mocked(saveLineups).mock.calls[0];
+        expect(riders).toHaveLength(12);
+        expect(sentCaptain).toBeUndefined();
+        // The questions are another matter.
+        await waitFor(() => expect(reminder()).toBeInTheDocument());
     });
 });
 

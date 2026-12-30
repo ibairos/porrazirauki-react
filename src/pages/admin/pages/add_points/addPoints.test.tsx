@@ -41,6 +41,7 @@ const Page: React.FC = () => {
 const asUsual: PointsReport = {notInCompetition: [], combative: [], withoutCombative: []};
 
 const button = () => screen.getByRole("button", {name: "Submit"});
+const byHand = () => screen.queryByRole("link", {name: "Set by hand"});
 
 const open = () => render(
     <AuthProvider>
@@ -60,6 +61,7 @@ test("a refusal says why, and trying again can work", async () => {
     await userEvent.click(button());
     expect(await screen.findByText("Points added correctly")).toBeInTheDocument();
     expect(screen.queryByText(/isn't over yet|Points for nobody|combative/)).not.toBeInTheDocument();
+    expect(byHand()).not.toBeInTheDocument();
     await waitFor(() => expect(button()).toBeDisabled());
 });
 
@@ -82,6 +84,7 @@ test("it says who the most combative riders are, and the stages without one", as
     expect(await screen.findByText(/Most combative: Joan BOU \(stage 4\), Ben HEALY \(stage 5\)\./)).toBeInTheDocument();
     expect(screen.getByText(/The most combative of stage 2, Someone ELSE, isn't in the competition\./)).toBeInTheDocument();
     expect(screen.getByText(/No most combative rider yet in stage 1, 3\./)).toBeInTheDocument();
+    expect(byHand()).toHaveAttribute("href", "/admin/set_combative?competition=tour");
     expect(screen.queryByText(/Points for nobody/)).not.toBeInTheDocument();
 });
 

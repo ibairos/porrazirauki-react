@@ -9,25 +9,40 @@ import NavigationBar from "components/NavigationBar";
 import Container from "@cloudscape-design/components/container";
 import Header from "@cloudscape-design/components/header";
 import Tabs, {TabsProps} from "@cloudscape-design/components/tabs";
-import getRules from "api/getRules";
+import getCompetitions from "api/getCompetitions";
 import RaceKindControl, {RACE_KINDS} from "components/RaceKindControl";
+import {useAuth} from "hooks/useAuth";
+import useRules from "hooks/useRules";
+import Competition from "model/Competition";
+import {CompetitionState} from "model/CompetitionState";
+import {Feature, hasFeature} from "model/Feature";
 import {RaceKind} from "model/RaceKind";
 import Rules from "model/Rules";
 import AwardsTable from "pages/about/components/AwardsTable";
 import CaptainTable from "pages/about/components/CaptainTable";
 import JerseysExplained from "pages/about/components/JerseysExplained";
 import PointsTable from "pages/about/components/PointsTable";
+import UnusualFeatures from "pages/about/components/UnusualFeatures";
 
 
 const AboutPage: React.FC = () => {
     const {t} = useTranslation(["about", "common"]);
     const [kind, setKind] = useState(RaceKind.GRAND_TOUR);
     const [activeTab, setActiveTab] = useState<string>();
-    const {data: allRules, error} = useQuery<Record<RaceKind, Rules>, Error>({
-        queryKey: ["getRules"],
-        queryFn: getRules
-    });
+    const [{isSignedIn, user}] = useAuth();
+    const {data: allRules, error} = useRules();
     const rules = allRules?.[kind];
+    // The rules need no account, but the competitions do.
+    const {data: competitions = []} = useQuery<Competition[], Error>({
+        queryKey: ["getCompetitions"],
+        queryFn: () => getCompetitions(user?.token),
+        enabled: isSignedIn
+    });
+    const currentOnes = competitions.filter(competition => (
+        competition.kind === kind && competition.state !== CompetitionState.FINISHED
+    ));
+    const hasQuestions = rules?.usualFeatures.includes(Feature.QUESTIONS)
+        || currentOnes.some(competition => hasFeature(competition, Feature.QUESTIONS));
 
     const tables = (...content: ReactNode[]) => (
         <SpaceBetween size="m" direction="horizontal">{React.Children.toArray(content)}</SpaceBetween>
@@ -42,7 +57,12 @@ const AboutPage: React.FC = () => {
             id: "pointsPerRaceTab",
             content: tables(
                 classification(t("tables.race"), rules.stage),
-                <AwardsTable awards={[{name: t("tables.firstBasque"), points: rules.firstBasque}]} />
+                <AwardsTable
+                    awards={[
+                        {name: t("tables.firstBasque"), points: rules.firstBasque},
+                        {name: t("tables.question"), points: hasQuestions ? rules.question : 0}
+                    ]}
+                />
             )
         }
     ];
@@ -104,8 +124,9 @@ const AboutPage: React.FC = () => {
                         <>
                             <Box variant="p">
                                 {t("team", {size: rules.teamSize, budget: rules.budget})}
-                                {!rules.question && ` ${t("noQuestions")}`}
+                                {!hasQuestions && ` ${t("noQuestions")}`}
                             </Box>
+                            <UnusualFeatures competitions={currentOnes} usualFeatures={rules.usualFeatures} />
                             <Tabs
                                 // The one that was open, if this kind of race has it too.
                                 activeTabId={tabs.find(({id}) => id === activeTab)?.id ?? tabs[0].id}

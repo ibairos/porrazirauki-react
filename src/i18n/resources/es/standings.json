@@ -23,6 +23,7 @@
   "byStage": {
     "title": "Etapa a etapa",
     "description": "El puesto de cada uno después de cada etapa. Las clasificaciones finales y las preguntas cuentan en el último punto, «Final».",
+    "descriptionWithoutQuestions": "El puesto de cada uno después de cada etapa. Las clasificaciones finales cuentan en el último punto, «Final».",
     "chart": "gráfico de líneas",
     "stage": "Etapa",
     "final": "Final",
@@ -48,9 +49,11 @@
   "answersTable": {
     "columns": {
       "question": "Pregunta",
-      "answer": "Respuesta",
-      "correct": "Correcto"
+      "answer": "Respuesta"
     },
+    "right": "Acertada",
+    "wrong": "Fallada",
+    "pending": "Sin resolver",
     "empty": "No hay respuestas.",
     "loading": "Cargando preguntas"
   },

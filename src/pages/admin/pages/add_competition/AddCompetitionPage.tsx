@@ -16,6 +16,7 @@ import Box from "@cloudscape-design/components/box";
 import Link from "@cloudscape-design/components/link";
 import SubmitFlashbar from "components/SubmitFlashbar";
 import { RaceKind } from "model/RaceKind";
+import RaceFeaturesField from "pages/admin/components/RaceFeaturesField";
 import RaceKindField from "pages/admin/components/RaceKindField";
 import StartTimeField from "pages/admin/components/StartTimeField";
 
@@ -23,19 +24,21 @@ import StartTimeField from "pages/admin/components/StartTimeField";
 const getCode = (race: KnownRace, year: number | undefined): string => `${race.code}_${year}`;
 const findRace = ({code, year}: NewCompetition): KnownRace | undefined => KNOWN_RACES.find(race => getCode(race, year) === code);
 
+/** Another kind has other features: back to its usual ones. */
+const withKind = ({features, ...competition}: NewCompetition, kind: RaceKind): NewCompetition => (
+    kind === competition.kind && features ? {...competition, features} : {...competition, kind}
+);
+
 /** With the code of a known race, the rest is known too. A name that is already there stays. */
 const withCode = (competition: NewCompetition, code: string): NewCompetition => {
     const race = findRace({...competition, code});
-    return {
-        ...competition,
+    return race ? {
+        ...withKind(competition, race.kind),
         code,
-        ...race && {
-            name: competition.name || race.name,
-            shortName: competition.shortName || race.shortName,
-            kind: race.kind,
-            numberOfStages: race.numberOfStages
-        }
-    };
+        name: competition.name || race.name,
+        shortName: competition.shortName || race.shortName,
+        numberOfStages: race.numberOfStages
+    } : {...competition, code};
 };
 
 /** The year is also in the code. */
@@ -130,7 +133,12 @@ const AddCompetitionPage: React.FC = () => {
                                 </FormField>
                                 <RaceKindField
                                     kind={competition.kind}
-                                    onChange={kind => changeCompetition({...competition, kind})}
+                                    onChange={kind => changeCompetition(withKind(competition, kind))}
+                                />
+                                <RaceFeaturesField
+                                    kind={competition.kind}
+                                    features={competition.features}
+                                    onChange={features => changeCompetition({...competition, features})}
                                 />
                                 <FormField key={"logoUrl"} label={<Header variant="h2">Logo URL</Header>}>
                                     <Input

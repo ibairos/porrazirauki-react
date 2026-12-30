@@ -155,6 +155,54 @@ test("the table of every player waits closed, and loads when it's opened", async
     expect(screen.queryByText("Tour star")).not.toBeInTheDocument();
 });
 
+test("each lineup is there in full, with no pages to choose from", async () => {
+    const riders = Array.from({length: 12}, (_, index) => ({riderId: index, name: `Rider ${index}`, team: "Team", value: 5, points: 10}));
+    mocked(getLineups).mockResolvedValue([{membershipId: 11, username: "Jon", points: 120, riders}]);
+    open(tour);
+    await name("Jon");
+    await userEvent.click(screen.getByRole("button", {name: "Todas las porras"}));
+    await screen.findByText("Rider 11");
+    const table = createWrapper().findAllTables().slice(-1)[0];
+    expect(table.findRows()).toHaveLength(12);
+    expect(table.findPagination()).toBeNull();
+    expect(table.findCollectionPreferences()).toBeNull();
+});
+
+test("each answer is green if it's right and red if it's wrong, once that is known", async () => {
+    const question = (questionId: number, state: string, answerId?: number) => ({
+        questionId, state, answerId, text: `Question ${questionId}`,
+        answers: ["Yes", "No", "Maybe"].map((text, index) => ({answerId: questionId * 10 + index, text: `${text} ${questionId}`}))
+    });
+    mocked(getAnswers).mockResolvedValue({
+        questions: [question(1, "ANSWERED", 10), question(2, "ANSWERED", 21), question(3, "NOT_ANSWERED")],
+        answers: [{username: "Jon", points: 50, userAnswers: [
+            {questionId: 1, answerId: 10}, {questionId: 2, answerId: 20}, {questionId: 3, answerId: 31}
+        ]}]
+    });
+    open({...tour, hasQuestions: true});
+    await name("Jon");
+    await userEvent.click(screen.getByRole("button", {name: "Todas las porras"}));
+    await userEvent.click(screen.getByRole("tab", {name: "Preguntas"}));
+    await screen.findByText("Question 1");
+
+    /** The text of an answer, what its mark says and its color. */
+    const describe = (answer: HTMLElement) => [
+        answer.textContent?.trim(), within(answer).queryByRole("img")?.getAttribute("aria-label"),
+        /color-text-status-([a-z]+)/.exec(answer.outerHTML)?.[1]
+    ];
+    const answers = createWrapper().findAllTables().slice(-1)[0].findRows().map(row => row.findAll("td")[1].getElement());
+    expect(answers.map(describe)).toEqual([
+        ["Yes 1", "Acertada", "success"], ["Yes 2", "Fallada", "error"], ["No 3", "Sin resolver", undefined]
+    ]);
+
+    // The other possible ones: the right one stands out too.
+    await userEvent.click(within(answers[1]).getByRole("button"));
+    const possible = within(screen.getByRole("dialog"));
+    expect(["Yes 2", "No 2", "Maybe 2"].map(text => describe(possible.getByText(text)))).toEqual([
+        ["Yes 2", "Fallada", "error"], ["No 2", "Acertada", "success"], ["Maybe 2", undefined, undefined]
+    ]);
+});
+
 test("choosing a stage shows the points of that stage", async () => {
     mocked(getLineups).mockImplementation(async (_competition: Competition, stage: number) => [
         lineup(11, "Jon", stage === -1 ? "Star of the race" : `Star of stage ${stage}`, 180)

@@ -8,11 +8,15 @@ Players compete in public or password-protected leagues.
 
 There are three kinds of race, each with its own points:
 
-| Kind | Lineup | Questions | Scores |
-|------|--------|-----------|--------|
-| Grand tour | 12 riders, 150 millions | Yes | Every stage and the final classifications |
-| One-week race | 8 riders, 100 millions | Yes | The same, with fewer points |
-| One-day race | 8 riders, 100 millions | No | The result |
+| Kind | Lineup | Scores | Features |
+|------|--------|--------|----------|
+| Grand tour | 12 riders, 150 millions | Every stage and the final classifications | Questions, captain, most combative rider, last rider, first Basque and jerseys |
+| One-week race | 8 riders, 100 millions | The same, with fewer points | The same |
+| One-day race | 8 riders, 100 millions | The result | Captain, first Basque and, if the admin wants them, questions |
+
+The admin can switch any of those features off in a race, and the pages leave
+out whatever it doesn't have. Without questions there is no questions page, no
+place for them in the menu and no reminder to answer them.
 
 This repo is the React frontend. The backend lives in
 [API_Porrazirauki](https://github.com/ibairos/API_Porrazirauki).
@@ -29,7 +33,7 @@ This repo is the React frontend. The backend lives in
 |------|-------|
 | Playing | Lineup builder with a live budget check and a captain, prediction questions, a countdown to the start, copying both from another league, league standings with every player's lineup and answers, a chart of the positions stage by stage and the leader, points and mountain jerseys of the league, palmarès by kind of race, all-time stats |
 | Leagues | Create a league, join one (password for private leagues) |
-| Admin console | Create competitions and questions, set when a competition starts, import riders and their aliases, score a stage, correct its most combative rider, apply penalties, recalculate points |
+| Admin console | Create competitions and choose their features, add questions, set when a competition starts, import riders and their aliases, score a stage, set its most combative rider by hand, apply penalties, recalculate points |
 | General | Firebase sign-in (Google and email), dark mode, language picker |
 
 The admin console is how the league is actually run during a race: after
@@ -69,7 +73,8 @@ flowchart LR
 - **i18n:** i18next with one JSON namespace per page
   (`src/i18n/resources/<lang>/`).
 - **Game rules** come from the backend: the size and the budget of a lineup
-  with each competition, and the points from `GET /rules`. Only the captain's
+  and the features (`src/model/Feature.ts`) with each competition, and the
+  points from `GET /rules`. Only the captain's
   multipliers are also here, in `src/common/const.ts` (`app/common/captain.py`
   there). Change both together.
 

@@ -1,24 +1,43 @@
-import Box from "@cloudscape-design/components/box";
-import Popover from "@cloudscape-design/components/popover";
 import React from "react";
+import {useTranslation} from "react-i18next";
+import Box from "@cloudscape-design/components/box";
+import Icon from "@cloudscape-design/components/icon";
+import Popover from "@cloudscape-design/components/popover";
 import SpaceBetween from "@cloudscape-design/components/space-between";
 import Answer from "model/Answer";
-import {StatusIndicator} from "@cloudscape-design/components";
+import Question from "model/Question";
+import {QuestionState} from "model/QuestionState";
 
 
 interface PossibleAnswersPopoverProps {
-    answers: Answer[];
-    userAnswerId: number;
-    userAnswerText: string;
-    correctAnswerId: number | undefined;
+    question: Question;
+    /** The one that the player chose. */
+    chosen: Answer;
 }
 
-const PossibleAnswersPopover: React.FC<PossibleAnswersPopoverProps> = (props) => {
+/** What a player answered: green if it was right and red if it wasn't. Pressing it shows the other possible answers. */
+const PossibleAnswersPopover: React.FC<PossibleAnswersPopoverProps> = ({question, chosen}) => {
 
-    const answers = props.answers;
-    const userAnswerId = props.userAnswerId;
-    const userAnswerText = props.userAnswerText;
-    const correctAnswerId = props.correctAnswerId;
+    const {t} = useTranslation("standings");
+    const isDecided = question.state === QuestionState.ANSWERED;
+
+    // Like Cloudscape's StatusIndicator, which splits words at the end of a line.
+    const mark = (answer: Answer) => answer.answerId === question.answerId ? (
+        <Box variant="span" color="text-status-success">
+            <Icon name="status-positive" variant="success" ariaLabel={t("answersTable.right")} /> {answer.text}
+        </Box>
+    ) : (
+        <Box variant="span" color="text-status-error">
+            <Icon name="status-negative" variant="error" ariaLabel={t("answersTable.wrong")} /> {answer.text}
+        </Box>
+    );
+
+    const describe = (answer: Answer) => {
+        const isChosen = answer.answerId === chosen.answerId;
+        return isDecided && (isChosen || answer.answerId === question.answerId)
+            ? mark(answer)
+            : <Box variant={isChosen ? "strong" : "span"}>{answer.text}</Box>;
+    };
 
     return (
         <Popover
@@ -26,25 +45,16 @@ const PossibleAnswersPopover: React.FC<PossibleAnswersPopoverProps> = (props) =>
             size="medium"
             triggerType="text"
             content={
-                <SpaceBetween direction={"vertical"} size={"s"}>
-                    {answers.map(answer => {
-                        if (correctAnswerId) {
-                            if (answer.answerId === correctAnswerId) {
-                                return <StatusIndicator key={answer.answerId} type="success">{answer.text}</StatusIndicator>
-                            } else if (answer.answerId === userAnswerId) {
-                                return <StatusIndicator key={answer.answerId} type="error">{answer.text}</StatusIndicator>
-                            } else {
-                                return <Box key={answer.answerId} variant="span">{answer.text}</Box>;
-                            }
-                        } else {
-                            const variant = answer.answerId === userAnswerId ? "strong" : "span";
-                            return <Box key={answer.answerId} variant={variant}>{answer.text}</Box>;
-                        }
-                    })}
+                <SpaceBetween direction="vertical" size="s">
+                    {question.answers.map(answer => <div key={answer.answerId}>{describe(answer)}</div>)}
                 </SpaceBetween>
             }
         >
-            <Box variant="span">{userAnswerText}</Box>
+            {isDecided ? mark(chosen) : (
+                <Box variant="span">
+                    <Icon name="status-pending" variant="subtle" ariaLabel={t("answersTable.pending")} /> {chosen.text}
+                </Box>
+            )}
         </Popover>
     );
 };

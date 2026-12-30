@@ -1,4 +1,5 @@
 import {CompetitionState} from "model/CompetitionState";
+import {Feature} from "model/Feature";
 import {RaceKind} from "model/RaceKind";
 
 class Competition {
@@ -24,6 +25,10 @@ class Competition {
     secondsToStart?: number | null;
     /** When lineups and questions close, on the clock of this device. */
     closesAt?: number;
+    /** The ones it has. */
+    features?: Feature[];
+    /** Whether there is something to answer. */
+    hasQuestions?: boolean;
 
     constructor(name: string, year: number, state: string, code: string, logoUrl?: string, numberOfStages?: number,
                 shortName?: string, lastStage?: number, updating?: boolean) {

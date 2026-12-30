@@ -15,7 +15,7 @@ export const describeReport = ({notInCompetition, combative, withoutCombative}: 
             `The most combative of stage ${stage}, ${name}, isn't in the competition. If it's another spelling, add it as a synonym and score a stage again.`
         )),
         ...unknown.length
-            ? [`No most combative rider yet in stage ${unknown.join(", ")}. Time trials have none. The others are looked for again with every stage, or can be set below.`]
+            ? [`No most combative rider yet in stage ${unknown.join(", ")}. Time trials have none. The others are looked for again with every stage, or you can set them by hand.`]
             : []
     ];
 };

@@ -14,6 +14,7 @@
     "addRider": "Add rider (manual)",
     "setBasqueness": "Set rider basqueness",
     "addPoints": "Add points",
+    "setCombative": "Set the most combative rider (manual)",
     "recalculatePoints": "Recalculate points",
     "deletePoints": "Delete points",
     "addCompetition": "Add competition",

@@ -20,6 +20,8 @@ import Grid from "@cloudscape-design/components/grid";
 import Box from "@cloudscape-design/components/box";
 import Link from "@cloudscape-design/components/link";
 import SubmitFlashbar from "components/SubmitFlashbar";
+import useRules from "hooks/useRules";
+import RaceFeaturesField from "pages/admin/components/RaceFeaturesField";
 import RaceKindField from "pages/admin/components/RaceKindField";
 import StartTimeField from "pages/admin/components/StartTimeField";
 import { isToCome } from "pages/admin/util/startTime";
@@ -30,6 +32,7 @@ const EditCompetitionPage: React.FC = () => {
     const [competition, setCompetition] = useState<Competition>();
     const [buttonEnabled, setButtonEnabled] = useState(true);
     const [submitMessage, setSubmitMessage] = useState<FlashbarProps.MessageDefinition>();
+    const {data: rules} = useRules();
 
     const changeCompetition = (competition: Competition): void => {
         setCompetition(competition);
@@ -161,7 +164,13 @@ const EditCompetitionPage: React.FC = () => {
                                 </FormField>
                                 <RaceKindField
                                     kind={competition?.kind}
-                                    onChange={kind => changeCompetition({...competition, kind})}
+                                    // Another kind has other features: back to its usual ones.
+                                    onChange={kind => changeCompetition({...competition, kind, features: rules?.[kind].usualFeatures})}
+                                />
+                                <RaceFeaturesField
+                                    kind={competition?.kind}
+                                    features={competition?.features}
+                                    onChange={features => changeCompetition({...competition, features})}
                                 />
                                 {competition?.kind !== RaceKind.ONE_DAY && (
                                     <SpaceBetween direction="vertical" size="l">

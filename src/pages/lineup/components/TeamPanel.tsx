@@ -11,6 +11,7 @@ import {captainMultiplier} from "common/captainMultiplier";
 import {formatNumber} from "common/formatNumber";
 import {shortRiderName} from "common/shortRiderName";
 import Competition from "model/Competition";
+import {Feature, hasFeature} from "model/Feature";
 import Rider from "model/Rider";
 
 
@@ -29,13 +30,15 @@ const HEADER_HEIGHT = 100;
 
 /**
  * The riders picked so far, most expensive first, and which of them is the
- * captain. For the splitPanel of an AppLayout, which keeps it in view.
+ * captain if the competition has one. For the splitPanel of an AppLayout, which
+ * keeps it in view.
  */
 const TeamPanel: React.FC<TeamPanelProps> = (
-    {competition: {teamSize, budget}, riders, captain, onRemove, onCaptainChange, onHeightChange}
+    {competition, riders, captain, onRemove, onCaptainChange, onHeightChange}
 ) => {
 
     const {t} = useTranslation("lineup");
+    const {teamSize, budget} = competition;
     const sortedRiders = [...riders].sort((a, b) => b.value - a.value);
     const captainOptions = sortedRiders.map(rider => ({
         value: `${rider.riderId}`,
@@ -66,21 +69,23 @@ const TeamPanel: React.FC<TeamPanelProps> = (
                 <Box color="text-body-secondary">
                     {riders.length ? (
                         <SpaceBetween size="s">
-                            <FormField
-                                warningText={riders.length === teamSize && !captain ? t("captain.missing") : undefined}
-                            >
-                                <Select
-                                    inlineLabelText={t("captain.label")}
-                                    placeholder={t("captain.placeholder")}
-                                    triggerVariant="option"
-                                    // Out of the panel, which is too low for the list.
-                                    expandToViewport
-                                    options={captainOptions}
-                                    selectedOption={captainOptions[captain ? sortedRiders.indexOf(captain) : -1] ?? null}
-                                    onChange={({detail}) => onCaptainChange(
-                                        riders.find(rider => `${rider.riderId}` === detail.selectedOption.value))}
-                                />
-                            </FormField>
+                            {hasFeature(competition, Feature.CAPTAIN) && (
+                                <FormField
+                                    warningText={riders.length === teamSize && !captain ? t("captain.missing") : undefined}
+                                >
+                                    <Select
+                                        inlineLabelText={t("captain.label")}
+                                        placeholder={t("captain.placeholder")}
+                                        triggerVariant="option"
+                                        // Out of the panel, which is too low for the list.
+                                        expandToViewport
+                                        options={captainOptions}
+                                        selectedOption={captainOptions[captain ? sortedRiders.indexOf(captain) : -1] ?? null}
+                                        onChange={({detail}) => onCaptainChange(
+                                            riders.find(rider => `${rider.riderId}` === detail.selectedOption.value))}
+                                    />
+                                </FormField>
+                            )}
                             <TokenGroup
                                 alignment="horizontal"
                                 disableOuterPadding

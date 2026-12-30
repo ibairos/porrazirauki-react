@@ -9,14 +9,11 @@ import Header from "@cloudscape-design/components/header";
 import Competition from "model/Competition";
 import CompetitionsSelect from "components/CompetitionsSelect";
 import { CompetitionState } from "model/CompetitionState";
-import { RaceKind } from "model/RaceKind";
 import QuestionsForm from "pages/questions/components/QuestionsForm";
 import CompetitionsHeader from "components/CompetitionsHeader";
 import NoOpenCompetitionsFlashbar from "components/NoOpenCompetitionsFlashbar";
 import TimeToClose from "components/TimeToClose";
 
-
-const hasQuestions = ({kind}: Competition): boolean => kind !== RaceKind.ONE_DAY;
 
 const QuestionsPage: React.FC = () => {
 
@@ -41,26 +38,26 @@ const QuestionsPage: React.FC = () => {
                         setSelectedCompetition={setSelectedCompetition}
                         disabledStates={[CompetitionState.STARTED, CompetitionState.FINISHED]}
                         initialCode={searchParams.get("competition") || undefined}
-                        isPreferred={hasQuestions}
+                        isListed={({hasQuestions}) => !!hasQuestions}
+                        empty={<Alert>{t("none")}</Alert>}
                     />
-                    <Container
-                        header={<CompetitionsHeader competition={selectedCompetition} />}
-                    >
-                    {/* It can close while it's on screen. */}
-                    {selectedCompetition?.state === CompetitionState.NOT_STARTED ? (
-                        <SpaceBetween size={"l"}>
-                            {selectedCompetition.closesAt !== undefined && (
-                                <TimeToClose closesAt={selectedCompetition.closesAt} />
+                    {selectedCompetition && (
+                        <Container
+                            header={<CompetitionsHeader competition={selectedCompetition} />}
+                        >
+                            {/* It can close while it's on screen. */}
+                            {selectedCompetition.state === CompetitionState.NOT_STARTED ? (
+                                <SpaceBetween size={"l"}>
+                                    {selectedCompetition.closesAt !== undefined && (
+                                        <TimeToClose closesAt={selectedCompetition.closesAt} />
+                                    )}
+                                    <QuestionsForm competition={selectedCompetition} />
+                                </SpaceBetween>
+                            ) : (
+                                <NoOpenCompetitionsFlashbar closed={selectedCompetition} />
                             )}
-                            {hasQuestions(selectedCompetition)
-                                ? <QuestionsForm competition={selectedCompetition} />
-                                : <Alert>{t("none")}</Alert>
-                            }
-                        </SpaceBetween>
-                    ) : (
-                        <NoOpenCompetitionsFlashbar closed={selectedCompetition} />
+                        </Container>
                     )}
-                    </Container>
                 </SpaceBetween>
             </Container>
         </SpaceBetween>

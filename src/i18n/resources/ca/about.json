@@ -2,6 +2,16 @@
   "title": "Sobre la porra",
   "team": "El teu equip són {{size}} ciclistes que, entre tots, no poden costar més de {{budget}} mls.",
   "noQuestions": "En aquestes curses no hi ha preguntes.",
+  "raceWithout": "{{race}} no té: {{features}}.",
+  "raceWith": "{{race}} també té: {{features}}.",
+  "features": {
+    "QUESTIONS": "preguntes",
+    "CAPTAIN": "capità",
+    "COMBATIVE": "més combatiu",
+    "LAST_RIDER": "últim de la general",
+    "FIRST_BASQUE": "primer basc",
+    "JERSEYS": "mallots"
+  },
   "tabs": {
     "pointsPerStage": "Punts per etapa",
     "pointsPerGc": "Punts per la general",

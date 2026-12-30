@@ -67,7 +67,9 @@ const HomePage: React.FC = () => {
                         {" "}
                         <Trans
                             t={t}
-                            i18nKey="aboutSignedIn"
+                            // The one without questions doesn't use their link.
+                            i18nKey={openCompetitions.some(({hasQuestions}) => hasQuestions)
+                                ? "aboutSignedIn" : "aboutSignedInWithoutQuestions"}
                             components={[
                                 <></>,
                                 <Link variant={"primary"} href={"/standings"}>standings</Link>,

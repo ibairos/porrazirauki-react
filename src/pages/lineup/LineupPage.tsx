@@ -95,7 +95,7 @@ const LineupPage: React.FC = () => {
                                             setSubmitMessage={setSubmitMessage}
                                         />
                                     )}
-                                    {savedCompetition && savedCompetition.code === selectedCompetition.code && (
+                                    {savedCompetition?.hasQuestions && savedCompetition.code === selectedCompetition.code && (
                                         <QuestionsReminder
                                             competition={savedCompetition}
                                             onClose={forgetSaved}

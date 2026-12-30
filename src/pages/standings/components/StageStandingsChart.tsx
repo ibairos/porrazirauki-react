@@ -13,7 +13,7 @@ import {getPlayerName} from "pages/standings/util/getPlayerName";
 
 /** How many of the first ones are drawn at the beginning, besides the player. */
 const FIRST_ONES = 5;
-/** The number of the last point: final classifications and questions. */
+/** The number of the last point: final classifications and, if there are any, questions. */
 const FINAL = 0;
 
 interface StageStandingsChartProps {
@@ -62,7 +62,9 @@ const StageStandingsChart: React.FC<StageStandingsChartProps> = ({competition}) 
 
     return (
         <SpaceBetween size="m">
-            <Box variant="p" color="text-body-secondary">{t("byStage.description")}</Box>
+            <Box variant="p" color="text-body-secondary">
+                {t(competition.hasQuestions ? "byStage.description" : "byStage.descriptionWithoutQuestions")}
+            </Box>
             <LineChart
                 // For the rule about its box in index.css.
                 data-chart="stages"

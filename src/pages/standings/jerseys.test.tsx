@@ -1,4 +1,4 @@
-/** Who wears each jersey, and what the standings of a race of one day don't have. */
+/** Who wears each jersey, and what the standings of some races don't have. */
 import type {Mock} from "vitest";
 import createWrapper from "@cloudscape-design/components/test-utils/dom";
 import {act, render, screen, waitFor, within} from "@testing-library/react";
@@ -25,9 +25,11 @@ vi.mock("api/getStandings");
 
 const mocked = (fn: unknown) => fn as Mock;
 
-const tour = {code: "tour_de_france_2027", name: "Tour", year: 2027, state: "STARTED", kind: "GRAND_TOUR", numberOfStages: 21} as Competition;
+const tour = {
+    code: "tour_de_france_2027", name: "Tour", year: 2027, state: "STARTED", kind: "GRAND_TOUR", numberOfStages: 21, hasQuestions: true
+} as Competition;
 const itzulia = {...tour, code: "itzulia_2027", name: "Itzulia", kind: "ONE_WEEK", numberOfStages: 6} as Competition;
-const sanRemo = {...tour, code: "milano_sanremo_2027", name: "San Remo", kind: "ONE_DAY", numberOfStages: 1} as Competition;
+const sanRemo = {...tour, code: "milano_sanremo_2027", name: "San Remo", kind: "ONE_DAY", numberOfStages: 1, hasQuestions: false} as Competition;
 
 // Two of them have the same name, and the third is the one who is looking.
 const NAMES = ["Jon", "Ane", "Ane", "Miren"];
@@ -115,6 +117,16 @@ test("without stages with points there is no summary", async () => {
     expect(worn()).toEqual([[], [], [], []]);
 });
 
+test("a race without jerseys has no summary either", async () => {
+    mocked(getStageStandings).mockResolvedValue({...stageStandings, jerseys: null, dayWinner: null});
+    open(tour);
+    await screen.findByText("Miren");
+    await settle();
+    expect(summary()).toBeUndefined();
+    expect(worn()).toEqual([[], [], [], []]);
+    expect(screen.getByRole("tab", {name: "Etapa a etapa"})).toBeInTheDocument();
+});
+
 test("the table doesn't need the jerseys to be there", async () => {
     vi.spyOn(console, "error").mockImplementation(() => undefined);
     mocked(getStageStandings).mockRejectedValue(new Error("Network Error"));
@@ -138,11 +150,16 @@ test("a race of one day has just a table, without questions", async () => {
     expect(createWrapper().findAllSelects()).toHaveLength(1);
 });
 
-test("a race of several days has the questions too", async () => {
-    open(itzulia);
+test.each([
+    ["of one day with questions", {...sanRemo, hasQuestions: true}, true, 1],
+    ["of several days with questions", itzulia, true, 2],
+    ["of several days without them", {...itzulia, hasQuestions: false}, false, 2]
+])("a race %s has their points and answers, or neither", async (_, race, hasQuestions, selects) => {
+    open(race);
     await screen.findByText("Miren");
     await userEvent.click(screen.getByRole("button", {name: "Todas las porras"}));
-    expect(screen.getByRole("tab", {name: "Preguntas"})).toBeInTheDocument();
-    expect(columns()).toContain("Puntos preguntas");
-    expect(createWrapper().findAllSelects()).toHaveLength(2);
+    await screen.findByText("Everybody's favourite");
+    expect(!!screen.queryByRole("tab", {name: "Preguntas"})).toBe(hasQuestions);
+    expect(columns().includes("Puntos preguntas")).toBe(hasQuestions);
+    expect(createWrapper().findAllSelects()).toHaveLength(selects);
 });

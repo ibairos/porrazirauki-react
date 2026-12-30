@@ -6,6 +6,7 @@ import Header from "@cloudscape-design/components/header";
 import { FlashbarProps } from "@cloudscape-design/components/flashbar";
 import Competition from "model/Competition";
 import CompetitionsSelect from "components/CompetitionsSelect";
+import { Feature, hasFeature } from "model/Feature";
 import SelectAnswersForm from "pages/admin/pages/select_answers/components/SelectAnswersForm";
 import Box from "@cloudscape-design/components/box";
 import Link from "@cloudscape-design/components/link";
@@ -33,6 +34,7 @@ const EditCompetitionPage: React.FC = () => {
                         selectedCompetition={competition}
                         setSelectedCompetition={setCompetition}
                         disabledStates={[]}
+                        isListed={listed => hasFeature(listed, Feature.QUESTIONS)}
                     />
                     {submitMessage && (
                         <SubmitFlashbar

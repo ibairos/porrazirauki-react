@@ -1,4 +1,4 @@
-import React, { Dispatch, SetStateAction, useState } from "react";
+import React, { Dispatch, ReactNode, SetStateAction, useState } from "react";
 import {useTranslation} from "react-i18next";
 import Select, {SelectProps} from "@cloudscape-design/components/select";
 import Competition from "model/Competition";
@@ -17,8 +17,10 @@ interface CompetitionsSelectProps {
     disabledStates: CompetitionState[];
     /** Code of the competition to start with, if it can be selected. */
     initialCode?: string;
-    /** Without that code, it starts with one of these if there are any. */
-    isPreferred?: (competition: Competition) => boolean;
+    /** Which ones there are to choose from. Without it, all of them. */
+    isListed?: (competition: Competition) => boolean;
+    /** What to show instead when none of those can be selected. */
+    empty?: ReactNode;
 }
 
 /** The one being raced, or the one that closes first: several can be open, and the API sends the last created first. */
@@ -30,10 +32,10 @@ const getMostUrgent = (competitions: Competition[]): Competition | undefined => 
     ?? competitions[0]
 );
 
-const arrangeCompetitions = (competitions: Competition[] | undefined): Map<number, Competition[]> => {
+const arrangeCompetitions = (competitions: Competition[]): Map<number, Competition[]> => {
     const arranged: Map<number, Competition[]> = new Map<number, Competition[]>();
 
-    competitions?.map(competition => {
+    competitions.map(competition => {
         const result = arranged.get(competition.year || 0);
         if (result) {
             result.push(competition);
@@ -81,16 +83,18 @@ const CompetitionsSelect: React.FC<CompetitionsSelectProps> = (props) => {
         queryFn: () => getCompetitions(user?.token)
     });
 
+    const getListed = (comps: Competition[]) => comps.filter(props.isListed ?? (() => true));
+    const getSelectable = (comps: Competition[]) => getListed(comps).filter(({state}) => (
+        !props.disabledStates.includes(state || CompetitionState.FINISHED)
+    ));
+
     useOnLoad(competitions, comps => {
-        const selectableComps = comps.filter(competition => (
-            !props.disabledStates.includes(competition.state || CompetitionState.FINISHED)
-        ));
+        const selectableComps = getSelectable(comps);
         // The list is loaded again when a phone gets its connection back, or
         // when a competition closes: that must not take the user away from
         // the one they chose, even if it can't be selected any more.
         const compToSelect = comps.find(competition => competition.code === props.selectedCompetition?.code)
             ?? selectableComps.find(competition => competition.code === props.initialCode)
-            ?? getMostUrgent(selectableComps.filter(props.isPreferred ?? (() => true)))
             ?? getMostUrgent(selectableComps);
         compToSelect && changeCompetition({
             label: compToSelect.name,
@@ -125,13 +129,17 @@ const CompetitionsSelect: React.FC<CompetitionsSelectProps> = (props) => {
         );
     }
 
+    if (props.empty && !props.selectedCompetition && !getSelectable(competitions ?? []).length) {
+        return props.empty;
+    }
+
     return (
         <Select
             selectedOption={selectedOption}
             onChange={({ detail }) => (
                 changeCompetition(detail.selectedOption, competitions || [])
             )}
-            options={arrangeCompetitionItemsByYear(arrangeCompetitions(competitions), props.disabledStates)}
+            options={arrangeCompetitionItemsByYear(arrangeCompetitions(getListed(competitions ?? [])), props.disabledStates)}
             selectedAriaLabel={t("common:common.selected")}
         />
     );

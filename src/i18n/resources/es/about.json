@@ -2,6 +2,16 @@
   "title": "Sobre la porra",
   "team": "Tu equipo son {{size}} corredores que, entre todos, no pueden costar más de {{budget}} mls.",
   "noQuestions": "En estas carreras no hay preguntas.",
+  "raceWithout": "{{race}} no tiene: {{features}}.",
+  "raceWith": "{{race}} también tiene: {{features}}.",
+  "features": {
+    "QUESTIONS": "preguntas",
+    "CAPTAIN": "capitán",
+    "COMBATIVE": "más combativo",
+    "LAST_RIDER": "último de la general",
+    "FIRST_BASQUE": "primer vasco",
+    "JERSEYS": "maillots"
+  },
   "tabs": {
     "pointsPerStage": "Puntos por etapa",
     "pointsPerGc": "Puntos por la general",

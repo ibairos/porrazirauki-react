@@ -1,6 +1,6 @@
 import React, { SetStateAction, Dispatch } from "react";
 import Button from "@cloudscape-design/components/button";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import Competition from "model/Competition";
 import { FlashbarProps } from "@cloudscape-design/components/flashbar";
 import addQuestion from "api/addQuestion";
@@ -24,6 +24,7 @@ const AddQuestionButton: React.FC<AddQuestionButtonProps> = (props) => {
     const question = props.question;
 
     const [{user}] = useAuth();
+    const queryClient = useQueryClient();
 
     const {
         mutate: addQuestionMutation,
@@ -35,7 +36,9 @@ const AddQuestionButton: React.FC<AddQuestionButtonProps> = (props) => {
                 header: "Question added correctly",
                 type: "success",
                 content: "",
-            })
+            });
+            // With the first one, the competition has something to answer.
+            queryClient.invalidateQueries({queryKey: ["getCompetitions"]});
         },
         onError: () => {
             props.setSubmitMessage({

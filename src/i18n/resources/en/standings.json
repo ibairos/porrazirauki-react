@@ -23,6 +23,7 @@
   "byStage": {
     "title": "Stage by stage",
     "description": "Everyone's position after each stage. The final classifications and the questions count in the last point, \"Final\".",
+    "descriptionWithoutQuestions": "Everyone's position after each stage. The final classifications count in the last point, \"Final\".",
     "chart": "line chart",
     "stage": "Stage",
     "final": "Final",
@@ -48,9 +49,11 @@
   "answersTable": {
     "columns": {
       "question": "Question",
-      "answer": "Answer",
-      "correct": "Correct"
+      "answer": "Answer"
     },
+    "right": "Right",
+    "wrong": "Wrong",
+    "pending": "Not decided yet",
     "empty": "No answers.",
     "loading": "Loading questions"
   },
