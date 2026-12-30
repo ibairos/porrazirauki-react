@@ -3,6 +3,7 @@ import {useTranslation} from "react-i18next";
 import Competition from "model/Competition";
 import { useQuery } from "@tanstack/react-query";
 import getQuestions from "api/getQuestions";
+import Box from "@cloudscape-design/components/box";
 import Form from "@cloudscape-design/components/form";
 import SpaceBetween from "@cloudscape-design/components/space-between";
 import Button from "@cloudscape-design/components/button";
@@ -13,6 +14,8 @@ import Spinner from "@cloudscape-design/components/spinner";
 import { Flashbar, FlashbarProps, Header, IconProps } from "@cloudscape-design/components";
 import SubmitAnswersButton from "pages/questions/components/SubmitAnswersButton";
 import { useAuth } from "hooks/useAuth";
+import useOnLoad from "hooks/useOnLoad";
+import useUnsavedChanges from "hooks/useUnsavedChanges";
 import SubmitFlashbar from "components/SubmitFlashbar";
 import CopyFromLeagueButton from "components/CopyFromLeagueButton";
 import League from "model/League";
@@ -35,6 +38,10 @@ const QuestionsForm: React.FC<QuestionsFormProps> = (props) => {
     // What the user has picked, in this competition and in any other they have
     // switched to. The saved answers go below it, so loading never undoes a pick.
     const [picked, setPicked] = useState<Map<number, number>>(new Map());
+    // What the API has, as far as this page knows, in the same competitions.
+    const [saved, setSaved] = useState<Map<number, number>>(new Map());
+    const isUnsaved = [...picked].some(([questionId, answerId]) => saved.get(questionId) !== answerId);
+    const {unsavedModal} = useUnsavedChanges(isUnsaved);
     const [buttonEnabled, setButtonEnabled] = useState(true);
     const [submitMessage, setSubmitMessage] = useState<FlashbarProps.MessageDefinition>();
     const [buttonIconName, setButtonIconName] = useState<IconProps.Name | undefined>();
@@ -63,6 +70,9 @@ const QuestionsForm: React.FC<QuestionsFormProps> = (props) => {
             .map((answer): [number, number] => [question.questionId, answer.answerId])
         )
     );
+
+    // What has been saved from here is newer than what was loaded before.
+    useOnLoad(questions, loaded => setSaved(previous => new Map([...getSavedAnswers(loaded), ...previous])));
 
     const changeAnswers = (changes: [questionId: number, answerId: number][]): void => {
         setPicked(previous => new Map([...previous, ...changes]));
@@ -112,12 +122,17 @@ const QuestionsForm: React.FC<QuestionsFormProps> = (props) => {
     const answers = new Map([...getSavedAnswers(questions), ...picked].filter(([questionId]) => (
         questions.some(question => question.questionId === questionId)
     )));
+    const missing = answers.size < questions.length
+        ? t("questions:missing", {count: questions.length - answers.size})
+        : undefined;
 
     return (
         <form onSubmit={e => e.preventDefault()}>
+            {unsavedModal}
             <Form
                 actions={
-                    <SpaceBetween direction="horizontal" size="xs">
+                    <SpaceBetween direction="horizontal" size="xs" alignItems="center">
+                        {missing && <Box color="text-body-secondary">{missing}</Box>}
                         <Button formAction="none" variant="link" href="/">
                             {t("common:buttons.cancel")}
                         </Button>
@@ -129,13 +144,17 @@ const QuestionsForm: React.FC<QuestionsFormProps> = (props) => {
                         />
                         <SubmitAnswersButton
                             selectedAnswers={answers}
-                            numberOfQuestions={questions.length}
+                            missing={missing}
                             competition={competition}
                             buttonEnabled={buttonEnabled}
                             setButtonEnabled={setButtonEnabled}
                             setSubmitMessage={setSubmitMessage}
                             buttonIconName={buttonIconName}
                             setButtonIconName={setButtonIconName}
+                            onSaved={sent => setSaved(previous => new Map([
+                                ...previous,
+                                ...sent.map(({questionId, answerId}): [number, number] => [questionId, answerId])
+                            ]))}
                         />
                     </SpaceBetween>
                 }

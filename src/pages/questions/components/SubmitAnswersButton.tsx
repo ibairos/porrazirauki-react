@@ -14,13 +14,15 @@ import { IconProps } from "@cloudscape-design/components";
 
 interface SubmitAnswersButtonProps {
     selectedAnswers: Map<number, number>;
-    numberOfQuestions: number;
+    /** What keeps the answers from being saved, in words. */
+    missing: string | undefined;
     competition: Competition;
     buttonEnabled: boolean;
     setButtonEnabled: Dispatch<SetStateAction<boolean>>;
     setSubmitMessage: Dispatch<SetStateAction<FlashbarProps.MessageDefinition | undefined>>;
     buttonIconName: IconProps.Name | undefined;
     setButtonIconName: Dispatch<SetStateAction<IconProps.Name | undefined>>;
+    onSaved: (answers: UserAnswer[]) => void;
 }
 
 const SubmitAnswersButton: React.FC<SubmitAnswersButtonProps> = (props) => {
@@ -50,6 +52,7 @@ const SubmitAnswersButton: React.FC<SubmitAnswersButtonProps> = (props) => {
                 props.setButtonIconName("status-positive");
                 props.setButtonEnabled(false);
             }
+            props.onSaved(savedAnswers);
         },
         onError: (error) => {
             const hasStarted = error instanceof CompetitionStartedError;
@@ -67,12 +70,16 @@ const SubmitAnswersButton: React.FC<SubmitAnswersButtonProps> = (props) => {
         callSaveAnswers(parseUserAnswers(selectedAnswers));
     };
 
+    // After a save, until something changes. Or for good, if the race has started.
+    const whyNotAgain = props.buttonIconName === "status-positive" ? t("common:unsaved.nothing") : t("errors:competitionStarted");
+
     return (
         <Button
-            disabled={!props.buttonEnabled || (selectedAnswers.size < props.numberOfQuestions)}
+            disabled={!props.buttonEnabled || !!props.missing}
+            disabledReason={props.missing || whyNotAgain}
             iconAlign="left"
             loading={saveAnswersIsLoading}
-            variant="normal"
+            variant="primary"
             onClick={submitAnswers}
             iconName={props.buttonIconName}
         >

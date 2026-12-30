@@ -70,5 +70,12 @@
     "review": "Berrikusi eta sakatu Gorde liga honetan gordetzeko.",
     "nothing": "Ez duzu ezer gordeta {{league}} ligan lehiaketa honetarako",
     "error": "Errorea {{league}} ligatik kopiatzean"
+  },
+  "unsaved": {
+    "title": "Gorde gabeko aldaketak",
+    "text": "Ez dituzu aldaketak gorde. Jarraituz gero, galdu egingo dituzu.",
+    "goOn": "Jarraitu gorde gabe",
+    "stay": "Itzuli",
+    "nothing": "Gordeta dago"
   }
 }

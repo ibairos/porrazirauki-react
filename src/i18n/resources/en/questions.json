@@ -1,5 +1,7 @@
 {
   "title": "Questions",
   "none": "There is no open race with questions right now.",
-  "saveSuccess": "Answers saved successfully"
+  "saveSuccess": "Answers saved successfully",
+  "missing_one": "{{count}} question left",
+  "missing_other": "{{count}} questions left"
 }

@@ -20,21 +20,21 @@ const LineupsValue: React.FC<LineupsValueProps> = (props) => {
             .map((item: { value: number; }) => item.value)
             .reduce((previousValue: number, currentValue: number) => previousValue + currentValue)
         : 0;
-    const moneyLeft: number = formatNumber(props.budget - ridersValue, 1);
+    // By how much is with the rest of what keeps the team from being saved.
+    const isOver = ridersValue > props.budget + BUDGET_ROUNDING;
 
     return (
         <Box
             textAlign={"left"}
             variant="span"
             fontSize="heading-xs"
-            color={ridersValue > props.budget + BUDGET_ROUNDING ? "text-status-error" : "text-body-secondary"}
+            color={isOver ? "text-status-error" : "text-body-secondary"}
             fontWeight="bold"
         >
-            {t("budget", {
+            {t(isOver ? "budget.over" : "budget.left", {
                 used: formatNumber(ridersValue, 1),
                 budget: props.budget,
-                remaining: Math.abs(moneyLeft),
-                verb: moneyLeft >= 0 ? t("budgetVerbLeft") : t("budgetVerbOver")
+                remaining: Math.max(0, formatNumber(props.budget - ridersValue, 1))
             })}
         </Box>
     );

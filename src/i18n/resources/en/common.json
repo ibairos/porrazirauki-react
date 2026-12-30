@@ -70,5 +70,12 @@
     "review": "Check it and press Save to keep it in this league.",
     "nothing": "You have nothing saved in {{league}} for this competition",
     "error": "Failed to copy from {{league}}"
+  },
+  "unsaved": {
+    "title": "Unsaved changes",
+    "text": "You haven't saved your changes. If you go on, you'll lose them.",
+    "goOn": "Go on without saving",
+    "stay": "Go back",
+    "nothing": "It's already saved"
   }
 }

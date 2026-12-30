@@ -70,5 +70,12 @@
     "review": "Revisa-ho i prem Desa per desar-ho en aquesta lliga.",
     "nothing": "No tens res desat a {{league}} per a aquesta competició",
     "error": "Error en copiar de {{league}}"
+  },
+  "unsaved": {
+    "title": "Canvis sense desar",
+    "text": "No has desat els canvis. Si continues, els perdràs.",
+    "goOn": "Continua sense desar",
+    "stay": "Torna",
+    "nothing": "Ja està desat"
   }
 }

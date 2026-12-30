@@ -16,9 +16,10 @@
   },
   "empty": "No hi ha ciclistes.",
   "loading": "Carregant els ciclistes",
-  "budget": "{{used}}/{{budget}} mls. (et {{verb}} {{remaining}} mls.)",
-  "budgetVerbLeft": "queden",
-  "budgetVerbOver": "sobren",
+  "budget": {
+    "left": "{{used}}/{{budget}} mls. (et queden {{remaining}} mls.)",
+    "over": "{{used}}/{{budget}} mls."
+  },
   "saveSuccess": "Alineació desada correctament",
   "questionsReminder": {
     "header": "Et falten les preguntes de {{competition}}",
@@ -38,5 +39,13 @@
     "open": "Mostra el teu equip",
     "close": "Amaga el teu equip",
     "resize": "Canvia la mida del panell"
+  },
+  "missing": {
+    "riders_one": "Et falta {{count}} ciclista",
+    "riders_other": "Et falten {{count}} ciclistes",
+    "tooMany_one": "Et sobra {{count}} ciclista",
+    "tooMany_other": "Et sobren {{count}} ciclistes",
+    "budget": "Et passes {{amount}} mls.",
+    "captain": "Et falta triar capità"
   }
 }

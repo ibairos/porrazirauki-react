@@ -70,5 +70,12 @@
     "review": "Revísalo y pulsa Guardar para guardarlo en esta liga.",
     "nothing": "No tienes nada guardado en {{league}} para esta competición",
     "error": "Error al copiar de {{league}}"
+  },
+  "unsaved": {
+    "title": "Cambios sin guardar",
+    "text": "No has guardado los cambios. Si continúas, los perderás.",
+    "goOn": "Continuar sin guardar",
+    "stay": "Volver",
+    "nothing": "Ya está guardado"
   }
 }

@@ -16,9 +16,10 @@
   },
   "empty": "No hay corredores.",
   "loading": "Cargando los corredores",
-  "budget": "{{used}}/{{budget}} mls. (te {{verb}} {{remaining}} mls.)",
-  "budgetVerbLeft": "quedan",
-  "budgetVerbOver": "sobran",
+  "budget": {
+    "left": "{{used}}/{{budget}} mls. (te quedan {{remaining}} mls.)",
+    "over": "{{used}}/{{budget}} mls."
+  },
   "saveSuccess": "Alineación guardada correctamente",
   "questionsReminder": {
     "header": "Te faltan las preguntas de {{competition}}",
@@ -38,5 +39,13 @@
     "open": "Ver tu equipo",
     "close": "Ocultar tu equipo",
     "resize": "Cambiar el tamaño del panel"
+  },
+  "missing": {
+    "riders_one": "Te falta {{count}} corredor",
+    "riders_other": "Te faltan {{count}} corredores",
+    "tooMany_one": "Te sobra {{count}} corredor",
+    "tooMany_other": "Te sobran {{count}} corredores",
+    "budget": "Te pasas {{amount}} mls.",
+    "captain": "Te falta elegir capitán"
   }
 }

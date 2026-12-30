@@ -3,7 +3,25 @@
 // expect(element).toHaveTextContent(/react/i)
 // learn more: https://github.com/testing-library/jest-dom
 import "@testing-library/jest-dom/vitest";
+import {toBeDisabled, toBeEnabled} from "@testing-library/jest-dom/matchers";
 import {configure} from "@testing-library/react";
+
+// A Cloudscape button that says why it's disabled only has aria-disabled, so
+// that its reason can be read with the keyboard. Without this, it would pass
+// for enabled in every test.
+const saysWhy = (element: HTMLElement) => element?.getAttribute?.("aria-disabled") === "true";
+expect.extend({
+    toBeDisabled(element: HTMLElement) {
+        return saysWhy(element)
+            ? {pass: true, message: () => "It's disabled, and says why."}
+            : toBeDisabled.call(this as never, element);
+    },
+    toBeEnabled(element: HTMLElement) {
+        return saysWhy(element)
+            ? {pass: false, message: () => "It's disabled, and says why."}
+            : toBeEnabled.call(this as never, element);
+    }
+});
 
 // Working out whether every element is hidden takes half of the time of the
 // tests that open a whole page, and none of them depends on it. A busy machine

@@ -1,5 +1,7 @@
 {
   "title": "Galderak",
   "none": "Une honetan ez dago galderak dituen lasterketa irekirik.",
-  "saveSuccess": "Galderak ondo gorde dira"
+  "saveSuccess": "Galderak ondo gorde dira",
+  "missing_one": "Galdera {{count}} falta zaizu",
+  "missing_other": "{{count}} galdera falta zaizkizu"
 }

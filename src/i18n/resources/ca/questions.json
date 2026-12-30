@@ -1,5 +1,7 @@
 {
   "title": "Preguntes",
   "none": "Ara mateix no hi ha cap cursa oberta amb preguntes.",
-  "saveSuccess": "Preguntes desades correctament"
+  "saveSuccess": "Preguntes desades correctament",
+  "missing_one": "Et falta {{count}} pregunta",
+  "missing_other": "Et falten {{count}} preguntes"
 }

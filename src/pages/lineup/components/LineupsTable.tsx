@@ -16,6 +16,7 @@ import Rider from "model/Rider";
 import getRiders from "api/getRiders";
 import LineupsValue from "pages/lineup/components/LineupsValue";
 import SubmitLineupsButton from "pages/lineup/components/SubmitLineupsButton";
+import { getMissing, Team } from "pages/lineup/util/team";
 import { IconProps } from "@cloudscape-design/components/icon";
 import CompetitionsHeader from "components/CompetitionsHeader";
 import CopyFromLeagueButton from "components/CopyFromLeagueButton";
@@ -32,9 +33,11 @@ interface LineupsTableProps {
     competition: Competition;
     team: Rider[];
     captain?: Rider;
+    /** With the team that was saved, each time that the riders load. */
+    onTeamLoad: (riders: Rider[], captain?: Rider) => void;
     onTeamChange: (riders: Rider[], captain?: Rider) => void;
     setSubmitMessage: Dispatch<SetStateAction<FlashbarProps.MessageDefinition | undefined>>;
-    onSaved: (competition: Competition) => void;
+    onSaved: (team: Team, isOnScreen: boolean) => void;
 }
 
 const columnDefinitions = (t: TFunction, tCommon: TFunction, isCompact: boolean): TableProps.ColumnDefinition<Rider>[] => [
@@ -102,7 +105,7 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
     });
 
     useOnLoad(riders, loaded => (
-        onTeamChange(loaded.filter(rider => rider.selected), loaded.find(rider => rider.captain))
+        props.onTeamLoad(loaded.filter(rider => rider.selected), loaded.find(rider => rider.captain))
     ));
 
     const {
@@ -134,6 +137,9 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
         onTeamChange(own, own.find(rider => rider.riderId === copiedCaptain?.riderId));
     };
 
+    const teamToSave: Team = { competition, riders: team, captain };
+    const missing = getMissing(t, teamToSave);
+
     return (
         <Table
             {...collectionProps}
@@ -147,6 +153,7 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
                 <Header
                     counter={`(${team.length}/${competition.teamSize}) `}
                     info={<LineupsValue selectedRiders={team} budget={competition.budget ?? 0} />}
+                    description={riders && missing.join(" · ")}
                     actions={
                         <SpaceBetween direction="horizontal" size="xs">
                             <CopyFromLeagueButton
@@ -157,9 +164,8 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
                                 disabled={!riders}
                             />
                             <SubmitLineupsButton
-                                selectedRiders={team}
-                                captain={captain}
-                                competition={competition}
+                                team={teamToSave}
+                                missing={missing}
                                 league={leagueForApi}
                                 buttonEnabled={buttonEnabled}
                                 setButtonEnabled={setButtonEnabled}

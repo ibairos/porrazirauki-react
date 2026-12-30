@@ -1,4 +1,4 @@
-import React, { Dispatch, ReactNode, SetStateAction, useState } from "react";
+import React, { ReactNode } from "react";
 import {useTranslation} from "react-i18next";
 import Select, {SelectProps} from "@cloudscape-design/components/select";
 import Competition from "model/Competition";
@@ -13,7 +13,8 @@ import useOnLoad from "hooks/useOnLoad";
 
 interface CompetitionsSelectProps {
     selectedCompetition: Competition | undefined;
-    setSelectedCompetition: Dispatch<SetStateAction<Competition | undefined>>;
+    /** With the one chosen, and again with the same one when the list is reloaded. */
+    setSelectedCompetition: (competition: Competition) => void;
     disabledStates: CompetitionState[];
     /** Code of the competition to start with, if it can be selected. */
     initialCode?: string;
@@ -72,7 +73,7 @@ const CompetitionsSelect: React.FC<CompetitionsSelectProps> = (props) => {
 
     const {t} = useTranslation(["common", "errors"]);
     const [{user}] = useAuth();
-    const [selectedOption, setSelectedOption] = useState({});
+    const {selectedCompetition} = props;
 
     const {
         isLoading: competitionsIsLoading,
@@ -93,21 +94,15 @@ const CompetitionsSelect: React.FC<CompetitionsSelectProps> = (props) => {
         // The list is loaded again when a phone gets its connection back, or
         // when a competition closes: that must not take the user away from
         // the one they chose, even if it can't be selected any more.
-        const compToSelect = comps.find(competition => competition.code === props.selectedCompetition?.code)
+        const compToSelect = comps.find(competition => competition.code === selectedCompetition?.code)
             ?? selectableComps.find(competition => competition.code === props.initialCode)
             ?? getMostUrgent(selectableComps);
-        compToSelect && changeCompetition({
-            label: compToSelect.name,
-            value: compToSelect.code
-        }, comps);
+        compToSelect && props.setSelectedCompetition(compToSelect);
     });
 
-    const changeCompetition = (selected: SelectProps.Option, comps: Competition[]) => {
-        setSelectedOption(selected);
-        const selectedComp: Competition = comps?.filter(competition => (
-            competition.code === selected.value
-        ))[0];
-        props.setSelectedCompetition(selectedComp);
+    const choose = ({ value }: SelectProps.Option) => {
+        const chosen = competitions?.find(({ code }) => code === value);
+        chosen && props.setSelectedCompetition(chosen);
     };
 
     if (getCompetitionsError) {
@@ -123,22 +118,21 @@ const CompetitionsSelect: React.FC<CompetitionsSelectProps> = (props) => {
         );
     }
 
-    if (competitionsIsLoading || selectedOption === undefined) {
+    if (competitionsIsLoading) {
         return (
             <Spinner size="big" />
         );
     }
 
-    if (props.empty && !props.selectedCompetition && !getSelectable(competitions ?? []).length) {
+    if (props.empty && !selectedCompetition && !getSelectable(competitions ?? []).length) {
         return props.empty;
     }
 
     return (
         <Select
-            selectedOption={selectedOption}
-            onChange={({ detail }) => (
-                changeCompetition(detail.selectedOption, competitions || [])
-            )}
+            // The one of the page, which can refuse to change it.
+            selectedOption={selectedCompetition ? { label: selectedCompetition.name, value: selectedCompetition.code } : null}
+            onChange={({ detail }) => choose(detail.selectedOption)}
             options={arrangeCompetitionItemsByYear(arrangeCompetitions(getListed(competitions ?? [])), props.disabledStates)}
             selectedAriaLabel={t("common:common.selected")}
         />

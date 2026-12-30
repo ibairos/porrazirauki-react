@@ -16,9 +16,10 @@
   },
   "empty": "No riders.",
   "loading": "Loading riders",
-  "budget": "{{used}}/{{budget}} mls. (you have {{remaining}} mls. {{verb}})",
-  "budgetVerbLeft": "left",
-  "budgetVerbOver": "over",
+  "budget": {
+    "left": "{{used}}/{{budget}} mls. ({{remaining}} mls. left)",
+    "over": "{{used}}/{{budget}} mls."
+  },
   "saveSuccess": "Lineup saved successfully",
   "questionsReminder": {
     "header": "You still have to answer the {{competition}} questions",
@@ -38,5 +39,13 @@
     "open": "Show your team",
     "close": "Hide your team",
     "resize": "Resize the panel"
+  },
+  "missing": {
+    "riders_one": "{{count}} rider missing",
+    "riders_other": "{{count}} riders missing",
+    "tooMany_one": "{{count}} rider too many",
+    "tooMany_other": "{{count}} riders too many",
+    "budget": "{{amount}} mls. over budget",
+    "captain": "You haven't chosen a captain"
   }
 }

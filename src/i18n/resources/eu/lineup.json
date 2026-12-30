@@ -16,9 +16,10 @@
   },
   "empty": "Ez dago txirrindularirik.",
   "loading": "Txirrindulariak kargatzen",
-  "budget": "{{used}}/{{budget}} mls. ({{remaining}} mls. {{verb}})",
-  "budgetVerbLeft": "geratzen zaizkizu",
-  "budgetVerbOver": "gainditu dituzu",
+  "budget": {
+    "left": "{{used}}/{{budget}} mls. ({{remaining}} mls. geratzen zaizkizu)",
+    "over": "{{used}}/{{budget}} mls."
+  },
   "saveSuccess": "Formazioa ondo gorde da",
   "questionsReminder": {
     "header": "{{competition}}: galderak erantzutea falta zaizu",
@@ -38,5 +39,13 @@
     "open": "Ikusi zure taldea",
     "close": "Ezkutatu zure taldea",
     "resize": "Aldatu panelaren tamaina"
+  },
+  "missing": {
+    "riders_one": "Txirrindulari {{count}} falta zaizu",
+    "riders_other": "{{count}} txirrindulari falta zaizkizu",
+    "tooMany_one": "Txirrindulari {{count}} sobera duzu",
+    "tooMany_other": "{{count}} txirrindulari sobera dituzu",
+    "budget": "Aurrekontua {{amount}} mls. gainditu duzu",
+    "captain": "Kapitaina aukeratzea falta zaizu"
   }
 }

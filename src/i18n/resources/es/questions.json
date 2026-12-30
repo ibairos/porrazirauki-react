@@ -1,5 +1,7 @@
 {
   "title": "Preguntas",
   "none": "Ahora mismo no hay ninguna carrera abierta con preguntas.",
-  "saveSuccess": "Preguntas guardadas correctamente"
+  "saveSuccess": "Preguntas guardadas correctamente",
+  "missing_one": "Te falta {{count}} pregunta",
+  "missing_other": "Te faltan {{count}} preguntas"
 }

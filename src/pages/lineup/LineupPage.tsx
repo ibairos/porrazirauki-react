@@ -8,6 +8,8 @@ import Header from "@cloudscape-design/components/header";
 import LineupsTable from "pages/lineup/components/LineupsTable";
 import QuestionsReminder from "pages/lineup/components/QuestionsReminder";
 import TeamPanel from "pages/lineup/components/TeamPanel";
+import { isSameTeam, Team } from "pages/lineup/util/team";
+import useUnsavedChanges from "hooks/useUnsavedChanges";
 import Competition from "model/Competition";
 import Rider from "model/Rider";
 import CompetitionsSelect from "components/CompetitionsSelect";
@@ -32,10 +34,16 @@ const LineupPage: React.FC = () => {
     const [savedCompetition, setSavedCompetition] = useState<Competition>();
     const forgetSaved = useCallback(() => setSavedCompetition(undefined), []);
     // Kept with their competition, so they are never shown or saved for another one.
-    const [picks, setPicks] = useState<{competition: Competition, riders: Rider[], captain?: Rider}>();
+    const [picks, setPicks] = useState<Team>();
     const {riders: team, captain} = picks && picks.competition.code === selectedCompetition?.code
         ? picks
         : {riders: NO_RIDERS, captain: undefined};
+    // What the API has, as far as this page knows. Always of the same competition as the picks.
+    const [savedTeam, setSavedTeam] = useState<Team>();
+    const isUnsaved = isOpen && !!picks && !!savedTeam
+        && picks.competition.code === selectedCompetition.code
+        && !isSameTeam(picks, savedTeam);
+    const {askFirst, unsavedModal} = useUnsavedChanges(isUnsaved);
     const [teamIsOpen, setTeamIsOpen] = useState(true);
     // As tall as its riders need, until it's dragged to another height.
     const [teamHeight, setTeamHeight] = useState(0);
@@ -47,9 +55,31 @@ const LineupPage: React.FC = () => {
         forgetSaved();
     };
 
+    const loadTeam = (loaded: Team) => {
+        setPicks(loaded);
+        setSavedTeam(loaded);
+        forgetSaved();
+    };
+
+    const rememberSaved = (saved: Team, isOnScreen: boolean) => {
+        // It can arrive when another competition is on screen, with its own team loaded.
+        setSavedTeam(previous => previous?.competition.code === saved.competition.code ? saved : previous);
+        isOnScreen && setSavedCompetition(saved.competition);
+    };
+
+    const changeCompetition = (competition: Competition) => {
+        if (competition.code === selectedCompetition?.code) {
+            setSelectedCompetition(competition);
+        } else {
+            // Only the riders of one competition are kept.
+            askFirst(() => setSelectedCompetition(competition));
+        }
+    };
+
     return (
         <SpaceBetween size={"l"}>
             <NavigationBar />
+            {unsavedModal}
             <AppLayout
                 navigationHide
                 toolsHide
@@ -81,7 +111,7 @@ const LineupPage: React.FC = () => {
                         <SpaceBetween size={"l"}>
                             <CompetitionsSelect
                                 selectedCompetition={selectedCompetition}
-                                setSelectedCompetition={setSelectedCompetition}
+                                setSelectedCompetition={changeCompetition}
                                 disabledStates={[CompetitionState.STARTED, CompetitionState.FINISHED]}
                             />
                             {selectedCompetition && isOpen ? (
@@ -105,9 +135,12 @@ const LineupPage: React.FC = () => {
                                         competition={selectedCompetition}
                                         team={team}
                                         captain={captain}
+                                        onTeamLoad={(riders, savedCaptain) => loadTeam({
+                                            competition: selectedCompetition, riders, captain: savedCaptain
+                                        })}
                                         onTeamChange={(riders, newCaptain) => changeTeam(selectedCompetition, riders, newCaptain)}
                                         setSubmitMessage={setSubmitMessage}
-                                        onSaved={setSavedCompetition}
+                                        onSaved={rememberSaved}
                                     />
                                 </SpaceBetween>
                             ) : (

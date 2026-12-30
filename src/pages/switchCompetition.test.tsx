@@ -170,9 +170,10 @@ test("the right answers that the admin gives stay in their competition too", asy
 test("coming back to a competition selects its own riders and captain again", async () => {
     const Lineup = ({competition}: {competition: Competition}) => {
         const [picks, setPicks] = useState<{team: Rider[], captain?: Rider}>({team: []});
+        const change = (team: Rider[], captain?: Rider) => setPicks({team, captain});
         return (
             <LineupsTable competition={competition} team={picks.team} captain={picks.captain}
-                onTeamChange={(team, captain) => setPicks({team, captain})}
+                onTeamLoad={change} onTeamChange={change}
                 setSubmitMessage={vi.fn()} onSaved={vi.fn()}/>
         );
     };

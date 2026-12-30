@@ -224,7 +224,8 @@ describe("the reminder after saving a lineup", () => {
         await waitFor(() => expect(saveButton()).toBeEnabled());
         await userEvent.click(saveButton());
 
-        await screen.findByText("La competición ya ha empezado y no se pueden hacer cambios.");
+        // In the message, and in the button.
+        expect(await screen.findAllByText("La competición ya ha empezado y no se pueden hacer cambios.")).toHaveLength(2);
         await settle();
         expect(reminder()).not.toBeInTheDocument();
         expect(getQuestions).not.toHaveBeenCalled();
@@ -294,7 +295,8 @@ describe("picks that aren't saved yet are never lost", () => {
         expect(saveButton()).toBeEnabled();
 
         await userEvent.click(saveButton());
-        await screen.findByText("La competición ya ha empezado y no se pueden hacer cambios.");
+        // In the message, and in the button.
+        expect(await screen.findAllByText("La competición ya ha empezado y no se pueden hacer cambios.")).toHaveLength(2);
         expect(saveButton()).toBeDisabled();
     });
 
@@ -479,17 +481,22 @@ describe("the team panel", () => {
     });
 
     test.each([
-        ["all of it can be spent", 12.5, true, "100/100 mls. (te quedan 0 mls.)"],
-        ["but no more", 12.6, false, "100.8/100 mls. (te sobran 0.8 mls.)"]
-    ])("with a budget of 100 millions, %s", async (_, value, canBeSaved, budget) => {
+        ["all of it can be spent", 12.5, true, "100/100 mls. (te quedan 0 mls.)", ""],
+        ["but no more", 12.6, false, "100.8/100 mls.", "Te pasas 0.8 mls."]
+    ])("with a budget of 100 millions, %s", async (_, value, canBeSaved, budget, reason) => {
         mocked(getCompetitions).mockResolvedValue([sanRemo]);
         savedRiders = {"1-sanremo": [1, 2, 3, 4, 5, 6, 7, 8]};
         const riders = await getRiders(sanRemo, here, "token");
         mocked(getRiders).mockResolvedValue(riders.map(item => ({...item, value})));
         open(<LineupPage/>);
         await screen.findByText("(8/8)");
-        expect(screen.getByText(text => text.includes(budget))).toBeInTheDocument();
-        expect((saveButton() as HTMLButtonElement).disabled).toBe(!canBeSaved);
+        expect(screen.getByText(budget)).toBeInTheDocument();
+        if (canBeSaved) {
+            expect(saveButton()).toBeEnabled();
+        } else {
+            expect(saveButton()).toBeDisabled();
+        }
+        expect(saveButton()).toHaveAccessibleDescription(reason);
     });
 
     test("removing a rider unticks it, and the lineup can't be saved until it's full again", async () => {
@@ -575,7 +582,7 @@ describe("the captain", () => {
         expect(createWrapper().findSplitPanel()?.getElement()).toHaveTextContent(missing);
         // Not `disabled`, so that the reason can be read with the keyboard too.
         expect(saveButton()).toHaveAttribute("aria-disabled", "true");
-        expect(saveButton()).toHaveAccessibleDescription(missing);
+        expect(saveButton()).toHaveAccessibleDescription("Te falta elegir capitán");
         await userEvent.click(saveButton());
         await settle();
         expect(saveLineups).not.toHaveBeenCalled();
