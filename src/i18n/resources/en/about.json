@@ -1,10 +1,16 @@
 {
   "title": "About",
+  "team": "Your team is {{size}} riders who, together, can't cost more than {{budget}} mls.",
+  "noQuestions": "These races have no questions.",
   "tabs": {
     "pointsPerStage": "Points per stage",
-    "pointsPerGc": "Points per overall GC"
+    "pointsPerGc": "Points per overall GC",
+    "pointsPerRace": "Points",
+    "jerseys": "Jerseys"
   },
   "tables": {
+    "race": "Race classification",
+    "others": "Other points",
     "stagePosition": "Stage classification",
     "stageGc": "Overall GC",
     "stageTtt": "Team time trial (per rider)",
@@ -14,11 +20,14 @@
     "young": "Young riders",
     "firstBasque": "First Basque",
     "teamClassification": "Team classification (per rider)",
-    "questions": "Questions"
+    "combative": "Most combative rider",
+    "lastRider": "Last of the overall GC",
+    "question": "Each right answer"
   },
   "columns": {
     "position": "Position",
     "points": "Points",
+    "award": "What for",
     "price": "Value",
     "multiplier": "Multiplier"
   },
@@ -28,6 +37,12 @@
     "under": "Under {{under}} mls.",
     "between": "From {{from}} to under {{under}} mls.",
     "from": "{{from}} mls. or more"
+  },
+  "jerseys": {
+    "rule": "As in a real stage race, but among the players of your league. They give no points, and nobody wears two: the second one goes to the next player.",
+    "leader": "Whoever is first in the standings.",
+    "green": "Whoever does best day after day: in each stage, the ten with the most points get 25, 20, 16, 13, 11, 9, 7, 5, 3 and 1.",
+    "mountain": "Whoever has scored the most points in the mountain stages."
   },
   "loading": "Loading resources",
   "empty": "No points."

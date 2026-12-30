@@ -3,10 +3,10 @@
 // always set REACT_APP_API_URL explicitly. See .env.example and README.
 export const API_URL = import.meta.env.REACT_APP_API_URL ?? "https://porrazirauki.ddns.net:5000";
 
-// Game rules — mirrored on the backend. If either of these moves the backend
-// will reject submissions, so they MUST change together.
-export const MAX_BUDGET = 150.05;
-export const TEAM_SIZE = 12;
+// The size and the budget of a lineup come with each competition. This absorbs
+// the rounding of the values, in millions. It's mirrored on the backend
+// (app/common/rules.py), which would reject what is over it on save.
+export const BUDGET_ROUNDING = 0.05;
 // [value the rider must be under, how much their points are multiplied by as
 // captain]. The backend does the maths; here they are only shown.
 export const CAPTAIN_MULTIPLIERS: [number, number][] = [[10, 3], [20, 2], [30, 1.5], [40, 1.3], [Infinity, 1.15]];

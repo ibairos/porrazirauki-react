@@ -8,16 +8,19 @@ import FormField from "@cloudscape-design/components/form-field";
 import Competition from "model/Competition";
 import Form from "@cloudscape-design/components/form";
 import Input from "@cloudscape-design/components/input";
+import Multiselect from "@cloudscape-design/components/multiselect";
 import Button from "@cloudscape-design/components/button";
 import EditCompetitionButton from "pages/admin/pages/edit_competition/components/EditCompetitionButton";
 import CompetitionsSelect from "components/CompetitionsSelect";
 import Select from "@cloudscape-design/components/select";
 import { CompetitionState } from "model/CompetitionState";
+import { RaceKind } from "model/RaceKind";
 import Icon from "@cloudscape-design/components/icon";
 import Grid from "@cloudscape-design/components/grid";
 import Box from "@cloudscape-design/components/box";
 import Link from "@cloudscape-design/components/link";
 import SubmitFlashbar from "components/SubmitFlashbar";
+import RaceKindField from "pages/admin/components/RaceKindField";
 import StartTimeField from "pages/admin/components/StartTimeField";
 import { isToCome } from "pages/admin/util/startTime";
 
@@ -42,6 +45,11 @@ const EditCompetitionPage: React.FC = () => {
             ? CompetitionState.NOT_STARTED
             : competition?.state
     });
+
+    const stageOptions = [...Array(competition?.numberOfStages || 0).keys()].map(index => ({
+        value: `${index + 1}`,
+        label: `Stage ${index + 1}`
+    }));
 
     return (
         <SpaceBetween size="l">
@@ -99,9 +107,9 @@ const EditCompetitionPage: React.FC = () => {
                                         inputMode="numeric"
                                         onChange={({ detail }) => changeCompetition({
                                             ...competition,
-                                            year: parseInt(detail.value, 10)
+                                            year: parseInt(detail.value, 10) || undefined
                                         })}
-                                        value={`${competition?.year}`}
+                                        value={competition?.year?.toString() || ""}
                                     />
                                 </FormField>
                                 <FormField key={"code"} label={<Header variant="h2">Code</Header>}>
@@ -151,16 +159,43 @@ const EditCompetitionPage: React.FC = () => {
                                         selectedAriaLabel="Selected"
                                     />
                                 </FormField>
-                                <FormField key={"numberOfStages"} label={<Header variant="h2">Number of stages</Header>}>
-                                    <Input
-                                        inputMode="numeric"
-                                        onChange={({ detail }) => changeCompetition({
-                                            ...competition,
-                                            numberOfStages: parseInt(detail.value, 10)
-                                        })}
-                                        value={`${competition?.numberOfStages}`}
-                                    />
-                                </FormField>
+                                <RaceKindField
+                                    kind={competition?.kind}
+                                    onChange={kind => changeCompetition({...competition, kind})}
+                                />
+                                {competition?.kind !== RaceKind.ONE_DAY && (
+                                    <SpaceBetween direction="vertical" size="l">
+                                        <FormField key={"numberOfStages"} label={<Header variant="h2">Number of stages</Header>}>
+                                            <Input
+                                                inputMode="numeric"
+                                                onChange={({ detail }) => changeCompetition({
+                                                    ...competition,
+                                                    numberOfStages: parseInt(detail.value, 10) || undefined
+                                                })}
+                                                value={competition?.numberOfStages?.toString() || ""}
+                                            />
+                                        </FormField>
+                                        <FormField
+                                            key={"mountainStages"}
+                                            label={<Header variant="h2">Mountain stages</Header>}
+                                            description="They only decide the mountain jersey. While there are none, they are read from Wikipedia when a stage is scored."
+                                        >
+                                            <Multiselect
+                                                options={stageOptions}
+                                                selectedOptions={stageOptions.filter(({ value }) => (
+                                                    competition?.mountainStages?.includes(Number(value))
+                                                ))}
+                                                placeholder="Choose the stages"
+                                                onChange={({ detail }) => changeCompetition({
+                                                    ...competition,
+                                                    mountainStages: detail.selectedOptions.length
+                                                        ? detail.selectedOptions.map(({ value }) => Number(value)).sort((a, b) => a - b)
+                                                        : null
+                                                })}
+                                            />
+                                        </FormField>
+                                    </SpaceBetween>
+                                )}
                                 <FormField key={"shortName"} label={<Header variant="h2">Short name</Header>}>
                                     <Input
                                         inputMode="text"

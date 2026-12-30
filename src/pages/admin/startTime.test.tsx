@@ -25,8 +25,9 @@ vi.mock("api/getNotifications");
 
 const mocked = (fn: unknown) => fn as Mock;
 
-const giro = {code: "giro", name: "Giro", year: 2027, state: "NOT_STARTED", startsAt: "2027-05-08T13:00:00+02:00"} as Competition;
-const tour = {code: "tour", name: "Tour", year: 2027, state: "NOT_STARTED", startsAt: null} as Competition;
+const grandTour = {year: 2027, state: "NOT_STARTED", kind: "GRAND_TOUR", numberOfStages: 21};
+const giro = {...grandTour, code: "giro", name: "Giro", startsAt: "2027-05-08T13:00:00+02:00"} as Competition;
+const tour = {...grandTour, code: "tour", name: "Tour", startsAt: null} as Competition;
 
 const startField = () => {
     const field = createWrapper().findAllFormFields().find(item => /Start time/.test(item.findLabel()?.getElement().textContent || ""));
@@ -179,11 +180,15 @@ test("coming back to a competition shows what was saved, not what it had before"
 
 test("a new competition can have it from the beginning", async () => {
     open(<AddCompetitionPage/>);
-    await userEvent.type(screen.getAllByRole("textbox")[0], "Giro");
+    await userEvent.type(screen.getAllByRole("textbox")[0], "2099");
+    const code = createWrapper().findAutosuggest();
+    act(() => code?.focus());
+    act(() => code?.selectSuggestionByValue("giro_d_italia_2099"));
+    expect(submit()).toBeEnabled();
     await type(date(), "2099/05/08");
     expect(submit()).toBeDisabled();
     await type(time(), "13:00");
     await userEvent.click(submit());
     await waitFor(() => expect(addCompetition).toHaveBeenCalled());
-    expect(mocked(addCompetition).mock.calls[0][0]).toEqual({name: "Giro", startsAt: "2099-05-08T13:00"});
+    expect(mocked(addCompetition).mock.calls[0][0]).toMatchObject({code: "giro_d_italia_2099", startsAt: "2099-05-08T13:00"});
 });

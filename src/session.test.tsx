@@ -12,6 +12,7 @@ import {AuthProvider, useAuth} from "hooks/useAuth";
 import UnauthorizedError from "api/errors/UnauthorizedError";
 import getCompetitions from "api/getCompetitions";
 import getNotifications from "api/getNotifications";
+import getRules from "api/getRules";
 import signOut from "api/signOut";
 import League from "model/League";
 import User from "model/User";
@@ -19,6 +20,7 @@ import "i18n";
 
 vi.mock("api/getCompetitions");
 vi.mock("api/getNotifications");
+vi.mock("api/getRules");
 vi.mock("api/signOut");
 vi.mock("repository/firebaseUtils", () => ({firebaseAuth: {signOut: async () => undefined}}));
 
@@ -33,10 +35,12 @@ const savedAuth = () => JSON.parse(window.localStorage.getItem("auth") || "{}");
 beforeEach(() => {
     (getCompetitions as Mock).mockReset().mockRejectedValue(new UnauthorizedError());
     (getNotifications as Mock).mockReset().mockRejectedValue(new UnauthorizedError());
+    // The only one that needs no account.
+    (getRules as Mock).mockReset().mockResolvedValue({});
     (signOut as Mock).mockReset().mockResolvedValue(undefined);
 });
 
-test.each(["/", "/auth", "/about"])("a signed-out browser asks the API for nothing on %s", async (path) => {
+test.each(["/", "/auth", "/about"])("a signed-out browser asks the API for nothing that needs an account on %s", async (path) => {
     // As left behind by versions that kept the user and the league.
     saveAuth({user: ane, isSignedIn: false, isAdmin: false, league: zirauki});
     window.history.pushState({}, "", path);

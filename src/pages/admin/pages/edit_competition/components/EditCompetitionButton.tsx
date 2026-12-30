@@ -6,6 +6,7 @@ import { FlashbarProps } from "@cloudscape-design/components/flashbar";
 import editCompetition from "api/editCompetition";
 import Box from "@cloudscape-design/components/box";
 import {useAuth} from "hooks/useAuth";
+import { isComplete } from "pages/admin/util/isComplete";
 import { isValidStart } from "pages/admin/util/startTime";
 
 
@@ -59,7 +60,7 @@ const EditCompetitionButton: React.FC<EditCompetitionButtonProps> = (props) => {
         <Box float="right">
             <Button
                 disabled={!props.buttonEnabled || !isValidStart(competition?.startsAt)
-                    || (competition && Object.keys(competition).length === 0)}
+                    || !competition || !isComplete(competition)}
                 iconAlign="left"
                 loading={editCompetitionIsLoading}
                 variant="primary"

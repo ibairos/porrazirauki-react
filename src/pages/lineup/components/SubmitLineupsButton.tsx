@@ -9,7 +9,7 @@ import Competition from "model/Competition";
 import {FlashbarProps, IconProps} from "@cloudscape-design/components";
 import League from "model/League";
 import {useAuth} from "hooks/useAuth";
-import {MAX_BUDGET, TEAM_SIZE} from "common/const";
+import {BUDGET_ROUNDING} from "common/const";
 
 
 interface SubmitLineupsButtonProps {
@@ -76,7 +76,8 @@ const SubmitLineupsButton: React.FC<SubmitLineupsButtonProps> = (props) => {
             .map((item: { value: number; }) => item.value)
             .reduce((previousValue: number, currentValue: number) => previousValue + currentValue)
         : 0;
-    const isTeamValid = ridersValue <= MAX_BUDGET && selectedRiders.length === TEAM_SIZE;
+    const {teamSize, budget = 0} = competition;
+    const isTeamValid = ridersValue <= budget + BUDGET_ROUNDING && selectedRiders.length === teamSize;
 
     return (
         <Button

@@ -29,8 +29,8 @@ vi.mock("api/saveAnswers");
 vi.mock("api/saveLineups");
 vi.mock("api/selectAnswers");
 
-const giro = {code: "giro", name: "Giro"} as Competition;
-const tour = {code: "tour", name: "Tour"} as Competition;
+const giro = {code: "giro", name: "Giro", teamSize: 12, budget: 150} as Competition;
+const tour = {code: "tour", name: "Tour", teamSize: 12, budget: 150} as Competition;
 
 const question = (questionId: number, text: string) => ({
     questionId,

@@ -14,6 +14,12 @@
   "placesWon_other": "Up {{count}} places in the last stage",
   "placesLost_one": "Down {{count}} place in the last stage",
   "placesLost_other": "Down {{count}} places in the last stage",
+  "jerseys": {
+    "leader": "Leader",
+    "green": "Points",
+    "mountain": "Mountains",
+    "dayWinner": "Winner of stage {{stage}}"
+  },
   "byStage": {
     "title": "Stage by stage",
     "description": "Everyone's position after each stage. The final classifications and the questions count in the last point, \"Final\".",

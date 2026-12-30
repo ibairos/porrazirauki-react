@@ -34,6 +34,8 @@ const standing = (position: number, user: string, previousPosition: number | nul
 const NAMES = ["Jon", "Ane", "Mikel", "Ane", "Iker", "Nerea", "Unai", "Me"];
 // The one who is looking goes up from the first place to the last one.
 const progress = (stages: number[], names = NAMES) => ({
+    jerseys: null,
+    dayWinner: null,
     stages,
     players: names.map((user, index) => ({
         membershipId: index + 1, user, mine: user === "Me", positions: stages.map((_, stage) => stage ? index + 1 : names.length - index),
@@ -114,8 +116,8 @@ test("among the first five, nobody is there twice", async () => {
 });
 
 test("a player with the same name as whoever is looking doesn't need a number", async () => {
-    const {stages, players: rows} = progress([1], ["Jon", "Me"]);
-    mocked(getStageStandings).mockResolvedValue({stages, players: rows.map(row => ({...row, user: "Jon"}))});
+    const {players: rows, ...others} = progress([1], ["Jon", "Me"]);
+    mocked(getStageStandings).mockResolvedValue({...others, players: rows.map(row => ({...row, user: "Jon"}))});
     await openByStage(tour);
     await waitFor(() => expect(shown()).toEqual(["Jon (Tú)", "Jon"]));
 });
@@ -144,9 +146,9 @@ test("without anybody chosen, it says what to do", async () => {
 });
 
 test("the box of a stage has its name, and the position, the total and the new points of each player", async () => {
-    const {stages, players: rows} = progress([1, 2, 4, 0]);
+    const {players: rows, ...others} = progress([1, 2, 4, 0]);
     rows[2].points[3] = rows[2].points[2] - 20;  // Mikel, with a penalty
-    mocked(getStageStandings).mockResolvedValue({stages, players: rows});
+    mocked(getStageStandings).mockResolvedValue({...others, players: rows});
     await openByStage(giro);
     await waitFor(() => expect(shown()).toHaveLength(6));
     const plot = chart().find("[role=\"application\"]")?.getElement() as HTMLElement;
@@ -171,7 +173,7 @@ test("the box of a stage has its name, and the position, the total and the new p
 });
 
 test("before the first results there is nothing to draw", async () => {
-    mocked(getStageStandings).mockResolvedValue({stages: [], players: []});
+    mocked(getStageStandings).mockResolvedValue(progress([], []));
     await openByStage(tour);
     expect(await screen.findByText("Todavía no hay etapas con puntos.")).toBeInTheDocument();
 });
@@ -184,6 +186,7 @@ test("a chart that can't be loaded says so", async () => {
 });
 
 test("another competition stays in the same tab, with its own players", async () => {
+    // It starts with the one under way.
     await openByStage(giro, tour);
     await waitFor(() => expect(shown()).toHaveLength(6));
     act(() => players().openDropdown());
@@ -191,7 +194,7 @@ test("another competition stays in the same tab, with its own players", async ()
     expect(shown()).toHaveLength(5);
 
     mocked(getStageStandings).mockResolvedValue(progress([1, 2], ["Olatz", "Me"]));
-    choose(tour);
+    choose(giro);
     await waitFor(() => expect(shown()).toEqual(["Me (Tú)", "Olatz"]));
 });
 

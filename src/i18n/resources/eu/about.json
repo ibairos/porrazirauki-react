@@ -1,10 +1,16 @@
 {
   "title": "Porrari buruz",
+  "team": "Zure taldeak {{size}} txirrindulari ditu, eta guztien artean ezin dute {{budget}} mls. baino gehiago balio.",
+  "noQuestions": "Lasterketa hauetan ez dago galderarik.",
   "tabs": {
     "pointsPerStage": "Etapako puntuak",
-    "pointsPerGc": "Sailkapen orokorreko puntuak"
+    "pointsPerGc": "Sailkapen orokorreko puntuak",
+    "pointsPerRace": "Puntuak",
+    "jerseys": "Maillotak"
   },
   "tables": {
+    "race": "Lasterketako sailkapena",
+    "others": "Beste puntu batzuk",
     "stagePosition": "Etapako sailkapena",
     "stageGc": "Sailkapen orokorra",
     "stageTtt": "Taldekako erlojupekoa (txirrindulari bakoitzeko)",
@@ -14,11 +20,14 @@
     "young": "Gazteak",
     "firstBasque": "Lehen euskalduna",
     "teamClassification": "Taldeen sailkapena (txirrindulari bakoitzeko)",
-    "questions": "Galderak"
+    "combative": "Borrokalariena",
+    "lastRider": "Sailkapen orokorreko azkena",
+    "question": "Asmatutako galdera bakoitza"
   },
   "columns": {
     "position": "Postua",
     "points": "Puntuak",
+    "award": "Kontzeptua",
     "price": "Balioa",
     "multiplier": "Biderkatzailea"
   },
@@ -28,6 +37,12 @@
     "under": "{{under}} mls. baino gutxiago",
     "between": "{{from}} mls. edo gehiago, eta {{under}} baino gutxiago",
     "from": "{{from}} mls. edo gehiago"
+  },
+  "jerseys": {
+    "rule": "Benetako itzulietan bezala, baina zure ligako jokalarien artean. Ez dute punturik ematen, eta inork ez ditu bi janzten: bigarrena hurrengoarentzat da.",
+    "leader": "Sailkapenean lehena dena.",
+    "green": "Egunez egun hoberen dabilena: etapa bakoitzean, puntu gehien egin dituzten hamarrek 25, 20, 16, 13, 11, 9, 7, 5, 3 eta 1 jasotzen dituzte.",
+    "mountain": "Mendiko etapetan puntu gehien egin dituena."
   },
   "loading": "Baliabideak kargatzen",
   "empty": "Ez dago punturik."

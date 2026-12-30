@@ -29,6 +29,8 @@ export default defineConfig({
         globals: true,
         setupFiles: "src/setupTests.ts",
         mockReset: true,
+        // Nobody answers there: a test that forgets to mock a request must not reach the real API.
+        env: {REACT_APP_API_URL: "http://localhost:1"},
         // GitHub's machines are a few times slower than a laptop.
         testTimeout: 20000,
         // It imports CSS, which only Vite knows how to read.

@@ -1,5 +1,5 @@
 import SpaceBetween from "@cloudscape-design/components/space-between";
-import React, { useState } from "react";
+import React, { useCallback, useState } from "react";
 import NavigationBar from "components/NavigationBar";
 import Container from "@cloudscape-design/components/container";
 import Header from "@cloudscape-design/components/header";
@@ -7,9 +7,11 @@ import Competition from "model/Competition";
 import CompetitionsSelect from "components/CompetitionsSelect";
 import CompetitionsHeader from "components/CompetitionsHeader";
 import { CompetitionState } from "model/CompetitionState";
+import { RaceKind } from "model/RaceKind";
 import { FlashbarProps } from "@cloudscape-design/components/flashbar";
 import StageSelect from "components/StageSelect";
 import AddPointsButton from "pages/admin/pages/add_points/components/AddPointsButton";
+import CombativeForm from "pages/admin/pages/add_points/components/CombativeForm";
 import Alert from "@cloudscape-design/components/alert";
 import Box from "@cloudscape-design/components/box";
 import Checkbox from "@cloudscape-design/components/checkbox";
@@ -17,14 +19,22 @@ import Link from "@cloudscape-design/components/link";
 import SubmitFlashbar from "components/SubmitFlashbar";
 
 
-const AddRidersPage: React.FC = () => {
+const AddPointsPage: React.FC = () => {
 
     const [selectedCompetition, setSelectedCompetition] = useState<Competition>();
     const [buttonEnabled, setButtonEnabled] = useState(true);
-    const [stage, setStage] = useState(selectedCompetition?.lastStage || 0);
+    const [stage, setStage] = useState(1);
     const [isTTT, setIsTTT] = useState(false);
     const [useAlternateSource, setUseAlternateSource] = useState(false);
     const [submitMessage, setSubmitMessage] = useState<FlashbarProps.MessageDefinition>();
+    const isOneDay = selectedCompetition?.kind === RaceKind.ONE_DAY;
+
+    // The stage before may have been a team time trial, and have its points already.
+    const changeStage = useCallback((newStage: number) => {
+        setStage(newStage);
+        setIsTTT(false);
+        setButtonEnabled(true);
+    }, []);
 
     return (
         <SpaceBetween size="l">
@@ -61,17 +71,20 @@ const AddRidersPage: React.FC = () => {
                                     points, so do it if the jury changes something.
                                 </Alert>
                                 <StageSelect
-                                    setStage={setStage}
-                                    length={selectedCompetition.numberOfStages}
-                                    lastStage={selectedCompetition.lastStage}
+                                    competition={selectedCompetition}
+                                    stage={stage}
+                                    setStage={changeStage}
+                                    startsWithNext
                                 />
-                                <Checkbox
-                                    checked={isTTT}
-                                    onChange={({ detail }) => setIsTTT(detail.checked)}
-                                    description="Team time trial. Only the Tour and the Vuelta, and not with the alternate source."
-                                >
-                                    TTT
-                                </Checkbox>
+                                {!isOneDay && (
+                                    <Checkbox
+                                        checked={isTTT}
+                                        onChange={({ detail }) => setIsTTT(detail.checked)}
+                                        description="Team time trial. Only the Tour and the Vuelta, and not with the alternate source."
+                                    >
+                                        TTT
+                                    </Checkbox>
+                                )}
                                 <Checkbox
                                     checked={useAlternateSource}
                                     onChange={({ detail }) => setUseAlternateSource(detail.checked)}
@@ -88,6 +101,13 @@ const AddRidersPage: React.FC = () => {
                                     setButtonEnabled={setButtonEnabled}
                                     setSubmitMessage={setSubmitMessage}
                                 />
+                                {!isOneDay && (
+                                    <CombativeForm
+                                        key={selectedCompetition.code}
+                                        competition={selectedCompetition}
+                                        setSubmitMessage={setSubmitMessage}
+                                    />
+                                )}
                             </SpaceBetween>
                         </Container>
                     }
@@ -97,4 +117,4 @@ const AddRidersPage: React.FC = () => {
     )
 };
 
-export default AddRidersPage;
+export default AddPointsPage;

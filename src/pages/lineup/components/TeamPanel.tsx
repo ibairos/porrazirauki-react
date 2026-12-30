@@ -8,13 +8,14 @@ import SpaceBetween from "@cloudscape-design/components/space-between";
 import SplitPanel from "@cloudscape-design/components/split-panel";
 import TokenGroup from "@cloudscape-design/components/token-group";
 import {captainMultiplier} from "common/captainMultiplier";
-import {TEAM_SIZE} from "common/const";
 import {formatNumber} from "common/formatNumber";
 import {shortRiderName} from "common/shortRiderName";
+import Competition from "model/Competition";
 import Rider from "model/Rider";
 
 
 interface TeamPanelProps {
+    competition: Competition;
     riders: Rider[];
     captain?: Rider;
     onRemove: (rider: Rider) => void;
@@ -30,7 +31,9 @@ const HEADER_HEIGHT = 100;
  * The riders picked so far, most expensive first, and which of them is the
  * captain. For the splitPanel of an AppLayout, which keeps it in view.
  */
-const TeamPanel: React.FC<TeamPanelProps> = ({riders, captain, onRemove, onCaptainChange, onHeightChange}) => {
+const TeamPanel: React.FC<TeamPanelProps> = (
+    {competition: {teamSize, budget}, riders, captain, onRemove, onCaptainChange, onHeightChange}
+) => {
 
     const {t} = useTranslation("lineup");
     const sortedRiders = [...riders].sort((a, b) => b.value - a.value);
@@ -47,8 +50,9 @@ const TeamPanel: React.FC<TeamPanelProps> = ({riders, captain, onRemove, onCapta
         <SplitPanel
             header={t("team.header", {
                 picked: riders.length,
-                size: TEAM_SIZE,
-                used: formatNumber(riders.reduce((total, rider) => total + rider.value, 0), 1)
+                size: teamSize,
+                used: formatNumber(riders.reduce((total, rider) => total + rider.value, 0), 1),
+                budget
             })}
             closeBehavior="collapse"
             hidePreferencesButton
@@ -63,7 +67,7 @@ const TeamPanel: React.FC<TeamPanelProps> = ({riders, captain, onRemove, onCapta
                     {riders.length ? (
                         <SpaceBetween size="s">
                             <FormField
-                                warningText={riders.length === TEAM_SIZE && !captain ? t("captain.missing") : undefined}
+                                warningText={riders.length === teamSize && !captain ? t("captain.missing") : undefined}
                             >
                                 <Select
                                     inlineLabelText={t("captain.label")}

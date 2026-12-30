@@ -6,6 +6,7 @@ import Tabs from "@cloudscape-design/components/tabs";
 import AllLineupsComponent from "pages/standings/components/AllLineupsComponent";
 import AllAnswersComponent from "pages/standings/components/AllAnswersComponent";
 import {CompetitionState} from "model/CompetitionState";
+import {RaceKind} from "model/RaceKind";
 
 
 interface AllResultsProps {
@@ -16,6 +17,8 @@ const AllResults: React.FC<AllResultsProps> = (props) => {
 
     const {t} = useTranslation("standings");
     const [expanded, setExpanded] = useState(false);
+    // The key forgets the stage chosen for another competition, which this one may not have.
+    const lineups = <AllLineupsComponent key={props.competition.code} competition={props.competition} />;
 
     return props.competition.state !== CompetitionState.NOT_STARTED ? (
         <ExpandableSection
@@ -25,14 +28,13 @@ const AllResults: React.FC<AllResultsProps> = (props) => {
             onChange={({detail}) => setExpanded(detail.expanded)}
         >
             {/* A table per player: they are only worth loading for who opens them. */}
-            {expanded && (
+            {expanded && (props.competition.kind === RaceKind.ONE_DAY ? lineups : (
                 <Tabs
                     tabs={[
                         {
                             label: t("tabs.lineups"),
                             id: "allLineupsTab",
-                            content:
-                                <AllLineupsComponent competition={props.competition} />
+                            content: lineups
                         },
                         {
                             label: t("tabs.questions"),
@@ -42,7 +44,7 @@ const AllResults: React.FC<AllResultsProps> = (props) => {
                         }
                     ]}
                 />
-            )}
+            ))}
         </ExpandableSection>
     ) : null;
 };

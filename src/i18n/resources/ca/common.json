@@ -52,6 +52,13 @@
     "overall": "Classificació final",
     "stageN": "Etapa {{n}}"
   },
+  "kinds": {
+    "label": "Tipus de cursa",
+    "GRAND_TOUR": "Grans voltes",
+    "ONE_WEEK": "Voltes d'una setmana",
+    "ONE_DAY": "Curses d'un dia",
+    "ALL": "Totes"
+  },
   "closing": {
     "in": "Tanca d'aquí a {{left}} ({{date}})",
     "over": "S'ha acabat el termini."

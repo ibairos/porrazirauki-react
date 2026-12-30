@@ -52,6 +52,13 @@
     "overall": "Final GC",
     "stageN": "Stage {{n}}"
   },
+  "kinds": {
+    "label": "Kind of race",
+    "GRAND_TOUR": "Grand tours",
+    "ONE_WEEK": "One-week races",
+    "ONE_DAY": "One-day races",
+    "ALL": "All"
+  },
   "closing": {
     "in": "Closes in {{left}} ({{date}})",
     "over": "Time is up."

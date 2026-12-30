@@ -1,10 +1,16 @@
 {
   "title": "Sobre la porra",
+  "team": "Tu equipo son {{size}} corredores que, entre todos, no pueden costar más de {{budget}} mls.",
+  "noQuestions": "En estas carreras no hay preguntas.",
   "tabs": {
     "pointsPerStage": "Puntos por etapa",
-    "pointsPerGc": "Puntos por la general"
+    "pointsPerGc": "Puntos por la general",
+    "pointsPerRace": "Puntos",
+    "jerseys": "Maillots"
   },
   "tables": {
+    "race": "Clasificación de la carrera",
+    "others": "Otros puntos",
     "stagePosition": "Clasificación de la etapa",
     "stageGc": "Clasificación general",
     "stageTtt": "Contrarreloj por equipos (por ciclista)",
@@ -14,11 +20,14 @@
     "young": "Jóvenes",
     "firstBasque": "Primer vasco",
     "teamClassification": "Clasificación por equipos (por ciclista)",
-    "questions": "Preguntas"
+    "combative": "Más combativo",
+    "lastRider": "Último de la general",
+    "question": "Cada pregunta acertada"
   },
   "columns": {
     "position": "Posición",
     "points": "Puntos",
+    "award": "Concepto",
     "price": "Valor",
     "multiplier": "Multiplicador"
   },
@@ -28,6 +37,12 @@
     "under": "Menos de {{under}} mls.",
     "between": "De {{from}} a menos de {{under}} mls.",
     "from": "{{from}} mls. o más"
+  },
+  "jerseys": {
+    "rule": "Como en una vuelta de verdad, pero entre los jugadores de tu liga. No dan puntos, y nadie lleva dos: el segundo pasa al siguiente.",
+    "leader": "Quien va primero en la clasificación.",
+    "green": "Quien mejor lo hace día a día: en cada etapa, los diez con más puntos se llevan 25, 20, 16, 13, 11, 9, 7, 5, 3 y 1.",
+    "mountain": "Quien más puntos ha sumado en las etapas de montaña."
   },
   "loading": "Cargando recursos",
   "empty": "No hay puntos."

@@ -16,7 +16,7 @@
   },
   "empty": "Ez dago txirrindularirik.",
   "loading": "Txirrindulariak kargatzen",
-  "budget": "{{used}}/150 mls. ({{remaining}} mls. {{verb}})",
+  "budget": "{{used}}/{{budget}} mls. ({{remaining}} mls. {{verb}})",
   "budgetVerbLeft": "geratzen zaizkizu",
   "budgetVerbOver": "gainditu dituzu",
   "saveSuccess": "Formazioa ondo gorde da",
@@ -32,7 +32,7 @@
     "missing": "Aukeratu kapitaina gorde aurretik: haren puntuak biderkatu egiten dira, eta zenbat eta merkeagoa izan, orduan eta gehiago."
   },
   "team": {
-    "header": "Zure taldea ({{picked}}/{{size}}) · {{used}}/150 mls.",
+    "header": "Zure taldea ({{picked}}/{{size}}) · {{used}}/{{budget}} mls.",
     "empty": "Hautatu txirrindulariak taulan gehitzeko.",
     "remove": "Kendu {{rider}}",
     "open": "Ikusi zure taldea",

@@ -6,9 +6,12 @@ import Badge from "@cloudscape-design/components/badge";
 import Link from "@cloudscape-design/components/link";
 import Header from "@cloudscape-design/components/header";
 import Competition from "model/Competition";
+import { RaceKind } from "model/RaceKind";
+import { Jerseys } from "model/StageStandings";
 import StandingsItem from "model/StandingsItem";
 import getStandings from "api/getStandings";
 import { useQuery } from "@tanstack/react-query";
+import useStageStandings from "hooks/useStageStandings";
 import useTable from "hooks/useTable";
 import Pagination from "@cloudscape-design/components/pagination";
 import TextFilter from "@cloudscape-design/components/text-filter";
@@ -16,6 +19,7 @@ import CollectionPreferences from "@cloudscape-design/components/collection-pref
 import { useAuth } from "hooks/useAuth";
 import { formatNumber } from "common/formatNumber";
 import Box from "@cloudscape-design/components/box";
+import JerseyIcon, { JERSEYS } from "components/icons/JerseyIcon";
 import PositionIcon from "../../../components/icons/PositionIcon";
 import PositionChange from "pages/standings/components/PositionChange";
 
@@ -31,6 +35,7 @@ const buildColumnDefinitions = (
     tCommon: TFunction,
     competition: Competition,
     standings: StandingsItem[] | undefined,
+    jerseys: Jerseys | null | undefined,
     onPlayerClick: StandingsTableProps["onPlayerClick"]
 ): TableProps.ColumnDefinition<StandingsItem>[] => [
     {
@@ -57,6 +62,16 @@ const buildColumnDefinitions = (
                         {item.user || "-"}
                     </Link>
                 ) : item.user || "-"}
+                {JERSEYS.filter(jersey => jerseys?.[jersey] === item.membershipId).map(jersey => (
+                    <React.Fragment key={jersey}>
+                        {" "}
+                        <JerseyIcon
+                            jersey={jersey}
+                            competitionCode={competition.code}
+                            ariaLabel={t(`jerseys.${jersey}`)}
+                        />
+                    </React.Fragment>
+                ))}
                 {item.mine && <> <Badge color="green">{t("you")}</Badge></>}
             </Box>,
         sortingField: "user"
@@ -107,12 +122,12 @@ const buildColumnDefinitions = (
         ) : item.lineupPoints || "-",
         sortingField: "lineupPoints",
     },
-    {
+    ...(competition.kind === RaceKind.ONE_DAY ? [] : [{
         id: "questions_points",
         header: t("columns.questionsPoints"),
         cell: (item: StandingsItem) => (item.answeredQuestions) ? item.questionsPoints || "-" : tCommon("common.notAnswered"),
         sortingField: "questionsPoints",
-    }
+    }])
 ];
 
 const StandingsTable: React.FC<StandingsTableProps> = (props) => {
@@ -135,6 +150,8 @@ const StandingsTable: React.FC<StandingsTableProps> = (props) => {
         queryFn: () => getStandings(competition, leagueForApi, user?.token)
     });
 
+    const {data: stageStandings} = useStageStandings(competition);
+
     const {
         preferences,
         setPreferences,
@@ -154,7 +171,8 @@ const StandingsTable: React.FC<StandingsTableProps> = (props) => {
         <Table
             {...collectionProps}
             loadingText={t("loading")}
-            columnDefinitions={buildColumnDefinitions(t, tCommon, competition, standings, props.onPlayerClick)}
+            columnDefinitions={buildColumnDefinitions(
+                t, tCommon, competition, standings, stageStandings?.jerseys, props.onPlayerClick)}
             items={items}
             loading={standingsIsLoading}
             wrapLines={false}

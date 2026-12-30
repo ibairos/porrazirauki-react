@@ -1,4 +1,5 @@
 import {CompetitionState} from "model/CompetitionState";
+import {RaceKind} from "model/RaceKind";
 
 class Competition {
     name?: string;
@@ -10,6 +11,13 @@ class Competition {
     shortName?: string;
     lastStage?: number;
     updating?: boolean;
+    kind?: RaceKind;
+    /** How many riders a lineup has. */
+    teamSize?: number;
+    /** How much they can cost together, in millions. */
+    budget?: number;
+    /** The ones that count for the mountain jersey, or null if nobody has said which yet. */
+    mountainStages?: number[] | null;
     /** When it starts by itself, in Spanish time: "2027-05-08T13:00:00+02:00". */
     startsAt?: string | null;
     /** What was left for that when the server answered. */

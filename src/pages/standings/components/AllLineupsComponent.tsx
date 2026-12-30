@@ -57,7 +57,7 @@ const AllLineupsComponent: React.FC<AllLineupsComponentProps> = (props) => {
 
     return (
         <SpaceBetween size={"l"}>
-            <StageSelect setStage={setStage} length={competition.numberOfStages} />
+            <StageSelect competition={competition} stage={stage} setStage={setStage} />
             <SpaceBetween size="m" direction="horizontal">
                 {renderLineupTables()}
             </SpaceBetween>

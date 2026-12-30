@@ -1,10 +1,16 @@
 {
   "title": "Sobre la porra",
+  "team": "El teu equip són {{size}} ciclistes que, entre tots, no poden costar més de {{budget}} mls.",
+  "noQuestions": "En aquestes curses no hi ha preguntes.",
   "tabs": {
     "pointsPerStage": "Punts per etapa",
-    "pointsPerGc": "Punts per la general"
+    "pointsPerGc": "Punts per la general",
+    "pointsPerRace": "Punts",
+    "jerseys": "Mallots"
   },
   "tables": {
+    "race": "Classificació de la cursa",
+    "others": "Altres punts",
     "stagePosition": "Classificació de l'etapa",
     "stageGc": "Classificació general",
     "stageTtt": "Contrarellotge per equips (per ciclista)",
@@ -14,11 +20,14 @@
     "young": "Joves",
     "firstBasque": "Primer basc",
     "teamClassification": "Classificació per equips (per ciclista)",
-    "questions": "Preguntes"
+    "combative": "Més combatiu",
+    "lastRider": "Últim de la general",
+    "question": "Cada pregunta encertada"
   },
   "columns": {
     "position": "Posició",
     "points": "Punts",
+    "award": "Concepte",
     "price": "Valor",
     "multiplier": "Multiplicador"
   },
@@ -28,6 +37,12 @@
     "under": "Menys de {{under}} mls.",
     "between": "De {{from}} a menys de {{under}} mls.",
     "from": "{{from}} mls. o més"
+  },
+  "jerseys": {
+    "rule": "Com en una volta de debò, però entre els jugadors de la teva lliga. No donen punts, i ningú en porta dos: el segon passa al següent.",
+    "leader": "Qui va primer a la classificació.",
+    "green": "Qui ho fa millor dia a dia: a cada etapa, els deu amb més punts s'emporten 25, 20, 16, 13, 11, 9, 7, 5, 3 i 1.",
+    "mountain": "Qui ha sumat més punts a les etapes de muntanya."
   },
   "loading": "Carregant recursos",
   "empty": "No hi ha punts."

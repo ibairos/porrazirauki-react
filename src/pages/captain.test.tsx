@@ -9,9 +9,11 @@ import Competition from "model/Competition";
 import CaptainTable from "pages/about/components/CaptainTable";
 import AllLineupsTable from "pages/standings/components/AllLineupsTable";
 import StandingsTable from "pages/standings/components/StandingsTable";
+import getStageStandings from "api/getStageStandings";
 import getStandings from "api/getStandings";
 import "i18n";
 
+vi.mock("api/getStageStandings");
 vi.mock("api/getStandings");
 
 /** The text of every cell in the body of the table. */
@@ -19,6 +21,7 @@ const rows = () => screen.getAllByRole("row").slice(1)
     .map(row => within(row).getAllByRole("cell").map(cell => cell.textContent?.trim()));
 
 test("the standings tell how many of the lineup's points come from the captain", async () => {
+    (getStageStandings as Mock).mockResolvedValue({stages: [], players: [], jerseys: null, dayWinner: null});
     (getStandings as Mock).mockResolvedValue([
         {position: 1, user: "Jon", points: 350, value: 140, lineupPoints: 300, captainBonus: 80, answeredQuestions: true, questionsPoints: 50},
         {position: 2, user: "Ane", points: 200, value: 150, lineupPoints: 200, captainBonus: 0, answeredQuestions: false, questionsPoints: 0}

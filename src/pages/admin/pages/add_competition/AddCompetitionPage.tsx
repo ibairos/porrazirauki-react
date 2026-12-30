@@ -1,5 +1,7 @@
 import SpaceBetween from "@cloudscape-design/components/space-between";
 import React, { useState } from "react";
+import Autosuggest from "@cloudscape-design/components/autosuggest";
+import { KNOWN_RACES, KnownRace } from "common/races";
 import NavigationBar from "components/NavigationBar";
 import Container from "@cloudscape-design/components/container";
 import Header from "@cloudscape-design/components/header";
@@ -13,8 +15,34 @@ import NewCompetition from "model/admin/NewCompetition";
 import Box from "@cloudscape-design/components/box";
 import Link from "@cloudscape-design/components/link";
 import SubmitFlashbar from "components/SubmitFlashbar";
+import { RaceKind } from "model/RaceKind";
+import RaceKindField from "pages/admin/components/RaceKindField";
 import StartTimeField from "pages/admin/components/StartTimeField";
 
+
+const getCode = (race: KnownRace, year: number | undefined): string => `${race.code}_${year}`;
+const findRace = ({code, year}: NewCompetition): KnownRace | undefined => KNOWN_RACES.find(race => getCode(race, year) === code);
+
+/** With the code of a known race, the rest is known too. A name that is already there stays. */
+const withCode = (competition: NewCompetition, code: string): NewCompetition => {
+    const race = findRace({...competition, code});
+    return {
+        ...competition,
+        code,
+        ...race && {
+            name: competition.name || race.name,
+            shortName: competition.shortName || race.shortName,
+            kind: race.kind,
+            numberOfStages: race.numberOfStages
+        }
+    };
+};
+
+/** The year is also in the code. */
+const withYear = (competition: NewCompetition, year: number | undefined): NewCompetition => {
+    const race = findRace(competition);
+    return {...competition, year, code: race ? getCode(race, year) : competition.code};
+};
 
 const AddCompetitionPage: React.FC = () => {
 
@@ -63,6 +91,33 @@ const AddCompetitionPage: React.FC = () => {
                             }
                         >
                             <SpaceBetween direction="vertical" size="l">
+                                <FormField key={"year"} label={<Header variant="h2">Year</Header>}>
+                                    <Input
+                                        inputMode="numeric"
+                                        onChange={({ detail }) => changeCompetition(
+                                            withYear(competition, parseInt(detail.value, 10) || undefined)
+                                        )}
+                                        value={competition?.year?.toString() || ""}
+                                    />
+                                </FormField>
+                                <FormField
+                                    key={"code"}
+                                    label={<Header variant="h2">Code</Header>}
+                                    description="Choose the race, and the rest is filled in. Its results are found by this code."
+                                    warningText={competition.code && !findRace(competition)
+                                        && "There are no results for this code: the race couldn't be scored. Choose one of the list."}
+                                >
+                                    <Autosuggest
+                                        options={competition.year ? KNOWN_RACES.map(race => ({
+                                            value: getCode(race, competition.year),
+                                            description: race.name
+                                        })) : []}
+                                        empty="Fill in the year first."
+                                        enteredTextLabel={code => `Use: "${code}"`}
+                                        onChange={({ detail }) => changeCompetition(withCode(competition, detail.value))}
+                                        value={competition?.code || ""}
+                                    />
+                                </FormField>
                                 <FormField key={"name"} label={<Header variant="h2">Name</Header>}>
                                     <Input
                                         inputMode="text"
@@ -73,26 +128,10 @@ const AddCompetitionPage: React.FC = () => {
                                         value={competition?.name || ""}
                                     />
                                 </FormField>
-                                <FormField key={"year"} label={<Header variant="h2">Year</Header>}>
-                                    <Input
-                                        inputMode="numeric"
-                                        onChange={({ detail }) => changeCompetition({
-                                            ...competition,
-                                            year: parseInt(detail.value, 10)
-                                        })}
-                                        value={competition?.year?.toString() || ""}
-                                    />
-                                </FormField>
-                                <FormField key={"code"} label={<Header variant="h2">Code</Header>}>
-                                    <Input
-                                        inputMode="text"
-                                        onChange={({ detail }) => changeCompetition({
-                                            ...competition,
-                                            code: detail.value
-                                        })}
-                                        value={competition?.code || ""}
-                                    />
-                                </FormField>
+                                <RaceKindField
+                                    kind={competition.kind}
+                                    onChange={kind => changeCompetition({...competition, kind})}
+                                />
                                 <FormField key={"logoUrl"} label={<Header variant="h2">Logo URL</Header>}>
                                     <Input
                                         inputMode="url"
@@ -108,16 +147,18 @@ const AddCompetitionPage: React.FC = () => {
                                     onChange={startsAt => changeCompetition({...competition, startsAt})}
                                     isOpen
                                 />
-                                <FormField key={"numberOfStages"} label={<Header variant="h2">Number of stages</Header>}>
-                                    <Input
-                                        inputMode="numeric"
-                                        onChange={({ detail }) => changeCompetition({
-                                            ...competition,
-                                            numberOfStages: parseInt(detail.value, 10)
-                                        })}
-                                        value={competition?.numberOfStages?.toString() || ""}
-                                    />
-                                </FormField>
+                                {competition.kind !== RaceKind.ONE_DAY && (
+                                    <FormField key={"numberOfStages"} label={<Header variant="h2">Number of stages</Header>}>
+                                        <Input
+                                            inputMode="numeric"
+                                            onChange={({ detail }) => changeCompetition({
+                                                ...competition,
+                                                numberOfStages: parseInt(detail.value, 10) || undefined
+                                            })}
+                                            value={competition?.numberOfStages?.toString() || ""}
+                                        />
+                                    </FormField>
+                                )}
                                 <FormField key={"shortName"} label={<Header variant="h2">Short name</Header>}>
                                     <Input
                                         inputMode="text"

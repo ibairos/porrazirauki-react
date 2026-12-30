@@ -1,3 +1,5 @@
+import {RaceKind} from "model/RaceKind";
+
 class NewCompetition {
     name?: string;
     year?: number;
@@ -5,6 +7,7 @@ class NewCompetition {
     logoUrl?: string;
     numberOfStages?: number;
     shortName?: string;
+    kind?: RaceKind;
     /** In Spanish time: "2027-05-08T13:00". Without it, it's started by hand. */
     startsAt?: string | null;
 

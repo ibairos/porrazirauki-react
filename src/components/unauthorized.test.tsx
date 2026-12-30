@@ -43,7 +43,9 @@ beforeEach(() => {
     window.localStorage.setItem("auth", JSON.stringify({
         user: {token: "token", uid: "me", leagues: [here, other]}, isSignedIn: true, isAdmin: false, league: here
     }));
-    (getCompetitions as Mock).mockResolvedValue([{code: "giro", name: "Giro", year: 2026, state: "NOT_STARTED"}]);
+    (getCompetitions as Mock).mockResolvedValue([
+        {code: "giro", name: "Giro", year: 2026, state: "NOT_STARTED", kind: "GRAND_TOUR", teamSize: 12, budget: 150}
+    ]);
     (getNotifications as Mock).mockResolvedValue([]);
     (getQuestions as Mock).mockResolvedValue([]);
     (getRiders as Mock).mockResolvedValue(Array.from({length: 12}, (_, index) => ({

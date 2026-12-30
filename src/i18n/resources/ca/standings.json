@@ -14,6 +14,12 @@
   "placesWon_other": "Puja {{count}} llocs a l'última etapa",
   "placesLost_one": "Baixa {{count}} lloc a l'última etapa",
   "placesLost_other": "Baixa {{count}} llocs a l'última etapa",
+  "jerseys": {
+    "leader": "Líder",
+    "green": "Regularitat",
+    "mountain": "Muntanya",
+    "dayWinner": "Guanyador de l'etapa {{stage}}"
+  },
   "byStage": {
     "title": "Etapa a etapa",
     "description": "El lloc de cadascú després de cada etapa. Les classificacions finals i les preguntes compten a l'últim punt, «Final».",

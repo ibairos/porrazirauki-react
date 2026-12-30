@@ -34,8 +34,8 @@ const TimeToClose: React.FC<TimeToCloseProps> = ({closesAt}) => {
     const language = resolveSupportedLanguage(i18n.resolvedLanguage || i18n.language);
     return (
         <StatusIndicator type={closesAt - now < ONE_DAY ? "warning" : "pending"}>
-            {/* role="timer" keeps screen readers from announcing every second. */}
-            <span role="timer">
+            {/* role="timer" keeps screen readers from announcing every second. The indicator would cut words on phones. */}
+            <span role="timer" style={{wordBreak: "normal"}}>
                 {isOver ? t("closing.over") : t("closing.in", {
                     left: formatTimeLeft(closesAt - now, language),
                     date: formatDateTime(closesAt, language)

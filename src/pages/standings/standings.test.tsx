@@ -13,6 +13,7 @@ import getAnswers from "api/getAnswers";
 import getCompetitions from "api/getCompetitions";
 import getLineups from "api/getLineups";
 import getNotifications from "api/getNotifications";
+import getStageStandings from "api/getStageStandings";
 import getStandings from "api/getStandings";
 import "i18n";
 
@@ -20,6 +21,7 @@ vi.mock("api/getAnswers");
 vi.mock("api/getCompetitions");
 vi.mock("api/getLineups");
 vi.mock("api/getNotifications");
+vi.mock("api/getStageStandings");
 vi.mock("api/getStandings");
 
 const mocked = (fn: unknown) => fn as Mock;
@@ -67,6 +69,7 @@ beforeEach(() => {
     }));
     mocked(getNotifications).mockResolvedValue([]);
     mocked(getAnswers).mockResolvedValue({questions: [], answers: []});
+    mocked(getStageStandings).mockResolvedValue({stages: [], players: [], jerseys: null, dayWinner: null});
     mocked(getStandings).mockResolvedValue([standing(1, 11, "Jon"), standing(2, 12, "Ane"), standing(3, 13, "Ane", true)]);
     mocked(getLineups).mockImplementation(async (competition: Competition) => [
         lineup(11, "Jon", `${competition.name} star`, 180),
@@ -108,14 +111,14 @@ test("only your own row is marked, even if somebody has the same name", async ()
 test("another competition doesn't keep the team of the previous one", async () => {
     open(giro, tour);
     await userEvent.click((await name("Jon"))[0]);
-    await waitFor(() => expect(panel()).toHaveTextContent("Giro star"));
+    await waitFor(() => expect(panel()).toHaveTextContent("Tour star"));
 
-    choose(tour);
+    choose(giro);
     await settle();
     expect(panel()).toBeUndefined();
 
     await userEvent.click((await name("Jon"))[0]);
-    await waitFor(() => expect(panel()).toHaveTextContent("Tour star"));
+    await waitFor(() => expect(panel()).toHaveTextContent("Giro star"));
 });
 
 test("each competition has its own standings", async () => {
@@ -123,10 +126,10 @@ test("each competition has its own standings", async () => {
         standing(1, 11, `Winner of the ${competition.name}`)
     ]);
     open(giro, tour);
-    await name("Winner of the Giro");
-    choose(tour);
     await name("Winner of the Tour");
-    expect(screen.queryByText("Winner of the Giro")).not.toBeInTheDocument();
+    choose(giro);
+    await name("Winner of the Giro");
+    expect(screen.queryByText("Winner of the Tour")).not.toBeInTheDocument();
 });
 
 test("before the start there are no teams to open", async () => {

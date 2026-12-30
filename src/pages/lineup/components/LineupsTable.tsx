@@ -1,7 +1,6 @@
 import React, { Dispatch, SetStateAction, useEffect, useState } from "react";
 import {TFunction} from "i18next";
 import {useTranslation} from "react-i18next";
-import { TEAM_SIZE } from "common/const";
 import Table, { TableProps } from "@cloudscape-design/components/table";
 import Header from "@cloudscape-design/components/header";
 import Competition from "model/Competition";
@@ -138,8 +137,8 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
             wrapLines={false}
             header={
                 <Header
-                    counter={`(${team.length}/${TEAM_SIZE}) `}
-                    info={<LineupsValue selectedRiders={team} />}
+                    counter={`(${team.length}/${competition.teamSize}) `}
+                    info={<LineupsValue selectedRiders={team} budget={competition.budget ?? 0} />}
                     actions={
                         <SpaceBetween direction="horizontal" size="xs">
                             <CopyFromLeagueButton

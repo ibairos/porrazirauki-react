@@ -14,6 +14,12 @@
   "placesWon_other": "{{count}} postu irabazi ditu azken etapan",
   "placesLost_one": "Postu {{count}} galdu du azken etapan",
   "placesLost_other": "{{count}} postu galdu ditu azken etapan",
+  "jerseys": {
+    "leader": "Liderra",
+    "green": "Erregulartasuna",
+    "mountain": "Mendia",
+    "dayWinner": "{{stage}}. etapako irabazlea"
+  },
   "byStage": {
     "title": "Etapaz etapa",
     "description": "Jokalari bakoitzaren postua etapa bakoitzaren ondoren. Azken sailkapenek eta galderek azken puntuan balio dute, «Amaiera» puntuan.",

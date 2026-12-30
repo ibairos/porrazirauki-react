@@ -14,6 +14,12 @@
   "placesWon_other": "Sube {{count}} puestos en la última etapa",
   "placesLost_one": "Baja {{count}} puesto en la última etapa",
   "placesLost_other": "Baja {{count}} puestos en la última etapa",
+  "jerseys": {
+    "leader": "Líder",
+    "green": "Regularidad",
+    "mountain": "Montaña",
+    "dayWinner": "Ganador de la etapa {{stage}}"
+  },
   "byStage": {
     "title": "Etapa a etapa",
     "description": "El puesto de cada uno después de cada etapa. Las clasificaciones finales y las preguntas cuentan en el último punto, «Final».",

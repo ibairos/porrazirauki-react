@@ -11,6 +11,7 @@ import {createQueryClient} from "common/queryClient";
 import {FlashbarProps} from "@cloudscape-design/components/flashbar";
 import {AuthProvider} from "hooks/useAuth";
 import Competition from "model/Competition";
+import PointsReport from "model/admin/PointsReport";
 import SubmitFlashbar from "components/SubmitFlashbar";
 import AddPointsButton from "pages/admin/pages/add_points/components/AddPointsButton";
 import addPoints from "api/addPoints";
@@ -37,6 +38,8 @@ const Page: React.FC = () => {
     );
 };
 
+const asUsual: PointsReport = {notInCompetition: [], combative: [], withoutCombative: []};
+
 const button = () => screen.getByRole("button", {name: "Submit"});
 
 const open = () => render(
@@ -53,19 +56,33 @@ test("a refusal says why, and trying again can work", async () => {
     expect(await screen.findByText("150 of the 176 riders: it isn't over yet")).toBeInTheDocument();
     expect(button()).toBeEnabled();
 
-    (addPoints as Mock).mockResolvedValueOnce([]);
+    (addPoints as Mock).mockResolvedValueOnce(asUsual);
     await userEvent.click(button());
     expect(await screen.findByText("Points added correctly")).toBeInTheDocument();
-    expect(screen.queryByText(/isn't over yet|Points for nobody/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/isn't over yet|Points for nobody|combative/)).not.toBeInTheDocument();
     await waitFor(() => expect(button()).toBeDisabled());
 });
 
 test("it names the riders whose points are for nobody", async () => {
     open();
-    (addPoints as Mock).mockResolvedValueOnce(["Tom VAN ASBROECK", "Late REPLACEMENT"]);
+    (addPoints as Mock).mockResolvedValueOnce({...asUsual, notInCompetition: ["Tom VAN ASBROECK", "Late REPLACEMENT"]});
     await userEvent.click(button());
     expect(await screen.findByText("Points added correctly")).toBeInTheDocument();
     expect(screen.getByText(/aren't in the competition: Tom VAN ASBROECK, Late REPLACEMENT\./)).toBeInTheDocument();
+});
+
+test("it says who the most combative riders are, and the stages without one", async () => {
+    open();
+    (addPoints as Mock).mockResolvedValueOnce({
+        notInCompetition: [],
+        combative: [{stage: 4, rider: "Joan BOU"}, {stage: 5, rider: "Ben HEALY"}],
+        withoutCombative: [{stage: 1, name: null}, {stage: 2, name: "Someone ELSE"}, {stage: 3, name: null}]
+    });
+    await userEvent.click(button());
+    expect(await screen.findByText(/Most combative: Joan BOU \(stage 4\), Ben HEALY \(stage 5\)\./)).toBeInTheDocument();
+    expect(screen.getByText(/The most combative of stage 2, Someone ELSE, isn't in the competition\./)).toBeInTheDocument();
+    expect(screen.getByText(/No most combative rider yet in stage 1, 3\./)).toBeInTheDocument();
+    expect(screen.queryByText(/Points for nobody/)).not.toBeInTheDocument();
 });
 
 test.each([

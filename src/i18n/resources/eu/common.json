@@ -52,6 +52,13 @@
     "overall": "Azken sailkapena",
     "stageN": "{{n}}. etapa"
   },
+  "kinds": {
+    "label": "Lasterketa mota",
+    "GRAND_TOUR": "Itzuli handiak",
+    "ONE_WEEK": "Astebeteko itzuliak",
+    "ONE_DAY": "Egun bateko lasterketak",
+    "ALL": "Denak"
+  },
   "closing": {
     "in": "{{left}} barru itxiko da ({{date}})",
     "over": "Epea amaitu da."

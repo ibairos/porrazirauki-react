@@ -61,6 +61,7 @@ const LineupPage: React.FC = () => {
                 onSplitPanelResize={({detail}) => setDraggedHeight(detail.size)}
                 splitPanel={selectedCompetition && isOpen && (
                     <TeamPanel
+                        competition={selectedCompetition}
                         riders={team}
                         captain={captain}
                         onHeightChange={setTeamHeight}

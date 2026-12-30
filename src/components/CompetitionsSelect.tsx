@@ -15,9 +15,20 @@ interface CompetitionsSelectProps {
     selectedCompetition: Competition | undefined;
     setSelectedCompetition: Dispatch<SetStateAction<Competition | undefined>>;
     disabledStates: CompetitionState[];
-    /** Code of the competition to start with, if it can be selected. Defaults to the first one. */
+    /** Code of the competition to start with, if it can be selected. */
     initialCode?: string;
+    /** Without that code, it starts with one of these if there are any. */
+    isPreferred?: (competition: Competition) => boolean;
 }
+
+/** The one being raced, or the one that closes first: several can be open, and the API sends the last created first. */
+const getMostUrgent = (competitions: Competition[]): Competition | undefined => (
+    competitions.find(({state}) => state === CompetitionState.STARTED)
+    ?? competitions
+        .filter(({closesAt}) => closesAt !== undefined)
+        .sort((a, b) => a.closesAt! - b.closesAt!)[0]
+    ?? competitions[0]
+);
 
 const arrangeCompetitions = (competitions: Competition[] | undefined): Map<number, Competition[]> => {
     const arranged: Map<number, Competition[]> = new Map<number, Competition[]>();
@@ -79,7 +90,8 @@ const CompetitionsSelect: React.FC<CompetitionsSelectProps> = (props) => {
         // the one they chose, even if it can't be selected any more.
         const compToSelect = comps.find(competition => competition.code === props.selectedCompetition?.code)
             ?? selectableComps.find(competition => competition.code === props.initialCode)
-            ?? selectableComps[0];
+            ?? getMostUrgent(selectableComps.filter(props.isPreferred ?? (() => true)))
+            ?? getMostUrgent(selectableComps);
         compToSelect && changeCompetition({
             label: compToSelect.name,
             value: compToSelect.code

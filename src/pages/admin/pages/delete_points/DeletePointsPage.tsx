@@ -52,9 +52,10 @@ const DeletePointsPage: React.FC = () => {
                                     />
                                 )}
                                 <StageSelect
+                                    competition={selectedCompetition}
+                                    stage={stage}
                                     setStage={setStage}
-                                    length={selectedCompetition.numberOfStages}
-                                    lastStage={selectedCompetition.lastStage}
+                                    startsWithNext
                                 />
                                 <DeletePointsButton
                                     competition={selectedCompetition}

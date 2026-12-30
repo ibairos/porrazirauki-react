@@ -1,11 +1,18 @@
 # Porra Zirauki — web app
 
-Porra Zirauki is a fantasy-cycling prediction league. Before a stage race
-starts, each player picks a lineup of 12 riders within a 150-million budget,
-makes one of them captain and answers a few prediction questions. The lineup
-then earns points from every stage result, the general classification and the
-final jerseys. The captain's points are multiplied, and the cheaper the
-captain, the more. Players compete in public or password-protected leagues.
+Porra Zirauki is a fantasy-cycling prediction league. Before a race starts,
+each player picks a lineup within a budget and makes one of the riders
+captain. The lineup then earns points from the results of the race. The
+captain's points are multiplied, and the cheaper the captain, the more.
+Players compete in public or password-protected leagues.
+
+There are three kinds of race, each with its own points:
+
+| Kind | Lineup | Questions | Scores |
+|------|--------|-----------|--------|
+| Grand tour | 12 riders, 150 millions | Yes | Every stage and the final classifications |
+| One-week race | 8 riders, 100 millions | Yes | The same, with fewer points |
+| One-day race | 8 riders, 100 millions | No | The result |
 
 This repo is the React frontend. The backend lives in
 [API_Porrazirauki](https://github.com/ibairos/API_Porrazirauki).
@@ -20,14 +27,15 @@ This repo is the React frontend. The backend lives in
 
 | Area | Pages |
 |------|-------|
-| Playing | Lineup builder with a live budget check and a captain, prediction questions, a countdown to the start, copying both from another league, league standings with every player's lineup and answers and a chart of the positions stage by stage, palmarès, all-time stats |
+| Playing | Lineup builder with a live budget check and a captain, prediction questions, a countdown to the start, copying both from another league, league standings with every player's lineup and answers, a chart of the positions stage by stage and the leader, points and mountain jerseys of the league, palmarès by kind of race, all-time stats |
 | Leagues | Create a league, join one (password for private leagues) |
-| Admin console | Create competitions and questions, set when a competition starts, import riders and their aliases, score a stage, apply penalties, recalculate points |
+| Admin console | Create competitions and questions, set when a competition starts, import riders and their aliases, score a stage, correct its most combative rider, apply penalties, recalculate points |
 | General | Firebase sign-in (Google and email), dark mode, language picker |
 
 The admin console is how the league is actually run during a race: after
 each stage an admin asks for its points, and the backend reads the results
-from the race's own site, checks that the stage is over and awards them.
+from the race's own site, checks that the stage is over and awards them. The
+races it knows how to read are in `src/common/races.ts`.
 
 A competition closes by itself at its start time, which is typed in Spanish
 time. The countdowns follow the server's clock, and the server is what refuses
@@ -42,7 +50,7 @@ flowchart LR
     B -->|REST + x-auth-token| A[Flask API]
     A -->|verifies ID token at sign-in| F
     A --> M[(MySQL)]
-    A -->|reads results| P[Giro, Tour and Vuelta sites]
+    A -->|reads results| P[Sites of the races, CQ Ranking and Wikipedia]
 ```
 
 - **React 19 + TypeScript 7**, built with Vite and tested with Vitest.
@@ -60,9 +68,10 @@ flowchart LR
   admin menu.
 - **i18n:** i18next with one JSON namespace per page
   (`src/i18n/resources/<lang>/`).
-- **Game rules** shared with the backend live in `src/common/const.ts`: team
-  size, budget and the captain's multipliers (`app/common/captain.py` there).
-  Change both together.
+- **Game rules** come from the backend: the size and the budget of a lineup
+  with each competition, and the points from `GET /rules`. Only the captain's
+  multipliers are also here, in `src/common/const.ts` (`app/common/captain.py`
+  there). Change both together.
 
 ## Getting started
 

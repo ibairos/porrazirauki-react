@@ -1,16 +1,14 @@
 import React, {useMemo, useState} from "react";
-import {TFunction} from "i18next";
 import {useTranslation} from "react-i18next";
-import {useQuery} from "@tanstack/react-query";
 import Box from "@cloudscape-design/components/box";
 import FormField from "@cloudscape-design/components/form-field";
 import LineChart, {LineChartProps} from "@cloudscape-design/components/line-chart";
 import Multiselect from "@cloudscape-design/components/multiselect";
 import SpaceBetween from "@cloudscape-design/components/space-between";
-import getStageStandings from "api/getStageStandings";
-import {useAuth} from "hooks/useAuth";
+import useStageStandings from "hooks/useStageStandings";
 import Competition from "model/Competition";
-import StageStandings, {PlayerProgress} from "model/StageStandings";
+import {PlayerProgress} from "model/StageStandings";
+import {getPlayerName} from "pages/standings/util/getPlayerName";
 
 
 /** How many of the first ones are drawn at the beginning, besides the player. */
@@ -21,15 +19,6 @@ const FINAL = 0;
 interface StageStandingsChartProps {
     competition: Competition;
 }
-
-/** Two players with the same name need something else to be told apart. */
-const getName = (player: PlayerProgress, players: PlayerProgress[], t: TFunction): string => {
-    if (player.mine) {
-        return `${player.user} (${t("you")})`;
-    }
-    const isUnique = players.every(other => other === player || other.mine || other.user !== player.user);
-    return isUnique ? player.user : `${player.user} (${players.indexOf(player) + 1})`;
-};
 
 /**
  * The total after a stage and what it added, like "452 puntos (+57)", in one line: a long name
@@ -44,23 +33,15 @@ const StageStandingsChart: React.FC<StageStandingsChartProps> = ({competition}) 
 
     const {t} = useTranslation("standings");
     const {t: tCommon} = useTranslation("common");
-    const [{league, user}] = useAuth();
     const [chosen, setChosen] = useState<string[]>();
-
-    // <LeagueRoute> wraps /standings in App.tsx, so league is always defined here.
-    const leagueForApi = league!;
-
-    const {isLoading, data, error} = useQuery<StageStandings, Error>({
-        queryKey: ["getStageStandings", competition.code],
-        queryFn: () => getStageStandings(competition, leagueForApi, user?.token)
-    });
+    const {isLoading, data, error} = useStageStandings(competition);
 
     // Every player is in the chart, shown or not, so that they keep their
     // colour when others come and go. Whoever is looking always has the first.
     const {stages, options, series} = useMemo(() => {
         const stages = (data?.stages ?? []).map(stage => stage === FINAL ? t("byStage.final") : `${stage}`);
         const players = data?.players ?? [];
-        const options = players.map(player => ({value: `${player.membershipId}`, label: getName(player, players, t)}));
+        const options = players.map(player => ({value: `${player.membershipId}`, label: getPlayerName(player, players, t)}));
         const series = players
             .map((player, index) => ({
                 id: options[index].value,

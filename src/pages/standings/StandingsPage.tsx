@@ -1,14 +1,16 @@
-import React, { useState } from "react";
+import React, { ReactNode, useState } from "react";
 import {useTranslation} from "react-i18next";
 import AppLayout from "@cloudscape-design/components/app-layout";
 import SpaceBetween from "@cloudscape-design/components/space-between";
 import Tabs from "@cloudscape-design/components/tabs";
 import NavigationBar from "components/NavigationBar";
 import Container from "@cloudscape-design/components/container";
+import Jerseys from "pages/standings/components/Jerseys";
 import StandingsTable from "pages/standings/components/StandingsTable";
 import StageStandingsChart from "pages/standings/components/StageStandingsChart";
 import Competition from "model/Competition";
 import { CompetitionState } from "model/CompetitionState";
+import { RaceKind } from "model/RaceKind";
 import StandingsItem from "model/StandingsItem";
 import CompetitionsSelect from "components/CompetitionsSelect";
 import AllResultsComponent from "pages/standings/components/AllResultsComponent";
@@ -27,6 +29,45 @@ const StandingsPage: React.FC = () => {
     const [opened, setOpened] = useState<{competition: Competition, player: StandingsItem}>();
     const player = opened && opened.competition.code === selectedCompetition?.code ? opened.player : undefined;
     const [panelSize, setPanelSize] = useState(PANEL_SIZE);
+
+    const renderStandings = (competition: Competition): ReactNode => {
+        // Teams are secret until the race starts, and there are no stages.
+        if (competition.state === CompetitionState.NOT_STARTED) {
+            return <StandingsTable competition={competition} />;
+        }
+        const table = (
+            <StandingsTable
+                competition={competition}
+                onPlayerClick={clicked => setOpened({competition, player: clicked})}
+            />
+        );
+        if (competition.kind === RaceKind.ONE_DAY) {
+            return table;
+        }
+        return (
+            <Tabs
+                ariaLabel={t("title")}
+                tabs={[
+                    {
+                        id: "standings",
+                        label: t("title"),
+                        content: (
+                            <SpaceBetween size={"l"}>
+                                <Jerseys competition={competition} />
+                                {table}
+                            </SpaceBetween>
+                        )
+                    },
+                    {
+                        id: "byStage",
+                        label: t("byStage.title"),
+                        // The key forgets the players chosen for another competition.
+                        content: <StageStandingsChart key={competition.code} competition={competition} />
+                    }
+                ]}
+            />
+        );
+    };
 
     return (
         <SpaceBetween size={"l"}>
@@ -56,41 +97,7 @@ const StandingsPage: React.FC = () => {
                                 setSelectedCompetition={setSelectedCompetition}
                                 disabledStates={[]}
                             />
-                            {/* Teams are secret until the race starts, and there are no stages. */}
-                            {selectedCompetition?.state === CompetitionState.NOT_STARTED && (
-                                <StandingsTable competition={selectedCompetition} />
-                            )}
-                            {selectedCompetition && selectedCompetition.state !== CompetitionState.NOT_STARTED && (
-                                <Tabs
-                                    ariaLabel={t("title")}
-                                    tabs={[
-                                        {
-                                            id: "standings",
-                                            label: t("title"),
-                                            content: (
-                                                <StandingsTable
-                                                    competition={selectedCompetition}
-                                                    onPlayerClick={clicked => setOpened({
-                                                        competition: selectedCompetition,
-                                                        player: clicked
-                                                    })}
-                                                />
-                                            )
-                                        },
-                                        {
-                                            id: "byStage",
-                                            label: t("byStage.title"),
-                                            content: (
-                                                // The key forgets the players chosen for another competition.
-                                                <StageStandingsChart
-                                                    key={selectedCompetition.code}
-                                                    competition={selectedCompetition}
-                                                />
-                                            )
-                                        }
-                                    ]}
-                                />
-                            )}
+                            {selectedCompetition && renderStandings(selectedCompetition)}
                             {selectedCompetition && (
                                 <AllResultsComponent competition={selectedCompetition} />
                             )}

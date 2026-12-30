@@ -67,6 +67,21 @@ test("shows the winner of every finished competition, or both if they tied", asy
     ]);
 });
 
+test("starts with the grand tours, and can show another kind of race or all of them", async () => {
+    const asked = () => mocked(getPalmares).mock.calls.map(([, kind]) => kind);
+    open();
+    await screen.findByText("Unai");
+    expect(screen.getByRole("button", {name: "Grandes vueltas"})).toHaveAttribute("aria-pressed", "true");
+    expect(asked()).toEqual(["GRAND_TOUR"]);
+
+    mocked(getPalmares).mockResolvedValue([{position: 1, user: "Olatz", points: 50, results: []}]);
+    await userEvent.click(screen.getByRole("button", {name: "Carreras de un día"}));
+    await screen.findByText("Olatz");
+    expect(screen.queryByText("Unai")).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", {name: "Todas"}));
+    await waitFor(() => expect(asked()).toEqual(["GRAND_TOUR", "ONE_DAY", undefined]));
+});
+
 test("the search only looks at what is on screen", async () => {
     open();
     await screen.findByText("Unai");

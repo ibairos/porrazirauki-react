@@ -111,7 +111,7 @@ const AllRoutes = () => (
         <Route path={"/admin"} element={<AdminRoute><AdminPage/></AdminRoute>}/>
         <Route path={"/admin/add_riders"} element={<AdminRoute><AddRidersPage/></AdminRoute>}/>
         <Route path={"/admin/add_rider"} element={<AdminRoute><AddRiderPage/></AdminRoute>}/>
-        <Route path={"/admin/add_points"} element={<AdminRoute><AddPointsPage/></AdminRoute>}/>
+        <Route path={"/admin/add_points"} element={<AdminRoute><LeagueRoute><AddPointsPage/></LeagueRoute></AdminRoute>}/>
         <Route path={"/admin/add_penalty"} element={<AdminRoute><AddPenaltyPage/></AdminRoute>}/>
         <Route path={"/admin/remove_penalty"} element={<AdminRoute><RemovePenaltyPage/></AdminRoute>}/>
         <Route path={"/admin/recalculate_points"} element={<AdminRoute><RecalculatePointsPage/></AdminRoute>}/>

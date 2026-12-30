@@ -1,12 +1,14 @@
 import React, { SetStateAction, Dispatch } from "react";
 import { AxiosError } from "axios";
 import Button from "@cloudscape-design/components/button";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import Competition from "model/Competition";
+import PointsReport from "model/admin/PointsReport";
 import { FlashbarProps } from "@cloudscape-design/components/flashbar";
 import addPoints from "api/addPoints";
 import Box from "@cloudscape-design/components/box";
 import {useAuth} from "hooks/useAuth";
+import {describeReport} from "pages/admin/util/describeReport";
 
 
 interface AddPointsButtonProps {
@@ -27,22 +29,22 @@ const AddPointsButton: React.FC<AddPointsButtonProps> = (props) => {
     const useAlternateSource = props.useAlternateSource;
 
     const [{user}] = useAuth();
+    const queryClient = useQueryClient();
 
     const {
         mutate: addPointsMutation,
         isPending: addPointsIsLoading
-    } = useMutation<string[], AxiosError<{description?: string}>>({
+    } = useMutation<PointsReport, AxiosError<{description?: string}>>({
         mutationFn: () => addPoints(competition, stage, isTTT, useAlternateSource, user?.token),
         onMutate: () => props.setSubmitMessage(undefined),
-        onSuccess: (notInCompetition) => {
+        onSuccess: (report) => {
             props.setSubmitMessage({
                 header: "Points added correctly",
                 type: "success",
-                content: notInCompetition.length > 0
-                    ? `Points for nobody, as they aren't in the competition: ${notInCompetition.join(", ")}.`
-                    : "",
+                content: describeReport(report).map(sentence => <div key={sentence}>{sentence}</div>),
             });
             props.setButtonEnabled(false);
+            return queryClient.invalidateQueries({queryKey: ["getCombative", competition.code]});
         },
         // The button stays enabled: most of the time the stage isn't over yet
         // or a rider needs a synonym, and the way out is to try again.

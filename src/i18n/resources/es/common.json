@@ -52,6 +52,13 @@
     "overall": "General final",
     "stageN": "Etapa {{n}}"
   },
+  "kinds": {
+    "label": "Tipo de carrera",
+    "GRAND_TOUR": "Grandes vueltas",
+    "ONE_WEEK": "Vueltas de una semana",
+    "ONE_DAY": "Carreras de un día",
+    "ALL": "Todas"
+  },
   "closing": {
     "in": "Cierra en {{left}} ({{date}})",
     "over": "El plazo ha terminado."

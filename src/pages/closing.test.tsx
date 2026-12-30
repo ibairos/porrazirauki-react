@@ -30,10 +30,11 @@ const mocked = (fn: unknown) => fn as Mock;
 const getFromApi = vi.fn();
 
 const HOUR = 60 * 60;
+const grandTour = {year: 2027, kind: "GRAND_TOUR", teamSize: 12, budget: 150};
 const giro = (secondsToStart: number | null, state = "NOT_STARTED") => ({
-    code: "giro", name: "Giro", year: 2027, state, secondsToStart
+    ...grandTour, code: "giro", name: "Giro", state, secondsToStart
 }) as Competition;
-const tour = {code: "tour", name: "Tour", year: 2027, state: "NOT_STARTED", secondsToStart: null} as Competition;
+const tour = {...grandTour, code: "tour", name: "Tour", state: "NOT_STARTED", secondsToStart: null} as Competition;
 
 const answer = (...competitions: Competition[]) => getFromApi.mockResolvedValue({data: competitions});
 /**

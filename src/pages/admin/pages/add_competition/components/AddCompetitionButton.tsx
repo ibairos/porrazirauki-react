@@ -6,6 +6,7 @@ import addCompetition from "api/addCompetition";
 import Box from "@cloudscape-design/components/box";
 import {useAuth} from "hooks/useAuth";
 import NewCompetition from "model/admin/NewCompetition";
+import { isComplete } from "pages/admin/util/isComplete";
 import { isValidStart } from "pages/admin/util/startTime";
 
 
@@ -55,7 +56,7 @@ const AddCompetitionButton: React.FC<AddCompetitionButtonProps> = (props) => {
         <Box float="right">
             <Button
                 disabled={!props.buttonEnabled || !isValidStart(competition.startsAt)
-                    || Object.keys(competition).length === 0}
+                    || !isComplete(competition)}
                 iconAlign="left"
                 loading={addCompetitionIsLoading}
                 variant="primary"

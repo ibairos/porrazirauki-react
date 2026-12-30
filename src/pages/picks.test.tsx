@@ -33,8 +33,10 @@ vi.mock("api/saveLineups");
 
 const mocked = (fn: unknown) => fn as Mock;
 
-const giro = {code: "giro", name: "Giro", year: 2026, state: "NOT_STARTED"} as Competition;
-const tour = {code: "tour", name: "Tour", year: 2026, state: "NOT_STARTED"} as Competition;
+const grandTour = {year: 2026, state: "NOT_STARTED", kind: "GRAND_TOUR", teamSize: 12, budget: 150};
+const giro = {...grandTour, code: "giro", name: "Giro"} as Competition;
+const tour = {...grandTour, code: "tour", name: "Tour"} as Competition;
+const sanRemo = {code: "sanremo", name: "San Remo", year: 2026, state: "NOT_STARTED", kind: "ONE_DAY", teamSize: 8, budget: 100} as Competition;
 const here = {leagueId: 1, name: "Zirauki"} as League;
 const other = {leagueId: 2, name: "Lagunak"} as League;
 
@@ -330,6 +332,35 @@ describe("picks that aren't saved yet are never lost", () => {
     });
 });
 
+describe("a race without questions", () => {
+
+    test("isn't the one the questions start with, even if it closes first", async () => {
+        mocked(getCompetitions).mockResolvedValue([{...sanRemo, closesAt: 1000}, {...giro, closesAt: 2000}]);
+        open(<QuestionsPage/>);
+        await screen.findByText("Giro question 1");
+        expect(getQuestions).toHaveBeenCalledTimes(1);
+    });
+
+    test("says so when it's chosen", async () => {
+        mocked(getCompetitions).mockResolvedValue([sanRemo]);
+        open(<QuestionsPage/>);
+        await screen.findByText("Esta carrera no tiene preguntas: con la alineación basta.");
+        await settle();
+        expect(getQuestions).not.toHaveBeenCalled();
+        expect(screen.queryByRole("button", {name: /^guardar$/i})).not.toBeInTheDocument();
+    });
+
+    test("doesn't remind of them after saving the lineup", async () => {
+        mocked(getCompetitions).mockResolvedValue([sanRemo]);
+        mocked(getQuestions).mockResolvedValue([]);
+        savedRiders = {"1-sanremo": [1, 2, 3, 4, 5, 6, 7, 8]};
+        open(<LineupPage/>);
+        await saveTheLineup();
+        await settle();
+        expect(screen.queryByText(/Te faltan las preguntas/)).not.toBeInTheDocument();
+    });
+});
+
 describe("without a connection", () => {
 
     test.each([
@@ -386,6 +417,37 @@ describe("the team panel", () => {
         await userEvent.click(rider(1));
         expect(team()).toEqual(["T. POGAČAR 12", "S. YATES 10.5", "Felix GROß 8", "M. VAN DER POEL 5"]);
         expect(screen.getByText("Tu equipo (4/12) · 35.5/150 mls.")).toBeInTheDocument();
+    });
+
+    test("a race of one day takes 8 riders and 100 millions", async () => {
+        mocked(getCompetitions).mockResolvedValue([sanRemo]);
+        savedRiders = {"1-sanremo": [1, 2, 3, 4, 5, 6, 7]};
+        open(<LineupPage/>);
+        await screen.findByText("(7/8)");
+        expect(saveButton()).toBeDisabled();
+
+        await userEvent.click(rider(8));
+        expect(screen.getByText("Tu equipo (8/8) · 80/100 mls.")).toBeInTheDocument();
+        expect(saveButton()).toBeEnabled();
+        await userEvent.click(rider(9));
+        expect(saveButton()).toBeDisabled();
+        await userEvent.click(rider(9));
+        await saveTheLineup();
+        expect(mocked(saveLineups).mock.calls[0][2]).toHaveLength(8);
+    });
+
+    test.each([
+        ["all of it can be spent", 12.5, true, "100/100 mls. (te quedan 0 mls.)"],
+        ["but no more", 12.6, false, "100.8/100 mls. (te sobran 0.8 mls.)"]
+    ])("with a budget of 100 millions, %s", async (_, value, canBeSaved, budget) => {
+        mocked(getCompetitions).mockResolvedValue([sanRemo]);
+        savedRiders = {"1-sanremo": [1, 2, 3, 4, 5, 6, 7, 8]};
+        const riders = await getRiders(sanRemo, here, "token");
+        mocked(getRiders).mockResolvedValue(riders.map(item => ({...item, value})));
+        open(<LineupPage/>);
+        await screen.findByText("(8/8)");
+        expect(screen.getByText(text => text.includes(budget))).toBeInTheDocument();
+        expect((saveButton() as HTMLButtonElement).disabled).toBe(!canBeSaved);
     });
 
     test("removing a rider unticks it, and the lineup can't be saved until it's full again", async () => {
