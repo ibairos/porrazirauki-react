@@ -1,7 +1,7 @@
 import { Dispatch, useEffect, useRef, useState } from "react";
 
 
-/* eslint-disable  @typescript-eslint/no-explicit-any */
+/* oxlint-disable typescript/no-explicit-any */
 const useLocalStorageState = (
     key: string,
     defaultValue: any = {},

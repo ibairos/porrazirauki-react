@@ -12,7 +12,7 @@ interface UseTableOptions {
     pageSize?: number;
 }
 
-/* eslint-disable  @typescript-eslint/no-explicit-any */
+/* oxlint-disable typescript/no-explicit-any */
 const useTable = (allItems: Array<any>, options: UseTableOptions): any => {
     const { t } = useTranslation("common");
 

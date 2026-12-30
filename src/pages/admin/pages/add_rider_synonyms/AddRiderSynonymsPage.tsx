@@ -28,7 +28,7 @@ const AddRiderSynonymsPage: React.FC = () => {
         const selectedSynonym = riderSynonym.synonyms
             .filter(synonym => synonym.synonym === selectedOption)
             .find(s => s);
-        if (!!selectedSynonym) {
+        if (selectedSynonym) {
             const newMap = selectedSynonyms.set(riderSynonym.riderName, selectedSynonym);
             setSelectedSynonyms(newMap);
             const selectedOptionsCopy = new Map(selectedOptions);

@@ -15,7 +15,7 @@ const addMembership = async (league: League, token: string | undefined): Promise
         password: league.password
     }).catch((error: AxiosError) => {
         console.log(`Error adding membership for League(${league.name})`, error);
-        if (!!error.response) {
+        if (error.response) {
             if (error.response.status === 403) {
                 throw new UnauthorizedError();
             }

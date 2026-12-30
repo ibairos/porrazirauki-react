@@ -16,7 +16,7 @@ const createNewLeague = async (newLeague: NewLeague, token: string | undefined):
         return response.data;
     }).catch((error: AxiosError) => {
         console.log(`Error creating League(${newLeague.name})`, error);
-        if (!!error.response){
+        if (error.response) {
             if (error.response.status === 403) {
                 throw new UnauthorizedError();
             }

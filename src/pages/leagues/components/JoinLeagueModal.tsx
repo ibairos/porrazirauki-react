@@ -42,7 +42,7 @@ const JoinLeagueModal: React.FC<JoinLeagueModalProps> = (props) => {
         setJoinButtonEnabled(true);
     };
 
-    return !!league ? (
+    return league ? (
         <Modal
             visible={props.showModal}
             onDismiss={dismissModal}

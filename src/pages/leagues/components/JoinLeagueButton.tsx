@@ -41,7 +41,7 @@ const JoinLeagueButton: React.FC<JoinLeagueButtonProps> = (props) => {
                 user: {
                     ...user,
                     leagues: [
-                        ...user?.leagues,
+                        ...user.leagues,
                         {
                             ...leagueToJoin,
                             members: leagueToJoin.members + 1

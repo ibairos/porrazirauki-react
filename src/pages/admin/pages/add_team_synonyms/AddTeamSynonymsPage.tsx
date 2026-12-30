@@ -32,7 +32,7 @@ const AddTeamSynonymsPage: React.FC = () => {
         const selectedSynonym = teamSynonym.synonyms
             .filter(synonym => synonym.synonym === selectedOption)
             .find(s => s);
-        if (!!selectedSynonym) {
+        if (selectedSynonym) {
             const newMap = selectedSynonyms.set(teamSynonym.teamName, selectedSynonym);
             setSelectedSynonyms(newMap);
             const selectedOptionsCopy = new Map(selectedOptions);

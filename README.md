@@ -45,7 +45,7 @@ flowchart LR
     A -->|reads results| P[Giro, Tour and Vuelta sites]
 ```
 
-- **React 19 + TypeScript**, built with Vite and tested with Vitest.
+- **React 19 + TypeScript 7**, built with Vite and tested with Vitest.
 - **UI:** [Cloudscape](https://cloudscape.design) components
   (`@cloudscape-design/components`), including its own dark mode.
 - **Data fetching:** [TanStack Query](https://tanstack.com/query) (React Query)
@@ -88,7 +88,7 @@ Firebase project, so the app runs against the live backend. Set
 | `npm start` | Dev server with hot reload |
 | `npm run build` | Checks the types and leaves the production bundle in `build/` |
 | `npm test` | Runs the tests on every change (`npm test -- --run` for once) |
-| `npm run lint` | ESLint |
+| `npm run lint` | Oxlint, with the rules in `.oxlintrc.json` |
 
 ## Deployment
 
