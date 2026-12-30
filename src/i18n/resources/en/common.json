@@ -23,6 +23,7 @@
     "preferences": "Preferences",
     "pageSizeTitle": "Select the page size",
     "pageSizeOption": "{{count}} items",
+    "allColumns": "Show all the columns",
     "confirm": "Confirm",
     "cancel": "Cancel",
     "noMatch": "We couldn't find anything"

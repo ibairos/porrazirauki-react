@@ -23,6 +23,7 @@
     "preferences": "Preferències",
     "pageSizeTitle": "Selecciona la mida de pàgina",
     "pageSizeOption": "{{count}} elements",
+    "allColumns": "Mostra totes les columnes",
     "confirm": "Confirma",
     "cancel": "Cancel·la",
     "noMatch": "No hem pogut trobar res"

@@ -11,6 +11,11 @@ export const BUDGET_ROUNDING = 0.05;
 // captain]. The backend does the maths; here they are only shown.
 export const CAPTAIN_MULTIPLIERS: [number, number][] = [[10, 3], [20, 2], [30, 1.5], [40, 1.3], [Infinity, 1.15]];
 
+/** The width of a column that takes only the room of its text, so that the others share the rest. */
+export const FIT_TO_TEXT = 1;
+/** Between a number and its unit, so that they stay on the same line. */
+export const NO_BREAK_SPACE = "\u00a0";
+
 export const COUNTRIES_MAP: Map<string, string> = new Map<string, string>([
     ["Andorra", "ad"],
     ["United Arab Emirates", "ae"],

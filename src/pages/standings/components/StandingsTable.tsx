@@ -16,6 +16,7 @@ import Pagination from "@cloudscape-design/components/pagination";
 import TextFilter from "@cloudscape-design/components/text-filter";
 import CollectionPreferences from "@cloudscape-design/components/collection-preferences";
 import { useAuth } from "hooks/useAuth";
+import { FIT_TO_TEXT } from "common/const";
 import { formatNumber } from "common/formatNumber";
 import Box from "@cloudscape-design/components/box";
 import JerseyIcon, { JERSEYS } from "components/icons/JerseyIcon";
@@ -35,23 +36,27 @@ const buildColumnDefinitions = (
     competition: Competition,
     standings: StandingsItem[] | undefined,
     jerseys: Jerseys | null | undefined,
-    onPlayerClick: StandingsTableProps["onPlayerClick"]
+    onPlayerClick: StandingsTableProps["onPlayerClick"],
+    isCompact: boolean
 ): TableProps.ColumnDefinition<StandingsItem>[] => [
     {
         id: "position",
-        header: t("columns.position"),
+        header: isCompact ? "#" : t("columns.position"),
+        width: isCompact ? FIT_TO_TEXT : undefined,
         cell: (item: StandingsItem) =>
             <Box variant="span">
                 {item.position || "-"}
                 <PositionChange position={item.position} previousPosition={item.previousPosition} />
             </Box>,
-        sortingField: "position"
+        // The arrow takes the room of the name, and the standings already come in this order.
+        sortingField: isCompact ? undefined : "position"
     },
     {
         id: "username",
         header: t("columns.user"),
         cell: (item: StandingsItem) =>
-            <Box variant="span">
+            // A name can be a whole email address: break it, rather than push the points out of a phone.
+            <span style={{ overflowWrap: "anywhere" }}>
                 <PositionIcon competition={competition} length={standings?.length} position={item.position} />
                 {onPlayerClick ? (
                     <Link
@@ -72,12 +77,13 @@ const buildColumnDefinitions = (
                     </React.Fragment>
                 ))}
                 {item.mine && <> <Badge color="green">{t("you")}</Badge></>}
-            </Box>,
-        sortingField: "user"
+            </span>,
+        sortingField: isCompact ? undefined : "user"
     },
     {
         id: "points",
-        header: t("columns.totalPoints"),
+        header: isCompact ? t("lineupsTable.columns.points") : t("columns.totalPoints"),
+        width: isCompact ? FIT_TO_TEXT : undefined,
         cell: (item: StandingsItem) => {
             const penaltyPoints = item.penaltyPoints || 0;
             if (penaltyPoints > 0) {
@@ -158,10 +164,13 @@ const StandingsTable: React.FC<StandingsTableProps> = (props) => {
         collectionProps,
         filterProps,
         paginationProps,
-        collectionPreferencesProps
+        collectionPreferencesProps,
+        isCompact,
+        columnProps
     } = useTable(standings || [], {
         emptyStateSubtitle: getStandingsError as Error,
         emptyStateTitle: t("empty"),
+        phoneColumns: ["position", "username", "points"],
         // Every player of a league, so that nobody has to look for their own page.
         pageSize: 50
     });
@@ -169,12 +178,14 @@ const StandingsTable: React.FC<StandingsTableProps> = (props) => {
     return (
         <Table
             {...collectionProps}
+            {...columnProps}
+            // Without its own box inside the page's, there's more room.
+            variant={isCompact ? "borderless" : "container"}
             loadingText={t("loading")}
             columnDefinitions={buildColumnDefinitions(
-                t, tCommon, competition, standings, stageStandings?.jerseys, props.onPlayerClick)}
+                t, tCommon, competition, standings, stageStandings?.jerseys, props.onPlayerClick, isCompact)}
             items={items}
             loading={standingsIsLoading}
-            wrapLines={false}
             header={<Header>{t("title")}</Header>}
             pagination={
                 <Pagination

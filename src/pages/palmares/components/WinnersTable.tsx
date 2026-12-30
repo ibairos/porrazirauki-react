@@ -4,7 +4,9 @@ import {useQuery} from "@tanstack/react-query";
 import Header from "@cloudscape-design/components/header";
 import Table from "@cloudscape-design/components/table";
 import getCompetitions from "api/getCompetitions";
+import {FIT_TO_TEXT} from "common/const";
 import {useAuth} from "hooks/useAuth";
+import useIsPhone from "hooks/useIsPhone";
 import Competition from "model/Competition";
 import PalmaresItem from "model/PalmaresItem";
 
@@ -37,6 +39,7 @@ const WinnersTable: React.FC<WinnersTableProps> = ({palmares}) => {
 
     const {t} = useTranslation("palmares");
     const [{user}] = useAuth();
+    const isPhone = useIsPhone();
     const {data: competitions} = useQuery<Competition[], Error>({
         queryKey: ["getCompetitions"],
         queryFn: () => getCompetitions(user?.token)
@@ -50,12 +53,13 @@ const WinnersTable: React.FC<WinnersTableProps> = ({palmares}) => {
     return (
         <Table
             items={winners}
-            wrapLines={false}
+            wrapLines={isPhone}
+            variant={isPhone ? "borderless" : "container"}
             header={<Header>{t("winners")}</Header>}
             columnDefinitions={[
                 {id: "competition", header: t("columns.competition"), cell: (item: Winner) => item.competition},
                 {id: "winner", header: t("columns.winner"), cell: (item: Winner) => item.names},
-                {id: "points", header: t("columns.points"), cell: (item: Winner) => item.points}
+                {id: "points", header: t("columns.points"), width: isPhone ? FIT_TO_TEXT : undefined, cell: (item: Winner) => item.points}
             ]}
         />
     );

@@ -2,8 +2,10 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useCollection } from "@cloudscape-design/collection-hooks";
 import Button from "@cloudscape-design/components/button";
+import Checkbox from "@cloudscape-design/components/checkbox";
 import removeSpecialChars from "common/removeSpecialChars";
 import EmptyState from "components/EmptyState";
+import useIsPhone from "hooks/useIsPhone";
 import { CollectionPreferencesProps } from "@cloudscape-design/components/collection-preferences";
 
 
@@ -14,6 +16,8 @@ interface UseTableOptions {
     pageSize?: number;
     /** Where the filter looks. By default in every field, so name them if the item has some that nobody sees, like a link. */
     filteringFields?: string[];
+    /** The columns that fit on a phone, by id. The rest are one tap away, in the preferences. */
+    phoneColumns?: string[];
 }
 
 /** Each word can be in any of the fields, with or without accents: "pogacar uae" finds "Tadej POGAČAR", of "UAE Team Emirates". */
@@ -36,13 +40,19 @@ const useTable = (allItems: Array<any>, options: UseTableOptions): any => {
         ]
     };
 
-    const { emptyStateTitle, emptyStateSubtitle, pageSize, filteringFields } = options;
+    const { emptyStateTitle, emptyStateSubtitle, pageSize, filteringFields, phoneColumns } = options;
+    const isPhone = useIsPhone();
 
     const collectionPreferencesProps = {
         pageSizePreference,
         cancelLabel: t("table.cancel"),
         confirmLabel: t("table.confirm"),
-        title: t("table.preferences")
+        title: t("table.preferences"),
+        customPreference: isPhone && phoneColumns ? (showAll?: boolean, setShowAll?: (showAll: boolean) => void) => (
+            <Checkbox checked={!!showAll} onChange={({ detail }) => setShowAll?.(detail.checked)}>
+                {t("table.allColumns")}
+            </Checkbox>
+        ) : undefined
     };
 
     const [preferences, setPreferences] = useState<CollectionPreferencesProps.Preferences<any>>({
@@ -86,8 +96,15 @@ const useTable = (allItems: Array<any>, options: UseTableOptions): any => {
         },
     });
     const { selectedItems } = collectionProps;
+    const isCompact = isPhone && !!phoneColumns && !preferences.custom;
 
     return {
+        /** Whether only the `phoneColumns` are shown: there, the most important thing about a row has to be in them. */
+        isCompact,
+        columnProps: {
+            columnDisplay: isCompact ? phoneColumns.map(id => ({ id, visible: true })) : undefined,
+            wrapLines: isCompact
+        },
         preferences,
         setPreferences,
         items,

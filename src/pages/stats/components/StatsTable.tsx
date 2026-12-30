@@ -14,7 +14,9 @@ import CompetitionsHeader from "components/CompetitionsHeader";
 import {useAuth} from "hooks/useAuth";
 import Rider from "model/Rider";
 import FlagIcon from "components/icons/FlagIcon";
+import {FIT_TO_TEXT} from "common/const";
 import {formatNumber} from "common/formatNumber";
+import RiderAndTeam from "components/RiderAndTeam";
 import RiderPopover from "components/RiderPopover";
 
 
@@ -22,12 +24,13 @@ interface StatsTableProps {
     competition: Competition;
 }
 
-const buildColumnDefinitions = (t: TFunction, tCommon: TFunction): TableProps.ColumnDefinition<StatsItem>[] => [
+const buildColumnDefinitions = (t: TFunction, tCommon: TFunction, isCompact: boolean): TableProps.ColumnDefinition<StatsItem>[] => [
     {
         id: "name",
         header: t("columns.name"),
-        cell: (item: StatsItem) => <RiderPopover rider={item} />,
-        sortingField: "name"
+        cell: (item: StatsItem) => isCompact ? <RiderAndTeam rider={item} showValue /> : <RiderPopover rider={item} />,
+        // On a phone, the arrow takes the room of the name.
+        sortingField: isCompact ? undefined : "name"
     },
     {
         id: "team",
@@ -44,6 +47,7 @@ const buildColumnDefinitions = (t: TFunction, tCommon: TFunction): TableProps.Co
     {
         id: "points",
         header: t("columns.points"),
+        width: isCompact ? FIT_TO_TEXT : undefined,
         cell: (item: StatsItem) => item.points,
         sortingField: "points"
     },
@@ -97,8 +101,11 @@ const StatsTable: React.FC<StatsTableProps> = (props) => {
         collectionProps,
         filterProps,
         paginationProps,
-        collectionPreferencesProps
+        collectionPreferencesProps,
+        isCompact,
+        columnProps
     } = useTable(stats || [], {
+        phoneColumns: ["name", "points"],
         emptyStateSubtitle: getStatsError as Error,
         emptyStateTitle: t("empty"),
         pageSize: 50,
@@ -109,11 +116,12 @@ const StatsTable: React.FC<StatsTableProps> = (props) => {
     return (
         <Table
             {...collectionProps}
+            {...columnProps}
+            variant={isCompact ? "borderless" : "container"}
             loadingText={t("loading")}
-            columnDefinitions={buildColumnDefinitions(t, tCommon)}
+            columnDefinitions={buildColumnDefinitions(t, tCommon, isCompact)}
             items={items}
             loading={statsIsLoading}
-            wrapLines={false}
             header={<CompetitionsHeader competition={competition} />}
             pagination={
                 <Pagination

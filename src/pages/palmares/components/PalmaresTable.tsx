@@ -3,12 +3,12 @@ import {TFunction} from "i18next";
 import {useTranslation} from "react-i18next";
 import Table, {TableProps} from "@cloudscape-design/components/table";
 import Header from "@cloudscape-design/components/header";
+import {FIT_TO_TEXT} from "common/const";
 import PalmaresItem from "model/PalmaresItem";
 import useTable from "hooks/useTable";
 import Pagination from "@cloudscape-design/components/pagination";
 import TextFilter from "@cloudscape-design/components/text-filter";
 import CollectionPreferences from "@cloudscape-design/components/collection-preferences";
-import Box from "@cloudscape-design/components/box";
 import PositionIcon from "../../../components/icons/PositionIcon";
 
 
@@ -41,27 +41,32 @@ const toRow = ({position, user, points, results}: PalmaresItem): PalmaresRow => 
 
 const buildColumnDefinitions = (
     t: TFunction,
-    length: number
+    length: number,
+    isCompact: boolean
 ): TableProps.ColumnDefinition<PalmaresRow>[] => [
     {
         id: "position",
-        header: t("columns.position"),
+        header: isCompact ? "#" : t("columns.position"),
+        width: isCompact ? FIT_TO_TEXT : undefined,
         cell: (item: PalmaresRow) => item.position || "-",
-        sortingField: "position"
+        // The arrow takes the room of the name, and the ranking already comes in this order.
+        sortingField: isCompact ? undefined : "position"
     },
     {
         id: "username",
         header: t("columns.user"),
         cell: (item: PalmaresRow) =>
-            <Box variant="span">
+            // A name can be a whole email address: break it, rather than push the points out of a phone.
+            <span style={{overflowWrap: "anywhere"}}>
                 <PositionIcon length={length} position={item.position}/>
                 {item.user || "-"}
-            </Box>,
-        sortingField: "user"
+            </span>,
+        sortingField: isCompact ? undefined : "user"
     },
     {
         id: "points",
         header: t("columns.points"),
+        width: isCompact ? FIT_TO_TEXT : undefined,
         cell: (item: PalmaresRow) => item.points || "-",
         sortingField: "points"
     },
@@ -104,8 +109,11 @@ const PalmaresTable: React.FC<PalmaresTableProps> = (props) => {
         collectionProps,
         filterProps,
         paginationProps,
-        collectionPreferencesProps
+        collectionPreferencesProps,
+        isCompact,
+        columnProps
     } = useTable(rows, {
+        phoneColumns: ["position", "username", "points"],
         emptyStateSubtitle: props.error as Error,
         emptyStateTitle: t("empty"),
         pageSize: 10
@@ -114,11 +122,12 @@ const PalmaresTable: React.FC<PalmaresTableProps> = (props) => {
     return (
         <Table
             {...collectionProps}
+            {...columnProps}
+            variant={isCompact ? "borderless" : "container"}
             loadingText={t("loading")}
-            columnDefinitions={buildColumnDefinitions(t, rows.length)}
+            columnDefinitions={buildColumnDefinitions(t, rows.length, isCompact)}
             items={items}
             loading={props.isLoading}
-            wrapLines={false}
             header={<Header>{t("historicalRanking")}</Header>}
             pagination={
                 <Pagination

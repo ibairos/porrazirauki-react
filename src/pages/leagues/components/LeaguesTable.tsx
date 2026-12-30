@@ -26,11 +26,18 @@ const belongsToLeague = (user: User | undefined, league: League) => {
 const columnDefinitions = (t: TFunction, tCommon: TFunction,
     setSubmitMessage: Dispatch<SetStateAction<FlashbarProps.MessageDefinition | undefined>>,
     setLeagueToJoin: Dispatch<SetStateAction<League | undefined>>, setShowJoinLeagueModal: Dispatch<SetStateAction<boolean>>,
-    user: User | undefined): TableProps.ColumnDefinition<League>[] => [
+    user: User | undefined, isCompact: boolean): TableProps.ColumnDefinition<League>[] => [
         {
             id: "name",
             header: t("columns.name"),
-            cell: (league: League) => league.name,
+            cell: (league: League) => isCompact ? (
+                <>
+                    {league.name}
+                    <Box color="text-body-secondary" fontSize="body-s">
+                        {t("columns.members")}: {league.members} · {t(`newLeagueModal.${league.isPrivate ? "private" : "public"}`)}
+                    </Box>
+                </>
+            ) : league.name,
             sortingField: "name"
         },
         {
@@ -104,8 +111,11 @@ const LeaguesTable: React.FC<LeaguesTableProps> = (props) => {
         collectionProps,
         filterProps,
         paginationProps,
-        collectionPreferencesProps
+        collectionPreferencesProps,
+        isCompact,
+        columnProps
     } = useTable(leagues || [], {
+        phoneColumns: ["name", "join"],
         emptyStateSubtitle: getLeaguesError as Error,
         emptyStateTitle: t("empty"),
         pageSize: 10
@@ -114,11 +124,11 @@ const LeaguesTable: React.FC<LeaguesTableProps> = (props) => {
     return (
         <Table
             {...collectionProps}
+            {...columnProps}
             loadingText={t("loading")}
-            columnDefinitions={columnDefinitions(t, tCommon, props.setSubmitMessage, setLeagueToJoin, setShowJoinLeagueModal, user)}
+            columnDefinitions={columnDefinitions(t, tCommon, props.setSubmitMessage, setLeagueToJoin, setShowJoinLeagueModal, user, isCompact)}
             items={items}
             loading={leaguesIsLoading}
-            wrapLines={false}
             header={<Header>{t("allLeaguesTitle")}</Header>}
             pagination={
                 <Pagination

@@ -21,8 +21,10 @@ import CompetitionsHeader from "components/CompetitionsHeader";
 import CopyFromLeagueButton from "components/CopyFromLeagueButton";
 import { useAuth } from "hooks/useAuth";
 import FlagIcon from "components/icons/FlagIcon";
+import {FIT_TO_TEXT, NO_BREAK_SPACE} from "common/const";
 import {formatNumber} from "common/formatNumber";
 import { FlashbarProps } from "@cloudscape-design/components";
+import RiderAndTeam from "components/RiderAndTeam";
 import RiderPopover from "components/RiderPopover";
 
 
@@ -35,11 +37,11 @@ interface LineupsTableProps {
     onSaved: (competition: Competition) => void;
 }
 
-const columnDefinitions = (t: TFunction, tCommon: TFunction): TableProps.ColumnDefinition<Rider>[] => [
+const columnDefinitions = (t: TFunction, tCommon: TFunction, isCompact: boolean): TableProps.ColumnDefinition<Rider>[] => [
     {
         id: "name",
         header: t("columns.name"),
-        cell: (item: Rider) => <RiderPopover rider={item} />,
+        cell: (item: Rider) => isCompact ? <RiderAndTeam rider={item} /> : <RiderPopover rider={item} />,
         sortingField: "name"
     },
     {
@@ -57,7 +59,8 @@ const columnDefinitions = (t: TFunction, tCommon: TFunction): TableProps.ColumnD
     {
         id: "value",
         header: t("columns.value"),
-        cell: (item: Rider) => `${formatNumber(item.value, 1)} ${tCommon("common.million")}`,
+        width: isCompact ? FIT_TO_TEXT : undefined,
+        cell: (item: Rider) => `${formatNumber(item.value, 1)}${NO_BREAK_SPACE}${tCommon("common.million")}`,
         sortingField: "value"
     }
 ];
@@ -109,8 +112,11 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
         collectionProps,
         filterProps,
         paginationProps,
-        collectionPreferencesProps
+        collectionPreferencesProps,
+        isCompact,
+        columnProps
     } = useTable(riders || [], {
+        phoneColumns: ["name", "value"],
         emptyStateSubtitle: getRidersError as Error,
         emptyStateTitle: t("empty"),
         pageSize: 50,
@@ -131,11 +137,12 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
     return (
         <Table
             {...collectionProps}
+            {...columnProps}
+            variant={isCompact ? "borderless" : "container"}
             loadingText={t("loading")}
-            columnDefinitions={columnDefinitions(t, tCommon)}
+            columnDefinitions={columnDefinitions(t, tCommon, isCompact)}
             items={items}
             loading={ridersIsLoading}
-            wrapLines={false}
             header={
                 <Header
                     counter={`(${team.length}/${competition.teamSize}) `}
