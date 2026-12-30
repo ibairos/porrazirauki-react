@@ -1,4 +1,4 @@
-import React, {lazy, Suspense} from "react";
+import React, {lazy, Suspense, useState} from "react";
 import {useTranslation} from "react-i18next";
 import {ErrorBoundary, FallbackProps} from "react-error-boundary";
 import {BrowserRouter as Router, Route, Routes} from "react-router-dom";
@@ -68,9 +68,8 @@ const GlobalErrorFallback: React.FC<FallbackProps> = ({resetErrorBoundary}) => {
     );
 };
 
-const queryClient = createQueryClient();
-
 const App: React.FC = () => {
+    const [queryClient] = useState(createQueryClient);
     return (
         <AuthProvider>
             <PrefsProvider>

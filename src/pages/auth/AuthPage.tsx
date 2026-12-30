@@ -1,7 +1,8 @@
 import React, {useEffect, useState} from "react";
 import {useTranslation} from "react-i18next";
 import {useMutation} from "@tanstack/react-query";
-import {Navigate} from "react-router-dom";
+import {Navigate, useLocation} from "react-router-dom";
+import Alert from "@cloudscape-design/components/alert";
 import Box from "@cloudscape-design/components/box";
 import {FlashbarProps} from "@cloudscape-design/components/flashbar";
 import Grid from "@cloudscape-design/components/grid";
@@ -10,6 +11,7 @@ import StatusIndicator from "@cloudscape-design/components/status-indicator";
 import getMemberships from "api/getMemberships";
 import signIn from "api/signIn";
 import {isAdminEmail} from "common/adminEmails";
+import {SignInState} from "common/signInState";
 import NavigationBar from "components/NavigationBar";
 import SubmitFlashbar from "components/SubmitFlashbar";
 import {useAuth} from "hooks/useAuth";
@@ -22,6 +24,8 @@ const AuthPage: React.FC = () => {
 
     const {t} = useTranslation(["auth", "errors", "common"]);
     const [{isSignedIn, user, league}, dispatch] = useAuth();
+    // Without it, they came to sign in and nothing else.
+    const signInState = useLocation().state as SignInState | null;
     const [submitMessage, setSubmitMessage] = useState<FlashbarProps.MessageDefinition>();
 
     const showError = (header: string) => setSubmitMessage({
@@ -78,7 +82,7 @@ const AuthPage: React.FC = () => {
     }, [needsLeagues, getMembershipsMutation]);
 
     if (isSignedIn && (league || hasNoLeagues)) {
-        return <Navigate to={league ? "/" : "/leagues"}/>;
+        return <Navigate to={league ? signInState?.from ?? "/" : "/leagues"} replace/>;
     }
 
     return (
@@ -96,6 +100,9 @@ const AuthPage: React.FC = () => {
                     <SpaceBetween size="l">
                         {(signInLoading || fetchingLeagues) && (
                             <StatusIndicator type="loading">{t("auth:signingIn")}</StatusIndicator>
+                        )}
+                        {!isSignedIn && signInState && (
+                            <Alert>{t(signInState.isExpired ? "auth:why.expired" : "auth:why.needed")}</Alert>
                         )}
                         {!isSignedIn && <SignInForm onSignIn={signInMutation}/>}
                     </SpaceBetween>

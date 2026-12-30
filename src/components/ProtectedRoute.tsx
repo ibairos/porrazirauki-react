@@ -1,6 +1,7 @@
 import {useAuth} from "hooks/useAuth";
 import React, {ReactNode} from "react";
-import {Navigate} from "react-router-dom";
+import {Navigate, useLocation} from "react-router-dom";
+import {comeBackTo} from "common/signInState";
 import UnauthorizedContainer from "components/UnauthorizedContainer";
 
 
@@ -11,13 +12,14 @@ interface ProtectedRouteProps {
 const ProtectedRoute: React.FC<ProtectedRouteProps> = ({children}) => {
 
     const [{isSignedIn}] = useAuth();
+    const location = useLocation();
 
     return isSignedIn ? (
         <UnauthorizedContainer>
             {children}
         </UnauthorizedContainer>
     ) : (
-        <Navigate to={"/"}/>
+        <Navigate to={"/auth"} state={comeBackTo(location)} replace/>
     );
 };
 

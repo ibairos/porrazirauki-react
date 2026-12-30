@@ -1,19 +1,27 @@
 import React, {useEffect} from "react";
 import {firebaseAuth} from "repository/firebaseUtils";
-import {Navigate} from "react-router-dom";
+import {Navigate, useLocation} from "react-router-dom";
 import {useAuth} from "hooks/useAuth";
 import Spinner from "@cloudscape-design/components/spinner";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import User from "model/User";
 import signOut from "api/signOut";
+import { SignInState } from "common/signInState";
 
 
 const SignOutPage: React.FC = () => {
     const [{isSignedIn, user}, dispatch] = useAuth();
+    // Only when the session ended by itself, and not because somebody wanted to leave.
+    const signInState = useLocation().state as SignInState | null;
+    const queryClient = useQueryClient();
 
     const {
         mutateAsync: signOutMutation,
-    } = useMutation({mutationFn: (signedInUser: User) => signOut(signedInUser?.token)});
+    } = useMutation({
+        mutationFn: (signedInUser: User) => signOut(signedInUser?.token),
+        // Whatever the API says, they are leaving.
+        throwOnError: false
+    });
 
     useEffect(() => {
         let cancelled = false;
@@ -24,6 +32,9 @@ const SignOutPage: React.FC = () => {
             try { await signOutMutation(user); } catch { /* continue */ }
             try { await firebaseAuth.signOut(); } catch { /* continue */ }
             if (!cancelled) {
+                // The next one to sign in may be somebody else. And even if they
+                // aren't, a 403 kept here would sign them straight out again.
+                queryClient.clear();
                 dispatch({
                     user: undefined,
                     isSignedIn: false,
@@ -33,13 +44,12 @@ const SignOutPage: React.FC = () => {
             }
         })();
         return () => { cancelled = true; };
-    }, [isSignedIn, user, dispatch, signOutMutation]);
-
+    }, [isSignedIn, user, dispatch, signOutMutation, queryClient]);
 
     return isSignedIn ? (
         <Spinner size="big" />
     ) : (
-        <Navigate to={"/"}/>
+        <Navigate to={signInState ? "/auth" : "/"} state={signInState} replace/>
     );
 };
 

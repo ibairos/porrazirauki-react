@@ -1,9 +1,10 @@
 import React, {ReactNode, useEffect, useState} from "react";
 import {useTranslation} from "react-i18next";
-import {Navigate} from "react-router-dom";
+import {Navigate, useLocation} from "react-router-dom";
 import {ErrorBoundary, FallbackProps} from "react-error-boundary";
 import Flashbar from "@cloudscape-design/components/flashbar";
 import UnauthorizedError from "api/errors/UnauthorizedError";
+import {comeBackTo} from "common/signInState";
 import {useAuth} from "hooks/useAuth";
 
 
@@ -16,6 +17,7 @@ const UnauthorizedContainer: React.FC<UnauthorizedContainerProps> = ({children})
     const {t} = useTranslation("common");
     const [isUnauthorized, setIsUnauthorized] = useState(false);
     const [{isSignedIn}] = useAuth();
+    const location = useLocation();
 
     // If an UnauthorizedError is thrown while the user was not signed in (e.g. a stale
     // page with an expired token), reload once to flush in-memory state. Doing this
@@ -44,7 +46,7 @@ const UnauthorizedContainer: React.FC<UnauthorizedContainerProps> = ({children})
 
     if (isUnauthorized && isSignedIn) {
         return (
-            <Navigate to={"/signout"}/>
+            <Navigate to={"/signout"} state={comeBackTo(location, true)} replace/>
         );
     }
 

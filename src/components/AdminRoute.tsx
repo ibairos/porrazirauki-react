@@ -10,14 +10,14 @@ interface AdminRouteProps {
 
 const AdminRoute: React.FC<AdminRouteProps> = ({ children }) => {
 
-    const [{ isAdmin }] = useAuth();
+    const [{ isSignedIn, isAdmin }] = useAuth();
 
-    return isAdmin ? (
+    return isSignedIn && !isAdmin ? (
+        <Navigate to={"/"} replace />
+    ) : (
         <ProtectedRoute>
             {children}
         </ProtectedRoute>
-    ) : (
-        <Navigate to={"/"} />
     );
 };
 
