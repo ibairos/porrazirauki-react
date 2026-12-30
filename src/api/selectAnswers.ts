@@ -1,23 +1,22 @@
-import Competition from "model/Competition";
+import {AxiosError} from "axios";
 import {API_URL} from "common/const";
 import {fetchApiClient} from "common/fetchApiClient";
-import UserAnswer from "model/UserAnswer";
-import { AxiosError } from "axios";
-import UnauthorizedError from "api/errors/UnauthorizedError";
+import Competition from "model/Competition";
 
 
-const selectAnswers = async (competition: Competition, selectedAnswers: UserAnswer[], token: string | undefined): Promise<void> => {
-    const apiClient = fetchApiClient(token);
+export interface RightAnswer {
+    questionId: number;
+    /** Null while it isn't known. */
+    answerId: number | null;
+}
 
-    await apiClient.post(`${API_URL}/answers/${competition.code}`, {
-        answers: selectedAnswers
-    }).catch((error: AxiosError) => {
-        console.log(`Error selecting answers for Competition(${competition.code})`, selectedAnswers, error);
-        if (!!error.response && error.response.status === 403) {
-            throw new UnauthorizedError();
-        }
-        throw error;
-    });
+/** Marks the right answers of these questions. The others stay as they are. */
+const selectAnswers = async (competition: Competition, answers: RightAnswer[], token: string | undefined): Promise<void> => {
+    await fetchApiClient(token).post(`${API_URL}/answers/${competition.code}`, {answers})
+        .catch((error: AxiosError) => {
+            console.log(`Error selecting answers for Competition(${competition.code})`, answers, error);
+            throw error;
+        });
 }
 
 export default selectAnswers;

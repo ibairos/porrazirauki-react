@@ -40,8 +40,7 @@ const RemovePenaltyPage = lazy(() => import("pages/admin/pages/remove_penalty/Re
 const RecalculatePointsPage = lazy(() => import("pages/admin/pages/recalculate_points/RecalculatePointsPage"));
 const AddCompetitionPage = lazy(() => import("pages/admin/pages/add_competition/AddCompetitionPage"));
 const EditCompetitionPage = lazy(() => import("pages/admin/pages/edit_competition/EditCompetitionPage"));
-const AddQuestionPage = lazy(() => import("pages/admin/pages/add_question/AddQuestionPage"));
-const SelectAnswersPage = lazy(() => import("pages/admin/pages/select_answers/SelectAnswersPage"));
+const EditQuestionsPage = lazy(() => import("pages/admin/pages/edit_questions/EditQuestionsPage"));
 const AddRiderSynonymsPage = lazy(() => import("pages/admin/pages/add_rider_synonyms/AddRiderSynonymsPage"));
 const AddRiderSynonymPage = lazy(() => import("pages/admin/pages/add_rider_synonym/AddRiderSynonymPage"));
 const AddTeamSynonymsPage = lazy(() => import("pages/admin/pages/add_team_synonyms/AddTeamSynonymsPage"));
@@ -118,8 +117,7 @@ const AllRoutes = () => (
         <Route path={"/admin/recalculate_points"} element={<AdminRoute><RecalculatePointsPage/></AdminRoute>}/>
         <Route path={"/admin/add_competition"} element={<AdminRoute><AddCompetitionPage/></AdminRoute>}/>
         <Route path={"/admin/edit_competition"} element={<AdminRoute><EditCompetitionPage/></AdminRoute>}/>
-        <Route path={"/admin/add_question"} element={<AdminRoute><AddQuestionPage/></AdminRoute>}/>
-        <Route path={"/admin/select_answers"} element={<AdminRoute><LeagueRoute><SelectAnswersPage/></LeagueRoute></AdminRoute>}/>
+        <Route path={"/admin/questions"} element={<AdminRoute><EditQuestionsPage/></AdminRoute>}/>
         <Route path={"/admin/add_rider_synonyms"} element={<AdminRoute><AddRiderSynonymsPage/></AdminRoute>}/>
         <Route path={"/admin/add_rider_synonym"} element={<AdminRoute><AddRiderSynonymPage/></AdminRoute>}/>
         <Route path={"/admin/add_team_synonyms"} element={<AdminRoute><AddTeamSynonymsPage/></AdminRoute>}/>

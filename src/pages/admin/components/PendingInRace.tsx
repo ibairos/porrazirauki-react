@@ -83,7 +83,7 @@ const PendingInRace: React.FC<{competition: Competition}> = ({competition}) => {
                 note: isOneDay ? undefined : t("pending.timeTrials"),
                 path: "/admin/set_combative"
             }] : [],
-            ...unanswered ? [{text: t("pending.questions", {count: unanswered}), path: "/admin/select_answers"}] : [],
+            ...unanswered ? [{text: t("pending.questions", {count: unanswered}), path: "/admin/questions"}] : [],
             // The rest may never come: a stage that was cancelled, or a time trial.
             ...isOver && !unanswered ? [{text: t("pending.finish"), path: "/admin/edit_competition"}] : []
         ];
@@ -92,7 +92,7 @@ const PendingInRace: React.FC<{competition: Competition}> = ({competition}) => {
     const getTasksBefore = (): Task[] => [
         ...riders.data?.length === 0 ? [{text: t("links.addRiders"), path: "/admin/add_riders"}] : [],
         ...hasFeature(competition, Feature.QUESTIONS) && !competition.hasQuestions
-            ? [{text: t("links.addQuestion"), path: "/admin/add_question"}]
+            ? [{text: t("pending.addQuestions"), path: "/admin/questions"}]
             : []
     ];
 

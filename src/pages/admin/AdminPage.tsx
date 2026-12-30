@@ -17,7 +17,7 @@ const SECTIONS = [
         ["addPoints", "add_points"], ["setCombative", "set_combative"], ["recalculatePoints", "recalculate_points"], ["deletePoints", "delete_points"]
     ]},
     {name: "competitions", pages: [["addCompetition", "add_competition"], ["editCompetition", "edit_competition"]]},
-    {name: "questions", pages: [["addQuestion", "add_question"], ["selectAnswers", "select_answers"]]},
+    {name: "questions", pages: [["questions", "questions"]]},
     {name: "synonyms", pages: [
         ["addRiderSynonyms", "add_rider_synonyms"], ["addRiderSynonym", "add_rider_synonym"], ["addTeamSynonyms", "add_team_synonyms"]
     ]},

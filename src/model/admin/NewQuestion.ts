@@ -1,21 +1,13 @@
-import { QuestionState } from "model/QuestionState";
-import NewAnswer from "model/admin/NewAnswer";
-
-
-class NewQuestion {
-    questionId?: number;
-    state?: QuestionState;
-    text?: string;
-    answers?: NewAnswer[];
+/** One to choose from. With an id, it's one that the question already had, and whoever chose it keeps it. */
+export interface NewAnswer {
     answerId?: number;
+    text: string;
+}
 
-    constructor(id: number, state: string, text: string, answers: NewAnswer[], answerId: number) {
-        this.questionId = id;
-        this.state = QuestionState[state as keyof typeof QuestionState];
-        this.text = text;
-        this.answers = answers;
-        this.answerId = answerId;
-    }
+/** What is sent to add a question, or to change one. */
+interface NewQuestion {
+    text: string;
+    answers: NewAnswer[];
 }
 
 export default NewQuestion;

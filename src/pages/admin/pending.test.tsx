@@ -80,7 +80,7 @@ test("a race that is on: the next stage, what it lacks, and the way to each page
         ["Puntos de la etapa 5", "/admin/add_points?competition=tour"],
         ["La etapa 3 no tiene puntos", "/admin/add_points?competition=tour"],
         ["Falta el más combativo de las etapas 2, 4", "/admin/set_combative?competition=tour"],
-        ["2 preguntas sin respuesta correcta", "/admin/select_answers?competition=tour"]
+        ["2 preguntas sin respuesta correcta", "/admin/questions?competition=tour"]
     ]);
     expect(screen.getByText("Las contrarreloj no tienen.")).toBeInTheDocument();
     expect(screen.queryByText("Nada pendiente")).not.toBeInTheDocument();
@@ -152,7 +152,7 @@ test("before the start: its riders and its questions", async () => {
     expect(tasks(cards()[0])).toEqual([]);
     expect(tasks(cards()[1])).toEqual([
         ["Añadir ciclistas", "/admin/add_riders?competition=giro"],
-        ["Añadir preguntas", "/admin/add_question?competition=giro"]
+        ["Añadir preguntas", "/admin/questions?competition=giro"]
     ]);
     expect(getCombative).not.toHaveBeenCalled();
 });
