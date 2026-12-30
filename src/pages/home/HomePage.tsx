@@ -1,28 +1,32 @@
 import React from "react";
 import {Trans, useTranslation} from "react-i18next";
+import Alert from "@cloudscape-design/components/alert";
 import Box from "@cloudscape-design/components/box";
 import Container from "@cloudscape-design/components/container";
 import Header from "@cloudscape-design/components/header";
-import KeyValuePairs from "@cloudscape-design/components/key-value-pairs";
 import Link from "@cloudscape-design/components/link";
 import SpaceBetween from "@cloudscape-design/components/space-between";
-import NavigationBar from "components/NavigationBar";
-import TimeToClose from "components/TimeToClose";
-import {useAuth} from "hooks/useAuth";
+import StatusIndicator from "@cloudscape-design/components/status-indicator";
 import {useQuery} from "@tanstack/react-query";
-import Competition from "model/Competition";
 import getCompetitions from "api/getCompetitions";
-import Spinner from "@cloudscape-design/components/spinner";
+import NavigationBar from "components/NavigationBar";
+import {useAuth} from "hooks/useAuth";
+import useNotifications from "hooks/useNotifications";
+import Competition from "model/Competition";
 import {CompetitionState} from "model/CompetitionState";
+import OpenCompetitions from "pages/home/components/OpenCompetitions";
+import RunningCompetitions from "pages/home/components/RunningCompetitions";
 
 
 const HomePage: React.FC = () => {
 
-    const {t} = useTranslation("home");
+    const {t} = useTranslation(["home", "common", "errors"]);
     const [{isSignedIn, user}] = useAuth();
 
     const {
         isLoading: competitionsIsLoading,
+        // If they can't be asked for again, the ones on screen stay.
+        isLoadingError: competitionsIsMissing,
         data: competitions = []
     } = useQuery<Competition[], Error>({
         queryKey: ["getCompetitions"],
@@ -30,32 +34,48 @@ const HomePage: React.FC = () => {
         enabled: isSignedIn,
         refetchOnWindowFocus: true
     });
-    const openCompetitions = competitions.filter(({state}) => state === CompetitionState.NOT_STARTED);
-    // The rest are started by hand.
-    const timesToClose = openCompetitions.flatMap(({name, closesAt}) => closesAt === undefined ? [] : [{
-        label: name,
-        value: <TimeToClose closesAt={closesAt}/>
-    }]);
+    const {isLoading: notificationsIsLoading, data: notifications} = useNotifications();
+
+    const inState = (wanted: CompetitionState) => competitions.filter(({state}) => state === wanted);
+    const openCompetitions = inState(CompetitionState.NOT_STARTED);
+    const runningCompetitions = inState(CompetitionState.STARTED);
+
+    /** What there is to do now, before anything else. */
+    const getCompetitionsNow = () => {
+        // Both, so that no button changes while somebody is about to press it.
+        if (competitionsIsLoading || notificationsIsLoading) {
+            return <Box padding={{horizontal: "l"}}><StatusIndicator type="loading">{t("common:loading")}</StatusIndicator></Box>;
+        }
+        if (competitionsIsMissing) {
+            return <Alert type="error" header={t("errors:competitionsLoad")}>{t("common:errors.tryReload")}</Alert>;
+        }
+        if (!openCompetitions.length && !runningCompetitions.length) {
+            return <Container header={<Header variant="h2">{t("openCompetitionsTitle")}</Header>}>{t("noOpenCompetitions")}</Container>;
+        }
+        return (
+            <SpaceBetween size="xl">
+                {openCompetitions.length > 0 && <OpenCompetitions competitions={openCompetitions} notifications={notifications}/>}
+                {runningCompetitions.length > 0 && <RunningCompetitions competitions={runningCompetitions}/>}
+            </SpaceBetween>
+        );
+    };
 
     return (
         <SpaceBetween size="l">
             <NavigationBar/>
-            <Container
-                variant="default"
-                header={
-                    <Header variant="h2">
-                        {user ? t("welcomeTitle", {name: `${user.name}!`}) : t("welcomeTitleAnonymous")}
-                    </Header>
-                }
-            >
-                {t("welcomeBody")}
-            </Container>
-            <Container
-                variant="default"
-                header={
-                    <Header variant="h2">{t("aboutTitle")}</Header>
-                }
-            >
+            {isSignedIn ? (
+                <SpaceBetween size="m">
+                    <Box padding={{horizontal: "l"}}>
+                        <Header variant="h1">{t("welcomeTitle", {name: `${user?.name}!`})}</Header>
+                    </Box>
+                    {getCompetitionsNow()}
+                </SpaceBetween>
+            ) : (
+                <Container header={<Header variant="h2">{t("welcomeTitleAnonymous")}</Header>}>
+                    {t("welcomeBody")}
+                </Container>
+            )}
+            <Container header={<Header variant="h2">{t("aboutTitle")}</Header>}>
                 <Trans
                     t={t}
                     i18nKey="aboutIntro"
@@ -86,32 +106,6 @@ const HomePage: React.FC = () => {
                     </>
                 )}
             </Container>
-            {isSignedIn && (
-                <Container
-                    variant="default"
-                    header={
-                        <Header variant="h2">{t("openCompetitionsTitle")}</Header>
-                    }
-                >
-                    {competitionsIsLoading ? (
-                        <Spinner size="big"/>
-                    ) : (
-                        openCompetitions.length > 0 ? (
-                            <SpaceBetween size="m">
-                                <Box>
-                                    {t("openCompetitions", {
-                                        count: openCompetitions.length,
-                                        names: openCompetitions.map(c => c.name).join(", ")
-                                    })}
-                                </Box>
-                                {timesToClose.length > 0 && <KeyValuePairs items={timesToClose}/>}
-                            </SpaceBetween>
-                        ) : (
-                            t("noOpenCompetitions")
-                        )
-                    )}
-                </Container>
-            )}
         </SpaceBetween>
     );
 };

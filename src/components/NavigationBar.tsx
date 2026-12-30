@@ -5,6 +5,7 @@ import type {TFunction} from "i18next";
 import {useSearchParams} from "react-router-dom";
 import {COMPETITION_PARAM, getCompetitionUrl} from "common/competitionUrl";
 import {useAuth} from "hooks/useAuth";
+import useNotifications from "hooks/useNotifications";
 import User from "model/User";
 import {ButtonDropdownProps} from "@cloudscape-design/components/button-dropdown";
 import League from "model/League";
@@ -13,7 +14,6 @@ import Competition from "../model/Competition";
 import {useQuery} from "@tanstack/react-query";
 import logo from "assets/logo.png";
 import {CompetitionState} from "../model/CompetitionState";
-import getNotifications from "../api/getNotifications";
 import Notification, {buildNotificationMenuItem} from "../model/Notification";
 import {
     buildLanguagePickerUtility,
@@ -141,19 +141,11 @@ const NavigationBar: React.FC = () => {
 
     // Hooks live at the top level so the call order is identical on every render.
     // Queries are gated via `enabled` so they only fire when the data is actually useful.
-    // isSignedIn matters: with a leftover token the API answers 403, and on a
-    // signed-out page that means reloading (see UnauthorizedContainer) forever.
-    const notificationsEnabled = isSignedIn && !!user?.token && !!league;
-    const {data: notifications} = useQuery<Notification[]>({
-        queryKey: ["getNotifications"],
-        queryFn: () => getNotifications(league as League, (user as User).token),
-        enabled: notificationsEnabled
-    });
-
+    const {data: notifications} = useNotifications();
     const {data: competitions} = useQuery<Competition[], Error>({
         queryKey: ["getCompetitions"],
         queryFn: () => getCompetitions((user as User).token),
-        enabled: notificationsEnabled
+        enabled: isSignedIn && !!user?.token && !!league
     });
 
     const baseUtilities: TopNavigationProps.Utility[] = (isSignedIn && !!user)

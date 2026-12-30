@@ -151,10 +151,13 @@ describe.each([
 test("the home page has the countdown of each competition with a start time", async () => {
     answer(giro(3 * HOUR), tour, {...giro(26 * HOUR), code: "vuelta", name: "Vuelta"} as Competition);
     await open(<HomePage/>);
-    const pairs = createWrapper().findKeyValuePairs()?.findItems() || [];
-    expect(pairs.map(pair => [pair.findLabel()?.getElement().textContent, pair.findValue()?.getElement().textContent])).toEqual([
-        ["Giro", "Cierra en 3 h (viernes, 8 de mayo, 13:00)"],
-        ["Vuelta", "Cierra en 1 d 2 h (sábado, 9 de mayo, 12:00)"]
+    const cards = createWrapper().findCards()?.findItems() || [];
+    expect(cards.map(card => [
+        card.findCardHeader()?.getElement().textContent, within(card.getElement()).queryByRole("timer")?.textContent
+    ])).toEqual([
+        ["Giro 2027", "Cierra en 3 h (viernes, 8 de mayo, 13:00)"],
+        ["Vuelta 2027", "Cierra en 1 d 2 h (sábado, 9 de mayo, 12:00)"],
+        ["Tour 2027", undefined]
     ]);
 });
 

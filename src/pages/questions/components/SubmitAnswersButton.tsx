@@ -1,7 +1,7 @@
 import React, {SetStateAction, Dispatch, useRef} from "react";
 import {useTranslation} from "react-i18next";
 import Button from "@cloudscape-design/components/button";
-import {useMutation} from "@tanstack/react-query";
+import {useMutation, useQueryClient} from "@tanstack/react-query";
 import saveAnswers from "api/saveAnswers";
 import CompetitionStartedError from "api/errors/CompetitionStartedError";
 import Competition from "model/Competition";
@@ -32,6 +32,7 @@ const SubmitAnswersButton: React.FC<SubmitAnswersButtonProps> = (props) => {
     const competition = props.competition;
 
     const [{league, user}] = useAuth();
+    const queryClient = useQueryClient();
 
     // The answers on screen when a save ends can differ from the ones it sent.
     const answersOnScreen = useRef(selectedAnswers);
@@ -53,6 +54,8 @@ const SubmitAnswersButton: React.FC<SubmitAnswersButtonProps> = (props) => {
                 props.setButtonEnabled(false);
             }
             props.onSaved(savedAnswers);
+            // One thing less to do.
+            queryClient.invalidateQueries({queryKey: ["getNotifications"]});
         },
         onError: (error) => {
             const hasStarted = error instanceof CompetitionStartedError;

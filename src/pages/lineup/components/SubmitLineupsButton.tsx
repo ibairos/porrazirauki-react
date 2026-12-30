@@ -1,7 +1,7 @@
 import React, {SetStateAction, Dispatch, useRef} from "react";
 import {useTranslation} from "react-i18next";
 import Button from "@cloudscape-design/components/button";
-import {useMutation} from "@tanstack/react-query";
+import {useMutation, useQueryClient} from "@tanstack/react-query";
 import saveLineups from "api/saveLineups";
 import CompetitionStartedError from "api/errors/CompetitionStartedError";
 import {FlashbarProps, IconProps} from "@cloudscape-design/components";
@@ -30,6 +30,7 @@ const SubmitLineupsButton: React.FC<SubmitLineupsButtonProps> = (props) => {
     const {team, missing, league} = props;
 
     const [{user}] = useAuth();
+    const queryClient = useQueryClient();
 
     // The team on screen when a save ends can differ from the one it sent.
     const onScreen = useRef(team);
@@ -52,6 +53,8 @@ const SubmitLineupsButton: React.FC<SubmitLineupsButtonProps> = (props) => {
                 props.setButtonEnabled(false);
             }
             props.onSaved(saved, isOnScreen);
+            // One thing less to do.
+            queryClient.invalidateQueries({queryKey: ["getNotifications"]});
         },
         onError: (error) => {
             const hasStarted = error instanceof CompetitionStartedError;

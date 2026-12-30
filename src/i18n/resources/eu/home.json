@@ -7,7 +7,19 @@
   "aboutSignedIn": "Aurreko lehiaketen emaitzak ikusteko, joan <1>Sailkapena</1> atalera. Hasi gabeko lehiaketa batentzat zure formazioa edo galderak sortzeko edo aldatzeko, joan <3>Formazioa</3> edo <5>Galderak</5> atalera. Aurreko lehiaketen estatistikak ikusteko, joan <7>Estatistikak</7> atalera. Zure ligak ikusteko, joan <9>Ligak</9> atalera.",
   "aboutSignedInWithoutQuestions": "Aurreko lehiaketen emaitzak ikusteko, joan <1>Sailkapena</1> atalera. Hasi gabeko lehiaketa batentzat zure formazioa sortzeko edo aldatzeko, joan <3>Formazioa</3> atalera. Aurreko lehiaketen estatistikak ikusteko, joan <7>Estatistikak</7> atalera. Zure ligak ikusteko, joan <9>Ligak</9> atalera.",
   "openCompetitionsTitle": "Lehiaketa irekiak",
-  "openCompetitions_one": "Lehiaketa ireki {{count}} dago: {{names}}. Egin zure porra!",
-  "openCompetitions_other": "{{count}} lehiaketa ireki daude: {{names}}. Egin zure porra!",
-  "noOpenCompetitions": "Ez dago lehiaketa irekirik"
+  "noOpenCompetitions": "Ez dago lehiaketa irekirik",
+  "runningCompetitionsTitle": "Martxan dauden lehiaketak",
+  "seeStandings": "Ikusi sailkapena",
+  "questions": {
+    "saved": "Galderak erantzunda",
+    "missing": "Galderak falta zaizkizu",
+    "fill": "Erantzun",
+    "see": "Ikusi erantzunak"
+  },
+  "lineup": {
+    "saved": "Taldea gordeta",
+    "missing": "Taldea falta zaizu",
+    "fill": "Egin nire taldea",
+    "see": "Ikusi nire taldea"
+  }
 }
