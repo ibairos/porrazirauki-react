@@ -1,5 +1,6 @@
 {
   "adminPage": "Administrazio orria",
+  "everything": "Orri guztiak",
   "back": "Atzera",
   "noneUnderWay": "Une honetan ez dago lasterketarik martxan.",
   "noneOpen": "Une honetan ez dago hasteko dagoen lasterketarik.",
@@ -159,5 +160,22 @@
   },
   "fields": {
     "stage": "Etapa"
+  },
+  "pending": {
+    "title": "Egiteke",
+    "stage": "{{stage}}. etapako puntuak",
+    "final": "Azken sailkapenetako puntuak",
+    "race": "Lasterketako puntuak",
+    "skipped_one": "Etapa honek ez du punturik: {{stages}}",
+    "skipped_other": "Etapa hauek ez dute punturik: {{stages}}",
+    "combative_one": "Etapa honetako borrokalariena falta da: {{stages}}",
+    "combative_other": "Etapa hauetako borrokalarienak falta dira: {{stages}}",
+    "combativeRace": "Borrokalariena falta da",
+    "timeTrials": "Erlojupekoek ez dute.",
+    "questions_one": "Erantzun zuzenik gabeko galdera {{count}}",
+    "questions_other": "Erantzun zuzenik gabeko {{count}} galdera",
+    "finish": "Amaitutzat eman",
+    "nothing": "Egiteke ezer ez",
+    "couldNotCheck": "Ezin izan da dena egiaztatu. Saiatu orria berriro kargatzen."
   }
 }

@@ -1,5 +1,6 @@
 {
   "adminPage": "Pàgina d'administració",
+  "everything": "Totes les pàgines",
   "back": "Enrere",
   "noneUnderWay": "Ara mateix no hi ha cap cursa en marxa.",
   "noneOpen": "Ara mateix no hi ha cap cursa per començar.",
@@ -159,5 +160,22 @@
   },
   "fields": {
     "stage": "Etapa"
+  },
+  "pending": {
+    "title": "Pendent",
+    "stage": "Punts de l'etapa {{stage}}",
+    "final": "Punts de les classificacions finals",
+    "race": "Punts de la cursa",
+    "skipped_one": "L'etapa {{stages}} no té punts",
+    "skipped_other": "Les etapes {{stages}} no tenen punts",
+    "combative_one": "Falta el més combatiu de l'etapa {{stages}}",
+    "combative_other": "Falta el més combatiu de les etapes {{stages}}",
+    "combativeRace": "Falta el més combatiu",
+    "timeTrials": "Les contrarellotges no en tenen.",
+    "questions_one": "{{count}} pregunta sense resposta correcta",
+    "questions_other": "{{count}} preguntes sense resposta correcta",
+    "finish": "Donar-la per acabada",
+    "nothing": "Res pendent",
+    "couldNotCheck": "No s'ha pogut comprovar tot. Prova de recarregar la pàgina."
   }
 }

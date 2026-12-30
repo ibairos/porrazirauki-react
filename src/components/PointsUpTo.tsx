@@ -2,12 +2,11 @@ import React from "react";
 import {useTranslation} from "react-i18next";
 import Box from "@cloudscape-design/components/box";
 import {formatDateTime, formatTimeOfDay, isToday} from "common/formatTime";
+import {FINAL_STAGE} from "common/stages";
 import {resolveSupportedLanguage} from "i18n/languagePicker";
 import Competition from "model/Competition";
 import {RaceKind} from "model/RaceKind";
 
-
-const FINAL = 0;
 
 /** Which stage the points of a race get to, and when they last changed. For one that is on. */
 const PointsUpTo: React.FC<{competition: Competition}> = ({competition}) => {
@@ -22,7 +21,7 @@ const PointsUpTo: React.FC<{competition: Competition}> = ({competition}) => {
         if (kind === RaceKind.ONE_DAY) {
             return t("pointsUpTo.race");
         }
-        return lastStage === FINAL ? t("pointsUpTo.final") : t("pointsUpTo.stage", {stage: lastStage});
+        return lastStage === FINAL_STAGE ? t("pointsUpTo.final") : t("pointsUpTo.stage", {stage: lastStage});
     };
 
     const addTime = (points: string): string => {

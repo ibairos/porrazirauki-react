@@ -1,5 +1,6 @@
 {
   "adminPage": "Admin page",
+  "everything": "All the pages",
   "back": "Back",
   "noneUnderWay": "No race is under way right now.",
   "noneOpen": "No race is yet to start right now.",
@@ -159,5 +160,22 @@
   },
   "fields": {
     "stage": "Stage"
+  },
+  "pending": {
+    "title": "To do",
+    "stage": "Points of stage {{stage}}",
+    "final": "Points of the final classifications",
+    "race": "Points of the race",
+    "skipped_one": "Stage {{stages}} has no points",
+    "skipped_other": "Stages {{stages}} have no points",
+    "combative_one": "Most combative rider missing in stage {{stages}}",
+    "combative_other": "Most combative rider missing in stages {{stages}}",
+    "combativeRace": "Most combative rider missing",
+    "timeTrials": "Time trials have none.",
+    "questions_one": "{{count}} question without a right answer",
+    "questions_other": "{{count}} questions without a right answer",
+    "finish": "Mark it as finished",
+    "nothing": "Nothing to do",
+    "couldNotCheck": "Not everything could be checked. Try reloading the page."
   }
 }

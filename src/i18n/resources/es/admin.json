@@ -1,5 +1,6 @@
 {
   "adminPage": "Página de administración",
+  "everything": "Todas las páginas",
   "back": "Atrás",
   "noneUnderWay": "Ahora mismo no hay ninguna carrera en marcha.",
   "noneOpen": "Ahora mismo no hay ninguna carrera por empezar.",
@@ -159,5 +160,22 @@
   },
   "fields": {
     "stage": "Etapa"
+  },
+  "pending": {
+    "title": "Pendiente",
+    "stage": "Puntos de la etapa {{stage}}",
+    "final": "Puntos de las clasificaciones finales",
+    "race": "Puntos de la carrera",
+    "skipped_one": "La etapa {{stages}} no tiene puntos",
+    "skipped_other": "Las etapas {{stages}} no tienen puntos",
+    "combative_one": "Falta el más combativo de la etapa {{stages}}",
+    "combative_other": "Falta el más combativo de las etapas {{stages}}",
+    "combativeRace": "Falta el más combativo",
+    "timeTrials": "Las contrarreloj no tienen.",
+    "questions_one": "{{count}} pregunta sin respuesta correcta",
+    "questions_other": "{{count}} preguntas sin respuesta correcta",
+    "finish": "Darla por terminada",
+    "nothing": "Nada pendiente",
+    "couldNotCheck": "No se ha podido comprobar todo. Prueba a recargar la página."
   }
 }

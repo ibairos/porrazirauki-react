@@ -5,7 +5,7 @@ import SpaceBetween from "@cloudscape-design/components/space-between";
 import {getCompetitionUrl} from "common/competitionUrl";
 import PointsUpTo from "components/PointsUpTo";
 import Competition from "model/Competition";
-import CompetitionCards from "pages/home/components/CompetitionCards";
+import CompetitionCards from "components/CompetitionCards";
 
 
 /** The races that are on: up to where they are scored, and the way to their standings. */

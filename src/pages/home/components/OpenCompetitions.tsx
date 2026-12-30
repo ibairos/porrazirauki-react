@@ -8,7 +8,7 @@ import TimeToClose from "components/TimeToClose";
 import Competition from "model/Competition";
 import Notification from "model/Notification";
 import {NotificationCode} from "model/NotificationCode";
-import CompetitionCards from "pages/home/components/CompetitionCards";
+import CompetitionCards from "components/CompetitionCards";
 
 
 interface OpenCompetitionsProps {
