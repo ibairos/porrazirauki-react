@@ -33,9 +33,12 @@ const NEEDED = "Inicia sesión y te llevaremos a la página que has pedido.";
 const EXPIRED = "Tu sesión ha caducado. Vuelve a entrar y seguirás donde estabas.";
 
 const address = () => window.location.pathname + window.location.search;
-const open = (url: string) => {
+/** Opens it, and says how many pages there were to go back to. */
+const open = (url: string): number => {
     window.history.pushState(null, "", url);
+    const pages = window.history.length;
     render(<App/>);
+    return pages;
 };
 const signedIn = (isAdmin = false) => window.localStorage.setItem("auth", JSON.stringify({
     user: {token: "old-token", uid: "ane", name: "Ane", leagues: [zirauki]}, isSignedIn: true, isAdmin, league: zirauki
@@ -67,13 +70,15 @@ beforeEach(() => {
 afterEach(() => vi.restoreAllMocks());
 
 test("a link opened signed out goes on after signing in, with its race", async () => {
-    open("/stats?competition=giro");
+    const pages = open("/stats?competition=giro");
     expect(await screen.findByText(NEEDED)).toBeInTheDocument();
     expect(address()).toBe("/auth");
 
     await enter();
     await screen.findByText("Giro 2026");
     expect(address()).toBe("/stats?competition=giro");
+    // Going back doesn't stop at the sign-in page.
+    expect(window.history.length).toBe(pages);
     expect(getCompetitions).toHaveBeenLastCalledWith("new-token");
 });
 
@@ -136,9 +141,8 @@ describe("a link to an admin page", () => {
 
 test("going back doesn't stop at the pages in between, nor signs out again", async () => {
     signedIn();
-    open("/stats?competition=giro");
-    const before = window.history.length;
+    const pages = open("/stats?competition=giro");
     await enter();
     await screen.findByText("Giro 2026");
-    expect(window.history.length).toBe(before);
+    expect(window.history.length).toBe(pages);
 });

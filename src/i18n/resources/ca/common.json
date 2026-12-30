@@ -77,5 +77,13 @@
     "goOn": "Continua sense desar",
     "stay": "Torna",
     "nothing": "Ja està desat"
+  },
+  "pointsUpTo": {
+    "none": "Encara no hi ha punts",
+    "stage": "Punts fins a l'etapa {{stage}}",
+    "final": "Punts amb les classificacions finals",
+    "race": "Punts de la cursa",
+    "today": "{{points}}, actualitzats a les {{time}}",
+    "earlier": "{{points}}, actualitzats el {{date}}"
   }
 }

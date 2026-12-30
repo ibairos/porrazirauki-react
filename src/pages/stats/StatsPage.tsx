@@ -6,7 +6,9 @@ import Container from "@cloudscape-design/components/container";
 import Header from "@cloudscape-design/components/header";
 import StatsTable from "pages/stats/components/StatsTable";
 import Competition from "model/Competition";
+import { CompetitionState } from "model/CompetitionState";
 import CompetitionsSelect from "components/CompetitionsSelect";
+import PointsUpTo from "components/PointsUpTo";
 
 
 const StatsPage: React.FC = () => {
@@ -31,6 +33,9 @@ const StatsPage: React.FC = () => {
                         setSelectedCompetition={setSelectedCompetition}
                         disabledStates={[]}
                     />
+                    {selectedCompetition?.state === CompetitionState.STARTED && (
+                        <PointsUpTo competition={selectedCompetition} />
+                    )}
                     {selectedCompetition && (
                         <StatsTable
                             competition={selectedCompetition}

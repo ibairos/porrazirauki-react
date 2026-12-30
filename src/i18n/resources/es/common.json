@@ -77,5 +77,13 @@
     "goOn": "Continuar sin guardar",
     "stay": "Volver",
     "nothing": "Ya está guardado"
+  },
+  "pointsUpTo": {
+    "none": "Todavía no hay puntos",
+    "stage": "Puntos hasta la etapa {{stage}}",
+    "final": "Puntos con las clasificaciones finales",
+    "race": "Puntos de la carrera",
+    "today": "{{points}}, actualizados a las {{time}}",
+    "earlier": "{{points}}, actualizados el {{date}}"
   }
 }

@@ -33,12 +33,18 @@ export const formatTimeLeft = (milliseconds: number, language: string): string =
     ].join(" ");
 };
 
+/** "13:00", where the player is. Hours are written the same way in Basque and in Spanish. */
+export const formatTimeOfDay = (time: number, language: string): string => (
+    new Date(time).toLocaleTimeString(language === BASQUE ? "es" : language, {timeStyle: "short"})
+);
+
+export const isToday = (time: number): boolean => new Date(time).toDateString() === new Date().toDateString();
+
 /** "sábado, 8 de mayo, 13:00", where the player is. */
 export const formatDateTime = (time: number, language: string): string => {
     const date = new Date(time);
     const day = language === BASQUE
         ? `${BASQUE_WEEKDAYS[date.getDay()]}, ${BASQUE_MONTHS[date.getMonth()]}ren ${date.getDate()}a`
         : date.toLocaleDateString(language, {weekday: "long", day: "numeric", month: "long"});
-    // Hours are written the same way in Basque and in Spanish.
-    return `${day}, ${date.toLocaleTimeString(language === BASQUE ? "es" : language, {timeStyle: "short"})}`;
+    return `${day}, ${formatTimeOfDay(time, language)}`;
 };

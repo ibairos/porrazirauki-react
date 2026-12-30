@@ -16,6 +16,7 @@ import CompetitionsSelect from "components/CompetitionsSelect";
 import AllResultsComponent from "pages/standings/components/AllResultsComponent";
 import PlayerPanel from "pages/standings/components/PlayerPanel";
 import CompetitionsHeader from "components/CompetitionsHeader";
+import PointsUpTo from "components/PointsUpTo";
 
 
 // At the side, wide enough for the names; at the bottom of a phone, half of it.
@@ -97,6 +98,9 @@ const StandingsPage: React.FC = () => {
                                 setSelectedCompetition={setSelectedCompetition}
                                 disabledStates={[]}
                             />
+                            {selectedCompetition?.state === CompetitionState.STARTED && (
+                                <PointsUpTo competition={selectedCompetition} />
+                            )}
                             {selectedCompetition && renderStandings(selectedCompetition)}
                             {selectedCompetition && (
                                 <AllResultsComponent competition={selectedCompetition} />

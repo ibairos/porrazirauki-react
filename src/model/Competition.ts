@@ -10,6 +10,7 @@ class Competition {
     logoUrl?: string;
     numberOfStages?: number;
     shortName?: string;
+    /** The furthest one with points: 0 with the final classifications, -1 with none. */
     lastStage?: number;
     updating?: boolean;
     kind?: RaceKind;
@@ -29,6 +30,8 @@ class Competition {
     features?: Feature[];
     /** Whether there is something to answer. */
     hasQuestions?: boolean;
+    /** The last time that something changed the standings: "2027-07-14T16:13:00+00:00". */
+    pointsUpdatedAt?: string | null;
 
     constructor(name: string, year: number, state: string, code: string, logoUrl?: string, numberOfStages?: number,
                 shortName?: string, lastStage?: number, updating?: boolean) {
