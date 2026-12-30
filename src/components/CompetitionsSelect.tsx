@@ -1,5 +1,6 @@
-import React, { ReactNode } from "react";
+import React, { ReactNode, useEffect, useState } from "react";
 import {useTranslation} from "react-i18next";
+import {useSearchParams} from "react-router-dom";
 import Select, {SelectProps} from "@cloudscape-design/components/select";
 import Competition from "model/Competition";
 import { useQuery } from "@tanstack/react-query";
@@ -9,6 +10,7 @@ import Spinner from "@cloudscape-design/components/spinner";
 import { CompetitionState } from "model/CompetitionState";
 import {useAuth} from "hooks/useAuth";
 import useOnLoad from "hooks/useOnLoad";
+import { COMPETITION_PARAM } from "common/competitionUrl";
 
 
 interface CompetitionsSelectProps {
@@ -16,8 +18,6 @@ interface CompetitionsSelectProps {
     /** With the one chosen, and again with the same one when the list is reloaded. */
     setSelectedCompetition: (competition: Competition) => void;
     disabledStates: CompetitionState[];
-    /** Code of the competition to start with, if it can be selected. */
-    initialCode?: string;
     /** Which ones there are to choose from. Without it, all of them. */
     isListed?: (competition: Competition) => boolean;
     /** What to show instead when none of those can be selected. */
@@ -69,11 +69,29 @@ const arrangeCompetitionItemsByYear = (arrangedCompetitions: Map<number, Competi
     return items;
 };
 
+/**
+ * The one chosen here is kept in the address of the page, which survives a
+ * reload, can be shared, and is where the menu takes it from for the next page.
+ */
 const CompetitionsSelect: React.FC<CompetitionsSelectProps> = (props) => {
 
     const {t} = useTranslation(["common", "errors"]);
     const [{user}] = useAuth();
     const {selectedCompetition} = props;
+    const [searchParams, setSearchParams] = useSearchParams();
+    const codeInUrl = searchParams.get(COMPETITION_PARAM);
+    const [chosenCode, setChosenCode] = useState<string>();
+
+    useEffect(() => {
+        // Not before the page has changed to it, because it may ask first. And
+        // never the one it starts with: each page has a different one to prefer.
+        if (chosenCode && chosenCode === selectedCompetition?.code && chosenCode !== codeInUrl) {
+            setSearchParams(params => {
+                params.set(COMPETITION_PARAM, chosenCode);
+                return params;
+            }, {replace: true});
+        }
+    }, [chosenCode, selectedCompetition?.code, codeInUrl, setSearchParams]);
 
     const {
         isLoading: competitionsIsLoading,
@@ -95,14 +113,17 @@ const CompetitionsSelect: React.FC<CompetitionsSelectProps> = (props) => {
         // when a competition closes: that must not take the user away from
         // the one they chose, even if it can't be selected any more.
         const compToSelect = comps.find(competition => competition.code === selectedCompetition?.code)
-            ?? selectableComps.find(competition => competition.code === props.initialCode)
+            ?? selectableComps.find(competition => competition.code === codeInUrl)
             ?? getMostUrgent(selectableComps);
         compToSelect && props.setSelectedCompetition(compToSelect);
     });
 
     const choose = ({ value }: SelectProps.Option) => {
         const chosen = competitions?.find(({ code }) => code === value);
-        chosen && props.setSelectedCompetition(chosen);
+        if (chosen) {
+            setChosenCode(chosen.code);
+            props.setSelectedCompetition(chosen);
+        }
     };
 
     if (getCompetitionsError) {

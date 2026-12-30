@@ -5,6 +5,7 @@ import Button from "@cloudscape-design/components/button";
 import Flashbar from "@cloudscape-design/components/flashbar";
 import SpaceBetween from "@cloudscape-design/components/space-between";
 import getQuestions from "api/getQuestions";
+import {getCompetitionUrl} from "common/competitionUrl";
 import {useAuth} from "hooks/useAuth";
 import Competition from "model/Competition";
 import Question from "model/Question";
@@ -38,7 +39,7 @@ const QuestionsReminder: React.FC<QuestionsReminderProps> = ({competition, onClo
         gcTime: 0
     });
     const isPending = !!questions?.some(question => !question.answers.some(answer => answer.selected));
-    const questionsUrl = `/questions?competition=${encodeURIComponent(competition.code || "")}`;
+    const questionsUrl = getCompetitionUrl("/questions", competition.code);
 
     useEffect(() => {
         if (!isPending) {

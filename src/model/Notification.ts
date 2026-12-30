@@ -1,6 +1,7 @@
 import {NotificationCode} from "./NotificationCode";
 import {ButtonDropdownProps} from "@cloudscape-design/components/button-dropdown";
 import Competition from "./Competition";
+import {getCompetitionUrl} from "../common/competitionUrl";
 import type {TFunction} from "i18next";
 
 
@@ -14,14 +15,14 @@ export const buildNotificationMenuItem = (
             return {
                 id: `${code}-${competition?.code}`,
                 text: t("notifications:lineupNotDone", {competition: competition?.name}),
-                href: "/lineup",
+                href: getCompetitionUrl("/lineup", competition?.code),
                 iconName: "status-warning"
             };
         case NotificationCode.QUESTIONS_NOT_ANSWERED:
             return {
                 id: `${code}-${competition?.code}`,
                 text: t("notifications:questionsNotAnswered", {competition: competition?.name}),
-                href: "/questions",
+                href: getCompetitionUrl("/questions", competition?.code),
                 iconName: "status-warning"
             };
         default:

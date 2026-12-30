@@ -2,6 +2,8 @@ import TopNavigation, {TopNavigationProps} from "@cloudscape-design/components/t
 import React from "react";
 import {useTranslation} from "react-i18next";
 import type {TFunction} from "i18next";
+import {useSearchParams} from "react-router-dom";
+import {COMPETITION_PARAM, getCompetitionUrl} from "common/competitionUrl";
 import {useAuth} from "hooks/useAuth";
 import User from "model/User";
 import {ButtonDropdownProps} from "@cloudscape-design/components/button-dropdown";
@@ -120,10 +122,19 @@ const notSignedInUtilities = (t: TFunction): TopNavigationProps.Utility[] => [
         iconName: "user-profile"
     }];
 
+/**
+ * The race chosen in a page goes on to the next one. Those without a race to
+ * choose have it too, so it isn't lost on the way.
+ */
+const keepCompetition = (utility: TopNavigationProps.Utility, code: string | null): TopNavigationProps.Utility => (
+    utility.type === "button" && utility.href ? {...utility, href: getCompetitionUrl(utility.href, code)} : utility
+);
+
 const NavigationBar: React.FC = () => {
 
     const {t, i18n} = useTranslation(["navigation", "notifications", "prefs"]);
     const [{user, isSignedIn, isAdmin, league}] = useAuth();
+    const [searchParams] = useSearchParams();
 
     const currentLanguage = resolveSupportedLanguage(i18n.resolvedLanguage || i18n.language);
     const languagePickerUtility = buildLanguagePickerUtility(t, i18n, currentLanguage);
@@ -173,7 +184,7 @@ const NavigationBar: React.FC = () => {
                     alt: t("navigation:logoAlt")
                 }
             }}
-            utilities={utilities}
+            utilities={utilities.map(utility => keepCompetition(utility, searchParams.get(COMPETITION_PARAM)))}
             i18nStrings={{
                 searchIconAriaLabel: t("navigation:search"),
                 searchDismissIconAriaLabel: t("navigation:dismissSearch"),

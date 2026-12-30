@@ -7,6 +7,7 @@ import PointsReport from "model/admin/PointsReport";
 import { FlashbarProps } from "@cloudscape-design/components/flashbar";
 import addPoints from "api/addPoints";
 import Box from "@cloudscape-design/components/box";
+import {getCompetitionUrl} from "common/competitionUrl";
 import {useAuth} from "hooks/useAuth";
 import {describeReport} from "pages/admin/util/describeReport";
 
@@ -42,7 +43,7 @@ const AddPointsButton: React.FC<AddPointsButtonProps> = (props) => {
                 type: "success",
                 content: describeReport(report).map(sentence => <div key={sentence}>{sentence}</div>),
                 action: report.withoutCombative.length > 0 && (
-                    <Button href={`/admin/set_combative?competition=${encodeURIComponent(competition.code || "")}`}>
+                    <Button href={getCompetitionUrl("/admin/set_combative", competition.code)}>
                         Set by hand
                     </Button>
                 )

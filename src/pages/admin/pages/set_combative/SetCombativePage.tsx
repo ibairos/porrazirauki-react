@@ -1,5 +1,4 @@
 import React, {useState} from "react";
-import {useSearchParams} from "react-router-dom";
 import Alert from "@cloudscape-design/components/alert";
 import Box from "@cloudscape-design/components/box";
 import Container from "@cloudscape-design/components/container";
@@ -20,7 +19,6 @@ const SetCombativePage: React.FC = () => {
 
     const [competition, setCompetition] = useState<Competition>();
     const [submitMessage, setSubmitMessage] = useState<FlashbarProps.MessageDefinition>();
-    const [searchParams] = useSearchParams();
 
     return (
         <SpaceBetween size="l">
@@ -43,7 +41,6 @@ const SetCombativePage: React.FC = () => {
                         selectedCompetition={competition}
                         setSelectedCompetition={setCompetition}
                         disabledStates={[CompetitionState.NOT_STARTED]}
-                        initialCode={searchParams.get("competition") || undefined}
                         isListed={listed => hasFeature(listed, Feature.COMBATIVE)}
                         empty={
                             <Alert>

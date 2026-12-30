@@ -173,7 +173,7 @@ test("a lineup that closes while it's being filled in can't be saved, and nobody
     // Still in the Giro, instead of jumping to the Tour without a word.
     expect(screen.getByText("Giro ya ha empezado")).toBeInTheDocument();
     expect(screen.getByText(/cuenta lo último que guardaste/)).toBeInTheDocument();
-    expect(screen.getByRole("link", {name: "la clasificación"})).toHaveAttribute("href", "/standings");
+    expect(screen.getByRole("link", {name: "la clasificación"})).toHaveAttribute("href", "/standings?competition=giro");
     expect(screen.getByRole("button", {name: /Giro/})).toBeInTheDocument();
     expect(createWrapper().findSplitPanel()).toBeNull();
     expect(saveButton()).not.toBeInTheDocument();

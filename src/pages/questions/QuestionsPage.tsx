@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import {useTranslation} from "react-i18next";
-import {useSearchParams} from "react-router-dom";
 import Alert from "@cloudscape-design/components/alert";
 import SpaceBetween from "@cloudscape-design/components/space-between";
 import NavigationBar from "components/NavigationBar";
@@ -19,7 +18,6 @@ const QuestionsPage: React.FC = () => {
 
     const {t} = useTranslation("questions");
     const [selectedCompetition, setSelectedCompetition] = useState<Competition>();
-    const [searchParams] = useSearchParams();
 
     return (
         <SpaceBetween size={"l"}>
@@ -37,7 +35,6 @@ const QuestionsPage: React.FC = () => {
                         selectedCompetition={selectedCompetition}
                         setSelectedCompetition={setSelectedCompetition}
                         disabledStates={[CompetitionState.STARTED, CompetitionState.FINISHED]}
-                        initialCode={searchParams.get("competition") || undefined}
                         isListed={({hasQuestions}) => !!hasQuestions}
                         empty={<Alert>{t("none")}</Alert>}
                     />
