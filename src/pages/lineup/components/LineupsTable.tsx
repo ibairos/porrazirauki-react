@@ -113,7 +113,8 @@ const LineupsTable: React.FC<LineupsTableProps> = (props) => {
     } = useTable(riders || [], {
         emptyStateSubtitle: getRidersError as Error,
         emptyStateTitle: t("empty"),
-        pageSize: 50
+        pageSize: 50,
+        filteringFields: ["name", "team", "country", "value"]
     });
 
     const loadTeam = async (source: League): Promise<Rider[]> => (

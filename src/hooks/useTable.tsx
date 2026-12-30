@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useCollection } from "@cloudscape-design/collection-hooks";
 import Button from "@cloudscape-design/components/button";
+import removeSpecialChars from "common/removeSpecialChars";
 import EmptyState from "components/EmptyState";
 import { CollectionPreferencesProps } from "@cloudscape-design/components/collection-preferences";
 
@@ -11,9 +12,16 @@ interface UseTableOptions {
     emptyStateSubtitle: Error;
     emptyStateTitle: string;
     pageSize?: number;
-    /** Whether what is written in the filter finds an item. By default, if it's in any of its fields as it is. */
-    filteringFunction?: (item: any, text: string) => boolean;
+    /** Where the filter looks. By default in every field, so name them if the item has some that nobody sees, like a link. */
+    filteringFields?: string[];
 }
+
+/** Each word can be in any of the fields, with or without accents: "pogacar uae" finds "Tadej POGAČAR", of "UAE Team Emirates". */
+const isFound = (item: any, text: string, fields = Object.keys(item)): boolean => {
+    const searchable = removeSpecialChars(
+        fields.map(field => item[field]).filter(value => ["string", "number"].includes(typeof value)).join(" "));
+    return removeSpecialChars(text).split(" ").every(word => searchable.includes(word));
+};
 
 const useTable = (allItems: Array<any>, options: UseTableOptions): any => {
     const { t } = useTranslation("common");
@@ -28,7 +36,7 @@ const useTable = (allItems: Array<any>, options: UseTableOptions): any => {
         ]
     };
 
-    const { emptyStateTitle, emptyStateSubtitle, pageSize, filteringFunction } = options;
+    const { emptyStateTitle, emptyStateSubtitle, pageSize, filteringFields } = options;
 
     const collectionPreferencesProps = {
         pageSizePreference,
@@ -49,7 +57,8 @@ const useTable = (allItems: Array<any>, options: UseTableOptions): any => {
         paginationProps
     } = useCollection(allItems, {
         filtering: {
-            filteringFunction,
+            fields: filteringFields,
+            filteringFunction: isFound,
             empty: (
                 <EmptyState
                     title={emptyStateTitle}

@@ -28,8 +28,7 @@ interface PalmaresRow {
     entries: number;
 }
 
-// Plain values only: the text filter looks at every field, and an array or an
-// object would match any search for a piece of "[object Object]".
+// Plain values only: the table sorts by them, and its filter ignores the rest.
 const toRow = ({position, user, points, results}: PalmaresItem): PalmaresRow => ({
     position,
     user,

@@ -101,7 +101,8 @@ const StatsTable: React.FC<StatsTableProps> = (props) => {
     } = useTable(stats || [], {
         emptyStateSubtitle: getStatsError as Error,
         emptyStateTitle: t("empty"),
-        pageSize: 50
+        pageSize: 50,
+        filteringFields: ["name", "team", "country", "points", "value"]
     });
 
 

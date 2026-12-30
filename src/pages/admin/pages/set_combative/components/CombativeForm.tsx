@@ -19,19 +19,12 @@ import {useAuth} from "hooks/useAuth";
 import useTable from "hooks/useTable";
 import Competition from "model/Competition";
 import Rider from "model/Rider";
-import removeSpecialChars from "pages/admin/util/removeSpecialChars";
 
 
 interface CombativeFormProps {
     competition: Competition;
     setSubmitMessage: Dispatch<SetStateAction<FlashbarProps.MessageDefinition | undefined>>;
 }
-
-/** By name or by team, in any order and with or without accents: "pogacar tadej" finds "Tadej POGAČAR". */
-const isFound = ({name, team}: Rider, text: string): boolean => {
-    const searchable = removeSpecialChars(`${name} ${team}`);
-    return removeSpecialChars(text).split(" ").every(word => searchable.includes(word));
-};
 
 /** The most combative rider of each scored stage. */
 const CombativeForm: React.FC<CombativeFormProps> = ({competition, setSubmitMessage}) => {
@@ -59,7 +52,7 @@ const CombativeForm: React.FC<CombativeFormProps> = ({competition, setSubmitMess
         emptyStateTitle: "No riders",
         // Few enough to keep the search and the button in view.
         pageSize: 10,
-        filteringFunction: isFound
+        filteringFields: ["name", "team"]
     });
 
     const {mutate: save, isPending} = useMutation({
