@@ -99,22 +99,30 @@ const QuestionsForm: React.FC<QuestionsFormProps> = (props) => {
         ));
     };
 
+    // Without the questions of this competition there may still be something not
+    // saved in another one, and the links ask about it.
     if (getQuestionsError) {
         return (
-            <Flashbar
-                items={[{
-                    header: t("errors:questionsLoad"),
-                    type: "error",
-                    content: t("common:errors.tryReload"),
-                    dismissible: false,
-                }]}
-            />
+            <>
+                {unsavedModal}
+                <Flashbar
+                    items={[{
+                        header: t("errors:questionsLoad"),
+                        type: "error",
+                        content: t("common:errors.tryReload"),
+                        dismissible: false,
+                    }]}
+                />
+            </>
         );
     }
 
     if (questionsIsLoading || !questions) {
         return (
-            <Spinner />
+            <>
+                {unsavedModal}
+                <Spinner />
+            </>
         );
     }
 

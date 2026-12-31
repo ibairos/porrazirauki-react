@@ -50,6 +50,9 @@ const lineupAndQuestions = (t: TFunction, competitions: Competition[] = []): Top
 const notificationsComponent = (t: TFunction, notifications: Notification[] | undefined): TopNavigationProps.MenuDropdownUtility[] =>
     notifications?.length ? [{
         type: "menu-dropdown",
+        // In the menu of a phone, which has room for it; the bar has just the icon.
+        title: t("navigation:reminders"),
+        ariaLabel: t("navigation:reminders"),
         iconName: "notification",
         badge: true,
         items: notifications.map(notification => buildNotificationMenuItem(t, notification.code, notification.competition))
@@ -126,9 +129,15 @@ const notSignedInUtilities = (t: TFunction): TopNavigationProps.Utility[] => [
  * The race chosen in a page goes on to the next one. Those without a race to
  * choose have it too, so it isn't lost on the way.
  */
-const keepCompetition = (utility: TopNavigationProps.Utility, code: string | null): TopNavigationProps.Utility => (
-    utility.type === "button" && utility.href ? {...utility, href: getCompetitionUrl(utility.href, code)} : utility
-);
+const keepCompetition = (utility: TopNavigationProps.Utility, code: string | null): TopNavigationProps.Utility => {
+    // A reminder already has its own race.
+    const keepIn = <T extends object>(link: T): T => (
+        "href" in link && typeof link.href === "string" && !link.href.includes("?")
+            ? {...link, href: getCompetitionUrl(link.href, code)}
+            : link
+    );
+    return utility.type === "button" ? keepIn(utility) : {...utility, items: utility.items.map(keepIn)};
+};
 
 const NavigationBar: React.FC = () => {
 

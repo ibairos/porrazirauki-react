@@ -1,7 +1,7 @@
 /** Adding and removing the penalties of a player. */
 import type {Mock} from "vitest";
 import createWrapper from "@cloudscape-design/components/test-utils/dom";
-import {act, render, screen, waitFor} from "@testing-library/react";
+import {act, render, screen, waitFor, within} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import {QueryClientProvider} from "@tanstack/react-query";
 import {MemoryRouter} from "react-router-dom";
@@ -46,6 +46,9 @@ const reason = () => {
     act(() => button().focus());
     return screen.getAllByText(/^(Elige la liga|Escribe cuántos)/).at(-1)?.textContent;
 };
+
+const dialog = () => screen.queryByRole("dialog");
+const inDialog = (name: string) => userEvent.click(within(dialog()!).getByRole("button", {name}));
 
 const open = (page: React.ReactElement) => render(
     <AuthProvider>
@@ -138,7 +141,7 @@ test("if it can't be added, it says so and nothing has to be written again", asy
     expect(button()).toBeEnabled();
 });
 
-test("the ones of a player are removed without asking how many points", async () => {
+test("the ones of a player are removed without asking how many points, but asking first", async () => {
     open(<RemovePenaltyPage/>);
     expect(await screen.findByText("Se quitan todas las que tenga en esa carrera, en esa liga.")).toBeInTheDocument();
     await choose("Liga", "2");
@@ -147,8 +150,15 @@ test("the ones of a player are removed without asking how many points", async ()
     await choose("Jugador", "jon");
     expect(field("Puntos")).toBeUndefined();
     await userEvent.click(button());
+    expect(within(dialog()!).getByText("Jon: Giro 2027 (Garesti)")).toBeInTheDocument();
+    await inDialog("Cancelar");
+    expect(dialog()).not.toBeInTheDocument();
+    expect(removePenalty).not.toHaveBeenCalled();
 
+    await userEvent.click(button());
+    await inDialog("Eliminar penalización");
     expect(await screen.findByText("Jon: sin penalización en Giro 2027 (Garesti)")).toBeInTheDocument();
+    expect(dialog()).not.toBeInTheDocument();
     expect(removePenalty).toHaveBeenCalledExactlyOnceWith(jon, "giro", 2, "token");
     expect(addPenalty).not.toHaveBeenCalled();
 });
@@ -159,5 +169,7 @@ test("if they can't be removed, it says so", async () => {
     await choose("Liga", "2");
     await choose("Jugador", "jon");
     await userEvent.click(button());
+    await inDialog("Eliminar penalización");
     expect(await screen.findByText("Error al eliminar la penalización")).toBeInTheDocument();
+    expect(dialog()).not.toBeInTheDocument();
 });

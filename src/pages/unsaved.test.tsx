@@ -327,6 +327,22 @@ describe("changing to another race", () => {
         expect(screen.getByLabelText("Option 12")).toBeChecked();
     });
 
+    test.each([
+        ["are loading", () => new Promise(() => undefined)],
+        ["can't be loaded", () => Promise.reject(new Error("offline"))]
+    ])("leaving is asked too while its questions %s", async (_, load) => {
+        await openQuestions();
+        await userEvent.click(screen.getByLabelText("Option 12"));
+        mocked(getQuestions).mockImplementation(load);
+        await switchTo("Tour");
+        await waitFor(() => expect(getQuestions).toHaveBeenCalledTimes(2));
+        expect(screen.queryByText(/ question 1$/)).not.toBeInTheDocument();
+        await follow("/standings?competition=tour");
+        expect(warning()).toBeInTheDocument();
+        await userEvent.click(screen.getByRole("button", {name: "Continuar sin guardar"}));
+        expect(window.location.assign).toHaveBeenCalledTimes(1);
+    });
+
     test("while a lineup is being saved doesn't mix it with the other one", async () => {
         let finish: () => void = () => undefined;
         mocked(saveLineups).mockReturnValue(new Promise<void>(resolve => { finish = resolve; }));

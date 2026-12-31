@@ -12,6 +12,7 @@ import Textarea from "@cloudscape-design/components/textarea";
 import Rider from "model/Rider";
 import RiderSynonym from "model/RiderSynonym";
 import SearchableSelect from "pages/admin/components/SearchableSelect";
+import useExplainError from "pages/admin/hooks/useExplainError";
 import parseRiderList from "pages/admin/util/parseRiderList";
 import {toNameOptions} from "pages/admin/util/toNameOptions";
 
@@ -33,6 +34,7 @@ interface SynonymsFromListProps {
 const SynonymsFromList: React.FC<SynonymsFromListProps> = ({placeholder, findUnknown, save, setSubmitMessage}) => {
 
     const {t} = useTranslation(["admin", "common"]);
+    const explain = useExplainError();
     const [text, setText] = useState("");
     const [unknown, setUnknown] = useState<UnknownName[]>([]);
     const [chosenIds, setChosenIds] = useState<Record<string, string | undefined>>({});
@@ -59,10 +61,10 @@ const SynonymsFromList: React.FC<SynonymsFromListProps> = ({placeholder, findUnk
                 setSubmitMessage({type: "success", header: t("pages.addRiderSynonyms.allKnown")});
             }
         },
-        onError: () => setSubmitMessage({
+        onError: error => setSubmitMessage({
             type: "error",
             header: t("pages.addRiderSynonyms.searchError"),
-            content: t("common:errors.tryAgain")
+            content: explain(error)
         })
     });
 

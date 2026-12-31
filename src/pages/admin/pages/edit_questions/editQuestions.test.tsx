@@ -165,10 +165,13 @@ describe("until the race starts", () => {
         await press("Editar: ¿Ganador?");
         expect(written()).toEqual(["¿Ganador?", "Ayuso", "Landa", "Roglič"]);
 
+        const keepsTheVotes = () => within(dialog()!).queryByText(/se quedará con el texto nuevo/);
         write("Pregunta", "¿Quién gana?");
-        write("Respuesta 1", "Juan Ayuso");
         await userEvent.click(inDialog("Añadir respuesta"));
         write("Respuesta 4", "Del Toro");
+        expect(keepsTheVotes()).not.toBeInTheDocument();
+        write("Respuesta 1", "Juan Ayuso");
+        expect(keepsTheVotes()).toBeInTheDocument();
         expect(within(dialog()!).queryByText(/tendrá que volver a contestar/)).not.toBeInTheDocument();
         await userEvent.click(inDialog("Guardar"));
 
@@ -192,20 +195,22 @@ describe("until the race starts", () => {
         await remove();
 
         expect(within(dialog()!).getByText(/tendrá que volver a contestar/)).toBeInTheDocument();
+        expect(within(dialog()!).queryByText(/se quedará con el texto nuevo/)).not.toBeInTheDocument();
         await userEvent.click(inDialog("Guardar"));
         await screen.findByText("Pregunta guardada");
         expect(mocked(editQuestion).mock.calls[0][2].answers).toEqual([{answerId: 10, text: "Ayuso"}, {answerId: 12, text: "Roglič"}]);
     });
 
-    test("nobody has to answer again a question that nobody had answered", async () => {
+    test("there is nothing to say about the answers of a question that nobody had answered", async () => {
         saved.giro = [question(2, "¿Esprínter?", 0, "Milan", "Kooij", "Merlier")];
         await open([giro]);
         await screen.findByText("Milan · Kooij · Merlier");
         await press("Editar: ¿Esprínter?");
         await userEvent.click(inDialog("Quitar: Merlier"));
+        write("Respuesta 1", "Philipsen");
 
         expect(inDialog("Guardar")).toBeEnabled();
-        expect(within(dialog()!).queryByText(/tendrá que volver a contestar/)).not.toBeInTheDocument();
+        expect(within(dialog()!).queryByText(/tendrá que volver a contestar|texto nuevo/)).not.toBeInTheDocument();
     });
 
     test.each([

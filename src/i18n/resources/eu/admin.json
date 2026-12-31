@@ -263,6 +263,7 @@
       "repeated": "Bi erantzun berdinak dira",
       "tooLong": "Gehienez, {{max}} karaktere",
       "removedAnswer": "Kentzen duzun erantzun bat aukeratu duenak berriro erantzun beharko du.",
+      "changedAnswer": "Aldatzen duzun erantzun bat aukeratu duenak testu berria izango du. Beste erantzun bat bada, kendu hori eta gehitu berria.",
       "saved": "Galdera gorde da",
       "saveError": "Ezin izan da galdera gorde",
       "confirmDelete": "Galdera hau ezabatu?",
@@ -318,7 +319,9 @@
       "success": "Zigorra ondo kendu da",
       "error": "Errorea zigorra kentzean",
       "hint": "Lasterketa horretan dituen guztiak kentzen dira, liga horretan.",
-      "done": "{{player}}: zigorrik gabe, {{race}} ({{league}})"
+      "done": "{{player}}: zigorrik gabe, {{race}} ({{league}})",
+      "confirm": "Zigorra kendu?",
+      "consequence": "Hor dituen guztiak kenduko dira. Berreskuratzeko, berriro gehitu behar dira."
     }
   },
   "pending": {

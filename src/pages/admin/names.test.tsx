@@ -15,6 +15,7 @@ import AddRiderSynonymsPage from "pages/admin/pages/add_rider_synonyms/AddRiderS
 import AddTeamSynonymsPage from "pages/admin/pages/add_team_synonyms/AddTeamSynonymsPage";
 import addRiderSynonyms from "api/addRiderSynonyms";
 import addTeamSynonyms from "api/addTeamSynonyms";
+import CompetitionStartedError from "api/errors/CompetitionStartedError";
 import createRiders from "api/createRiders";
 import getCompetitions from "api/getCompetitions";
 import getNotifications from "api/getNotifications";
@@ -337,6 +338,14 @@ describe("the unknown teams of a list", () => {
         await paste();
         await press("Buscar nombres desconocidos");
         await waitFor(() => expect(getTeamSynonyms).toHaveBeenLastCalledWith(RIDERS, vuelta, "token"));
+    });
+
+    test("can't be looked for once the race has started, and it says so", async () => {
+        mocked(getTeamSynonyms).mockRejectedValue(new CompetitionStartedError());
+        open(<AddTeamSynonymsPage/>);
+        await paste();
+        await press("Buscar nombres desconocidos");
+        expect(await screen.findByText("La competición ya ha empezado y no se pueden hacer cambios.")).toBeInTheDocument();
     });
 
     test("need a race that is still open", async () => {

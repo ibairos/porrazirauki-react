@@ -128,6 +128,39 @@ test("the races wait for what is missing in them, so no button changes on the wa
     await waitFor(() => expect(cards()).toHaveLength(4));
 });
 
+describe("coming back to the page", () => {
+
+    const comeBack = () => act(async () => { window.dispatchEvent(new Event("visibilitychange")); });
+
+    test("asks again what is missing, as it may have been saved on another tab", async () => {
+        open(<HomePage/>);
+        await screen.findByText("Te falta el equipo");
+        mocked(getNotifications).mockResolvedValue([{code: NotificationCode.LINEUP_NOT_DONE, competition: sanremo}]);
+        await comeBack();
+        await waitFor(() => expect(card("Giro").getByText("Equipo guardado")).toBeInTheDocument());
+        expect(card("Sanremo").getByText("Te falta el equipo")).toBeInTheDocument();
+    });
+
+    test("says nothing about the teams if it can't be asked again", async () => {
+        open(<HomePage/>);
+        await screen.findByText("Te falta el equipo");
+        mocked(getNotifications).mockRejectedValue(new Error("offline"));
+        await comeBack();
+        await waitFor(() => expect(screen.queryByText("Equipo guardado")).not.toBeInTheDocument());
+        expect(screen.queryByText("Te falta el equipo")).not.toBeInTheDocument();
+        expect(cards()).toHaveLength(4);
+    });
+
+    test("asks for nothing where there may be a team to save", async () => {
+        mocked(getRiders).mockResolvedValue([{riderId: 1, name: "Rider", team: "Team", value: 10, selected: true, captain: false}]);
+        mocked(getCompetitions).mockResolvedValue([sanremo]);
+        open(<LineupPage/>);
+        await screen.findByRole("button", {name: "Guardar"});
+        await comeBack();
+        expect(getNotifications).toHaveBeenCalledTimes(1);
+    });
+});
+
 test("somebody without a league sees the races too", async () => {
     signIn({league: undefined});
     open(<HomePage/>);

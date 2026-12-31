@@ -8,6 +8,7 @@ import previewRiders from "api/previewRiders";
 import {useAuth} from "hooks/useAuth";
 import Competition from "model/Competition";
 import Rider from "model/Rider";
+import useExplainError from "pages/admin/hooks/useExplainError";
 import RiderListChanges from "pages/admin/pages/add_riders/components/RiderListChanges";
 import UnknownNames from "pages/admin/pages/add_riders/components/UnknownNames";
 
@@ -22,16 +23,17 @@ interface ReviewRidersProps {
 /** Nothing is saved before seeing what it would change, with every name recognized. */
 const ReviewRiders: React.FC<ReviewRidersProps> = ({competition, riders, setSubmitMessage, onSaved}) => {
 
-    const {t} = useTranslation(["admin", "common"]);
+    const {t} = useTranslation("admin");
     const [{user}] = useAuth();
+    const explain = useExplainError();
 
     const {mutate: review, data: preview, isPending} = useMutation({
         mutationFn: () => previewRiders(competition, riders, user?.token),
         onSuccess: () => setSubmitMessage(undefined),
-        onError: () => setSubmitMessage({
+        onError: error => setSubmitMessage({
             type: "error",
             header: t("pages.addRiders.reviewError"),
-            content: t("common:errors.tryAgain")
+            content: explain(error)
         })
     });
 

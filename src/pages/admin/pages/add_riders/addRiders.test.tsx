@@ -9,6 +9,7 @@ import {createQueryClient} from "common/queryClient";
 import {AuthProvider} from "hooks/useAuth";
 import Competition from "model/Competition";
 import AddRidersPage from "pages/admin/pages/add_riders/AddRidersPage";
+import CompetitionStartedError from "api/errors/CompetitionStartedError";
 import addRiders from "api/addRiders";
 import addRiderSynonyms from "api/addRiderSynonyms";
 import addTeamSynonyms from "api/addTeamSynonyms";
@@ -260,6 +261,35 @@ test("the text is still there when the review or the saving fails", async () => 
 
     await press("Guardar la lista");
     expect(await screen.findByText("Lista guardada")).toBeInTheDocument();
+});
+
+test("trying again isn't the way out once the race has started", async () => {
+    const started = "La competición ya ha empezado y no se pueden hacer cambios.";
+    mocked(previewRiders).mockRejectedValueOnce(new CompetitionStartedError());
+    mocked(addRiders).mockRejectedValue(new CompetitionStartedError());
+    await openAndPaste();
+    await press("Revisar la lista");
+    expect(await screen.findByText(started)).toBeInTheDocument();
+
+    await press("Revisar la lista");
+    await screen.findByText("Cambios en Giro 2027");
+    expect(screen.queryByText(started)).not.toBeInTheDocument();
+    await press("Guardar la lista");
+    expect(await screen.findByText(started)).toBeInTheDocument();
+});
+
+test("what is pasted while a list is being saved stays", async () => {
+    let finish: () => void = () => undefined;
+    mocked(addRiders).mockReturnValue(new Promise<void>(resolve => { finish = resolve; }));
+    await openAndPaste();
+    await press("Revisar la lista");
+    await screen.findByText("Cambios en Giro 2027");
+    await press("Guardar la lista");
+    paste(LIST.split("\n")[0]);
+    await act(async () => finish());
+
+    expect(await screen.findByText("Lista guardada")).toBeInTheDocument();
+    expect(textarea()).toHaveValue(LIST.split("\n")[0]);
 });
 
 test("a failure after the question doesn't leave it open", async () => {

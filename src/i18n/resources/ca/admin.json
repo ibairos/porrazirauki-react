@@ -263,6 +263,7 @@
       "repeated": "Hi ha dues respostes iguals",
       "tooLong": "Com a molt, {{max}} caràcters",
       "removedAnswer": "Qui hagi triat una resposta que treguis haurà de tornar a contestar.",
+      "changedAnswer": "Qui hagi triat una resposta que canviïs es quedarà amb el text nou. Si és una altra resposta, treu aquesta i afegeix la nova.",
       "saved": "Pregunta desada",
       "saveError": "No s'ha pogut desar la pregunta",
       "confirmDelete": "Vols esborrar aquesta pregunta?",
@@ -318,7 +319,9 @@
       "success": "Penalització eliminada correctament",
       "error": "Error en eliminar la penalització",
       "hint": "Es treuen totes les que tingui en aquesta cursa, en aquesta lliga.",
-      "done": "{{player}}: sense penalització a {{race}} ({{league}})"
+      "done": "{{player}}: sense penalització a {{race}} ({{league}})",
+      "confirm": "Vols eliminar la penalització?",
+      "consequence": "Es trauran totes les que hi tingui. Per recuperar-les cal tornar-les a afegir."
     }
   },
   "pending": {

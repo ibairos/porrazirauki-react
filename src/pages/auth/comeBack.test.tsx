@@ -30,7 +30,7 @@ vi.mock("firebase/auth", () => ({
 const mocked = (fn: unknown) => fn as Mock;
 const zirauki = {leagueId: 1, name: "Zirauki"};
 const NEEDED = "Inicia sesión y te llevaremos a la página que has pedido.";
-const EXPIRED = "Tu sesión ha caducado. Vuelve a entrar y seguirás donde estabas.";
+const EXPIRED = "Tu sesión ha caducado. Vuelve a entrar y te llevaremos a la página en la que estabas.";
 
 const address = () => window.location.pathname + window.location.search;
 /** Opens it, and says how many pages there were to go back to. */

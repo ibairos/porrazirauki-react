@@ -12,9 +12,9 @@ import ConfirmModal from "components/ConfirmModal";
 import {useAuth} from "hooks/useAuth";
 import Competition from "model/Competition";
 import AdminQuestion from "model/admin/AdminQuestion";
+import useExplainError from "pages/admin/hooks/useExplainError";
 import CopyQuestions from "pages/admin/pages/edit_questions/components/CopyQuestions";
 import QuestionModal from "pages/admin/pages/edit_questions/components/QuestionModal";
-import useExplainError from "pages/admin/pages/edit_questions/hooks/useExplainError";
 
 
 interface EditableQuestionsProps {

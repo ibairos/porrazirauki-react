@@ -5,7 +5,8 @@
 import React, {useState} from "react";
 import type {Mock} from "vitest";
 import createWrapper from "@cloudscape-design/components/test-utils/dom";
-import {act, render, screen, waitFor} from "@testing-library/react";
+import {act, render, screen, waitFor, within} from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import {QueryClientProvider} from "@tanstack/react-query";
 import {MemoryRouter, useLocation} from "react-router-dom";
 import {createQueryClient} from "common/queryClient";
@@ -144,6 +145,26 @@ describe("the one chosen", () => {
         await startsWith("flanders", created, {url: "/standings?from=mail"});
         choose("sanremo");
         expect(address()).toBe("/standings?from=mail&competition=sanremo");
+    });
+
+    test("goes to the menu of the player too, but not to the reminders, which are about their own race", async () => {
+        (getNotifications as Mock).mockResolvedValue([{code: NotificationCode.LINEUP_NOT_DONE, competition: created[1]}]);
+        await startsWith("sanremo", created, {url: "/standings?competition=sanremo"});
+        await waitFor(() => expect(getNotifications).toHaveBeenCalled());
+        // On a narrow page, like this one, they are the last ones of another menu, all with their name.
+        const bar = createWrapper().findTopNavigation()!;
+        act(() => bar.findOverflowMenuButton()!.click());
+        const names = within(bar.findOverflowMenu()!.getElement()).getAllByRole("button").map(button => button.textContent);
+        expect(names.slice(-3)).toEqual(["Idioma", "Recordatorios", "Ane | Zirauki"]);
+        const options = async (position: number) => {
+            const inMenu = within(bar.findOverflowMenu()!.getElement());
+            await userEvent.click(inMenu.getAllByRole("button").at(position)!);
+            const links = inMenu.getAllByRole("link").map(link => link.getAttribute("href"));
+            act(() => bar.findOverflowMenu()!.findBackButton()!.click());
+            return links;
+        };
+        expect(await options(-1)).toEqual(["/prefs", "/leagues", "/signout"].map(path => `${path}?competition=sanremo`));
+        expect(await options(-2)).toEqual(["/lineup?competition=itzulia"]);
     });
 
     test("waits for the page to change to it", async () => {

@@ -34,7 +34,11 @@ const HomePage: React.FC = () => {
         enabled: isSignedIn,
         refetchOnWindowFocus: true
     });
-    const {isLoading: notificationsIsLoading, data: notifications} = useNotifications();
+    const {isLoading: notificationsIsLoading, isError: notificationsFailed, data: notifications} = useNotifications({
+        // Always: the team may have just been saved on another tab. Only here, as
+        // on a page with something to save it could end the session before that.
+        refetchOnWindowFocus: "always"
+    });
 
     const inState = (wanted: CompetitionState) => competitions.filter(({state}) => state === wanted);
     const openCompetitions = inState(CompetitionState.NOT_STARTED);
@@ -54,7 +58,13 @@ const HomePage: React.FC = () => {
         }
         return (
             <SpaceBetween size="xl">
-                {openCompetitions.length > 0 && <OpenCompetitions competitions={openCompetitions} notifications={notifications}/>}
+                {openCompetitions.length > 0 && (
+                    <OpenCompetitions
+                        competitions={openCompetitions}
+                        // The ones of before could say that a team is saved when it no longer is.
+                        notifications={notificationsFailed ? undefined : notifications}
+                    />
+                )}
                 {runningCompetitions.length > 0 && <RunningCompetitions competitions={runningCompetitions}/>}
             </SpaceBetween>
         );

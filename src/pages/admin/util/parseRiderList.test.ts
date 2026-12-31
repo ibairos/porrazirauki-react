@@ -20,11 +20,20 @@ test.each([
     ["without a price", "\t\tAyuso, Juan\t\tLidl - Trek", "Ayuso, Juan Lidl - Trek"],
     ["with a price of zero", "\t\tAyuso, Juan\t0 mls.\tLidl - Trek", "Ayuso, Juan 0 mls. Lidl - Trek"],
     ["without a team", "\t\tAyuso, Juan\t20 mls.\t", "Ayuso, Juan 20 mls."],
-    ["with a single name", "\t\tAyuso\t20 mls.\tLidl - Trek", "Ayuso 20 mls. Lidl - Trek"]
+    ["without a team, not even empty", "\t\tAyuso, Juan\t20 mls.", "Ayuso, Juan 20 mls."],
+    ["with only a name", "\t\tAyuso, Juan\t\t", "Ayuso, Juan"],
+    ["with a single name", "\t\tAyuso\t20 mls.\tLidl - Trek", "Ayuso 20 mls. Lidl - Trek"],
+    ["without a team, in a list with a line break in every cell", "\t\tAyuso, Juan\n\t20 mls.\n\t", "Ayuso, Juan 20 mls."]
 ])("says which rows can't be read: %s", (_, row, shown) => {
-    const text = `\t\tPogačar, Tadej\t60 mls.\tUAE Team Emirates - XRG\n${row}\n3\t\tVan der Poel, Mathieu\t24.2 mls.\tAlpecin-Premier Tech\n`;
-    // Nobody takes the price or the team of the next one.
-    expect(parseRiderList(text)).toEqual({riders: [POGACAR, VAN_DER_POEL], unreadable: [shown]});
+    // Nobody takes the price or the team of the next one, however it starts.
+    ["\t\t", "3\t\t"].forEach(start => {
+        const text = `\t\tPogačar, Tadej\t60 mls.\tUAE Team Emirates - XRG\n${row}\n${start}Van der Poel, Mathieu\t24.2 mls.\tAlpecin-Premier Tech\n`;
+        [text, text.replaceAll("\n", "\r\n")].forEach(pasted => {
+            const {riders, unreadable} = parseRiderList(pasted);
+            expect(riders).toEqual([POGACAR, VAN_DER_POEL]);
+            expect(unreadable.join(" ")).toBe(shown);
+        });
+    });
 });
 
 test("what is around the table doesn't count as rows", () => {

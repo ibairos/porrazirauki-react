@@ -263,6 +263,7 @@
       "repeated": "Hay dos respuestas iguales",
       "tooLong": "Como mucho, {{max}} caracteres",
       "removedAnswer": "Quien haya elegido una respuesta que quites tendrá que volver a contestar.",
+      "changedAnswer": "Quien haya elegido una respuesta que cambies se quedará con el texto nuevo. Si es otra respuesta, quita esa y añade la nueva.",
       "saved": "Pregunta guardada",
       "saveError": "No se ha podido guardar la pregunta",
       "confirmDelete": "¿Borrar esta pregunta?",
@@ -318,7 +319,9 @@
       "success": "Penalización eliminada correctamente",
       "error": "Error al eliminar la penalización",
       "hint": "Se quitan todas las que tenga en esa carrera, en esa liga.",
-      "done": "{{player}}: sin penalización en {{race}} ({{league}})"
+      "done": "{{player}}: sin penalización en {{race}} ({{league}})",
+      "confirm": "¿Eliminar la penalización?",
+      "consequence": "Se quitarán todas las que tenga ahí. Para recuperarlas hay que volver a añadirlas."
     }
   },
   "pending": {

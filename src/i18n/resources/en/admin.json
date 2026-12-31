@@ -263,6 +263,7 @@
       "repeated": "Two answers are the same",
       "tooLong": "At most, {{max}} characters",
       "removedAnswer": "Whoever chose an answer that you remove will have to answer again.",
+      "changedAnswer": "Whoever chose an answer that you change will have the new text. If it's another answer, remove that one and add the new one.",
       "saved": "Question saved",
       "saveError": "The question couldn't be saved",
       "confirmDelete": "Delete this question?",
@@ -318,7 +319,9 @@
       "success": "Penalty removed correctly",
       "error": "Error when removing penalty",
       "hint": "All the ones they have in that race are removed, in that league.",
-      "done": "{{player}}: no penalty in {{race}} ({{league}})"
+      "done": "{{player}}: no penalty in {{race}} ({{league}})",
+      "confirm": "Remove the penalty?",
+      "consequence": "All the ones they have there will be removed. To get them back they have to be added again."
     }
   },
   "pending": {

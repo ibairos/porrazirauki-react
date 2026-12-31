@@ -15,6 +15,7 @@ import {useAuth} from "hooks/useAuth";
 import Competition from "model/Competition";
 import RidersPreview, {ListedRider} from "model/admin/RidersPreview";
 import Rider from "model/Rider";
+import useExplainError from "pages/admin/hooks/useExplainError";
 
 
 interface RiderListChangesProps {
@@ -30,6 +31,7 @@ const RiderListChanges: React.FC<RiderListChangesProps> = ({competition, riders,
 
     const {t} = useTranslation(["admin", "common"]);
     const [{user}] = useAuth();
+    const explain = useExplainError();
     const [isAsking, setIsAsking] = useState(false);
     const {newRiders, keptRiders, removedRiders} = preview;
     const race = `${competition.name} ${competition.year}`;
@@ -46,9 +48,9 @@ const RiderListChanges: React.FC<RiderListChangesProps> = ({competition, riders,
             setSubmitMessage({type: "success", header: t("pages.addRiders.success"), content: `${race}: ${summary}`});
             onSaved();
         },
-        onError: () => {
+        onError: error => {
             setIsAsking(false);
-            setSubmitMessage({type: "error", header: t("pages.addRiders.error"), content: t("common:errors.tryAgain")});
+            setSubmitMessage({type: "error", header: t("pages.addRiders.error"), content: explain(error)});
         }
     });
 

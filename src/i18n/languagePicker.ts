@@ -52,7 +52,7 @@ export const resolveSupportedLanguage = (raw: string | undefined): SupportedLang
 /**
  * Build the "languages" menu-dropdown utility for the top navigation bar.
  * Renders as an icon-only trigger (a globe) so it stays compact, with a
- * dropdown listing all four languages.
+ * dropdown listing all four languages. The menu of a phone has its name too.
  *
  * The click handler is wired directly on the utility (TopNavigation does not
  * expose a top-level onUtilityClick).
@@ -63,6 +63,7 @@ export const buildLanguagePickerUtility = (
     currentLanguage: SupportedLanguage
 ): TopNavigationProps.MenuDropdownUtility => ({
     type: "menu-dropdown",
+    title: t("prefs:language"),
     ariaLabel: t("prefs:language"),
     iconName: "globe",
     onItemClick: ({detail}) => {

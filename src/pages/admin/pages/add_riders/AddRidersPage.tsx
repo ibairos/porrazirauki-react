@@ -61,7 +61,8 @@ const AddRidersPage: React.FC = () => {
                         competition={competition}
                         riders={riders}
                         setSubmitMessage={setSubmitMessage}
-                        onSaved={() => setText("")}
+                        // Another list may have been pasted while this one was being saved.
+                        onSaved={() => setText(current => current === text ? "" : current)}
                     />
                 </SpaceBetween>
             )}

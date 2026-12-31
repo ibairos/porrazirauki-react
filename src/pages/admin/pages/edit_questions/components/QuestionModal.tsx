@@ -15,7 +15,7 @@ import {useAuth} from "hooks/useAuth";
 import Competition from "model/Competition";
 import AdminQuestion from "model/admin/AdminQuestion";
 import {NewAnswer} from "model/admin/NewQuestion";
-import useExplainError from "pages/admin/pages/edit_questions/hooks/useExplainError";
+import useExplainError from "pages/admin/hooks/useExplainError";
 
 
 /** What the database keeps, for the question and for each answer. */
@@ -41,7 +41,12 @@ const QuestionModal: React.FC<QuestionModalProps> = ({competition, question, onS
 
     // An empty one isn't an answer, even if it was before.
     const written = answers.map(answer => ({...answer, text: answer.text.trim()})).filter(answer => answer.text);
-    const isAnyRemoved = question?.answers.some(({answerId}) => !written.some(answer => answer.answerId === answerId));
+    // Somebody may have chosen them.
+    const previous = question?.timesAnswered ? question.answers : [];
+    const isAnyRemoved = previous.some(({answerId}) => !written.some(answer => answer.answerId === answerId));
+    const isAnyChanged = previous.some(({answerId, text}) => (
+        written.some(answer => answer.answerId === answerId && answer.text !== text)
+    ));
     const isTooLong = (value: string) => value.trim().length > MAX_LENGTH;
     const tooLong = t("pages.questions.tooLong", {max: MAX_LENGTH});
 
@@ -122,9 +127,8 @@ const QuestionModal: React.FC<QuestionModalProps> = ({competition, question, onS
                         onRemoveButtonClick={({detail}) => setAnswers(answers.filter((_, index) => index !== detail.itemIndex))}
                     />
                 </SpaceBetween>
-                {isAnyRemoved && question!.timesAnswered > 0 && (
-                    <Alert type="warning">{t("pages.questions.removedAnswer")}</Alert>
-                )}
+                {isAnyRemoved && <Alert type="warning">{t("pages.questions.removedAnswer")}</Alert>}
+                {isAnyChanged && <Alert>{t("pages.questions.changedAnswer")}</Alert>}
                 {error && !isPending && <Alert type="error" header={t("pages.questions.saveError")}>{explain(error)}</Alert>}
             </SpaceBetween>
         </Modal>

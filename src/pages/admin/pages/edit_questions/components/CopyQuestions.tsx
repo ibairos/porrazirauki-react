@@ -9,7 +9,7 @@ import copyQuestions from "api/copyQuestions";
 import getCompetitions from "api/getCompetitions";
 import {useAuth} from "hooks/useAuth";
 import Competition from "model/Competition";
-import useExplainError from "pages/admin/pages/edit_questions/hooks/useExplainError";
+import useExplainError from "pages/admin/hooks/useExplainError";
 
 
 interface CopyQuestionsProps {

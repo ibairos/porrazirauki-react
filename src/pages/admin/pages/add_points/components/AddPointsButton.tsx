@@ -15,11 +15,15 @@ import {RaceKind} from "model/RaceKind";
 import {describeReport} from "pages/admin/util/describeReport";
 
 
-interface AddPointsButtonProps {
+/** What is scored, and how. */
+interface Scoring {
     competition: Competition;
     stage: number;
     isTTT: boolean;
     useAlternateSource: boolean;
+}
+
+interface AddPointsButtonProps extends Scoring {
     /** Whether it has just been done, with all of that. */
     isDone: boolean;
     onDone: () => void;
@@ -32,8 +36,17 @@ const AddPointsButton: React.FC<AddPointsButtonProps> = (props) => {
     const {t} = useTranslation(["admin", "common"]);
     const [{user}] = useAuth();
 
-    const race = `${competition.name} ${competition.year}`;
-    const stageName = stage === FINAL_STAGE ? t("common:stages.overall") : t("common:stages.stageN", {n: stage});
+    const describe = ({competition, stage}: Scoring): string => {
+        const race = `${competition.name} ${competition.year}`;
+        const stageName = stage === FINAL_STAGE ? t("common:stages.overall") : t("common:stages.stageN", {n: stage});
+        return competition.kind === RaceKind.ONE_DAY ? race : `${race}: ${stageName}`;
+    };
+
+    /** It takes a while, and something else may have been chosen since it was sent. */
+    const isStillChosen = (sent: Scoring): boolean => (
+        sent.competition.code === competition.code && sent.stage === stage
+        && sent.isTTT === isTTT && sent.useAlternateSource === useAlternateSource
+    );
 
     /** What to do about it. */
     const explain = (code: string | undefined): string => {
@@ -47,24 +60,26 @@ const AddPointsButton: React.FC<AddPointsButtonProps> = (props) => {
         }
     };
 
-    const {mutate: add, isPending} = useMutation<PointsReport, AxiosError<{code?: string, description?: string}>>({
-        mutationFn: () => addPoints(competition, stage, isTTT, useAlternateSource, user?.token),
+    const {mutate: add, isPending} = useMutation<PointsReport, AxiosError<{code?: string, description?: string}>, Scoring>({
+        mutationFn: ({competition, stage, isTTT, useAlternateSource}) => (
+            addPoints(competition, stage, isTTT, useAlternateSource, user?.token)
+        ),
         onMutate: () => setSubmitMessage(undefined),
-        onSuccess: report => {
+        onSuccess: (report, sent) => {
             setSubmitMessage({
                 type: "success",
                 header: t("pages.addPoints.success"),
-                content: [
-                    competition.kind === RaceKind.ONE_DAY ? race : `${race}: ${stageName}`,
-                    ...describeReport(report, t)
-                ].map(sentence => <div key={sentence}>{sentence}</div>),
+                content: [describe(sent), ...describeReport(report, t)]
+                    .map(sentence => <div key={sentence}>{sentence}</div>),
                 action: report.withoutCombative.length > 0 && (
-                    <Button href={getCompetitionUrl("/admin/set_combative", competition.code)}>
+                    <Button href={getCompetitionUrl("/admin/set_combative", sent.competition.code)}>
                         {t("pages.addPoints.setByHand")}
                     </Button>
                 )
             });
-            onDone();
+            if (isStillChosen(sent)) {
+                onDone();
+            }
         },
         // It can be pressed again: most of the time the stage isn't over yet
         // or a rider needs a synonym, and the way out is to try again.
@@ -94,7 +109,7 @@ const AddPointsButton: React.FC<AddPointsButtonProps> = (props) => {
                 disabled={isDone}
                 disabledReason={t("pages.addPoints.again")}
                 loading={isPending}
-                onClick={() => add()}
+                onClick={() => add({competition, stage, isTTT, useAlternateSource})}
             >
                 {t("pages.addPoints.title")}
             </Button>

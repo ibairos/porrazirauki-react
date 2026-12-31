@@ -6,9 +6,11 @@ import Button from "@cloudscape-design/components/button";
 import {FlashbarProps} from "@cloudscape-design/components/flashbar";
 import FormField from "@cloudscape-design/components/form-field";
 import Input from "@cloudscape-design/components/input";
+import SpaceBetween from "@cloudscape-design/components/space-between";
 import addPenalty from "api/addPenalty";
 import removePenalty from "api/removePenalty";
 import CompetitionsSelect from "components/CompetitionsSelect";
+import ConfirmModal from "components/ConfirmModal";
 import LeaguesSelect from "components/LeaguesSelect";
 import UsersSelect from "components/UsersSelect";
 import {useAuth} from "hooks/useAuth";
@@ -26,7 +28,7 @@ interface Penalty {
 }
 
 interface PenaltyFormProps {
-    /** Or removing: then all the ones of the player in that race and league go. */
+    /** Or removing: then all the ones of the player in that race and league go, so it asks first. */
     isAdding: boolean;
 }
 
@@ -39,10 +41,12 @@ const PenaltyForm: React.FC<PenaltyFormProps> = ({isAdding}) => {
     const [player, setPlayer] = useState<User>();
     const [competition, setCompetition] = useState<Competition>();
     const [points, setPoints] = useState("");
+    const [toRemove, setToRemove] = useState<Penalty>();
     const [submitMessage, setSubmitMessage] = useState<FlashbarProps.MessageDefinition>();
 
     const page = isAdding ? "addPenalty" as const : "removePenalty" as const;
     const hasPoints = !isAdding || /^0*[1-9]\d*$/.test(points);
+    const getRace = ({name, year}: Competition): string => `${name} ${year}`;
 
     const {mutate: save, isPending} = useMutation({
         mutationFn: ({league, player, competition, points}: Penalty) => isAdding
@@ -55,7 +59,7 @@ const PenaltyForm: React.FC<PenaltyFormProps> = ({isAdding}) => {
                 header: t(`pages.${page}.success`),
                 content: t(`pages.${page}.done`, {
                     player: player.name,
-                    race: `${competition.name} ${competition.year}`,
+                    race: getRace(competition),
                     league: league.name,
                     count: points
                 })
@@ -67,8 +71,11 @@ const PenaltyForm: React.FC<PenaltyFormProps> = ({isAdding}) => {
             type: "error",
             header: t(`pages.${page}.error`),
             content: t("common:errors.tryAgain")
-        })
+        }),
+        onSettled: () => setToRemove(undefined)
     });
+
+    const submit = isAdding ? save : setToRemove;
 
     return (
         <AdminLayout
@@ -114,11 +121,27 @@ const PenaltyForm: React.FC<PenaltyFormProps> = ({isAdding}) => {
                     disabledReason={player && !hasPoints ? t("pages.addPenalty.writePoints") : t("pages.addPenalty.choosePlayer")}
                     loading={isPending}
                     onClick={() => league && player && competition
-                        && save({league, player, competition, points: Number(points)})}
+                        && submit({league, player, competition, points: Number(points)})}
                 >
                     {t(`pages.${page}.title`)}
                 </Button>
             </Box>
+            {toRemove && (
+                <ConfirmModal
+                    title={t("pages.removePenalty.confirm")}
+                    action={t("pages.removePenalty.title")}
+                    isLoading={isPending}
+                    onConfirm={() => save(toRemove)}
+                    onCancel={() => setToRemove(undefined)}
+                >
+                    <SpaceBetween size="s">
+                        <Box variant="strong">
+                            {`${toRemove.player.name}: ${getRace(toRemove.competition)} (${toRemove.league.name})`}
+                        </Box>
+                        <Box>{t("pages.removePenalty.consequence")}</Box>
+                    </SpaceBetween>
+                </ConfirmModal>
+            )}
         </AdminLayout>
     );
 };

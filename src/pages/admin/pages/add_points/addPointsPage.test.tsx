@@ -113,6 +113,28 @@ test("one scored as a normal stage can be scored again as a team time trial", as
     expect(scored()).toEqual([["tour", 5, false], ["tour", 5, true]]);
 });
 
+test.each([
+    ["another race", () => choose(COMPETITION, "itzulia")],
+    ["another race, at the same stage", () => choose(COMPETITION, "giro")],
+    ["another stage", () => choose(STAGE, "6")],
+    ["a team time trial", () => userEvent.click(ttt() as HTMLElement)],
+    ["the other source", () => userEvent.click(screen.getByRole("checkbox", {name: "Fuente alternativa"}))]
+])("with %s chosen before it ends, it says what was scored, and the new one isn't done", async (_, change) => {
+    let finish: (report: object) => void = () => undefined;
+    mocked(addPoints).mockReturnValue(new Promise(resolve => { finish = resolve; }));
+    await open(tour, itzulia, {...tour, code: "giro", name: "Giro"});
+    choose(COMPETITION, "tour");
+    await waitFor(() => expect(text(STAGE)).toBe("Etapa 5"));
+    await userEvent.click(submit());
+    await change();
+    await act(async () => finish({notInCompetition: [], combative: [], withoutCombative: [{stage: 5, name: null}]}));
+
+    expect(await screen.findByText("Tour 2027: Etapa 5")).toBeInTheDocument();
+    expect(screen.getByRole("link", {name: "Ponerlo a mano"})).toHaveAttribute("href", "/admin/set_combative?competition=tour");
+    expect(submit()).toBeEnabled();
+    expect(scored()).toEqual([["tour", 5, false]]);
+});
+
 test("with no race under way, it says so", async () => {
     mocked(getCompetitions).mockResolvedValue([{...tour, state: "FINISHED"}]);
     render(
