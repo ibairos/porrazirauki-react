@@ -33,8 +33,8 @@ const choose = (position: number, value: string) => {
 };
 const COMPETITION = 0;
 const STAGE = 1;
-const submit = () => screen.getByRole("button", {name: "Submit"});
-const ttt = () => screen.queryByRole("checkbox", {name: "TTT"});
+const submit = () => screen.getByRole("button", {name: "Añadir puntos"});
+const ttt = () => screen.queryByRole("checkbox", {name: "Contrarreloj por equipos"});
 
 const open = async (...competitions: Competition[]) => {
     mocked(getCompetitions).mockResolvedValue(competitions);
@@ -53,7 +53,7 @@ const score = async () => {
     const times = mocked(addPoints).mock.calls.length;
     await userEvent.click(submit());
     await waitFor(() => expect(addPoints).toHaveBeenCalledTimes(times + 1));
-    await screen.findByText("Points added correctly");
+    await screen.findByText("Puntos añadidos correctamente");
 };
 
 beforeEach(() => {
@@ -92,6 +92,40 @@ test("another race has another next stage, and that is the one scored", async ()
     expect(scored()).toEqual([["tour", 5, true], ["itzulia", 1, false], ["itzulia", 3, false]]);
 });
 
+test("one just scored can be scored again from the other source", async () => {
+    await open(tour);
+    await score();
+    expect(submit()).toBeDisabled();
+    expect(screen.getByText("Acabas de puntuarla")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("checkbox", {name: "Fuente alternativa"}));
+    await waitFor(() => expect(submit()).toBeEnabled());
+    await score();
+    expect(mocked(addPoints).mock.calls.map(([, stage, , alternate]) => [stage, alternate])).toEqual([[5, false], [5, true]]);
+});
+
+test("one scored as a normal stage can be scored again as a team time trial", async () => {
+    await open(tour);
+    await score();
+    expect(submit()).toBeDisabled();
+    await userEvent.click(ttt() as HTMLElement);
+    await waitFor(() => expect(submit()).toBeEnabled());
+    await score();
+    expect(scored()).toEqual([["tour", 5, false], ["tour", 5, true]]);
+});
+
+test("with no race under way, it says so", async () => {
+    mocked(getCompetitions).mockResolvedValue([{...tour, state: "FINISHED"}]);
+    render(
+        <AuthProvider>
+            <QueryClientProvider client={createQueryClient()}>
+                <MemoryRouter><AddPointsPage/></MemoryRouter>
+            </QueryClientProvider>
+        </AuthProvider>
+    );
+    expect(await screen.findByText("Ahora mismo no hay ninguna carrera en marcha.")).toBeInTheDocument();
+    expect(screen.queryByRole("button", {name: "Añadir puntos"})).not.toBeInTheDocument();
+});
+
 test("stages are scored one by one: there is no way to choose them all", async () => {
     await open(itzulia);
     act(() => select(STAGE).openDropdown());
@@ -106,4 +140,6 @@ test("a race of one day has nothing to choose, only to score", async () => {
     expect(ttt()).not.toBeInTheDocument();
     await score();
     expect(scored()).toEqual([["sanremo", 1, false]]);
+    // Without any stage.
+    expect(screen.getByText("San Remo 2027")).toBeInTheDocument();
 });

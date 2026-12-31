@@ -1,63 +1,52 @@
 import React, {Dispatch, SetStateAction} from "react";
-import Button from "@cloudscape-design/components/button";
+import {useTranslation} from "react-i18next";
 import {useMutation} from "@tanstack/react-query";
+import Button from "@cloudscape-design/components/button";
 import {FlashbarProps} from "@cloudscape-design/components/flashbar";
 import createRiders from "api/createRiders";
-import NewRider from "model/admin/NewRider";
 import {useAuth} from "hooks/useAuth";
+import NewRider from "model/admin/NewRider";
 
 
 interface AddRiderButtonProps {
     rider: NewRider;
-    setRider: Dispatch<SetStateAction<NewRider>>;
-    buttonEnabled: boolean;
-    setButtonEnabled: Dispatch<SetStateAction<boolean>>;
+    onAdded: () => void;
     setSubmitMessage: Dispatch<SetStateAction<FlashbarProps.MessageDefinition | undefined>>;
 }
 
-const AddRiderButton: React.FC<AddRiderButtonProps> = (props) => {
+const AddRiderButton: React.FC<AddRiderButtonProps> = ({rider, onAdded, setSubmitMessage}) => {
 
-    const rider = props.rider;
-
+    const {t} = useTranslation(["admin", "common"]);
     const [{user}] = useAuth();
 
-    const {
-        mutate: addRiderMutation,
-        isPending: addRiderIsLoading
-    } = useMutation({
-        mutationFn: (rider: NewRider) => createRiders([rider], user?.token),
-        onSuccess: (riderIds: number[]) => {
-            // The endpoint is idempotent by name, so a success here doesn't
-            // necessarily mean a row was inserted. Showing the id lets the
-            // admin spot that a resubmit returned the pre-existing rider.
-            props.setSubmitMessage({
-                header: "Rider added correctly",
+    const {mutate: add, isPending} = useMutation({
+        mutationFn: (added: NewRider) => createRiders([added], user?.token),
+        onSuccess: ([riderId], {name}) => {
+            // The API answers the same for a rider who was already there, whom
+            // it leaves as they were. Their number tells whether they are new.
+            setSubmitMessage({
                 type: "success",
-                content: `Rider id: ${riderIds[0]}`,
-            })
+                header: t("pages.addRider.success"),
+                content: t("pages.addRider.added", {name, id: riderId})
+            });
+            onAdded();
         },
-        onError: () => {
-            props.setSubmitMessage({
-                header: "Error when adding rider",
-                type: "error",
-                content: "Try to refresh the page.",
-            })
-        },
-        onSettled: () => {
-            props.setButtonEnabled(false);
-            props.setRider({});
-        }
+        onError: () => setSubmitMessage({
+            type: "error",
+            header: t("pages.addRider.error"),
+            content: t("common:errors.tryAgain")
+        })
     });
 
     return (
         <Button
-            disabled={!props.buttonEnabled || !rider.name?.trim()}
-            iconAlign="left"
-            loading={addRiderIsLoading}
             variant="primary"
-            onClick={() => addRiderMutation(rider)}
+            disabled={!rider.name?.trim()}
+            disabledReason={t("fields.writeName")}
+            loading={isPending}
+            onClick={() => add({...rider, name: rider.name?.trim()})}
         >
-            Submit
+            {t("pages.addRider.title")}
         </Button>
     );
 };

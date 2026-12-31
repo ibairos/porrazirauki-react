@@ -29,25 +29,101 @@
     "addPenalty": "Gehitu zigorra",
     "removePenalty": "Kendu zigorra"
   },
-  "common": {
-    "submit": "Bidali",
-    "cancel": "Utzi",
-    "back": "Atzera",
+  "fields": {
     "name": "Izena",
+    "writeName": "Idatzi izena",
+    "shortName": "Izen laburra",
     "year": "Urtea",
     "code": "Kodea",
     "logoUrl": "Logoaren URLa",
     "numberOfStages": "Etapa kopurua",
-    "shortName": "Izen laburra",
-    "ttt": "CRE",
-    "alternateSource": "Iturri alternatiboa",
-    "addPenaltyPoints": "Gehitu zigor-puntuak"
+    "stage": "Etapa",
+    "country": "Herrialdea",
+    "photoUrl": "Argazkiaren URLa (aukerakoa)",
+    "link": "Esteka (aukerakoa)",
+    "league": "Liga",
+    "player": "Jokalaria",
+    "race": "Lasterketa",
+    "rider": "Txirrindularia",
+    "team": "Taldea",
+    "points": "Puntuak"
+  },
+  "race": {
+    "codeHint": "Aukeratu lasterketa, eta gainerakoa berez beteko da. Kode honekin bilatzen dira emaitzak.",
+    "unknownCode": "Ez dago emaitzarik kode honentzat; beraz, ezin izango litzateke lasterketa puntuatu. Aukeratu zerrendako bat.",
+    "codeFixed": "Ezin da aldatu: lasterketa honen guztia harekin gordetzen da.",
+    "yearFirst": "Idatzi urtea aurretik",
+    "useCode": "Erabili «{{code}}»",
+    "kind": "Lasterketa mota",
+    "kindHint": "Puntuak eta taldeen tamaina eta aurrekontua erabakitzen ditu. Ez aldatu taldeak gordeta badaude.",
+    "kinds": {
+      "GRAND_TOUR": "Itzuli handia",
+      "ONE_WEEK": "Astebeteko itzulia",
+      "ONE_DAY": "Egun bateko lasterketa"
+    },
+    "chooseKind": "Aukeratu mota bat",
+    "features": "Zer duen",
+    "featuresHint": "Galderak, kapitaina eta maillotak berehala aldatzen dira, denentzat. Gainerakoak txirrindularien puntuak dira: etapa batek jada baditu, puntuatu berriro.",
+    "featuresError": "Ezin izan da kargatu; beraz, dagoen bezala geratuko da.",
+    "feature": {
+      "QUESTIONS": "Galderak",
+      "CAPTAIN": "Kapitaina",
+      "COMBATIVE": "Borrokalariena",
+      "LAST_RIDER": "Sailkapen orokorreko azkena",
+      "FIRST_BASQUE": "Lehen euskalduna",
+      "JERSEYS": "Maillotak"
+    },
+    "featureHint": {
+      "QUESTIONS": "Haien orria, menuko tokia eta abisuak lehenengoa gehitzean agertzen dira.",
+      "CAPTAIN": "Talde bakoitzak bat behar du, eta haren puntuak biderkatu egiten dira.",
+      "COMBATIVE": "Puntuak etapa bakoitzekoarentzat.",
+      "LAST_RIDER": "Puntuak azken sailkapen orokorreko azkenarentzat.",
+      "FIRST_BASQUE": "Puntuak azken sailkapeneko onenarentzat.",
+      "JERSEYS": "Jokalarienak, eta etapa bakoitzeko irabazlea. Ez dute punturik ematen."
+    },
+    "startsAt": "Hasiera-ordua",
+    "startsAtHint": "Espainiako orduan. Taldeak eta galderak berez ixten dira ordu horretan. Utzi hutsik eskuz ixteko.",
+    "bothOrNone": "Jarri data eta ordua, edo bietako bat ere ez.",
+    "hasPassed": "Ordu hau pasatu da: lehiaketa gorde bezain laster itxiko da.",
+    "date": "Data",
+    "time": "Ordua",
+    "chooseDate": "Aukeratu data",
+    "changeDate": "Aldatu data, {{date}}",
+    "dateFormat": "UUUU/HH/EE",
+    "timeFormat": "oo:mm",
+    "state": "Egoera",
+    "states": {
+      "NOT_STARTED": "Hasteke",
+      "STARTED": "Martxan",
+      "FINISHED": "Amaituta"
+    },
+    "mountainStages": "Mendiko etapak",
+    "mountainStagesHint": "Mendiko maillota bakarrik erabakitzen dute. Bat ere ez dagoen bitartean, Wikipediatik irakurtzen dira etapa bat puntuatzean.",
+    "chooseStages": "Aukeratu etapak",
+    "missing": "Falta da: {{fields}}"
+  },
+  "riders": {
+    "title": "Txirrindulariak",
+    "loading": "Txirrindulariak kargatzen",
+    "none": "Ez dago txirrindularirik"
+  },
+  "countries": {
+    "basqueCountry": "Euskal Herria"
+  },
+  "report": {
+    "notInCompetition": "Inorentzat ez diren puntuak, lehiaketan ez daudelako: {{riders}}.",
+    "combative": "Borrokalariena: {{riders}}.",
+    "combativeRider": "{{rider}} ({{stage}}. etapa)",
+    "combativeNotInCompetition": "{{stage}}. etapako borrokalariena, {{name}}, ez dago lehiaketan. Izen bat idazteko beste modu bat bada, gehitu sinonimo gisa eta puntuatu berriro etapa bat.",
+    "withoutCombative_one": "Etapa honek ez du oraindik borrokalarienik: {{stages}}. Erlojupekoek ez dute. Gainerakoak etapa bakoitzarekin bilatzen dira berriro, eta eskuz ere jar daitezke.",
+    "withoutCombative_other": "Etapa hauek ez dute oraindik borrokalarienik: {{stages}}. Erlojupekoek ez dute. Gainerakoak etapa bakoitzarekin bilatzen dira berriro, eta eskuz ere jar daitezke."
   },
   "pages": {
     "addCompetition": {
       "title": "Gehitu lehiaketa",
       "success": "Lehiaketa ondo gehitu da",
-      "error": "Errorea lehiaketa gehitzean"
+      "error": "Errorea lehiaketa gehitzean",
+      "exists": "Badago lehiaketa bat kode horrekin."
     },
     "editCompetition": {
       "title": "Editatu lehiaketa",
@@ -104,12 +180,58 @@
     "addPoints": {
       "title": "Gehitu puntuak",
       "success": "Puntuak ondo gehitu dira",
-      "error": "Errorea puntuak gehitzean"
+      "error": "Ezin izan dira puntuak gehitu",
+      "hint": "Etapa bat azken txirrindularia iristen denean puntuatu daiteke: irabazlea iritsi eta minutu gutxira lauan, eta 45 minutura arte mendian. Berriro puntuatzeak haren puntuak ordezkatzen ditu; beraz, egin epaileek zerbait aldatzen badute.",
+      "ttt": "Taldekako erlojupekoa",
+      "tttHint": "Tourrean eta Vueltan bakarrik, eta ez iturri alternatiboarekin.",
+      "alternateSource": "Iturri alternatiboa",
+      "alternateSourceHint": "CQ Ranking eta Wikipedia, lasterketaren webgunearen ordez. Emaitzak geroago izaten dituzte, gau horretan bertan.",
+      "again": "Oraintxe puntuatu duzu",
+      "incomplete": "Ezin izan dira emaitza guztiak irakurri, eta ez da ezer gorde. Etapa amaitu berri bada, saiatu berriz minutu batzuk barru.",
+      "unknownRider": "Txirrindulari baten izena ez da ezagutzen, eta ez da ezer gorde. Gehitu sinonimo gisa eta saiatu berriz.",
+      "setByHand": "Eskuz jarri"
     },
     "recalculatePoints": {
       "title": "Birkalkulatu puntuak",
       "success": "Puntuak ondo birkalkulatu dira",
-      "error": "Errorea puntuak birkalkulatzean"
+      "error": "Errorea puntuak birkalkulatzean",
+      "hint": "Txirrindulari bakoitzaren puntuak berriro batzen ditu, eta talde ideala berriro bilatzen du, puntuatutako etapekin. Ez du emaitza berririk irakurtzen."
+    },
+    "setCombative": {
+      "title": "Markatu borrokalariena",
+      "hint": "Iturriek gehiegi berandutzen badute, edo beste norbait badute. Etapa berriro puntuatuz gero, hemen jarritakoa mantentzen da, ordurako iturriek norbait ez badute behintzat.",
+      "noRace": "Oraindik ez da hasi borrokalariena duen lasterketarik. Zeinek duten hemen aukeratzen da: <1>Editatu lehiaketa</1>.",
+      "noStage": "Lasterketa honek ez du oraindik puntuak dituen etaparik. Bat puntuatzen duzunean, hemen jarri ahal izango duzu haren borrokalariena.",
+      "stageHint": "Puntuak dituztenak bakarrik agertzen dira. Erlojupekoek ez dute borrokalarienik.",
+      "nobodyYet": "Oraindik inor ez",
+      "nobodyChosen": "inor aukeratu gabe",
+      "nobody": "inor ez",
+      "chosen": "{{stage}}. etapa: {{rider}}",
+      "setNobody": "Utzi inor gabe",
+      "search": "Bilatu izenaren edo taldearen arabera",
+      "success": "{{stage}}. etapako borrokalariena: {{rider}}",
+      "error": "Ezin izan da borrokalariena gorde"
+    },
+    "addRider": {
+      "title": "Gehitu txirrindularia",
+      "success": "Txirrindularia gehitu da",
+      "added": "{{name}}, {{id}} zenbakiarekin. Lehendik bazegoen, ez da aldatu.",
+      "error": "Ezin izan da txirrindularia gehitu"
+    },
+    "addRiderSynonym": {
+      "title": "Gehitu txirrindulari-sinonimoa",
+      "name": "Izena, emaitzetan agertzen den bezala",
+      "nameHint": "Ezagutzen ez dena, adibidez «T. Pogacar».",
+      "search": "Bilatu",
+      "searchError": "Ezin izan da izena bilatu",
+      "known": "Izen hau ezaguna da jada",
+      "knownHint": "«{{name}}» izenak ez du sinonimorik behar.",
+      "none": "Ez dago antzeko izena duen inor",
+      "noneHint": "Gehitu aurretik «{{name}}» txirrindulari gisa.",
+      "rider": "Zein txirrindulari den «{{name}}»",
+      "save": "Gorde sinonimoa",
+      "success": "Sinonimoa gorde da",
+      "error": "Ezin izan da sinonimoa gorde"
     },
     "deletePoints": {
       "title": "Ezabatu puntuak",
@@ -165,31 +287,39 @@
     "addRiderSynonyms": {
       "title": "Gehitu txirrindulari-sinonimoak",
       "success": "Sinonimoak ondo gehitu dira",
-      "error": "Errorea sinonimoak gehitzean"
+      "error": "Errorea sinonimoak gehitzean",
+      "search": "Bilatu izen ezezagunak",
+      "searchError": "Ezin izan dira izenak bilatu",
+      "allKnown": "Izen guztiak ezagunak dira"
     },
     "addTeamSynonyms": {
-      "title": "Gehitu talde-sinonimoak",
-      "success": "Sinonimoak ondo gehitu dira",
-      "error": "Errorea sinonimoak gehitzean"
+      "title": "Gehitu talde-sinonimoak"
     },
     "setBasqueness": {
       "title": "Markatu txirrindularien euskalduntasuna",
       "success": "Euskalduntasuna ondo eguneratu da",
-      "error": "Errorea euskalduntasuna eguneratzean"
+      "error": "Errorea euskalduntasuna eguneratzean",
+      "hint": "Gordetako Espainiako, Frantziako eta Euskal Herriko txirrindulari guztiak, berrienak lehenengo.",
+      "countryOf": "{{rider}}: herrialdea",
+      "kept": "Zure aldaketak hemen daude oraindik. Saiatu berriz."
     },
     "addPenalty": {
       "title": "Gehitu zigorra",
       "success": "Zigorra ondo gehitu da",
-      "error": "Errorea zigorra gehitzean"
+      "error": "Errorea zigorra gehitzean",
+      "hint": "Lasterketa horretako sailkapenean kentzen da, liga horretan. Beste zigor bat bazuen, batu egiten dira.",
+      "choosePlayer": "Aukeratu liga eta jokalaria",
+      "writePoints": "Idatzi zenbat puntu, dezimalik gabe",
+      "done_one": "{{player}}: puntu {{count}} gutxiago, {{race}} ({{league}})",
+      "done_other": "{{player}}: {{count}} puntu gutxiago, {{race}} ({{league}})"
     },
     "removePenalty": {
       "title": "Kendu zigorra",
       "success": "Zigorra ondo kendu da",
-      "error": "Errorea zigorra kentzean"
+      "error": "Errorea zigorra kentzean",
+      "hint": "Lasterketa horretan dituen guztiak kentzen dira, liga horretan.",
+      "done": "{{player}}: zigorrik gabe, {{race}} ({{league}})"
     }
-  },
-  "fields": {
-    "stage": "Etapa"
   },
   "pending": {
     "title": "Egiteke",

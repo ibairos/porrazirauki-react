@@ -49,11 +49,11 @@ const choose = (position: number, value: string) => {
 };
 const COMPETITION = 0;
 const STAGE = 1;
-const search = () => screen.getByRole("searchbox", {name: "Search by name or team"});
+const search = () => screen.getByRole("searchbox", {name: "Buscar por nombre o equipo"});
 const names = () => screen.getAllByRole("row").slice(1).map(row => within(row).getAllByRole("cell")[1].textContent);
 const rider = (name: string) => screen.getByRole("radio", {name});
-const save = () => screen.getByRole("button", {name: "Save"});
-const nobody = () => screen.queryByRole("button", {name: "Set nobody"});
+const save = () => screen.getByRole("button", {name: "Guardar"});
+const nobody = () => screen.queryByRole("button", {name: "Dejarla sin nadie"});
 
 const open = (competitions: Competition[], url = "/admin/set_combative") => {
     mocked(getCompetitions).mockResolvedValue(competitions);
@@ -82,21 +82,21 @@ beforeEach(() => {
 test("it starts with the last stage that lacks one, and a rider is searched for and saved", async () => {
     saved = {1: null, 2: null, 3: 9};
     open([tour]);
-    await screen.findByText("Stage 2: nobody chosen");
-    expect(text(STAGE)).toBe("Stage 2Nobody yet");
+    await screen.findByText("Etapa 2: nadie elegido");
+    expect(text(STAGE)).toBe("Etapa 2Nadie todavía");
     expect(save()).toBeDisabled();
     expect(nobody()).not.toBeInTheDocument();
 
     await userEvent.type(search(), "healy");
     expect(names()).toEqual(["Ben HEALY"]);
     await userEvent.click(rider("Ben HEALY"));
-    expect(screen.getByText("Stage 2: Ben HEALY")).toBeInTheDocument();
+    expect(screen.getByText("Etapa 2: Ben HEALY")).toBeInTheDocument();
     await userEvent.click(save());
 
-    await screen.findByText("Most combative of stage 2: Ben HEALY");
+    await screen.findByText("Más combativo de la etapa 2: Ben HEALY");
     expect(setCombative).toHaveBeenCalledExactlyOnceWith(tour, 2, 8, "token");
     // Still there, and ready to look for another one.
-    await waitFor(() => expect(text(STAGE)).toBe("Stage 2Ben HEALY"));
+    await waitFor(() => expect(text(STAGE)).toBe("Etapa 2Ben HEALY"));
     expect(save()).toBeDisabled();
     expect(search()).toHaveValue("");
     expect(names()).toHaveLength(10);
@@ -123,26 +123,49 @@ test("pressing anywhere in the row is enough", async () => {
     expect(save()).toBeEnabled();
 });
 
+describe("on a phone", () => {
+
+    const width = window.innerWidth;
+    beforeEach(() => { window.innerWidth = 390; });
+    afterEach(() => { window.innerWidth = width; });
+
+    test("the team is under the name, where it isn't cut off", async () => {
+        open([tour]);
+        await screen.findByText("Ben HEALY");
+        expect(screen.queryByRole("columnheader", {name: "Equipo"})).not.toBeInTheDocument();
+        await userEvent.type(search(), "healy");
+        expect(names()).toEqual(["Ben HEALYEF Education"]);
+        await userEvent.click(screen.getByText("EF Education"));
+        expect(rider("Ben HEALY")).toBeChecked();
+    });
+});
+
+test("on a computer, the team has its own column", async () => {
+    open([tour]);
+    await screen.findByText("Ben HEALY");
+    expect(screen.getByRole("columnheader", {name: "Equipo"})).toBeInTheDocument();
+});
+
 test("a wrong one can be changed or taken away, and each stage keeps its own", async () => {
     saved = {1: 10, 3: 9};
     open([tour]);
     // None is missing, so it's the last one.
-    await screen.findByText("Stage 3: Tadej POGAČAR");
+    await screen.findByText("Etapa 3: Tadej POGAČAR");
     await userEvent.click(rider("Ben HEALY"));
     expect(save()).toBeEnabled();
 
     choose(STAGE, "1");
-    expect(screen.getByText("Stage 1: Zoe ÁLVAREZ")).toBeInTheDocument();
+    expect(screen.getByText("Etapa 1: Zoe ÁLVAREZ")).toBeInTheDocument();
     expect(save()).toBeDisabled();
     await userEvent.click(nobody() as HTMLElement);
-    await screen.findByText("Most combative of stage 1: nobody");
+    await screen.findByText("Más combativo de la etapa 1: nadie");
     expect(setCombative).toHaveBeenCalledExactlyOnceWith(tour, 1, null, "token");
     await waitFor(() => expect(nobody()).not.toBeInTheDocument());
 });
 
 test("only the races with a most combative rider that have started are there", async () => {
     open([itzulia, giro, tour, vuelta], "/admin/set_combative?competition=giro");
-    await screen.findByText("Stage 2: nobody chosen");
+    await screen.findByText("Etapa 2: nadie elegido");
     expect(text(COMPETITION)).toBe("Giro");
     act(() => select(COMPETITION).openDropdown());
     const options = select(COMPETITION).findDropdown().findOptions().map(option => option.getElement());
@@ -152,17 +175,17 @@ test("only the races with a most combative rider that have started are there", a
 
 test("another race has its own stages and riders", async () => {
     open([tour, giro]);
-    await screen.findByText("Stage 2: nobody chosen");
+    await screen.findByText("Etapa 2: nadie elegido");
     await userEvent.click(rider("Ben HEALY"));
     saved = {21: null};
     choose(COMPETITION, "giro");
-    await screen.findByText("Stage 21: nobody chosen");
+    await screen.findByText("Etapa 21: nadie elegido");
     expect(getRiders).toHaveBeenLastCalledWith(giro, expect.anything(), "token");
 });
 
 test.each([
-    ["no race can have one", [itzulia, vuelta], /No race with a most combative rider has started yet/],
-    ["no stage has points", [tour], /This race has no stage with points yet/]
+    ["no race can have one", [itzulia, vuelta], /Todavía no ha empezado ninguna carrera con más combativo/],
+    ["no stage has points", [tour], /Esta carrera todavía no tiene ninguna etapa con puntos/]
 ])("when %s, it says so", async (_, competitions, message) => {
     saved = {};
     open(competitions);
@@ -179,10 +202,10 @@ test("if the stages can't be loaded, it says so", async () => {
 test("if it can't be saved, it says so and the rider is still chosen", async () => {
     mocked(setCombative).mockRejectedValue(new Error("Network Error"));
     open([tour]);
-    await screen.findByText("Stage 2: nobody chosen");
+    await screen.findByText("Etapa 2: nadie elegido");
     await userEvent.click(rider("Ben HEALY"));
     await userEvent.click(save());
-    await screen.findByText("Error when setting the most combative rider");
+    await screen.findByText("No se ha podido guardar el más combativo");
     expect(rider("Ben HEALY")).toBeChecked();
     expect(save()).toBeEnabled();
 });

@@ -1,24 +1,20 @@
-import SpaceBetween from "@cloudscape-design/components/space-between";
-import React, { useState } from "react";
+import React, {useState} from "react";
+import {useTranslation} from "react-i18next";
 import Autosuggest from "@cloudscape-design/components/autosuggest";
-import { KNOWN_RACES, KnownRace } from "common/races";
-import NavigationBar from "components/NavigationBar";
-import Container from "@cloudscape-design/components/container";
-import Header from "@cloudscape-design/components/header";
-import { FlashbarProps } from "@cloudscape-design/components/flashbar";
-import FormField from "@cloudscape-design/components/form-field";
-import Form from "@cloudscape-design/components/form";
-import Input from "@cloudscape-design/components/input";
 import Button from "@cloudscape-design/components/button";
-import AddCompetitionButton from "pages/admin/pages/add_competition/components/AddCompetitionButton";
+import {FlashbarProps} from "@cloudscape-design/components/flashbar";
+import Form from "@cloudscape-design/components/form";
+import FormField from "@cloudscape-design/components/form-field";
+import Input from "@cloudscape-design/components/input";
+import SpaceBetween from "@cloudscape-design/components/space-between";
+import {KNOWN_RACES, KnownRace} from "common/races";
 import NewCompetition from "model/admin/NewCompetition";
-import Box from "@cloudscape-design/components/box";
-import Link from "@cloudscape-design/components/link";
-import SubmitFlashbar from "components/SubmitFlashbar";
-import { RaceKind } from "model/RaceKind";
+import {RaceKind} from "model/RaceKind";
+import AdminLayout from "pages/admin/components/AdminLayout";
 import RaceFeaturesField from "pages/admin/components/RaceFeaturesField";
 import RaceKindField from "pages/admin/components/RaceKindField";
 import StartTimeField from "pages/admin/components/StartTimeField";
+import AddCompetitionButton from "pages/admin/pages/add_competition/components/AddCompetitionButton";
 
 
 const getCode = (race: KnownRace, year: number | undefined): string => `${race.code}_${year}`;
@@ -49,141 +45,97 @@ const withYear = (competition: NewCompetition, year: number | undefined): NewCom
 
 const AddCompetitionPage: React.FC = () => {
 
+    const {t} = useTranslation(["admin", "common"]);
     const [competition, setCompetition] = useState<NewCompetition>({});
-    const [buttonEnabled, setButtonEnabled] = useState(true);
     const [submitMessage, setSubmitMessage] = useState<FlashbarProps.MessageDefinition>();
 
-    const changeCompetition = (competition: NewCompetition): void => {
-        setCompetition(competition);
-        setButtonEnabled(true);
-    }
+    const change = (changes: NewCompetition): void => setCompetition({...competition, ...changes});
 
     return (
-        <SpaceBetween size="l">
-            <NavigationBar />
-            <Container
-                header={
-                    <Box variant={"span"}>
-                        <Header variant="h1">Add competition</Header>
-                        <Link variant={"info"} href={"/admin"}>Back</Link>
-                    </Box>
-                }
-            >
-                <SpaceBetween size={"m"}>
-                    {submitMessage && (
-                        <SubmitFlashbar
-                            submitMessage={submitMessage}
-                            setSubmitMessage={setSubmitMessage}
-                        />
-                    )}
-                    <form onSubmit={e => e.preventDefault()}>
-                        <Form
-                            actions={
-                                <SpaceBetween direction="horizontal" size="xs">
-                                    <Button formAction="none" variant="link" href="/">
-                                        Cancelar
-                                    </Button>
-                                    <AddCompetitionButton
-                                        competition={competition}
-                                        setCompetition={setCompetition}
-                                        buttonEnabled={buttonEnabled}
-                                        setButtonEnabled={setButtonEnabled}
-                                        setSubmitMessage={setSubmitMessage}
-                                    />
-                                </SpaceBetween>
-                            }
-                        >
-                            <SpaceBetween direction="vertical" size="l">
-                                <FormField key={"year"} label={<Header variant="h2">Year</Header>}>
-                                    <Input
-                                        inputMode="numeric"
-                                        onChange={({ detail }) => changeCompetition(
-                                            withYear(competition, parseInt(detail.value, 10) || undefined)
-                                        )}
-                                        value={competition?.year?.toString() || ""}
-                                    />
-                                </FormField>
-                                <FormField
-                                    key={"code"}
-                                    label={<Header variant="h2">Code</Header>}
-                                    description="Choose the race, and the rest is filled in. Its results are found by this code."
-                                    warningText={competition.code && !findRace(competition)
-                                        && "There are no results for this code: the race couldn't be scored. Choose one of the list."}
-                                >
-                                    <Autosuggest
-                                        options={competition.year ? KNOWN_RACES.map(race => ({
-                                            value: getCode(race, competition.year),
-                                            description: race.name
-                                        })) : []}
-                                        empty="Fill in the year first."
-                                        enteredTextLabel={code => `Use: "${code}"`}
-                                        onChange={({ detail }) => changeCompetition(withCode(competition, detail.value))}
-                                        value={competition?.code || ""}
-                                    />
-                                </FormField>
-                                <FormField key={"name"} label={<Header variant="h2">Name</Header>}>
-                                    <Input
-                                        inputMode="text"
-                                        onChange={({ detail }) => changeCompetition({
-                                            ...competition,
-                                            name: detail.value
-                                        })}
-                                        value={competition?.name || ""}
-                                    />
-                                </FormField>
-                                <RaceKindField
-                                    kind={competition.kind}
-                                    onChange={kind => changeCompetition(withKind(competition, kind))}
-                                />
-                                <RaceFeaturesField
-                                    kind={competition.kind}
-                                    features={competition.features}
-                                    onChange={features => changeCompetition({...competition, features})}
-                                />
-                                <FormField key={"logoUrl"} label={<Header variant="h2">Logo URL</Header>}>
-                                    <Input
-                                        inputMode="url"
-                                        onChange={({ detail }) => changeCompetition({
-                                            ...competition,
-                                            logoUrl: detail.value
-                                        })}
-                                        value={competition?.logoUrl || ""}
-                                    />
-                                </FormField>
-                                <StartTimeField
-                                    startsAt={competition.startsAt}
-                                    onChange={startsAt => changeCompetition({...competition, startsAt})}
-                                    isOpen
-                                />
-                                {competition.kind !== RaceKind.ONE_DAY && (
-                                    <FormField key={"numberOfStages"} label={<Header variant="h2">Number of stages</Header>}>
-                                        <Input
-                                            inputMode="numeric"
-                                            onChange={({ detail }) => changeCompetition({
-                                                ...competition,
-                                                numberOfStages: parseInt(detail.value, 10) || undefined
-                                            })}
-                                            value={competition?.numberOfStages?.toString() || ""}
-                                        />
-                                    </FormField>
+        <AdminLayout title={t("pages.addCompetition.title")} message={submitMessage} setMessage={setSubmitMessage}>
+            <form onSubmit={e => e.preventDefault()}>
+                <Form
+                    actions={
+                        <SpaceBetween direction="horizontal" size="xs">
+                            <Button formAction="none" variant="link" href="/admin">{t("common:buttons.cancel")}</Button>
+                            <AddCompetitionButton
+                                competition={competition}
+                                onAdded={() => setCompetition({})}
+                                setSubmitMessage={setSubmitMessage}
+                            />
+                        </SpaceBetween>
+                    }
+                >
+                    <SpaceBetween size="l">
+                        <FormField label={t("fields.year")}>
+                            <Input
+                                inputMode="numeric"
+                                value={competition.year?.toString() ?? ""}
+                                onChange={({detail}) => setCompetition(
+                                    withYear(competition, parseInt(detail.value, 10) || undefined)
                                 )}
-                                <FormField key={"shortName"} label={<Header variant="h2">Short name</Header>}>
-                                    <Input
-                                        inputMode="text"
-                                        onChange={({ detail }) => changeCompetition({
-                                            ...competition,
-                                            shortName: detail.value
-                                        })}
-                                        value={competition?.shortName || ""}
-                                    />
-                                </FormField>
-                            </SpaceBetween>
-                        </Form>
-                    </form>
-                </SpaceBetween>
-            </Container>
-        </SpaceBetween>
-    )
+                            />
+                        </FormField>
+                        <FormField
+                            label={t("fields.code")}
+                            description={t("race.codeHint")}
+                            warningText={competition.code && !findRace(competition) && t("race.unknownCode")}
+                        >
+                            <Autosuggest
+                                options={competition.year ? KNOWN_RACES.map(race => ({
+                                    value: getCode(race, competition.year),
+                                    description: race.name
+                                })) : []}
+                                empty={t("race.yearFirst")}
+                                enteredTextLabel={code => t("race.useCode", {code})}
+                                value={competition.code ?? ""}
+                                onChange={({detail}) => setCompetition(withCode(competition, detail.value))}
+                            />
+                        </FormField>
+                        <FormField label={t("fields.name")}>
+                            <Input value={competition.name ?? ""} onChange={({detail}) => change({name: detail.value})}/>
+                        </FormField>
+                        <RaceKindField
+                            kind={competition.kind}
+                            onChange={kind => setCompetition(withKind(competition, kind))}
+                        />
+                        <RaceFeaturesField
+                            kind={competition.kind}
+                            features={competition.features}
+                            onChange={features => change({features})}
+                        />
+                        <FormField label={t("fields.logoUrl")}>
+                            <Input
+                                inputMode="url"
+                                value={competition.logoUrl ?? ""}
+                                onChange={({detail}) => change({logoUrl: detail.value})}
+                            />
+                        </FormField>
+                        <StartTimeField
+                            startsAt={competition.startsAt}
+                            onChange={startsAt => change({startsAt})}
+                            isOpen
+                        />
+                        {competition.kind !== RaceKind.ONE_DAY && (
+                            <FormField label={t("fields.numberOfStages")}>
+                                <Input
+                                    inputMode="numeric"
+                                    value={competition.numberOfStages?.toString() ?? ""}
+                                    onChange={({detail}) => change({numberOfStages: parseInt(detail.value, 10) || undefined})}
+                                />
+                            </FormField>
+                        )}
+                        <FormField label={t("fields.shortName")}>
+                            <Input
+                                value={competition.shortName ?? ""}
+                                onChange={({detail}) => change({shortName: detail.value})}
+                            />
+                        </FormField>
+                    </SpaceBetween>
+                </Form>
+            </form>
+        </AdminLayout>
+    );
 };
 
 export default AddCompetitionPage;

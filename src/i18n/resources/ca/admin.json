@@ -29,25 +29,101 @@
     "addPenalty": "Afegir penalització",
     "removePenalty": "Eliminar penalització"
   },
-  "common": {
-    "submit": "Envia",
-    "cancel": "Cancel·la",
-    "back": "Enrere",
+  "fields": {
     "name": "Nom",
+    "writeName": "Escriu el nom",
+    "shortName": "Nom curt",
     "year": "Any",
     "code": "Codi",
     "logoUrl": "URL del logotip",
     "numberOfStages": "Nombre d'etapes",
-    "shortName": "Nom curt",
-    "ttt": "CRE",
-    "alternateSource": "Font alternativa",
-    "addPenaltyPoints": "Afegir punts de penalització"
+    "stage": "Etapa",
+    "country": "País",
+    "photoUrl": "URL de la foto (opcional)",
+    "link": "Enllaç (opcional)",
+    "league": "Lliga",
+    "player": "Jugador",
+    "race": "Cursa",
+    "rider": "Ciclista",
+    "team": "Equip",
+    "points": "Punts"
+  },
+  "race": {
+    "codeHint": "Tria la cursa i la resta s'omple sola. Amb aquest codi es busquen els seus resultats.",
+    "unknownCode": "No hi ha resultats per a aquest codi, així que la cursa no es podria puntuar. Tria'n un de la llista.",
+    "codeFixed": "No es pot canviar: amb ell es desa tot el d'aquesta cursa.",
+    "yearFirst": "Escriu abans l'any",
+    "useCode": "Fer servir «{{code}}»",
+    "kind": "Tipus de cursa",
+    "kindHint": "Decideix els punts, i la mida i el pressupost dels equips. No el canviïs si ja hi ha equips desats.",
+    "kinds": {
+      "GRAND_TOUR": "Gran volta",
+      "ONE_WEEK": "Volta d'una setmana",
+      "ONE_DAY": "Cursa d'un dia"
+    },
+    "chooseKind": "Tria un tipus",
+    "features": "Què té",
+    "featuresHint": "Les preguntes, el capità i els mallots canvien al moment, per a tothom. La resta són punts dels ciclistes: si una etapa ja els té, torna a puntuar-la.",
+    "featuresError": "No s'ha pogut carregar, així que es quedarà com està.",
+    "feature": {
+      "QUESTIONS": "Preguntes",
+      "CAPTAIN": "Capità",
+      "COMBATIVE": "Més combatiu",
+      "LAST_RIDER": "Últim de la general",
+      "FIRST_BASQUE": "Primer basc",
+      "JERSEYS": "Mallots"
+    },
+    "featureHint": {
+      "QUESTIONS": "La seva pàgina, el seu lloc al menú i els seus avisos surten quan n'afegeixes la primera.",
+      "CAPTAIN": "Cada equip en necessita un, i els seus punts es multipliquen.",
+      "COMBATIVE": "Punts per al de cada etapa.",
+      "LAST_RIDER": "Punts per a l'últim de la classificació general final.",
+      "FIRST_BASQUE": "Punts per al millor de la classificació final.",
+      "JERSEYS": "Els dels jugadors, i el guanyador de cada etapa. No donen punts."
+    },
+    "startsAt": "Hora d'inici",
+    "startsAtHint": "En hora espanyola. Els equips i les preguntes es tanquen sols a aquesta hora. Deixa-la buida per tancar-los a mà.",
+    "bothOrNone": "Posa la data i l'hora, o cap de les dues.",
+    "hasPassed": "Aquesta hora ja ha passat: la competició es tancarà tan bon punt la desis.",
+    "date": "Data",
+    "time": "Hora",
+    "chooseDate": "Triar la data",
+    "changeDate": "Canviar la data, {{date}}",
+    "dateFormat": "AAAA/MM/DD",
+    "timeFormat": "hh:mm",
+    "state": "Estat",
+    "states": {
+      "NOT_STARTED": "Per començar",
+      "STARTED": "En marxa",
+      "FINISHED": "Acabada"
+    },
+    "mountainStages": "Etapes de muntanya",
+    "mountainStagesHint": "Només decideixen el mallot de la muntanya. Mentre no n'hi hagi cap, es llegeixen de Wikipedia en puntuar una etapa.",
+    "chooseStages": "Tria les etapes",
+    "missing": "Falta: {{fields}}"
+  },
+  "riders": {
+    "title": "Ciclistes",
+    "loading": "Carregant ciclistes",
+    "none": "No hi ha ciclistes"
+  },
+  "countries": {
+    "basqueCountry": "País Basc"
+  },
+  "report": {
+    "notInCompetition": "Punts per a ningú, perquè no són a la competició: {{riders}}.",
+    "combative": "Més combatiu: {{riders}}.",
+    "combativeRider": "{{rider}} (etapa {{stage}})",
+    "combativeNotInCompetition": "El més combatiu de l'etapa {{stage}}, {{name}}, no és a la competició. Si és una altra manera d'escriure un nom, afegeix-la com a sinònim i torna a puntuar una etapa.",
+    "withoutCombative_one": "Encara sense més combatiu: etapa {{stages}}. Les contrarellotges no en tenen. Els altres es tornen a buscar amb cada etapa, i també es poden posar a mà.",
+    "withoutCombative_other": "Encara sense més combatiu: etapes {{stages}}. Les contrarellotges no en tenen. Els altres es tornen a buscar amb cada etapa, i també es poden posar a mà."
   },
   "pages": {
     "addCompetition": {
       "title": "Afegir competició",
       "success": "Competició afegida correctament",
-      "error": "Error en afegir la competició"
+      "error": "Error en afegir la competició",
+      "exists": "Ja hi ha una competició amb aquest codi."
     },
     "editCompetition": {
       "title": "Editar competició",
@@ -104,12 +180,58 @@
     "addPoints": {
       "title": "Afegir punts",
       "success": "Punts afegits correctament",
-      "error": "Error en afegir els punts"
+      "error": "No s'han pogut afegir els punts",
+      "hint": "Una etapa es pot puntuar quan arriba el seu últim ciclista: uns minuts després del guanyador en pla, i fins a 45 a la muntanya. Tornar-la a puntuar substitueix els seus punts, així que fes-ho si el jurat canvia alguna cosa.",
+      "ttt": "Contrarellotge per equips",
+      "tttHint": "Només al Tour i a la Vuelta, i no amb la font alternativa.",
+      "alternateSource": "Font alternativa",
+      "alternateSourceHint": "CQ Ranking i Wikipedia, en lloc del web de la cursa. Tenen els resultats més tard, aquella mateixa nit.",
+      "again": "L'acabes de puntuar",
+      "incomplete": "No s'han pogut llegir tots els resultats, i no s'ha desat res. Si l'etapa tot just ha acabat, torna-ho a provar d'aquí a uns minuts.",
+      "unknownRider": "No es reconeix el nom d'un ciclista, i no s'ha desat res. Afegeix-lo com a sinònim i torna-ho a provar.",
+      "setByHand": "Posar-lo a mà"
     },
     "recalculatePoints": {
       "title": "Recalcular punts",
       "success": "Punts recalculats correctament",
-      "error": "Error en recalcular els punts"
+      "error": "Error en recalcular els punts",
+      "hint": "Torna a sumar els punts de cada ciclista i a buscar l'equip ideal, amb les etapes ja puntuades. No llegeix resultats nous."
+    },
+    "setCombative": {
+      "title": "Marcar el més combatiu",
+      "hint": "Per quan les fonts triguen massa, o tenen algú altre. Si tornes a puntuar l'etapa es manté qui posis aquí, tret que aleshores les fonts ja tinguin algú.",
+      "noRace": "Encara no ha començat cap cursa amb més combatiu. Quines en tenen es tria a <1>Editar competició</1>.",
+      "noStage": "Aquesta cursa encara no té cap etapa amb punts. Quan en puntuïs una, aquí podràs posar-ne el més combatiu.",
+      "stageHint": "Només surten les que tenen punts. Les contrarellotges no tenen més combatiu.",
+      "nobodyYet": "Ningú encara",
+      "nobodyChosen": "ningú triat",
+      "nobody": "ningú",
+      "chosen": "Etapa {{stage}}: {{rider}}",
+      "setNobody": "Deixar-la sense ningú",
+      "search": "Cerca per nom o equip",
+      "success": "Més combatiu de l'etapa {{stage}}: {{rider}}",
+      "error": "No s'ha pogut desar el més combatiu"
+    },
+    "addRider": {
+      "title": "Afegir ciclista",
+      "success": "Ciclista afegit",
+      "added": "{{name}}, amb el número {{id}}. Si ja hi era, no ha canviat.",
+      "error": "No s'ha pogut afegir el ciclista"
+    },
+    "addRiderSynonym": {
+      "title": "Afegir sinònim de ciclista",
+      "name": "Nom tal com surt als resultats",
+      "nameHint": "El que no es reconeix, per exemple «T. Pogacar».",
+      "search": "Cercar",
+      "searchError": "No s'ha pogut cercar el nom",
+      "known": "Aquest nom ja es reconeix",
+      "knownHint": "«{{name}}» no necessita cap sinònim.",
+      "none": "No hi ha ningú amb un nom semblant",
+      "noneHint": "Afegeix abans «{{name}}» com a ciclista.",
+      "rider": "Ciclista a qui correspon «{{name}}»",
+      "save": "Desar el sinònim",
+      "success": "Sinònim desat",
+      "error": "No s'ha pogut desar el sinònim"
     },
     "deletePoints": {
       "title": "Esborrar punts",
@@ -165,31 +287,39 @@
     "addRiderSynonyms": {
       "title": "Afegir sinònims de ciclistes",
       "success": "Sinònims afegits correctament",
-      "error": "Error en afegir els sinònims"
+      "error": "Error en afegir els sinònims",
+      "search": "Cercar noms desconeguts",
+      "searchError": "No s'han pogut cercar els noms",
+      "allKnown": "Es reconeixen tots els noms"
     },
     "addTeamSynonyms": {
-      "title": "Afegir sinònims d'equips",
-      "success": "Sinònims afegits correctament",
-      "error": "Error en afegir els sinònims"
+      "title": "Afegir sinònims d'equips"
     },
     "setBasqueness": {
       "title": "Marcar basquitat dels ciclistes",
       "success": "Basquitat actualitzada correctament",
-      "error": "Error en actualitzar la basquitat"
+      "error": "Error en actualitzar la basquitat",
+      "hint": "Tots els ciclistes desats d'Espanya, França i el País Basc, els més nous primer.",
+      "countryOf": "País de {{rider}}",
+      "kept": "Els teus canvis encara són aquí. Torna-ho a provar."
     },
     "addPenalty": {
       "title": "Afegir penalització",
       "success": "Penalització afegida correctament",
-      "error": "Error en afegir la penalització"
+      "error": "Error en afegir la penalització",
+      "hint": "Es resta a la classificació d'aquesta cursa, en aquesta lliga. Si ja en tenia una altra, se sumen.",
+      "choosePlayer": "Tria la lliga i el jugador",
+      "writePoints": "Escriu quants punts, sense decimals",
+      "done_one": "{{player}}: {{count}} punt menys a {{race}} ({{league}})",
+      "done_other": "{{player}}: {{count}} punts menys a {{race}} ({{league}})"
     },
     "removePenalty": {
       "title": "Eliminar penalització",
       "success": "Penalització eliminada correctament",
-      "error": "Error en eliminar la penalització"
+      "error": "Error en eliminar la penalització",
+      "hint": "Es treuen totes les que tingui en aquesta cursa, en aquesta lliga.",
+      "done": "{{player}}: sense penalització a {{race}} ({{league}})"
     }
-  },
-  "fields": {
-    "stage": "Etapa"
   },
   "pending": {
     "title": "Pendent",

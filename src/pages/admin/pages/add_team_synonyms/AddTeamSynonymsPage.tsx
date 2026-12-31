@@ -1,135 +1,45 @@
-import SpaceBetween from "@cloudscape-design/components/space-between";
 import React, {useState} from "react";
-import NavigationBar from "components/NavigationBar";
-import Container from "@cloudscape-design/components/container";
-import Header from "@cloudscape-design/components/header";
-import Textarea from "@cloudscape-design/components/textarea";
+import {useTranslation} from "react-i18next";
+import Alert from "@cloudscape-design/components/alert";
 import {FlashbarProps} from "@cloudscape-design/components/flashbar";
-import Box from "@cloudscape-design/components/box";
-import TeamAndSynonyms from "model/TeamAndSynonyms";
-import Select, { SelectProps } from "@cloudscape-design/components/select";
-import TeamSynonym from "model/TeamSynonym";
-import GetTeamSynonymsButton from "pages/admin/pages/add_team_synonyms/components/GetTeamSynonymsButton";
-import AddTeamSynonymsButton from "pages/admin/pages/add_team_synonyms/components/AddTeamSynonymsButton";
-import Link from "@cloudscape-design/components/link";
-import SubmitFlashbar from "components/SubmitFlashbar";
-import Competition from "model/Competition";
+import addTeamSynonyms from "api/addTeamSynonyms";
+import getTeamSynonyms from "api/getTeamSynonyms";
 import CompetitionsSelect from "components/CompetitionsSelect";
+import {useAuth} from "hooks/useAuth";
+import Competition from "model/Competition";
 import {CompetitionState} from "model/CompetitionState";
+import AdminLayout from "pages/admin/components/AdminLayout";
+import SynonymsFromList from "pages/admin/components/SynonymsFromList";
 
 
 const AddTeamSynonymsPage: React.FC = () => {
 
-    const [ridersText, setRidersText] = useState("");
-    const [getSynonymsButtonEnabled, setGetSynonymsButtonEnabled] = useState(true);
+    const {t} = useTranslation("admin");
+    const [{user}] = useAuth();
+    const [competition, setCompetition] = useState<Competition>();
     const [submitMessage, setSubmitMessage] = useState<FlashbarProps.MessageDefinition>();
-    const [teamSynonyms, setTeamSynonyms] = useState<TeamAndSynonyms[]>();
-    const [selectedSynonyms, setSelectedSynonyms] = useState<Map<string, TeamSynonym>>(new Map());
-    const [selectedCompetition, setSelectedCompetition] = useState<Competition>();
-    const [selectedOptions, setSelectedOptions] = useState<Map<string, SelectProps.Option>>(new Map());
-
-    const changeSelectedSynonyms = (teamSynonym: TeamAndSynonyms, selectedOption: string | undefined): void => {
-        const selectedSynonym = teamSynonym.synonyms
-            .filter(synonym => synonym.synonym === selectedOption)
-            .find(s => s);
-        if (selectedSynonym) {
-            const newMap = selectedSynonyms.set(teamSynonym.teamName, selectedSynonym);
-            setSelectedSynonyms(newMap);
-            const selectedOptionsCopy = new Map(selectedOptions);
-            selectedOptionsCopy.set(teamSynonym.teamName, {
-                label: selectedSynonyms.get(teamSynonym.teamName)?.synonym,
-                value: selectedSynonyms.get(teamSynonym.teamName)?.synonym
-            });
-            setSelectedOptions(selectedOptionsCopy);
-        }
-    }
 
     return (
-        <SpaceBetween size="l">
-            <NavigationBar/>
-            <Container
-                header={
-                    <Box variant={"span"}>
-                        <Header variant="h1">Add team synonyms</Header>
-                        <Link variant={"info"} href={"/admin"}>Back</Link>
-                    </Box>
-                }
-            >
-                <SpaceBetween size={"m"}>
-                    <CompetitionsSelect
-                        selectedCompetition={selectedCompetition}
-                        setSelectedCompetition={setSelectedCompetition}
-                        disabledStates={[CompetitionState.STARTED, CompetitionState.FINISHED]}
-                    />
-                    {selectedCompetition &&
-                        <SpaceBetween size={"m"}>
-                            {submitMessage && (
-                                <SubmitFlashbar
-                                    submitMessage={submitMessage}
-                                    setSubmitMessage={setSubmitMessage}
-                                />
-                            )}
-                            <Container header={<Header variant="h3">Initial teams</Header>}>
-                                <SpaceBetween size={"m"}>
-                                    <Textarea
-                                        onChange={({detail}) => {
-                                            setRidersText(detail.value);
-                                            setGetSynonymsButtonEnabled(true);
-                                        }}
-                                        value={ridersText}
-                                        disableBrowserAutocorrect
-                                        disableBrowserSpellcheck
-                                        rows={15}
-                                        placeholder="Add teams"
-                                    />
-                                    <GetTeamSynonymsButton
-                                        ridersText={ridersText}
-                                        setRidersText={setRidersText}
-                                        buttonEnabled={getSynonymsButtonEnabled}
-                                        setButtonEnabled={setGetSynonymsButtonEnabled}
-                                        setSubmitMessage={setSubmitMessage}
-                                        setTeamSynonyms={setTeamSynonyms}
-                                        competition={selectedCompetition}
-                                    />
-                                </SpaceBetween>
-                            </Container>
-
-                            {(teamSynonyms != undefined && teamSynonyms.length > 0) ? (
-                                <Container header={<Header variant="h3">Synonyms</Header>}>
-                                    <SpaceBetween size={"m"}>
-                                        {teamSynonyms.map(teamSynonym => {
-                                            return (
-                                                <Box key={`${teamSynonym.teamName}-box`}>
-                                                    <Header variant={"h3"}>{teamSynonym.teamName}</Header>
-                                                    <Select
-                                                        selectedOption={selectedOptions.get(teamSynonym.teamName) || null}
-                                                        onChange={({detail}) =>
-                                                            changeSelectedSynonyms(teamSynonym, detail.selectedOption.value)}
-                                                        options={teamSynonym.synonyms.map((synonym, index) => ({
-                                                            label: `${index} - ${synonym.synonym} (${synonym.distance})`,
-                                                            value: synonym.synonym
-                                                        }))}
-                                                        selectedAriaLabel="Selected"
-                                                        key={`${teamSynonym.teamName}-select`}
-                                                    />
-                                                </Box>
-                                            );
-                                        })}
-                                        <Box float="right">
-                                            <AddTeamSynonymsButton
-                                                synonyms={selectedSynonyms}
-                                                setSubmitMessage={setSubmitMessage}
-                                            />
-                                        </Box>
-                                    </SpaceBetween>
-                                </Container>
-                            ) : null}
-                        </SpaceBetween>
-                    }
-                </SpaceBetween>
-            </Container>
-        </SpaceBetween>
-    )
+        <AdminLayout title={t("pages.addTeamSynonyms.title")} message={submitMessage} setMessage={setSubmitMessage}>
+            <CompetitionsSelect
+                selectedCompetition={competition}
+                setSelectedCompetition={setCompetition}
+                disabledStates={[CompetitionState.STARTED, CompetitionState.FINISHED]}
+                empty={<Alert>{t("noneOpen")}</Alert>}
+            />
+            {competition && (
+                <SynonymsFromList
+                    // The teams of another season are others.
+                    key={competition.code}
+                    placeholder={t("pages.addRiders.chooseTeam")}
+                    findUnknown={async riders => (await getTeamSynonyms(riders, competition, user?.token))
+                        .map(({teamName, synonyms}) => ({name: teamName, synonyms}))}
+                    save={synonyms => addTeamSynonyms(synonyms, user?.token)}
+                    setSubmitMessage={setSubmitMessage}
+                />
+            )}
+        </AdminLayout>
+    );
 };
 
 export default AddTeamSynonymsPage;

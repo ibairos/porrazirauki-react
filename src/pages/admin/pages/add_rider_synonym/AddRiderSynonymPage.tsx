@@ -1,136 +1,141 @@
-import SpaceBetween from "@cloudscape-design/components/space-between";
 import React, {useState} from "react";
-import NavigationBar from "components/NavigationBar";
-import Container from "@cloudscape-design/components/container";
-import Header from "@cloudscape-design/components/header";
+import {useTranslation} from "react-i18next";
+import {useMutation} from "@tanstack/react-query";
+import Box from "@cloudscape-design/components/box";
+import Button from "@cloudscape-design/components/button";
 import {FlashbarProps} from "@cloudscape-design/components/flashbar";
 import FormField from "@cloudscape-design/components/form-field";
 import Input from "@cloudscape-design/components/input";
-import Select, {SelectProps} from "@cloudscape-design/components/select";
-import Box from "@cloudscape-design/components/box";
-import Link from "@cloudscape-design/components/link";
-import SubmitFlashbar from "components/SubmitFlashbar";
-import RiderSynonym from "model/RiderSynonym";
-import SearchRiderSynonymsButton from "pages/admin/pages/add_rider_synonym/components/SearchRiderSynonymsButton";
-import AddRiderSynonymsButton from "pages/admin/pages/add_rider_synonyms/components/AddRiderSynonymsButton";
+import {SelectProps} from "@cloudscape-design/components/select";
+import SpaceBetween from "@cloudscape-design/components/space-between";
+import addRiderSynonyms from "api/addRiderSynonyms";
+import getRiderSynonyms from "api/getRiderSynonyms";
+import {useAuth} from "hooks/useAuth";
+import AdminLayout from "pages/admin/components/AdminLayout";
+import SearchableSelect from "pages/admin/components/SearchableSelect";
+import {toNameOptions} from "pages/admin/util/toNameOptions";
 
 
+/** Another spelling of the name of a rider, found in some results. */
 const AddRiderSynonymPage: React.FC = () => {
 
-    const [riderName, setRiderName] = useState("");
-    const [searchButtonEnabled, setSearchButtonEnabled] = useState(true);
-    const [candidates, setCandidates] = useState<RiderSynonym[]>();
-    const [selectedCandidate, setSelectedCandidate] = useState<RiderSynonym>();
+    const {t} = useTranslation(["admin", "common"]);
+    const [{user}] = useAuth();
+    const [typedName, setTypedName] = useState("");
+    // Whom it may be, with the name that was searched: another one may be somebody else.
+    const [found, setFound] = useState<{name: string, options: SelectProps.Option[]}>();
+    const [chosenId, setChosenId] = useState<string>();
     const [submitMessage, setSubmitMessage] = useState<FlashbarProps.MessageDefinition>();
 
-    const changeRiderName = (newName: string): void => {
-        setRiderName(newName);
-        setSearchButtonEnabled(true);
-        // The candidate list belongs to the name it was searched for. Editing the
-        // name after a search would otherwise let the admin submit the previous
-        // rider's preferredNameId under the new spelling.
-        setCandidates(undefined);
-        setSelectedCandidate(undefined);
-        // Same reasoning for the flashbar: "«T. Pogacar» already resolves" names a
-        // specific spelling, so it must not outlive the spelling it describes.
+    const name = typedName.trim();
+    const options = found?.name === name ? found.options : [];
+    const chosen = options.find(({value}) => value === chosenId);
+
+    const changeName = (newName: string): void => {
+        setTypedName(newName);
+        setFound(undefined);
+        setChosenId(undefined);
+        // It was about the other name.
         setSubmitMessage(undefined);
-    }
+    };
 
-    const changeSelectedCandidate = (preferredNameId: string | undefined): void => {
-        // Match on preferredNameId, never on the synonym text: the candidate list
-        // can hold the same display string under two different preferred names
-        // (e.g. "Tadej Pogačar" and "Tadej Pogacar"), and picking the wrong one
-        // would attach the synonym to the wrong rider.
-        setSelectedCandidate(
-            candidates?.find(candidate => String(candidate.preferredNameId) === preferredNameId)
-        );
-    }
+    const {mutate: search, isPending: isSearching} = useMutation({
+        mutationFn: (searched: string) => getRiderSynonyms([{name: searched}], user?.token),
+        onMutate: () => setSubmitMessage(undefined),
+        onSuccess: ([unknown], searched) => {
+            // The API leaves out the names that it knows.
+            if (!unknown) {
+                setSubmitMessage({
+                    type: "info",
+                    header: t("pages.addRiderSynonym.known"),
+                    content: t("pages.addRiderSynonym.knownHint", {name: searched})
+                });
+            } else if (!unknown.synonyms.length) {
+                setSubmitMessage({
+                    type: "info",
+                    header: t("pages.addRiderSynonym.none"),
+                    content: t("pages.addRiderSynonym.noneHint", {name: searched}),
+                    action: <Button href="/admin/add_rider">{t("pages.addRider.title")}</Button>
+                });
+            } else {
+                setFound({name: searched, options: toNameOptions(unknown.synonyms)});
+            }
+        },
+        onError: () => setSubmitMessage({
+            type: "error",
+            header: t("pages.addRiderSynonym.searchError"),
+            content: t("common:errors.tryAgain")
+        })
+    });
 
-    const candidateOptions: SelectProps.Option[] = (candidates || []).map((candidate, index) => ({
-        label: `${index} - ${candidate.synonym} (${candidate.distance})`,
-        value: String(candidate.preferredNameId)
-    }));
-
-    // Picked out of the very list the dropdown renders, so the collapsed trigger
-    // shows the same text as the option that was chosen.
-    const selectedOption = selectedCandidate
-        ? candidateOptions.find(option => option.value === String(selectedCandidate.preferredNameId)) || null
-        : null;
+    const {mutate: save, isPending: isSaving} = useMutation({
+        mutationFn: ({synonym, rider}: {synonym: string, rider: SelectProps.Option}) => (
+            addRiderSynonyms([{preferredNameId: Number(rider.value), synonym}], user?.token)
+        ),
+        onSuccess: (_response, {synonym, rider}) => {
+            changeName("");
+            setSubmitMessage({
+                type: "success",
+                header: t("pages.addRiderSynonym.success"),
+                content: `${synonym} → ${rider.label}`
+            });
+        },
+        onError: () => setSubmitMessage({
+            type: "error",
+            header: t("pages.addRiderSynonym.error"),
+            content: t("common:errors.tryAgain")
+        })
+    });
 
     return (
-        <SpaceBetween size="l">
-            <NavigationBar/>
-            <Container
-                header={
-                    <Box variant={"span"}>
-                        <Header variant="h1">Add rider synonym</Header>
-                        <Link variant={"info"} href={"/admin"}>Back</Link>
-                    </Box>
-                }
-            >
-                <SpaceBetween size={"m"}>
-                    {submitMessage && (
-                        <SubmitFlashbar
-                            submitMessage={submitMessage}
-                            setSubmitMessage={setSubmitMessage}
+        <AdminLayout title={t("pages.addRiderSynonym.title")} message={submitMessage} setMessage={setSubmitMessage}>
+            <form onSubmit={e => e.preventDefault()}>
+                <SpaceBetween size="m">
+                    <FormField label={t("pages.addRiderSynonym.name")} description={t("pages.addRiderSynonym.nameHint")}>
+                        <Input
+                            value={typedName}
+                            onChange={({detail}) => changeName(detail.value)}
+                            disableBrowserAutocorrect
                         />
-                    )}
-                    <Container header={<Header variant="h3">Unknown spelling</Header>}>
-                        <SpaceBetween size={"m"}>
-                            <FormField
-                                label={"Rider name as it appears in the source"}
-                                description={"The spelling that failed to resolve, e.g. \"T. Pogacar\"."}
-                            >
-                                <Input
-                                    inputMode="text"
-                                    onChange={({detail}) => changeRiderName(detail.value)}
-                                    value={riderName}
-                                    disableBrowserAutocorrect
-                                />
-                            </FormField>
-                            <Box float="right">
-                                <SearchRiderSynonymsButton
-                                    riderName={riderName}
-                                    buttonEnabled={searchButtonEnabled}
-                                    setButtonEnabled={setSearchButtonEnabled}
-                                    setSubmitMessage={setSubmitMessage}
-                                    setCandidates={setCandidates}
-                                />
-                            </Box>
-                        </SpaceBetween>
-                    </Container>
-
-                    {(candidates != undefined && candidates.length > 0) ? (
-                        <Container header={<Header variant="h3">Matching riders</Header>}>
-                            <SpaceBetween size={"m"}>
-                                <FormField label={`Rider that "${riderName.trim()}" should resolve to`}>
-                                    <Select
-                                        selectedOption={selectedOption}
-                                        onChange={({detail}) =>
-                                            changeSelectedCandidate(detail.selectedOption.value)}
-                                        options={candidateOptions}
-                                        filteringType="auto"
-                                        placeholder="Select a rider"
-                                        selectedAriaLabel="Selected"
-                                    />
-                                </FormField>
-                                {/* Already right-aligned: AddRiderSynonymsButton wraps itself in a
-                                    floated Box, so it needs no wrapper here. */}
-                                <AddRiderSynonymsButton
-                                    synonyms={
-                                        selectedCandidate
-                                            ? new Map([[riderName.trim(), selectedCandidate]])
-                                            : undefined
-                                    }
-                                    setSubmitMessage={setSubmitMessage}
-                                />
-                            </SpaceBetween>
-                        </Container>
-                    ) : null}
+                    </FormField>
+                    <Box float="right">
+                        <Button
+                            variant={options.length ? "normal" : "primary"}
+                            disabled={!name}
+                            disabledReason={t("fields.writeName")}
+                            loading={isSearching}
+                            onClick={() => search(name)}
+                        >
+                            {t("pages.addRiderSynonym.search")}
+                        </Button>
+                    </Box>
                 </SpaceBetween>
-            </Container>
-        </SpaceBetween>
-    )
+            </form>
+            {options.length > 0 && (
+                <SpaceBetween size="m">
+                    <FormField label={t("pages.addRiderSynonym.rider", {name})}>
+                        <SearchableSelect
+                            options={options}
+                            value={chosenId}
+                            onChange={setChosenId}
+                            placeholder={t("pages.addRiders.chooseRider")}
+                        />
+                    </FormField>
+                    <Box float="right">
+                        <Button
+                            variant="primary"
+                            disabled={!chosen}
+                            disabledReason={t("pages.addRiders.chooseRider")}
+                            loading={isSaving}
+                            onClick={() => chosen && save({synonym: name, rider: chosen})}
+                        >
+                            {t("pages.addRiderSynonym.save")}
+                        </Button>
+                    </Box>
+                </SpaceBetween>
+            )}
+        </AdminLayout>
+    );
 };
 
 export default AddRiderSynonymPage;

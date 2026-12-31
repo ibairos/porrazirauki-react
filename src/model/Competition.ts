@@ -12,7 +12,6 @@ class Competition {
     shortName?: string;
     /** The furthest one with points: 0 with the final classifications, -1 with none. */
     lastStage?: number;
-    updating?: boolean;
     kind?: RaceKind;
     /** How many riders a lineup has. */
     teamSize?: number;
@@ -34,7 +33,7 @@ class Competition {
     pointsUpdatedAt?: string | null;
 
     constructor(name: string, year: number, state: string, code: string, logoUrl?: string, numberOfStages?: number,
-                shortName?: string, lastStage?: number, updating?: boolean) {
+                shortName?: string, lastStage?: number) {
         this.name = name;
         this.year = year;
         this.state = CompetitionState[state as keyof typeof CompetitionState];
@@ -43,7 +42,6 @@ class Competition {
         this.numberOfStages = numberOfStages;
         this.shortName = shortName;
         this.lastStage = lastStage;
-        this.updating = updating;
     }
 
 }

@@ -36,7 +36,7 @@ const setCountry = (row: number, country: string) => {
     act(() => select?.openDropdown());
     act(() => select?.selectOptionByValue(country, {expandToViewport: true}));
 };
-const submit = () => screen.getByRole("button", {name: "Submit"});
+const submit = () => screen.getByRole("button", {name: "Guardar"});
 
 const open = async () => {
     render(
@@ -72,7 +72,7 @@ test("it asks for every rider, also those who haven't been in a race yet", async
 test("it lists who may be Basque: first the Spanish, the newest of them on top", async () => {
     await open();
     expect(rows()).toEqual([
-        ["New Spaniard", "Spain"], ["Old Spaniard", "Spain"], ["Some Frenchman", "France"], ["Known Basque", "Basque Country"]
+        ["New Spaniard", "España"], ["Old Spaniard", "España"], ["Some Frenchman", "Francia"], ["Known Basque", "País Vasco"]
     ]);
     expect(submit()).toBeDisabled();
 });
@@ -81,11 +81,11 @@ test("it saves only what has changed, as many times as needed", async () => {
     await open();
     setCountry(1, "Basque Country");
     // Still where it was, to see what has been marked.
-    expect(rows()[1]).toEqual(["Old Spaniard", "Basque Country"]);
+    expect(rows()[1]).toEqual(["Old Spaniard", "País Vasco"]);
     await userEvent.click(submit());
-    expect(await screen.findByText("Rider countries selected correctly")).toBeInTheDocument();
+    expect(await screen.findByText("Vasquismo actualizado correctamente")).toBeInTheDocument();
     expect(mocked(setRidersCountry).mock.calls[0][0]).toEqual([{riderId: 2, name: "Old Spaniard", country: "Basque Country"}]);
-    expect(rows().filter(([, country]) => country === "Basque Country").map(([rider]) => rider).sort())
+    expect(rows().filter(([, country]) => country === "País Vasco").map(([rider]) => rider).sort())
         .toEqual(["Known Basque", "Old Spaniard"]);
     expect(submit()).toBeDisabled();
 
@@ -106,7 +106,7 @@ test("what is changed while saving isn't lost", async () => {
     setCountry(2, "Basque Country");
     setCountry(0, "France");  // second thoughts about the one being saved
     finish();
-    expect(await screen.findByText("Rider countries selected correctly")).toBeInTheDocument();
+    expect(await screen.findByText("Vasquismo actualizado correctamente")).toBeInTheDocument();
 
     await waitFor(() => expect(submit()).toBeEnabled());
     await userEvent.click(submit());
@@ -122,13 +122,17 @@ test("if saving fails the changes stay, to try again", async () => {
     await open();
     setCountry(0, "Basque Country");
     await userEvent.click(submit());
-    expect(await screen.findByText("Error when setting riders' country")).toBeInTheDocument();
-    expect(rows()[0]).toEqual(["New Spaniard", "Basque Country"]);
+    expect(await screen.findByText("Error al actualizar el vasquismo")).toBeInTheDocument();
+    expect(rows()[0]).toEqual(["New Spaniard", "País Vasco"]);
     await waitFor(() => expect(submit()).toBeEnabled());
 });
 
-test("searching finds a rider among hundreds", async () => {
+test.each([
+    ["by name", "french", [["Some Frenchman", "Francia"]]],
+    ["by the name of the country that is seen", "pais vasco", [["Known Basque", "País Vasco"]]],
+    ["not by the one that is saved", "basque country", []]
+])("a rider is found among hundreds %s", async (_, written, found) => {
     await open();
-    act(() => table().findTextFilter()?.findInput().setInputValue("french"));
-    expect(rows()).toEqual([["Some Frenchman", "France"]]);
+    act(() => table().findTextFilter()?.findInput().setInputValue(written));
+    expect(rows()).toEqual(found);
 });

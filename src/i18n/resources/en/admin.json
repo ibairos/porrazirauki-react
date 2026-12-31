@@ -29,25 +29,101 @@
     "addPenalty": "Add penalty",
     "removePenalty": "Remove penalty"
   },
-  "common": {
-    "submit": "Submit",
-    "cancel": "Cancel",
-    "back": "Back",
+  "fields": {
     "name": "Name",
+    "writeName": "Write the name",
+    "shortName": "Short name",
     "year": "Year",
     "code": "Code",
     "logoUrl": "Logo URL",
     "numberOfStages": "Number of stages",
-    "shortName": "Short name",
-    "ttt": "TTT",
-    "alternateSource": "Alternate source",
-    "addPenaltyPoints": "Add penalty points"
+    "stage": "Stage",
+    "country": "Country",
+    "photoUrl": "Photo URL (optional)",
+    "link": "Link (optional)",
+    "league": "League",
+    "player": "Player",
+    "race": "Race",
+    "rider": "Rider",
+    "team": "Team",
+    "points": "Points"
+  },
+  "race": {
+    "codeHint": "Choose the race, and the rest is filled in. Its results are found by this code.",
+    "unknownCode": "There are no results for this code, so the race couldn't be scored. Choose one of the list.",
+    "codeFixed": "It can't be changed: everything of this race is saved with it.",
+    "yearFirst": "Write the year first",
+    "useCode": "Use “{{code}}”",
+    "kind": "Kind of race",
+    "kindHint": "It decides the points, and the size and the budget of the teams. Don't change it once there are saved teams.",
+    "kinds": {
+      "GRAND_TOUR": "Grand tour",
+      "ONE_WEEK": "One-week race",
+      "ONE_DAY": "One-day race"
+    },
+    "chooseKind": "Choose a kind",
+    "features": "What it has",
+    "featuresHint": "Questions, captain and jerseys change at once, for everybody. The others are points of the riders: if a stage already has them, score it again.",
+    "featuresError": "It couldn't be loaded, so it will stay as it is.",
+    "feature": {
+      "QUESTIONS": "Questions",
+      "CAPTAIN": "Captain",
+      "COMBATIVE": "Most combative rider",
+      "LAST_RIDER": "Last of the overall GC",
+      "FIRST_BASQUE": "First Basque",
+      "JERSEYS": "Jerseys"
+    },
+    "featureHint": {
+      "QUESTIONS": "Their page, their place in the menu and their reminders show up when you add the first one.",
+      "CAPTAIN": "Every team needs one, whose points are multiplied.",
+      "COMBATIVE": "Points for the one of each stage.",
+      "LAST_RIDER": "Points for the last one of the final general classification.",
+      "FIRST_BASQUE": "Points for the best one of the final classification.",
+      "JERSEYS": "The players' ones, and the winner of each stage. They give no points."
+    },
+    "startsAt": "Start time",
+    "startsAtHint": "In Spanish time. Teams and questions close by themselves then. Leave it empty to close them by hand.",
+    "bothOrNone": "Set both the date and the time, or none of them.",
+    "hasPassed": "This time has passed: the competition will close as soon as you save it.",
+    "date": "Date",
+    "time": "Time",
+    "chooseDate": "Choose the date",
+    "changeDate": "Change the date, {{date}}",
+    "dateFormat": "YYYY/MM/DD",
+    "timeFormat": "hh:mm",
+    "state": "State",
+    "states": {
+      "NOT_STARTED": "Yet to start",
+      "STARTED": "Under way",
+      "FINISHED": "Finished"
+    },
+    "mountainStages": "Mountain stages",
+    "mountainStagesHint": "They only decide the mountain jersey. While there are none, they are read from Wikipedia when a stage is scored.",
+    "chooseStages": "Choose the stages",
+    "missing": "Missing: {{fields}}"
+  },
+  "riders": {
+    "title": "Riders",
+    "loading": "Loading riders",
+    "none": "No riders"
+  },
+  "countries": {
+    "basqueCountry": "Basque Country"
+  },
+  "report": {
+    "notInCompetition": "Points for nobody, as they aren't in the competition: {{riders}}.",
+    "combative": "Most combative: {{riders}}.",
+    "combativeRider": "{{rider}} (stage {{stage}})",
+    "combativeNotInCompetition": "The most combative of stage {{stage}}, {{name}}, isn't in the competition. If it's another spelling, add it as a synonym and score a stage again.",
+    "withoutCombative_one": "No most combative rider yet: stage {{stages}}. Time trials have none. The others are looked for again with every stage, or you can set them by hand.",
+    "withoutCombative_other": "No most combative rider yet: stages {{stages}}. Time trials have none. The others are looked for again with every stage, or you can set them by hand."
   },
   "pages": {
     "addCompetition": {
       "title": "Add competition",
       "success": "Competition added correctly",
-      "error": "Error when adding competition"
+      "error": "Error when adding competition",
+      "exists": "There is already a competition with that code."
     },
     "editCompetition": {
       "title": "Edit competition",
@@ -104,12 +180,58 @@
     "addPoints": {
       "title": "Add points",
       "success": "Points added correctly",
-      "error": "Error when adding points"
+      "error": "The points couldn't be added",
+      "hint": "A stage can be scored when its last rider finishes: a few minutes after the winner on the flat, up to 45 in the mountains. Scoring it again replaces its points, so do it if the jury changes something.",
+      "ttt": "Team time trial",
+      "tttHint": "Only in the Tour and the Vuelta, and not with the alternate source.",
+      "alternateSource": "Alternate source",
+      "alternateSourceHint": "CQ Ranking and Wikipedia, instead of the race's own site. They have the results later, the same evening.",
+      "again": "You've just scored it",
+      "incomplete": "Not all the results could be read, and nothing was saved. If the stage has just finished, try again in a few minutes.",
+      "unknownRider": "The name of a rider isn't known, and nothing was saved. Add it as a synonym and try again.",
+      "setByHand": "Set by hand"
     },
     "recalculatePoints": {
       "title": "Recalculate points",
       "success": "Points recalculated correctly",
-      "error": "Error when recalculating points"
+      "error": "Error when recalculating points",
+      "hint": "It adds up the points of each rider and finds the ideal team again, from the stages already scored. It doesn't read new results."
+    },
+    "setCombative": {
+      "title": "Set the most combative rider",
+      "hint": "For when the sources take too long, or have someone else. Scoring the stage again keeps who you set here, unless the sources have somebody by then.",
+      "noRace": "No race with a most combative rider has started yet. Which races have one is chosen in <1>Edit competition</1>.",
+      "noStage": "This race has no stage with points yet. Once a stage is scored, you can set its most combative rider here.",
+      "stageHint": "Only the ones with points are listed. Time trials have no most combative rider.",
+      "nobodyYet": "Nobody yet",
+      "nobodyChosen": "nobody chosen",
+      "nobody": "nobody",
+      "chosen": "Stage {{stage}}: {{rider}}",
+      "setNobody": "Set nobody",
+      "search": "Search by name or team",
+      "success": "Most combative of stage {{stage}}: {{rider}}",
+      "error": "The most combative rider couldn't be saved"
+    },
+    "addRider": {
+      "title": "Add rider",
+      "success": "Rider added",
+      "added": "{{name}}, with number {{id}}. If they were already there, nothing has changed.",
+      "error": "The rider couldn't be added"
+    },
+    "addRiderSynonym": {
+      "title": "Add rider synonym",
+      "name": "Name as it appears in the results",
+      "nameHint": "The one that isn't recognized, like “T. Pogacar”.",
+      "search": "Search",
+      "searchError": "The name couldn't be searched for",
+      "known": "This name is already recognized",
+      "knownHint": "“{{name}}” needs no synonym.",
+      "none": "Nobody has a similar name",
+      "noneHint": "Add “{{name}}” as a rider first.",
+      "rider": "Rider that “{{name}}” is",
+      "save": "Save synonym",
+      "success": "Synonym saved",
+      "error": "The synonym couldn't be saved"
     },
     "deletePoints": {
       "title": "Delete points",
@@ -165,31 +287,39 @@
     "addRiderSynonyms": {
       "title": "Add rider synonyms",
       "success": "Synonyms added correctly",
-      "error": "Error when adding synonyms"
+      "error": "Error when adding synonyms",
+      "search": "Find unknown names",
+      "searchError": "The names couldn't be searched for",
+      "allKnown": "All the names are recognized"
     },
     "addTeamSynonyms": {
-      "title": "Add team synonyms",
-      "success": "Synonyms added correctly",
-      "error": "Error when adding synonyms"
+      "title": "Add team synonyms"
     },
     "setBasqueness": {
       "title": "Set rider basqueness",
       "success": "Basqueness updated correctly",
-      "error": "Error when updating basqueness"
+      "error": "Error when updating basqueness",
+      "hint": "Every saved rider from Spain, France or the Basque Country, the newest first.",
+      "countryOf": "Country of {{rider}}",
+      "kept": "Your changes are still here. Try again."
     },
     "addPenalty": {
       "title": "Add penalty",
       "success": "Penalty added correctly",
-      "error": "Error when adding penalty"
+      "error": "Error when adding penalty",
+      "hint": "It's taken away in the standings of that race, in that league. It adds to any other they already have.",
+      "choosePlayer": "Choose the league and the player",
+      "writePoints": "Write how many points, without decimals",
+      "done_one": "{{player}}: {{count}} point less in {{race}} ({{league}})",
+      "done_other": "{{player}}: {{count}} points less in {{race}} ({{league}})"
     },
     "removePenalty": {
       "title": "Remove penalty",
       "success": "Penalty removed correctly",
-      "error": "Error when removing penalty"
+      "error": "Error when removing penalty",
+      "hint": "All the ones they have in that race are removed, in that league.",
+      "done": "{{player}}: no penalty in {{race}} ({{league}})"
     }
-  },
-  "fields": {
-    "stage": "Stage"
   },
   "pending": {
     "title": "To do",

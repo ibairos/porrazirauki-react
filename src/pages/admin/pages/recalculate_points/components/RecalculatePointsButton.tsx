@@ -1,64 +1,43 @@
-import React, { SetStateAction, Dispatch } from "react";
-import Button from "@cloudscape-design/components/button";
-import { useMutation } from "@tanstack/react-query";
-import Competition from "model/Competition";
-import { FlashbarProps } from "@cloudscape-design/components/flashbar";
-import recalculatePoints from "api/recalculatePoints";
+import React, {Dispatch, SetStateAction} from "react";
+import {useTranslation} from "react-i18next";
+import {useMutation} from "@tanstack/react-query";
 import Box from "@cloudscape-design/components/box";
+import Button from "@cloudscape-design/components/button";
+import {FlashbarProps} from "@cloudscape-design/components/flashbar";
+import recalculatePoints from "api/recalculatePoints";
 import {useAuth} from "hooks/useAuth";
+import Competition from "model/Competition";
 
 
 interface RecalculatePointsButtonProps {
     competition: Competition;
-    buttonEnabled: boolean;
-    setButtonEnabled: Dispatch<SetStateAction<boolean>>;
     setSubmitMessage: Dispatch<SetStateAction<FlashbarProps.MessageDefinition | undefined>>;
 }
 
-const RecalculatePointsButton: React.FC<RecalculatePointsButtonProps> = (props) => {
+const RecalculatePointsButton: React.FC<RecalculatePointsButtonProps> = ({competition, setSubmitMessage}) => {
 
-    const competition = props.competition;
-
+    const {t} = useTranslation(["admin", "common"]);
     const [{user}] = useAuth();
 
-    const {
-        mutate: recalculatePointsMutation,
-        isPending: recalculatePointsIsLoading
-    } = useMutation({
-        mutationFn: () => recalculatePoints(competition, user?.token),
-        onSuccess: () => {
-            props.setSubmitMessage({
-                header: "Points recalculated correctly",
-                type: "success",
-                content: "",
-            })
-        },
-        onError: () => {
-            props.setSubmitMessage({
-                header: "Error when recalculating points",
-                type: "error",
-                content: "Try to refresh the page.",
-            })
-        },
-        onSettled: () => {
-            props.setButtonEnabled(false);
-        }
+    const {mutate: recalculate, isPending} = useMutation({
+        mutationFn: (chosen: Competition) => recalculatePoints(chosen, user?.token),
+        onMutate: () => setSubmitMessage(undefined),
+        onSuccess: (_response, {name, year}) => setSubmitMessage({
+            type: "success",
+            header: t("pages.recalculatePoints.success"),
+            content: `${name} ${year}`
+        }),
+        onError: () => setSubmitMessage({
+            type: "error",
+            header: t("pages.recalculatePoints.error"),
+            content: t("common:errors.tryAgain")
+        })
     });
-
-    const submitPoints = () => {
-        recalculatePointsMutation();
-    }
 
     return (
         <Box float="right">
-            <Button
-                disabled={!props.buttonEnabled}
-                iconAlign="left"
-                loading={recalculatePointsIsLoading}
-                variant="primary"
-                onClick={submitPoints}
-            >
-                Submit
+            <Button variant="primary" loading={isPending} onClick={() => recalculate(competition)}>
+                {t("pages.recalculatePoints.title")}
             </Button>
         </Box>
     );

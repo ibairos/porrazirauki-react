@@ -1,74 +1,58 @@
-import React, { SetStateAction, Dispatch } from "react";
+import React, {Dispatch, SetStateAction} from "react";
+import {useTranslation} from "react-i18next";
+import {useMutation, useQueryClient} from "@tanstack/react-query";
 import Button from "@cloudscape-design/components/button";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import Competition from "model/Competition";
-import { FlashbarProps } from "@cloudscape-design/components/flashbar";
+import {FlashbarProps} from "@cloudscape-design/components/flashbar";
 import editCompetition from "api/editCompetition";
-import Box from "@cloudscape-design/components/box";
 import {useAuth} from "hooks/useAuth";
-import { isComplete } from "pages/admin/util/isComplete";
-import { isValidStart } from "pages/admin/util/startTime";
+import Competition from "model/Competition";
+import {whyNotSaved} from "pages/admin/util/whyNotSaved";
 
 
 interface EditCompetitionButtonProps {
-    competition: Competition | undefined;
-    setCompetition: Dispatch<SetStateAction<Competition | undefined>>;
-    buttonEnabled: boolean;
-    setButtonEnabled: Dispatch<SetStateAction<boolean>>;
+    competition: Competition;
+    isChanged: boolean;
+    onSaved: (saved: Competition) => void;
     setSubmitMessage: Dispatch<SetStateAction<FlashbarProps.MessageDefinition | undefined>>;
 }
 
-const EditCompetitionButton: React.FC<EditCompetitionButtonProps> = (props) => {
+const EditCompetitionButton: React.FC<EditCompetitionButtonProps> = ({competition, isChanged, onSaved, setSubmitMessage}) => {
 
-    const competition = props.competition;
-
+    const {t} = useTranslation(["admin", "common"]);
     const [{user}] = useAuth();
     const queryClient = useQueryClient();
+    const reason = isChanged ? whyNotSaved(competition, t) : t("common:unsaved.nothing");
 
-    const {
-        mutate: editCompetitionMutation,
-        isPending: editCompetitionIsLoading
-    } = useMutation({
-        mutationFn: (competition: Competition) => editCompetition(competition, user?.token),
-        onSuccess: () => {
-            props.setSubmitMessage({
-                header: "Competition edited correctly",
+    const {mutate: save, isPending} = useMutation({
+        mutationFn: (edited: Competition) => editCompetition(edited, user?.token),
+        onSuccess: (_response, edited) => {
+            setSubmitMessage({
                 type: "success",
-                content: "",
+                header: t("pages.editCompetition.success"),
+                content: `${edited.name ?? ""} ${edited.year}`.trim()
             });
+            onSaved(edited);
             // Otherwise, coming back to this competition would bring back what
             // it had before, and saving anything else would undo this.
             queryClient.invalidateQueries({queryKey: ["getCompetitions"]});
         },
-        onError: () => {
-            props.setSubmitMessage({
-                header: "Error when editing competition",
-                type: "error",
-                content: "Try to refresh the page.",
-            })
-        },
-        onSettled: () => {
-            props.setButtonEnabled(false);
-        }
+        onError: () => setSubmitMessage({
+            type: "error",
+            header: t("pages.editCompetition.error"),
+            content: t("common:errors.tryAgain")
+        })
     });
 
-    const submitEditCompetition = () => {
-        competition && editCompetitionMutation(competition);
-    }
-
     return (
-        <Box float="right">
-            <Button
-                disabled={!props.buttonEnabled || !isValidStart(competition?.startsAt)
-                    || !competition || !isComplete(competition)}
-                iconAlign="left"
-                loading={editCompetitionIsLoading}
-                variant="primary"
-                onClick={submitEditCompetition}
-            >
-                Submit
-            </Button>
-        </Box>
+        <Button
+            variant="primary"
+            disabled={!!reason}
+            disabledReason={reason}
+            loading={isPending}
+            onClick={() => save(competition)}
+        >
+            {t("common:buttons.save")}
+        </Button>
     );
 };
 

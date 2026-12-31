@@ -1,70 +1,54 @@
-import React, { SetStateAction, Dispatch } from "react";
+import React, {Dispatch, SetStateAction} from "react";
+import {useTranslation} from "react-i18next";
+import {useMutation} from "@tanstack/react-query";
+import {AxiosError} from "axios";
 import Button from "@cloudscape-design/components/button";
-import { useMutation } from "@tanstack/react-query";
-import { FlashbarProps } from "@cloudscape-design/components/flashbar";
+import {FlashbarProps} from "@cloudscape-design/components/flashbar";
 import addCompetition from "api/addCompetition";
-import Box from "@cloudscape-design/components/box";
 import {useAuth} from "hooks/useAuth";
 import NewCompetition from "model/admin/NewCompetition";
-import { isComplete } from "pages/admin/util/isComplete";
-import { isValidStart } from "pages/admin/util/startTime";
+import {whyNotSaved} from "pages/admin/util/whyNotSaved";
 
 
 interface AddCompetitionButtonProps {
     competition: NewCompetition;
-    setCompetition: Dispatch<SetStateAction<NewCompetition>>;
-    buttonEnabled: boolean;
-    setButtonEnabled: Dispatch<SetStateAction<boolean>>;
+    onAdded: () => void;
     setSubmitMessage: Dispatch<SetStateAction<FlashbarProps.MessageDefinition | undefined>>;
 }
 
-const AddCompetitionButton: React.FC<AddCompetitionButtonProps> = (props) => {
+const AddCompetitionButton: React.FC<AddCompetitionButtonProps> = ({competition, onAdded, setSubmitMessage}) => {
 
-    const competition = props.competition;
+    const {t} = useTranslation(["admin", "common"]);
     const [{user}] = useAuth();
+    const reason = whyNotSaved(competition, t);
 
-    const {
-        mutate: addCompetitionMutation,
-        isPending: addCompetitionIsLoading
-    } = useMutation({
-        mutationFn: (competition: NewCompetition) => addCompetition(competition, user?.token),
-        onSuccess: () => {
-            props.setSubmitMessage({
-                header: "Competition added correctly",
+    const {mutate: add, isPending} = useMutation<void, AxiosError, NewCompetition>({
+        mutationFn: added => addCompetition(added, user?.token),
+        onSuccess: (_response, {name, year}) => {
+            setSubmitMessage({
                 type: "success",
-                content: "",
-            })
+                header: t("pages.addCompetition.success"),
+                content: `${name ?? ""} ${year}`.trim()
+            });
+            onAdded();
         },
-        onError: () => {
-            props.setSubmitMessage({
-                header: "Error when adding competition",
-                type: "error",
-                content: "Try to refresh the page.",
-            })
-        },
-        onSettled: () => {
-            props.setButtonEnabled(false);
-            props.setCompetition({});
-        }
+        onError: error => setSubmitMessage({
+            type: "error",
+            header: t("pages.addCompetition.error"),
+            content: error.response?.status === 409 ? t("pages.addCompetition.exists") : t("common:errors.tryAgain")
+        })
     });
 
-    const submitCompetition = () => {
-        addCompetitionMutation(competition);
-    }
-
     return (
-        <Box float="right">
-            <Button
-                disabled={!props.buttonEnabled || !isValidStart(competition.startsAt)
-                    || !isComplete(competition)}
-                iconAlign="left"
-                loading={addCompetitionIsLoading}
-                variant="primary"
-                onClick={submitCompetition}
-            >
-                Submit
-            </Button>
-        </Box>
+        <Button
+            variant="primary"
+            disabled={!!reason}
+            disabledReason={reason}
+            loading={isPending}
+            onClick={() => add(competition)}
+        >
+            {t("pages.addCompetition.title")}
+        </Button>
     );
 };
 

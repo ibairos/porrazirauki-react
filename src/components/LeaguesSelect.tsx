@@ -1,71 +1,55 @@
-import React, { Dispatch, SetStateAction, useState } from "react";
+import React from "react";
 import {useTranslation} from "react-i18next";
-import Select, {SelectProps} from "@cloudscape-design/components/select";
-import League from "model/League";
-import { useQuery } from "@tanstack/react-query";
-import getLeagues from "api/getLeagues";
+import {useQuery} from "@tanstack/react-query";
 import Flashbar from "@cloudscape-design/components/flashbar";
+import Select from "@cloudscape-design/components/select";
 import Spinner from "@cloudscape-design/components/spinner";
+import getLeagues from "api/getLeagues";
 import {useAuth} from "hooks/useAuth";
+import League from "model/League";
 
 
 interface LeaguesSelectProps {
     selectedLeague: League | undefined;
-    setSelectedLeague: Dispatch<SetStateAction<League | undefined>>;
+    setSelectedLeague: (league: League | undefined) => void;
 }
 
-const LeaguesSelect: React.FC<LeaguesSelectProps> = (props) => {
+const LeaguesSelect: React.FC<LeaguesSelectProps> = ({selectedLeague, setSelectedLeague}) => {
 
     const {t} = useTranslation(["common", "errors"]);
     const [{user}] = useAuth();
-    const [selectedOption, setSelectedOption] = useState({});
 
-    const {
-        isLoading: leaguesIsLoading,
-        data: leagues,
-        error: getLeaguesError
-    } = useQuery<League[], Error>({
+    const {data: leagues, error} = useQuery<League[], Error>({
         queryKey: ["getLeagues"],
         queryFn: () => getLeagues(user?.token)
     });
 
-    const changeLeague = (selected: SelectProps.Option, leagues: League[]) => {
-        setSelectedOption(selected);
-        const selectedLeague: League = leagues?.filter(league => (
-            league.leagueId === parseInt(selected.value || "", 10)
-        ))[0];
-        props.setSelectedLeague(selectedLeague);
-    };
-
-    if (getLeaguesError) {
+    if (error) {
         return (
             <Flashbar
                 items={[{
                     header: t("errors:leaguesLoad"),
                     type: "error",
                     content: t("common:errors.tryReload"),
-                    dismissible: false,
+                    dismissible: false
                 }]}
             />
         );
     }
 
-    if (leaguesIsLoading || selectedOption === undefined) {
-        return (
-            <Spinner size="big" />
-        );
+    if (!leagues) {
+        return <Spinner size="big"/>;
     }
+
+    const options = leagues.map(({leagueId, name}) => ({value: `${leagueId}`, label: name}));
 
     return (
         <Select
-            selectedOption={selectedOption}
-            onChange={({ detail }) => (
-                changeLeague(detail.selectedOption, leagues || [])
+            options={options}
+            selectedOption={options.find(({value}) => value === `${selectedLeague?.leagueId}`) ?? null}
+            onChange={({detail}) => (
+                setSelectedLeague(leagues.find(({leagueId}) => `${leagueId}` === detail.selectedOption.value))
             )}
-            options={leagues?.map(league => ({
-                label: league.name,
-                value: `${league.leagueId}`
-            }))}
             selectedAriaLabel={t("common:common.selected")}
         />
     );

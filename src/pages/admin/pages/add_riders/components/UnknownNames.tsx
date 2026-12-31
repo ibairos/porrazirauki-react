@@ -7,7 +7,6 @@ import Button from "@cloudscape-design/components/button";
 import {FlashbarProps} from "@cloudscape-design/components/flashbar";
 import FormField from "@cloudscape-design/components/form-field";
 import Header from "@cloudscape-design/components/header";
-import Select, {SelectProps} from "@cloudscape-design/components/select";
 import SpaceBetween from "@cloudscape-design/components/space-between";
 import addRiderSynonyms from "api/addRiderSynonyms";
 import addTeamSynonyms from "api/addTeamSynonyms";
@@ -16,7 +15,9 @@ import {useAuth} from "hooks/useAuth";
 import Competition from "model/Competition";
 import RidersPreview from "model/admin/RidersPreview";
 import RiderSynonym from "model/RiderSynonym";
-import {COUNTRY_OPTIONS} from "pages/admin/util/countryOptions";
+import SearchableSelect from "pages/admin/components/SearchableSelect";
+import useCountries from "pages/admin/hooks/useCountries";
+import {toNameOptions} from "pages/admin/util/toNameOptions";
 
 
 /** Instead of a known name: nobody has it yet. */
@@ -33,18 +34,12 @@ interface UnknownNamesProps {
     onSaved: () => void;
 }
 
-/** The closest spelling of each one, closest first. */
-const toOptions = (suggestions: RiderSynonym[]): SelectProps.Option[] => (
-    suggestions
-        .filter(({preferredNameId}, index) => suggestions.findIndex(other => other.preferredNameId === preferredNameId) === index)
-        .map(({preferredNameId, synonym}) => ({value: `${preferredNameId}`, label: synonym}))
-);
-
 /** The names of the list that nobody has: each one is another spelling of a known one, or a new rider. */
 const UnknownNames: React.FC<UnknownNamesProps> = ({competition, preview, setSubmitMessage, onSaved}) => {
 
     const {t} = useTranslation(["admin", "common"]);
     const [{user}] = useAuth();
+    const {countryOptions} = useCountries();
     const [chosenRiders, setChosenRiders] = useState<Choices>({});
     const [chosenTeams, setChosenTeams] = useState<Choices>({});
     const [countries, setCountries] = useState<Choices>({});
@@ -77,21 +72,6 @@ const UnknownNames: React.FC<UnknownNamesProps> = ({competition, preview, setSub
         })
     });
 
-    const renderSelect = (
-        name: string, options: SelectProps.Option[], placeholder: string, choices: Choices, setChoices: (choices: Choices) => void
-    ) => (
-        <Select
-            options={options}
-            selectedOption={options.find(({value}) => value === choices[name]) ?? null}
-            onChange={({detail}) => setChoices({...choices, [name]: detail.selectedOption.value})}
-            placeholder={placeholder}
-            filteringType="auto"
-            filteringPlaceholder={t("common:table.filterByNamePlaceholder")}
-            empty={t("common:table.noMatch")}
-            selectedAriaLabel={t("common:common.selected")}
-        />
-    );
-
     return (
         <SpaceBetween size="m">
             <Header variant="h2" description={t("pages.addRiders.unknownHint")}>
@@ -100,21 +80,36 @@ const UnknownNames: React.FC<UnknownNamesProps> = ({competition, preview, setSub
             {preview.unknownRiders.map(({riderName, synonyms}) => (
                 <SpaceBetween key={riderName} size="xs">
                     <FormField label={riderName}>
-                        {renderSelect(riderName, [
-                            {value: NEW_RIDER, label: t("pages.addRiders.newRider")},
-                            ...toOptions(synonyms)
-                        ], t("pages.addRiders.chooseRider"), chosenRiders, setChosenRiders)}
+                        <SearchableSelect
+                            options={[
+                                {value: NEW_RIDER, label: t("pages.addRiders.newRider")},
+                                ...toNameOptions(synonyms)
+                            ]}
+                            value={chosenRiders[riderName]}
+                            onChange={rider => setChosenRiders({...chosenRiders, [riderName]: rider})}
+                            placeholder={t("pages.addRiders.chooseRider")}
+                        />
                     </FormField>
                     {chosenRiders[riderName] === NEW_RIDER && (
                         <FormField label={t("pages.addRiders.country")}>
-                            {renderSelect(riderName, COUNTRY_OPTIONS, t("pages.addRiders.chooseCountry"), countries, setCountries)}
+                            <SearchableSelect
+                                options={countryOptions}
+                                value={countries[riderName]}
+                                onChange={country => setCountries({...countries, [riderName]: country})}
+                                placeholder={t("pages.addRiders.chooseCountry")}
+                            />
                         </FormField>
                     )}
                 </SpaceBetween>
             ))}
             {hasTeams ? preview.unknownTeams.map(({teamName, synonyms}) => (
                 <FormField key={teamName} label={t("pages.addRiders.team", {team: teamName})}>
-                    {renderSelect(teamName, toOptions(synonyms), t("pages.addRiders.chooseTeam"), chosenTeams, setChosenTeams)}
+                    <SearchableSelect
+                        options={toNameOptions(synonyms)}
+                        value={chosenTeams[teamName]}
+                        onChange={team => setChosenTeams({...chosenTeams, [teamName]: team})}
+                        placeholder={t("pages.addRiders.chooseTeam")}
+                    />
                 </FormField>
             )) : (
                 <Alert type="warning">{t("pages.addRiders.noTeams", {year: competition.year})}</Alert>

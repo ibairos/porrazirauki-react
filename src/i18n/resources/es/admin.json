@@ -29,25 +29,101 @@
     "addPenalty": "Añadir penalización",
     "removePenalty": "Eliminar penalización"
   },
-  "common": {
-    "submit": "Enviar",
-    "cancel": "Cancelar",
-    "back": "Atrás",
+  "fields": {
     "name": "Nombre",
+    "writeName": "Escribe el nombre",
+    "shortName": "Nombre corto",
     "year": "Año",
     "code": "Código",
     "logoUrl": "URL del logo",
     "numberOfStages": "Número de etapas",
-    "shortName": "Nombre corto",
-    "ttt": "CRE",
-    "alternateSource": "Fuente alternativa",
-    "addPenaltyPoints": "Añadir puntos de penalización"
+    "stage": "Etapa",
+    "country": "País",
+    "photoUrl": "URL de la foto (opcional)",
+    "link": "Enlace (opcional)",
+    "league": "Liga",
+    "player": "Jugador",
+    "race": "Carrera",
+    "rider": "Ciclista",
+    "team": "Equipo",
+    "points": "Puntos"
+  },
+  "race": {
+    "codeHint": "Elige la carrera y lo demás se rellena solo. Con este código se buscan sus resultados.",
+    "unknownCode": "No hay resultados para este código, así que la carrera no se podría puntuar. Elige uno de la lista.",
+    "codeFixed": "No se puede cambiar: con él se guarda todo lo de esta carrera.",
+    "yearFirst": "Escribe antes el año",
+    "useCode": "Usar «{{code}}»",
+    "kind": "Tipo de carrera",
+    "kindHint": "Decide los puntos, y el tamaño y el presupuesto de los equipos. No lo cambies si ya hay equipos guardados.",
+    "kinds": {
+      "GRAND_TOUR": "Gran vuelta",
+      "ONE_WEEK": "Vuelta de una semana",
+      "ONE_DAY": "Carrera de un día"
+    },
+    "chooseKind": "Elige un tipo",
+    "features": "Qué tiene",
+    "featuresHint": "Las preguntas, el capitán y los maillots cambian al momento, para todos. Lo demás son puntos de los ciclistas: si una etapa ya los tiene, vuelve a puntuarla.",
+    "featuresError": "No se ha podido cargar, así que se quedará como está.",
+    "feature": {
+      "QUESTIONS": "Preguntas",
+      "CAPTAIN": "Capitán",
+      "COMBATIVE": "Más combativo",
+      "LAST_RIDER": "Último de la general",
+      "FIRST_BASQUE": "Primer vasco",
+      "JERSEYS": "Maillots"
+    },
+    "featureHint": {
+      "QUESTIONS": "Su página, su sitio en el menú y sus avisos salen cuando añades la primera.",
+      "CAPTAIN": "Cada equipo necesita uno, y sus puntos se multiplican.",
+      "COMBATIVE": "Puntos para el de cada etapa.",
+      "LAST_RIDER": "Puntos para el último de la clasificación general final.",
+      "FIRST_BASQUE": "Puntos para el mejor de la clasificación final.",
+      "JERSEYS": "Los de los jugadores, y el ganador de cada etapa. No dan puntos."
+    },
+    "startsAt": "Hora de inicio",
+    "startsAtHint": "En hora española. Los equipos y las preguntas se cierran solos a esa hora. Déjala vacía para cerrarlos a mano.",
+    "bothOrNone": "Pon la fecha y la hora, o ninguna de las dos.",
+    "hasPassed": "Esta hora ya ha pasado: la competición se cerrará en cuanto la guardes.",
+    "date": "Fecha",
+    "time": "Hora",
+    "chooseDate": "Elegir la fecha",
+    "changeDate": "Cambiar la fecha, {{date}}",
+    "dateFormat": "AAAA/MM/DD",
+    "timeFormat": "hh:mm",
+    "state": "Estado",
+    "states": {
+      "NOT_STARTED": "Por empezar",
+      "STARTED": "En marcha",
+      "FINISHED": "Terminada"
+    },
+    "mountainStages": "Etapas de montaña",
+    "mountainStagesHint": "Solo deciden el maillot de la montaña. Mientras no haya ninguna, se leen de Wikipedia al puntuar una etapa.",
+    "chooseStages": "Elige las etapas",
+    "missing": "Falta: {{fields}}"
+  },
+  "riders": {
+    "title": "Ciclistas",
+    "loading": "Cargando ciclistas",
+    "none": "No hay ciclistas"
+  },
+  "countries": {
+    "basqueCountry": "País Vasco"
+  },
+  "report": {
+    "notInCompetition": "Puntos para nadie, porque no están en la competición: {{riders}}.",
+    "combative": "Más combativo: {{riders}}.",
+    "combativeRider": "{{rider}} (etapa {{stage}})",
+    "combativeNotInCompetition": "El más combativo de la etapa {{stage}}, {{name}}, no está en la competición. Si es otra forma de escribir un nombre, añádela como sinónimo y vuelve a puntuar una etapa.",
+    "withoutCombative_one": "Todavía sin más combativo: etapa {{stages}}. Las contrarreloj no tienen. Los demás se vuelven a buscar con cada etapa, y también se pueden poner a mano.",
+    "withoutCombative_other": "Todavía sin más combativo: etapas {{stages}}. Las contrarreloj no tienen. Los demás se vuelven a buscar con cada etapa, y también se pueden poner a mano."
   },
   "pages": {
     "addCompetition": {
       "title": "Añadir competición",
       "success": "Competición añadida correctamente",
-      "error": "Error al añadir la competición"
+      "error": "Error al añadir la competición",
+      "exists": "Ya hay una competición con ese código."
     },
     "editCompetition": {
       "title": "Editar competición",
@@ -104,12 +180,58 @@
     "addPoints": {
       "title": "Añadir puntos",
       "success": "Puntos añadidos correctamente",
-      "error": "Error al añadir los puntos"
+      "error": "No se han podido añadir los puntos",
+      "hint": "Una etapa se puede puntuar cuando llega su último ciclista: unos minutos después del ganador en llano, y hasta 45 en montaña. Puntuarla otra vez sustituye sus puntos, así que hazlo si el jurado cambia algo.",
+      "ttt": "Contrarreloj por equipos",
+      "tttHint": "Solo en el Tour y en la Vuelta, y no con la fuente alternativa.",
+      "alternateSource": "Fuente alternativa",
+      "alternateSourceHint": "CQ Ranking y Wikipedia, en lugar de la web de la carrera. Tienen los resultados más tarde, esa misma noche.",
+      "again": "Acabas de puntuarla",
+      "incomplete": "No se han podido leer todos los resultados, y no se ha guardado nada. Si la etapa acaba de terminar, inténtalo de nuevo en unos minutos.",
+      "unknownRider": "No se reconoce el nombre de un ciclista, y no se ha guardado nada. Añádelo como sinónimo e inténtalo de nuevo.",
+      "setByHand": "Ponerlo a mano"
     },
     "recalculatePoints": {
       "title": "Recalcular puntos",
       "success": "Puntos recalculados correctamente",
-      "error": "Error al recalcular los puntos"
+      "error": "Error al recalcular los puntos",
+      "hint": "Vuelve a sumar los puntos de cada ciclista y a buscar el equipo ideal, con las etapas ya puntuadas. No lee resultados nuevos."
+    },
+    "setCombative": {
+      "title": "Marcar el más combativo",
+      "hint": "Para cuando las fuentes tardan demasiado, o tienen a otro. Si vuelves a puntuar la etapa se mantiene quien pongas aquí, salvo que para entonces las fuentes ya tengan a alguien.",
+      "noRace": "Todavía no ha empezado ninguna carrera con más combativo. Se elige cuáles lo tienen en <1>Editar competición</1>.",
+      "noStage": "Esta carrera todavía no tiene ninguna etapa con puntos. Cuando puntúes una, aquí podrás poner a su más combativo.",
+      "stageHint": "Solo salen las que tienen puntos. Las contrarreloj no tienen más combativo.",
+      "nobodyYet": "Nadie todavía",
+      "nobodyChosen": "nadie elegido",
+      "nobody": "nadie",
+      "chosen": "Etapa {{stage}}: {{rider}}",
+      "setNobody": "Dejarla sin nadie",
+      "search": "Buscar por nombre o equipo",
+      "success": "Más combativo de la etapa {{stage}}: {{rider}}",
+      "error": "No se ha podido guardar el más combativo"
+    },
+    "addRider": {
+      "title": "Añadir ciclista",
+      "success": "Ciclista añadido",
+      "added": "{{name}}, con el número {{id}}. Si ya existía, no ha cambiado.",
+      "error": "No se ha podido añadir el ciclista"
+    },
+    "addRiderSynonym": {
+      "title": "Añadir sinónimo de ciclista",
+      "name": "Nombre tal como sale en los resultados",
+      "nameHint": "El que no se reconoce, por ejemplo «T. Pogacar».",
+      "search": "Buscar",
+      "searchError": "No se ha podido buscar el nombre",
+      "known": "Este nombre ya se reconoce",
+      "knownHint": "«{{name}}» no necesita ningún sinónimo.",
+      "none": "No hay nadie con un nombre parecido",
+      "noneHint": "Añade antes a «{{name}}» como ciclista.",
+      "rider": "Ciclista al que corresponde «{{name}}»",
+      "save": "Guardar sinónimo",
+      "success": "Sinónimo guardado",
+      "error": "No se ha podido guardar el sinónimo"
     },
     "deletePoints": {
       "title": "Borrar puntos",
@@ -165,31 +287,39 @@
     "addRiderSynonyms": {
       "title": "Añadir sinónimos de ciclistas",
       "success": "Sinónimos añadidos correctamente",
-      "error": "Error al añadir los sinónimos"
+      "error": "Error al añadir los sinónimos",
+      "search": "Buscar nombres desconocidos",
+      "searchError": "No se han podido buscar los nombres",
+      "allKnown": "Se reconocen todos los nombres"
     },
     "addTeamSynonyms": {
-      "title": "Añadir sinónimos de equipos",
-      "success": "Sinónimos añadidos correctamente",
-      "error": "Error al añadir los sinónimos"
+      "title": "Añadir sinónimos de equipos"
     },
     "setBasqueness": {
       "title": "Marcar vasquismo de ciclistas",
       "success": "Vasquismo actualizado correctamente",
-      "error": "Error al actualizar el vasquismo"
+      "error": "Error al actualizar el vasquismo",
+      "hint": "Todos los ciclistas guardados de España, Francia y el País Vasco, los más nuevos primero.",
+      "countryOf": "País de {{rider}}",
+      "kept": "Tus cambios siguen aquí. Inténtalo de nuevo."
     },
     "addPenalty": {
       "title": "Añadir penalización",
       "success": "Penalización añadida correctamente",
-      "error": "Error al añadir la penalización"
+      "error": "Error al añadir la penalización",
+      "hint": "Se resta en la clasificación de esa carrera, en esa liga. Si ya tenía otra, se suman.",
+      "choosePlayer": "Elige la liga y el jugador",
+      "writePoints": "Escribe cuántos puntos, sin decimales",
+      "done_one": "{{player}}: {{count}} punto menos en {{race}} ({{league}})",
+      "done_other": "{{player}}: {{count}} puntos menos en {{race}} ({{league}})"
     },
     "removePenalty": {
       "title": "Eliminar penalización",
       "success": "Penalización eliminada correctamente",
-      "error": "Error al eliminar la penalización"
+      "error": "Error al eliminar la penalización",
+      "hint": "Se quitan todas las que tenga en esa carrera, en esa liga.",
+      "done": "{{player}}: sin penalización en {{race}} ({{league}})"
     }
-  },
-  "fields": {
-    "stage": "Etapa"
   },
   "pending": {
     "title": "Pendiente",

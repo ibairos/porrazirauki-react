@@ -1,119 +1,30 @@
-import SpaceBetween from "@cloudscape-design/components/space-between";
 import React, {useState} from "react";
-import NavigationBar from "components/NavigationBar";
-import Container from "@cloudscape-design/components/container";
-import Header from "@cloudscape-design/components/header";
-import Textarea from "@cloudscape-design/components/textarea";
+import {useTranslation} from "react-i18next";
 import {FlashbarProps} from "@cloudscape-design/components/flashbar";
-import Box from "@cloudscape-design/components/box";
-import RiderAndSynonyms from "model/RiderAndSynonyms";
-import Select, { SelectProps } from "@cloudscape-design/components/select";
-import RiderSynonym from "model/RiderSynonym";
-import GetRiderSynonymsButton from "pages/admin/pages/add_rider_synonyms/components/GetRiderSynonymsButton";
-import AddRiderSynonymsButton from "pages/admin/pages/add_rider_synonyms/components/AddRiderSynonymsButton";
-import Link from "@cloudscape-design/components/link";
-import SubmitFlashbar from "components/SubmitFlashbar";
+import addRiderSynonyms from "api/addRiderSynonyms";
+import getRiderSynonyms from "api/getRiderSynonyms";
+import {useAuth} from "hooks/useAuth";
+import AdminLayout from "pages/admin/components/AdminLayout";
+import SynonymsFromList from "pages/admin/components/SynonymsFromList";
 
 
 const AddRiderSynonymsPage: React.FC = () => {
 
-    const [ridersText, setRidersText] = useState("");
-    const [getSynonymsButtonEnabled, setGetSynonymsButtonEnabled] = useState(true);
+    const {t} = useTranslation("admin");
+    const [{user}] = useAuth();
     const [submitMessage, setSubmitMessage] = useState<FlashbarProps.MessageDefinition>();
-    const [riderSynonyms, setRiderSynonyms] = useState<RiderAndSynonyms[]>();
-    const [selectedSynonyms, setSelectedSynonyms] = useState<Map<string, RiderSynonym>>(new Map());
-    const [selectedOptions, setSelectedOptions] = useState<Map<string, SelectProps.Option>>(new Map());
-
-    const changeSelectedSynonyms = (riderSynonym: RiderAndSynonyms, selectedOption: string | undefined): void => {
-        const selectedSynonym = riderSynonym.synonyms
-            .filter(synonym => synonym.synonym === selectedOption)
-            .find(s => s);
-        if (selectedSynonym) {
-            const newMap = selectedSynonyms.set(riderSynonym.riderName, selectedSynonym);
-            setSelectedSynonyms(newMap);
-            const selectedOptionsCopy = new Map(selectedOptions);
-            selectedOptionsCopy.set(riderSynonym.riderName, {
-                label: selectedSynonyms.get(riderSynonym.riderName)?.synonym,
-                value: selectedSynonyms.get(riderSynonym.riderName)?.synonym
-            });
-            setSelectedOptions(selectedOptionsCopy);
-        }
-    }
 
     return (
-        <SpaceBetween size="l">
-            <NavigationBar/>
-            <Container
-                header={
-                    <Box variant={"span"}>
-                        <Header variant="h1">Add rider synonyms</Header>
-                        <Link variant={"info"} href={"/admin"}>Back</Link>
-                    </Box>
-                }
-            >
-                {submitMessage && (
-                    <SubmitFlashbar
-                        submitMessage={submitMessage}
-                        setSubmitMessage={setSubmitMessage}
-                    />
-                )}
-                <Container header={<Header variant="h3">Initial riders</Header>}>
-                    <SpaceBetween size={"m"}>
-                        <Textarea
-                            onChange={({detail}) => {
-                                setRidersText(detail.value);
-                                setGetSynonymsButtonEnabled(true);
-                            }}
-                            value={ridersText}
-                            disableBrowserAutocorrect
-                            disableBrowserSpellcheck
-                            rows={15}
-                            placeholder="Add riders"
-                        />
-                        <GetRiderSynonymsButton
-                            ridersText={ridersText}
-                            setRidersText={setRidersText}
-                            buttonEnabled={getSynonymsButtonEnabled}
-                            setButtonEnabled={setGetSynonymsButtonEnabled}
-                            setSubmitMessage={setSubmitMessage}
-                            setRiderSynonyms={setRiderSynonyms}
-                        />
-                    </SpaceBetween>
-                </Container>
-
-                {(riderSynonyms != undefined && riderSynonyms.length > 0) ? (
-                    <Container header={<Header variant="h3">Synonyms</Header>}>
-                        <SpaceBetween size={"m"}>
-                            {riderSynonyms.map(riderSynonym => {
-                                return (
-                                    <Box key={`${riderSynonym.riderName}-box`}>
-                                        <Header variant={"h3"}>{riderSynonym.riderName}</Header>
-                                        <Select
-                                            selectedOption={selectedOptions.get(riderSynonym.riderName) || null}
-                                            onChange={({detail}) =>
-                                                changeSelectedSynonyms(riderSynonym, detail.selectedOption.value)}
-                                            options={riderSynonym.synonyms.map((synonym, index) => ({
-                                                label: `${index} - ${synonym.synonym} (${synonym.distance})`,
-                                                value: synonym.synonym
-                                            }))}
-                                            selectedAriaLabel="Selected"
-                                            key={`${riderSynonym.riderName}-select`}
-                                        />
-                                    </Box>
-                                );
-                            })}
-                            <Box float="right">
-                                <AddRiderSynonymsButton
-                                    synonyms={selectedSynonyms}
-                                    setSubmitMessage={setSubmitMessage}
-                                />
-                            </Box>
-                        </SpaceBetween>
-                    </Container>
-                ) : null}
-            </Container>
-        </SpaceBetween>
-    )
+        <AdminLayout title={t("pages.addRiderSynonyms.title")} message={submitMessage} setMessage={setSubmitMessage}>
+            <SynonymsFromList
+                placeholder={t("pages.addRiders.chooseRider")}
+                findUnknown={async riders => (await getRiderSynonyms(riders, user?.token))
+                    .map(({riderName, synonyms}) => ({name: riderName, synonyms}))}
+                save={synonyms => addRiderSynonyms(synonyms, user?.token)}
+                setSubmitMessage={setSubmitMessage}
+            />
+        </AdminLayout>
+    );
 };
 
 export default AddRiderSynonymsPage;

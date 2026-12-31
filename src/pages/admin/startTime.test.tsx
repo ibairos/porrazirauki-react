@@ -30,7 +30,7 @@ const giro = {...grandTour, code: "giro", name: "Giro", startsAt: "2027-05-08T13
 const tour = {...grandTour, code: "tour", name: "Tour", startsAt: null} as Competition;
 
 const startField = () => {
-    const field = createWrapper().findAllFormFields().find(item => /Start time/.test(item.findLabel()?.getElement().textContent || ""));
+    const field = createWrapper().findAllFormFields().find(item => /Hora de inicio/.test(item.findLabel()?.getElement().textContent || ""));
     if (!field) {
         throw new Error("There is no start time.");
     }
@@ -43,7 +43,8 @@ const type = async (input: HTMLInputElement, text: string) => {
     text && await userEvent.paste(text);  // where the cursor is
 };
 const warning = () => startField().findWarning()?.getElement().textContent;
-const submit = () => screen.getByRole("button", {name: "Submit"});
+const submit = () => screen.getByRole("button", {name: /^(Guardar|Añadir competición)$/});
+const STATES = {NOT_STARTED: "Por empezar", STARTED: "En marcha", FINISHED: "Terminada"};
 const state = () => createWrapper().findAllSelects()[1].findTrigger().getElement().textContent;
 const choose = (select: number, value: string) => {
     act(() => createWrapper().findAllSelects()[select].openDropdown());
@@ -62,7 +63,7 @@ const open = (page: React.ReactElement, ...competitions: Competition[]) => {
 };
 const edit = async (...competitions: Competition[]) => {
     open(<EditCompetitionPage/>, ...competitions);
-    await waitFor(() => expect(state()).toBe(`${competitions[0].state}`));
+    await waitFor(() => expect(state()).toBe(STATES[competitions[0].state!]));
 };
 const sent = () => mocked(editCompetition).mock.calls.slice(-1)[0][0] as Competition;
 const save = async () => {
@@ -117,7 +118,7 @@ test("an empty start time leaves it to be started by hand", async () => {
     await edit(giro);
     await type(date(), "");
     expect(submit()).toBeDisabled();
-    expect(startField().findError()?.getElement()).toHaveTextContent("Set both the date and the time, or none of them.");
+    expect(startField().findError()?.getElement()).toHaveTextContent("Pon la fecha y la hora, o ninguna de las dos.");
 
     await type(time(), "");
     expect(startField().findError()).toBeNull();
@@ -136,7 +137,7 @@ test("a time that has passed is warned about before saving", async () => {
     await edit({...giro, startsAt: "2099-05-08T13:00:00+02:00"} as Competition);
     expect(warning()).toBeUndefined();
     await type(date(), "2020/05/08");
-    expect(warning()).toContain("will close as soon as you save it");
+    expect(warning()).toContain("se cerrará en cuanto la guardes");
     await save();
     expect(sent().state).toBe("NOT_STARTED");
 });
@@ -144,10 +145,10 @@ test("a time that has passed is warned about before saving", async () => {
 test("putting back the start of one that has started opens it again, and the form says so", async () => {
     await edit({...giro, state: "STARTED", startsAt: "2020-05-08T13:00:00+02:00"} as Competition);
     await type(time(), "14:00");
-    expect(state()).toBe("STARTED");
+    expect(state()).toBe(STATES.STARTED);
 
     await type(date(), "2099/05/08");
-    expect(state()).toBe("NOT_STARTED");
+    expect(state()).toBe(STATES.NOT_STARTED);
     await save();
     expect(sent()).toMatchObject({startsAt: "2099-05-08T14:00", state: "NOT_STARTED"});
 });
@@ -162,7 +163,7 @@ test("closing it by hand before its time is respected", async () => {
 test("a finished one isn't opened again", async () => {
     await edit({...giro, state: "FINISHED"} as Competition);
     await type(date(), "2099/05/08");
-    expect(state()).toBe("FINISHED");
+    expect(state()).toBe(STATES.FINISHED);
 });
 
 test("coming back to a competition shows what was saved, not what it had before", async () => {

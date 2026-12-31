@@ -1,10 +1,11 @@
 import React, {Dispatch, SetStateAction} from "react";
-import Button from "@cloudscape-design/components/button";
+import {useTranslation} from "react-i18next";
 import {useMutation} from "@tanstack/react-query";
+import Button from "@cloudscape-design/components/button";
 import {FlashbarProps} from "@cloudscape-design/components/flashbar";
+import setRidersCountry from "api/setRidersCountry";
 import {useAuth} from "hooks/useAuth";
 import EditedRider from "model/admin/EditedRider";
-import setRidersCountry from "api/setRidersCountry";
 
 
 interface SetRidersCountryButtonProps {
@@ -14,41 +15,33 @@ interface SetRidersCountryButtonProps {
     setSubmitMessage: Dispatch<SetStateAction<FlashbarProps.MessageDefinition | undefined>>;
 }
 
-const SetRidersCountryButton: React.FC<SetRidersCountryButtonProps> = (props) => {
+const SetRidersCountryButton: React.FC<SetRidersCountryButtonProps> = ({editedRiders, onSaved, setSubmitMessage}) => {
 
+    const {t} = useTranslation(["admin", "common"]);
     const [{user}] = useAuth();
 
-    const {
-        mutate: callSetRiderCountry,
-        isPending: setRidersCountryIsLoading
-    } = useMutation({
+    const {mutate: save, isPending} = useMutation({
         mutationFn: (riders: EditedRider[]) => setRidersCountry(riders, user?.token),
-        onSuccess: (_, riders) => {
-            props.onSaved(riders);
-            props.setSubmitMessage({
-                header: "Rider countries selected correctly",
-                type: "success",
-                content: "",
-            })
+        onSuccess: (_response, riders) => {
+            onSaved(riders);
+            setSubmitMessage({type: "success", header: t("pages.setBasqueness.success")});
         },
-        onError: () => {
-            props.setSubmitMessage({
-                header: "Error when setting riders' country",
-                type: "error",
-                content: "Your changes are still here. Try again.",
-            })
-        }
+        onError: () => setSubmitMessage({
+            type: "error",
+            header: t("pages.setBasqueness.error"),
+            content: t("pages.setBasqueness.kept")
+        })
     });
 
     return (
         <Button
-            disabled={props.editedRiders.length === 0}
-            iconAlign="left"
-            loading={setRidersCountryIsLoading}
-            variant="normal"
-            onClick={() => callSetRiderCountry(props.editedRiders)}
+            variant="primary"
+            disabled={!editedRiders.length}
+            disabledReason={t("common:unsaved.nothing")}
+            loading={isPending}
+            onClick={() => save(editedRiders)}
         >
-            Submit
+            {t("common:buttons.save")}
         </Button>
     );
 };
